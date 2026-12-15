@@ -2,7 +2,8 @@ import { playerSlug } from '/src/scoring.mjs';
 import { escapeHtml, getPlayerSlug } from './dom-helpers.js';
 
 export const TAB_ROUTES = {
-  '/': 'roster',
+  '/': 'home',
+  '/home': 'home',
   '/roster': 'roster',
   '/impact': 'impact',
   '/dps-hps': 'impact',
@@ -14,6 +15,7 @@ export const TAB_ROUTES = {
 };
 
 export const TAB_CANONICAL_PATH = {
+  home: '/',
   roster: '/roster',
   impact: '/impact',
   loot: '/loot',
@@ -23,12 +25,23 @@ export const TAB_CANONICAL_PATH = {
 };
 
 export const TAB_TITLES = {
-  roster: 'Suppressed Guild — WoW Forever Raid Audit',
+  home: 'Suppressed Guild — WoW Forever Guild Hub',
+  roster: 'Raid Roster — Suppressed Guild',
   impact: 'DPS / HPS & Gold Cost — Suppressed Guild',
   loot: 'Loot Council — Suppressed Guild',
   matrix: 'Raid Enchant Matrix — Suppressed Guild',
   catalog: 'All Enchants Catalog — Suppressed Guild',
   raids: 'Raids — Suppressed Guild',
+};
+
+const TAB_BREADCRUMB_LABELS = {
+  home: 'Home',
+  roster: 'Roster',
+  impact: 'DPS & Cost',
+  loot: 'Loot Council',
+  matrix: 'Enchant Matrix',
+  catalog: 'Enchants Catalog',
+  raids: 'Raids',
 };
 
 export function findPlayerByRouteSegment(players, segment) {
@@ -61,8 +74,8 @@ export function resolveRoute(players, pathname) {
   }
   return {
     view: 'tab',
-    tab: 'roster',
-    fallbackNotice: `Route "${clean}" was not found. Showing Raid Roster Table.`,
+    tab: 'home',
+    fallbackNotice: `Route "${clean}" was not found. Showing Guild Home.`,
   };
 }
 
@@ -114,9 +127,25 @@ function activateProfilePanels() {
   });
 }
 
+function renderBreadcrumb(resolved) {
+  const el = document.getElementById('sgBreadcrumb');
+  if (!el) return;
+  const sep = '<span class="sg-breadcrumb-sep" aria-hidden="true">/</span>';
+  const rootLink = '<a href="/" data-route="/">Suppressed Guild</a>';
+  if (resolved.view === 'profile') {
+    el.innerHTML = `${rootLink}${sep}<a href="/roster" data-route="/roster">Roster</a>${sep}<span>${escapeHtml(
+      resolved.player.name
+    )}</span>`;
+    return;
+  }
+  const label = TAB_BREADCRUMB_LABELS[resolved.tab] || 'Home';
+  el.innerHTML = `${rootLink}${sep}<span>${escapeHtml(label)}</span>`;
+}
+
 export function applyRoute(state, onRenderProfile, pathname, { push = false, replace = false } = {}) {
   const resolved = resolveRoute(state.audit?.players, pathname);
   updateFallbackBanner(resolved.fallbackNotice);
+  renderBreadcrumb(resolved);
 
   const raidKpiGrid = document.getElementById('raidKpiGrid');
   const profilePanel = document.getElementById('panel-profile');
@@ -134,11 +163,13 @@ export function applyRoute(state, onRenderProfile, pathname, { push = false, rep
   }
 
   state.activePlayerSlug = null;
-  if (raidKpiGrid) raidKpiGrid.hidden = resolved.tab === 'loot' || resolved.tab === 'raids';
+  if (raidKpiGrid) {
+    raidKpiGrid.hidden = resolved.tab === 'home' || resolved.tab === 'loot' || resolved.tab === 'raids';
+  }
   if (profilePanel) profilePanel.hidden = true;
   switchTab(state, resolved.tab);
-  document.title = TAB_TITLES[resolved.tab] || TAB_TITLES.roster;
-  syncHistoryUrl(TAB_CANONICAL_PATH[resolved.tab] || '/roster', push, replace || Boolean(resolved.fallbackNotice));
+  document.title = TAB_TITLES[resolved.tab] || TAB_TITLES.home;
+  syncHistoryUrl(TAB_CANONICAL_PATH[resolved.tab] || '/', push, replace || Boolean(resolved.fallbackNotice));
 }
 
 function isPlainLeftClick(e) {

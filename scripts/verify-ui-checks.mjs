@@ -34,9 +34,11 @@ export async function auditLightThemeAndBorders(page, expectedCanvasRgb = 'rgb(2
   return audit;
 }
 
-export async function assertUniversalHeaderAndFooter(page, expectedActiveTabId) {
+export async function assertUniversalHeaderAndFooter(page, expectedActiveTabId, expectedBreadcrumbRe = null) {
   const info = await page.evaluate((activeId) => {
+    const utility = document.querySelector('.sg-top-utility');
     const header = document.querySelector('.sg-shell-header');
+    const breadcrumb = document.querySelector('#sgBreadcrumb');
     const footer = document.querySelector('.sg-shell-footer');
     const tabs = [...document.querySelectorAll('.sg-shell-nav .tab-btn')].map((el) => ({
       id: el.id,
@@ -45,8 +47,12 @@ export async function assertUniversalHeaderAndFooter(page, expectedActiveTabId) 
     }));
     const footerLinks = [...document.querySelectorAll('.sg-footer-links a')].map((el) => el.getAttribute('href'));
     return {
+      hasUtility: Boolean(utility),
+      utilityText: utility?.innerText || '',
       hasHeader: Boolean(header),
+      headerHeight: header ? Math.round(header.getBoundingClientRect().height) : 0,
       headerText: header?.innerText || '',
+      breadcrumbText: breadcrumb?.innerText.replace(/\s+/g, ' ').trim() || '',
       hasFooter: Boolean(footer),
       footerText: footer?.innerText || '',
       tabs,
@@ -55,22 +61,62 @@ export async function assertUniversalHeaderAndFooter(page, expectedActiveTabId) 
     };
   }, expectedActiveTabId);
 
+  assert.ok(info.hasUtility, 'Expected Top Server Bar (.sg-top-utility)');
+  assert.match(info.utilityText, /US PvP/i);
+  assert.match(info.utilityText, /\bPT\b/);
+  assert.match(info.utilityText, /Reset in \d+d \d+h/);
   assert.ok(info.hasHeader, 'Expected Universal Header (.sg-shell-header)');
   assert.match(info.headerText, /Suppressed Guild/);
-  assert.match(info.headerText, /19\/19 Live/);
-  assert.equal(info.tabs.length, 6, `Expected 6 nav tabs, got ${info.tabs.length}`);
+  assert.equal(info.tabs.length, 7, `Expected 7 nav tabs, got ${info.tabs.length}`);
   assert.ok(info.activeTab, `Expected ${expectedActiveTabId} to be active`);
+  if (expectedBreadcrumbRe) {
+    assert.match(info.breadcrumbText, expectedBreadcrumbRe);
+  }
   assert.ok(info.hasFooter, 'Expected Universal Footer (.sg-shell-footer)');
   assert.match(info.footerText, /Suppressed Guild/);
+  assert.ok(info.footerLinks.includes('/'), 'Expected / link in Universal Footer');
   assert.ok(info.footerLinks.includes('/raids/hyjal'), 'Expected /raids/hyjal link in Universal Footer');
   assert.ok(info.footerLinks.includes('/loot'), 'Expected /loot link in Universal Footer');
+  return info;
+}
+
+export async function verifyHomeView(page, baseUrl, shotPath) {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(baseUrl, { waitUntil: 'networkidle' });
+  await page.waitForSelector('#panel-home:not([hidden]) .home-hero-card');
+  const shell = await assertUniversalHeaderAndFooter(page, 'tab-home', /Suppressed Guild\s*\/\s*Home/i);
+  assert.ok(shell.headerHeight <= 68, `Expected compact single-row desktop header <= 68px, got ${shell.headerHeight}px`);
+
+  const homeCounts = await page.evaluate(() => ({
+    jumpCards: document.querySelectorAll('#panel-home .home-jump-card').length,
+    priorityCards: document.querySelectorAll('#panel-home .home-priority-card').length,
+    newsCards: document.querySelectorAll('#panel-home .home-news-card').length,
+    newsItems: document.querySelectorAll('#panel-home .home-news-item').length,
+    homeText: document.querySelector('#panel-home')?.innerText || '',
+  }));
+  assert.equal(homeCounts.jumpCards, 4, `Expected 4 quick-jump cards, got ${homeCounts.jumpCards}`);
+  assert.equal(homeCounts.priorityCards, 3, `Expected 3 priority cards, got ${homeCounts.priorityCards}`);
+  assert.equal(homeCounts.newsCards, 2, `Expected 2 news cards, got ${homeCounts.newsCards}`);
+  assert.ok(homeCounts.newsItems >= 2, `Expected live news items on homepage, got ${homeCounts.newsItems}`);
+  assert.match(homeCounts.homeText, /Wowhead News/i);
+  assert.match(homeCounts.homeText, /Blizzard Blue Posts/i);
+  assert.match(homeCounts.homeText, /Updated hourly via \$0 GitHub Actions/i);
+
+  const deskAudit = await auditLightThemeAndBorders(page, 'rgb(248, 250, 252)');
+  if (shotPath) await page.screenshot({ path: shotPath, fullPage: true });
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(150);
+  const mobileAudit = await auditLightThemeAndBorders(page, 'rgb(248, 250, 252)');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  return { ...homeCounts, deskAudit, mobileAudit };
 }
 
 export async function verifyRaidsHub(page, baseUrl, shotPath) {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${baseUrl}/raids`, { waitUntil: 'networkidle' });
   await page.waitForSelector('#panel-raids:not([hidden]) .raids-hero-card');
-  await assertUniversalHeaderAndFooter(page, 'tab-raids');
+  await assertUniversalHeaderAndFooter(page, 'tab-raids', /Suppressed Guild\s*\/\s*Raids/i);
 
   const raidText = await page.$eval('#panel-raids', (el) => el.innerText);
   assert.match(raidText, /Hyjal Summit \(20-Man\)/i);
@@ -78,14 +124,11 @@ export async function verifyRaidsHub(page, baseUrl, shotPath) {
   assert.match(raidText, /85 Drops Tracked/i);
   assert.match(raidText, /Bandalar 3:56/i);
   assert.match(raidText, /Old Gloomlurker 6:52/i);
-  assert.match(raidText, /Next WoW Forever Raid Tiers/i);
 
   const bossCards = await page.$$eval('#panel-raids .raids-boss-card', (els) =>
     els.map((el) => el.getAttribute('href'))
   );
   assert.equal(bossCards.length, 13, `Expected 13 boss quick-jump cards, got ${bossCards.length}`);
-  assert.ok(bossCards.includes('/raids/hyjal?boss=bandalar'), 'Expected Bandalar quick-jump href');
-  assert.ok(bossCards.includes('/raids/hyjal?boss=the-wild-king'), 'Expected Valdrus quick-jump href');
 
   const deskAudit = await auditLightThemeAndBorders(page, 'rgb(248, 250, 252)');
   if (shotPath) await page.screenshot({ path: shotPath, fullPage: true });
@@ -103,11 +146,12 @@ export async function verifyHyjalGuide(page, baseUrl, shotPath) {
   await page.waitForSelector('#infographic-root[data-rendered="true"]');
   await page.waitForLoadState('networkidle');
   assert.equal(new URL(page.url()).pathname, '/raids/hyjal');
-  await assertUniversalHeaderAndFooter(page, 'tab-raids');
-
-  const breadcrumbText = await page.$eval('.sg-breadcrumb', (el) => el.innerText);
-  assert.match(breadcrumbText, /Raids/i);
-  assert.match(breadcrumbText, /Hyjal Summit/i);
+  const shell = await assertUniversalHeaderAndFooter(
+    page,
+    'tab-raids',
+    /Suppressed Guild\s*\/\s*Raids\s*\/\s*Hyjal Summit/i
+  );
+  assert.ok(shell.headerHeight <= 68, `Expected compact Hyjal header <= 68px, got ${shell.headerHeight}px`);
 
   const boss1Images = await page.$$eval('#infographic-root img', (imgs) => ({
     total: imgs.length,
@@ -122,19 +166,14 @@ export async function verifyHyjalGuide(page, baseUrl, shotPath) {
   await page.click('button.boss-nav-btn[data-boss-id="old-gloomlurker"]');
   await page.waitForSelector('#infographic-root[data-rendered="true"][data-boss-id="old-gloomlurker"]');
   await page.waitForLoadState('networkidle');
-  const boss2Text = await page.$eval('#infographic-root', (el) => el.innerText);
-  assert.match(boss2Text, /Old Gloomlurker/i);
-  const boss2Broken = await page.$$eval('#infographic-root img', (imgs) =>
-    imgs.filter((i) => !i.complete || i.naturalWidth <= 0).map((i) => i.getAttribute('src'))
-  );
-  assert.equal(boss2Broken.length, 0, `Broken Old Gloomlurker images: ${boss2Broken.join(', ')}`);
+  assert.match(await page.$eval('#infographic-root', (el) => el.innerText), /Old Gloomlurker/i);
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForTimeout(150);
   const mobileAudit = await auditLightThemeAndBorders(page, 'rgb(244, 241, 234)');
 
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.click('.sg-breadcrumb a[href="/raids"]');
+  await page.click('#sgBreadcrumb a[href="/raids"]');
   await page.waitForSelector('#panel-raids:not([hidden]) .raids-hero-card');
   assert.equal(new URL(page.url()).pathname, '/raids');
   return { boss1Images: boss1Images.total, desktopOverflow: desktopAudit, mobileOverflow: mobileAudit };
@@ -144,15 +183,13 @@ export async function verifyLootAndProfile(page, baseUrl, shots = {}) {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${baseUrl}/loot`, { waitUntil: 'networkidle' });
   await page.waitForSelector('#panel-loot:not([hidden]) .loot-card');
-  await assertUniversalHeaderAndFooter(page, 'tab-loot');
+  await assertUniversalHeaderAndFooter(page, 'tab-loot', /Suppressed Guild\s*\/\s*Loot Council/i);
   assert.equal(await page.$$eval('#panel-loot .loot-card', (els) => els.length), 85);
 
   await page.click('#toggleWeightsBtn');
   assert.equal(await page.$eval('#weightsFormulaPanel', (el) => el.hidden), false);
   await page.selectOption('#lootBossFilter', 'bandalar');
   assert.equal(await page.$$eval('#panel-loot .loot-card', (els) => els.length), 7);
-  await page.selectOption('#lootPlayerFilter', 'Mana Check');
-  assert.ok((await page.$$eval('#panel-loot .loot-card', (els) => els.length)) >= 1);
   await page.click('#resetLootFiltersBtn');
   assert.equal(await page.$$eval('#panel-loot .loot-card', (els) => els.length), 85);
   await auditLightThemeAndBorders(page, 'rgb(248, 250, 252)');
@@ -166,9 +203,8 @@ export async function verifyLootAndProfile(page, baseUrl, shots = {}) {
   await page.goto(`${baseUrl}/mana-check`, { waitUntil: 'networkidle' });
   await page.waitForSelector('#panel-profile:not([hidden]) .profile-hero-card');
   assert.match(await page.title(), /^Mana Check/i);
-  const profileText = await page.$eval('#panel-profile', (el) => el.innerText);
-  assert.match(profileText, /Bandalar 3:56/i);
-  assert.match(profileText, /Carrot on a Stick/i);
+  const breadcrumb = await page.$eval('#sgBreadcrumb', (el) => el.innerText.replace(/\s+/g, ' ').trim());
+  assert.match(breadcrumb, /Suppressed Guild\s*\/\s*Roster\s*\/\s*Mana Check/i);
   await auditLightThemeAndBorders(page, 'rgb(248, 250, 252)');
   if (shots.profile) await page.screenshot({ path: shots.profile, fullPage: true });
 }

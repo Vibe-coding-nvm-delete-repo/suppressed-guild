@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Suppressed Guild — WoW Forever Raid Audit</title>
+  <title>Suppressed Guild — WoW Forever Guild Hub</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e293b'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' text-anchor='middle' fill='%23f8fafc'%3ESG%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="/css/base.css" />
   <link rel="stylesheet" href="/css/tables.css" />
@@ -11,34 +11,62 @@
   <link rel="stylesheet" href="/css/infographics.css" />
   <link rel="stylesheet" href="/css/loot.css" />
   <link rel="stylesheet" href="/css/raids.css" />
+  <link rel="stylesheet" href="/css/home.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <header class="top-header sg-shell-header">
-      <div class="header-main">
-        <div class="brand-row">
-          <a href="/roster" data-route="/roster" class="brand-link">
-            <span class="brand-crest" aria-hidden="true">SG</span>
-            <div>
-              <h1>Suppressed Guild</h1>
-              <p class="subtitle">
-                WoW Forever &middot; US PvP &middot;
-                <span id="snapshotMeta">19/19 Live Blizzard Sync</span>
-              </p>
-            </div>
-          </a>
-        </div>
-        <div class="header-actions">
-          <button id="copyAllSummaryBtn" type="button" class="btn btn-primary">
-            Copy Raid Summary
-          </button>
-        </div>
+  <div class="sg-top-utility" aria-label="Realm Status and Server Clock">
+    <div class="sg-top-utility-inner">
+      <div class="sg-utility-left">
+        <span id="sgServerStatusPill" class="sg-status-pill" data-status="online"><span class="sg-status-dot" aria-hidden="true"></span><span id="sgServerStatusLabel">US PvP &middot; Online</span></span>
+        <span class="sg-utility-sep" aria-hidden="true">&middot;</span>
+        <span id="sgServerTime" class="sg-utility-clock" title="Server Time (America/Los_Angeles PT)">--:--:-- -- PT</span>
+        <span class="sg-utility-sep" aria-hidden="true">&middot;</span>
+        <span id="sgResetCountdown" class="sg-utility-reset">Reset in --d --h</span>
       </div>
-    </header>
+      <div class="sg-utility-right">
+        <span class="sg-sync-pill" id="sgSyncSummary">19/19 Live Sync</span>
+        <span class="sg-utility-sep" aria-hidden="true">&middot;</span>
+        <a href="/raids/hyjal">Hyjal Guide</a>
+        <span class="sg-utility-sep" aria-hidden="true">&middot;</span>
+        <a href="https://github.com/Vibe-coding-nvm-delete-repo/suppressed-guild" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </div>
 
+  <header class="sg-shell-header">
+    <div class="sg-header-inner">
+      <a href="/" data-route="/" class="brand-link">
+        <span class="brand-crest" aria-hidden="true">SG</span>
+        <span class="brand-title">Suppressed Guild</span>
+      </a>
+      <nav class="sg-nav-inline sg-shell-nav" role="tablist" aria-label="Dashboard Views">
+        <a id="tab-home" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-home" data-tab="home" data-route="/" href="/">Home</a>
+        <a id="tab-roster" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-roster" data-tab="roster" data-route="/roster" href="/roster">Roster</a>
+        <a id="tab-impact" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-impact" data-tab="impact" data-route="/impact" href="/impact">DPS &amp; Cost</a>
+        <a id="tab-loot" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-loot" data-tab="loot" data-route="/loot" href="/loot">Loot Council</a>
+        <a id="tab-matrix" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-matrix" data-tab="matrix" data-route="/matrix" href="/matrix">Matrix</a>
+        <a id="tab-catalog" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-catalog" data-tab="catalog" data-route="/enchants" href="/enchants">Enchants</a>
+        <a id="tab-raids" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-raids" data-tab="raids" data-route="/raids" href="/raids">Raids</a>
+      </nav>
+      <div class="header-actions">
+        <button id="copyAllSummaryBtn" type="button" class="btn btn-primary btn-sm">Copy Summary</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sg-breadcrumb-bar">
+    <div class="sg-breadcrumb-inner">
+      <nav id="sgBreadcrumb" class="sg-breadcrumb" aria-label="Breadcrumb">
+        <a href="/" data-route="/">Suppressed Guild</a><span class="sg-breadcrumb-sep" aria-hidden="true">/</span><span>Home</span>
+      </nav>
+      <span id="snapshotMeta" class="sg-breadcrumb-meta">19/19 Live Blizzard Sync</span>
+    </div>
+  </div>
+
+  <div class="app-shell">
     <div id="routeFallbackBanner" class="route-banner" role="status" hidden></div>
 
-    <section id="raidKpiGrid" class="kpi-grid" aria-label="Raid Enchant Summary">
+    <section id="raidKpiGrid" class="kpi-grid" aria-label="Raid Enchant Summary" hidden>
       <article class="kpi-card">
         <div class="kpi-label">Raid Throughput Lost</div>
         <div class="kpi-value" id="kpiThroughput">--</div>
@@ -61,72 +89,12 @@
       </article>
     </section>
 
-    <nav class="tab-bar sg-shell-nav" role="tablist" aria-label="Dashboard Views">
-      <a
-        id="tab-roster"
-        class="tab-btn active"
-        role="tab"
-        aria-selected="true"
-        aria-controls="panel-roster"
-        data-tab="roster"
-        data-route="/roster"
-        href="/roster"
-      >Raid Roster</a>
-      <a
-        id="tab-impact"
-        class="tab-btn"
-        role="tab"
-        aria-selected="false"
-        aria-controls="panel-impact"
-        data-tab="impact"
-        data-route="/impact"
-        href="/impact"
-      >DPS / HPS &amp; Cost</a>
-      <a
-        id="tab-loot"
-        class="tab-btn"
-        role="tab"
-        aria-selected="false"
-        aria-controls="panel-loot"
-        data-tab="loot"
-        data-route="/loot"
-        href="/loot"
-      >Loot Council</a>
-      <a
-        id="tab-matrix"
-        class="tab-btn"
-        role="tab"
-        aria-selected="false"
-        aria-controls="panel-matrix"
-        data-tab="matrix"
-        data-route="/matrix"
-        href="/matrix"
-      >Enchant Matrix</a>
-      <a
-        id="tab-catalog"
-        class="tab-btn"
-        role="tab"
-        aria-selected="false"
-        aria-controls="panel-catalog"
-        data-tab="catalog"
-        data-route="/enchants"
-        href="/enchants"
-      >Enchants Catalog</a>
-      <a
-        id="tab-raids"
-        class="tab-btn"
-        role="tab"
-        aria-selected="false"
-        aria-controls="panel-raids"
-        data-tab="raids"
-        data-route="/raids"
-        href="/raids"
-      >Raids</a>
-    </nav>
-
     <main>
+      <!-- HOME: GUILD HOMEPAGE -->
+      <section id="panel-home" class="tab-panel active" role="tabpanel" aria-labelledby="tab-home"></section>
+
       <!-- TAB 1: RAID ROSTER TABLE -->
-      <section id="panel-roster" class="tab-panel active" role="tabpanel" aria-labelledby="tab-roster">
+      <section id="panel-roster" class="tab-panel" role="tabpanel" aria-labelledby="tab-roster" hidden>
         <section id="rosterVisualOverview" class="viz-grid-2" aria-label="Raid Enchant Visual Overview"></section>
 
         <div class="controls-bar">
@@ -446,6 +414,7 @@
           <strong>Suppressed Guild</strong> &middot; WoW Forever (US PvP)
         </div>
         <nav class="sg-footer-links" aria-label="Quick Links">
+          <a href="/" data-route="/">Home</a>
           <a href="/roster" data-route="/roster">Roster</a>
           <a href="/impact" data-route="/impact">DPS/HPS &amp; Cost</a>
           <a href="/loot" data-route="/loot">Loot Council</a>

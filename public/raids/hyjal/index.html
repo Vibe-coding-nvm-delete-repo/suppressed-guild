@@ -9,40 +9,52 @@
     <link rel="stylesheet" href="/hyjal/src/styles.css" />
   </head>
   <body class="sg-hyjal-page">
-    <div class="sg-shell-wrap sg-shell-top">
-      <header class="top-header sg-shell-header">
-        <div class="header-main">
-          <div class="brand-row">
-            <a href="/roster" class="brand-link">
-              <span class="brand-crest" aria-hidden="true">SG</span>
-              <div>
-                <h1>Suppressed Guild</h1>
-                <p class="subtitle">WoW Forever &middot; US PvP &middot; 19/19 Live Blizzard Sync</p>
-              </div>
-            </a>
-          </div>
-          <div class="header-actions">
-            <button type="button" id="btn-print" class="btn btn-primary">Print / Save PDF</button>
-          </div>
+    <div class="sg-top-utility" aria-label="Realm Status and Server Clock">
+      <div class="sg-top-utility-inner">
+        <div class="sg-utility-left">
+          <span id="sgServerStatusPill" class="sg-status-pill" data-status="online"><span class="sg-status-dot" aria-hidden="true"></span><span id="sgServerStatusLabel">US PvP &middot; Online</span></span>
+          <span class="sg-utility-sep" aria-hidden="true">&middot;</span>
+          <span id="sgServerTime" class="sg-utility-clock" title="Server Time (America/Los_Angeles PT)">--:--:-- -- PT</span>
+          <span class="sg-utility-sep" aria-hidden="true">&middot;</span>
+          <span id="sgResetCountdown" class="sg-utility-reset">Reset in --d --h</span>
         </div>
-      </header>
+        <div class="sg-utility-right">
+          <span class="sg-sync-pill" id="sgSyncSummary">19/19 Live Sync</span>
+          <span class="sg-utility-sep" aria-hidden="true">&middot;</span>
+          <a href="/raids/hyjal">Hyjal Guide</a>
+          <span class="sg-utility-sep" aria-hidden="true">&middot;</span>
+          <a href="https://github.com/Vibe-coding-nvm-delete-repo/suppressed-guild" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </div>
 
-      <nav class="tab-bar sg-shell-nav" aria-label="Dashboard Views">
-        <a id="tab-roster" class="tab-btn" href="/roster">Raid Roster</a>
-        <a id="tab-impact" class="tab-btn" href="/impact">DPS / HPS &amp; Cost</a>
-        <a id="tab-loot" class="tab-btn" href="/loot">Loot Council</a>
-        <a id="tab-matrix" class="tab-btn" href="/matrix">Enchant Matrix</a>
-        <a id="tab-catalog" class="tab-btn" href="/enchants">Enchants Catalog</a>
-        <a id="tab-raids" class="tab-btn active" href="/raids" aria-current="page">Raids</a>
-      </nav>
-
-      <div class="sg-breadcrumb-bar">
-        <nav class="sg-breadcrumb" aria-label="Breadcrumb">
-          <a href="/raids">Raids</a>
-          <span class="sg-breadcrumb-sep" aria-hidden="true">/</span>
-          <span>Hyjal Summit (20-Man)</span>
+    <header class="sg-shell-header">
+      <div class="sg-header-inner">
+        <a href="/" class="brand-link">
+          <span class="brand-crest" aria-hidden="true">SG</span>
+          <span class="brand-title">Suppressed Guild</span>
+        </a>
+        <nav class="sg-nav-inline sg-shell-nav" aria-label="Dashboard Views">
+          <a id="tab-home" class="tab-btn" href="/">Home</a>
+          <a id="tab-roster" class="tab-btn" href="/roster">Roster</a>
+          <a id="tab-impact" class="tab-btn" href="/impact">DPS &amp; Cost</a>
+          <a id="tab-loot" class="tab-btn" href="/loot">Loot Council</a>
+          <a id="tab-matrix" class="tab-btn" href="/matrix">Matrix</a>
+          <a id="tab-catalog" class="tab-btn" href="/enchants">Enchants</a>
+          <a id="tab-raids" class="tab-btn active" href="/raids" aria-current="page">Raids</a>
         </nav>
-        <a href="/loot" class="btn btn-subtle btn-sm">Hyjal Loot Council (85 Drops)</a>
+        <div class="header-actions">
+          <button type="button" id="btn-print" class="btn btn-primary btn-sm">Print PDF</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="sg-breadcrumb-bar">
+      <div class="sg-breadcrumb-inner">
+        <nav id="sgBreadcrumb" class="sg-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Suppressed Guild</a><span class="sg-breadcrumb-sep" aria-hidden="true">/</span><a href="/raids">Raids</a><span class="sg-breadcrumb-sep" aria-hidden="true">/</span><span>Hyjal Summit</span>
+        </nav>
+        <a href="/loot" class="sg-breadcrumb-action">Hyjal Loot Council (85 Drops) &rarr;</a>
       </div>
     </div>
 
@@ -81,6 +93,7 @@
             <strong>Suppressed Guild</strong> &middot; WoW Forever (US PvP)
           </div>
           <nav class="sg-footer-links" aria-label="Quick Links">
+            <a href="/">Home</a>
             <a href="/roster">Roster</a>
             <a href="/impact">DPS/HPS &amp; Cost</a>
             <a href="/loot">Loot Council</a>
@@ -93,6 +106,7 @@
       </footer>
     </div>
 
+    <script type="module" src="/js/shell-clock.js"></script>
     <script defer src="/hyjal/dist/bundle.js"></script>
   </body>
 </html>

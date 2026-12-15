@@ -29,9 +29,12 @@ test('static server serves dashboard assets and blocks path traversal and non-pu
       '/css/infographics.css',
       '/css/loot.css',
       '/css/raids.css',
+      '/css/home.css',
       '/app.js',
       '/js/dom-helpers.js',
       '/js/router.js',
+      '/js/shell-clock.js',
+      '/js/home-view.js',
       '/js/roster-view.js',
       '/js/impact-view.js',
       '/js/loot-view.js',
@@ -45,6 +48,7 @@ test('static server serves dashboard assets and blocks path traversal and non-pu
       '/src/loot-scoring.mjs',
       '/data/audit.json',
       '/data/loot.json',
+      '/data/news.json',
       '/roster',
       '/impact',
       '/loot',
@@ -62,6 +66,17 @@ test('static server serves dashboard assets and blocks path traversal and non-pu
         assert.match(res.headers.get('content-type') || '', /text\/html/i, `Expected HTML content-type for ${urlPath}`);
         assert.match(body, /<title>.*<\/title>/i, `Expected SPA index.html for ${urlPath}`);
       }
+      if (urlPath === '/') {
+        assert.match(body, /id="panel-home"/, 'Expected #panel-home on /');
+        assert.match(body, /sg-top-utility/, 'Expected slim top utility bar on /');
+        assert.match(body, /sg-breadcrumb-bar/, 'Expected breadcrumb strip on /');
+      }
+      if (urlPath === '/data/news.json') {
+        const news = JSON.parse(body);
+        assert.ok(news.serverStatus?.realm === 'US PvP', 'Expected serverStatus.realm in news.json');
+        assert.ok(Array.isArray(news.wowheadNews), 'Expected wowheadNews array in news.json');
+        assert.ok(Array.isArray(news.bluePosts), 'Expected bluePosts array in news.json');
+      }
     }
 
     for (const legacyPath of ['/hyjal', '/hyjal/']) {
@@ -75,7 +90,9 @@ test('static server serves dashboard assets and blocks path traversal and non-pu
       assert.equal(hyjalIndexRes.status, 200, `Expected 200 for ${hyjalRoute}`);
       const hyjalHtml = await hyjalIndexRes.text();
       assert.match(hyjalHtml, /Bandalar, Summit Guardian/, `Expected Bandalar, Summit Guardian in ${hyjalRoute} HTML`);
+      assert.match(hyjalHtml, /sg-top-utility/, `Expected Top Server Bar in ${hyjalRoute} HTML`);
       assert.match(hyjalHtml, /sg-shell-header/, `Expected Universal Header in ${hyjalRoute} HTML`);
+      assert.match(hyjalHtml, /sg-breadcrumb-bar/, `Expected Universal Breadcrumb in ${hyjalRoute} HTML`);
       assert.match(hyjalHtml, /sg-shell-footer/, `Expected Universal Footer in ${hyjalRoute} HTML`);
     }
 

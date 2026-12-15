@@ -6,6 +6,7 @@ import { createServer } from './serve.mjs';
 import {
   auditLightThemeAndBorders,
   assertUniversalHeaderAndFooter,
+  verifyHomeView,
   verifyRaidsHub,
   verifyHyjalGuide,
   verifyLootAndProfile,
@@ -17,6 +18,7 @@ const BRAIN_DIR = 'C:\\Users\\chris\\.gemini\\antigravity\\brain\\e145e391-4000-
 const ARTIFACT_DIR = process.env.ARTIFACT_DIR || BRAIN_DIR;
 
 const SHOTS = {
+  home: path.join(ARTIFACT_DIR, 'home-1440.png'),
   desktop: path.join(ARTIFACT_DIR, 'desktop-1440.png'),
   impact: path.join(ARTIFACT_DIR, 'impact-1440.png'),
   mobile: path.join(ARTIFACT_DIR, 'mobile-390.png'),
@@ -84,9 +86,9 @@ function attachPageMonitors(page) {
 
 async function verifyDashboardTabs(page, baseUrl, saveShots) {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(baseUrl, { waitUntil: 'networkidle' });
+  await page.goto(`${baseUrl}/roster`, { waitUntil: 'networkidle' });
   await page.waitForSelector('#rosterBody tr.player-row');
-  await assertUniversalHeaderAndFooter(page, 'tab-roster');
+  await assertUniversalHeaderAndFooter(page, 'tab-roster', /Suppressed Guild\s*\/\s*Roster/i);
 
   const meta = await page.$eval('#snapshotMeta', (el) => el.innerText);
   assert.match(meta, /Live Blizzard API Sync \(via foreverarmoury\.com\)/i);
@@ -101,6 +103,7 @@ async function verifyDashboardTabs(page, baseUrl, saveShots) {
 
   await page.click('#tab-impact');
   await page.waitForSelector('#impactBody tr.impact-player-row');
+  await assertUniversalHeaderAndFooter(page, 'tab-impact', /Suppressed Guild\s*\/\s*DPS & Cost/i);
   assert.equal(await page.$$eval('#impactBody tr.impact-player-row', (els) => els.length), 19);
   if (saveShots) await page.screenshot({ path: SHOTS.impact, fullPage: true });
 
@@ -130,6 +133,7 @@ async function runSuite(browser, label, serverOpts, saveShots) {
   const monitors = attachPageMonitors(page);
 
   try {
+    const home = await verifyHomeView(page, baseUrl, saveShots ? SHOTS.home : null);
     const dash = await verifyDashboardTabs(page, baseUrl, saveShots);
     await verifyLootAndProfile(page, baseUrl, saveShots ? { loot: SHOTS.loot, profile: SHOTS.profile } : {});
     const raids = await verifyRaidsHub(page, baseUrl, saveShots ? SHOTS.raids : null);
@@ -137,29 +141,23 @@ async function runSuite(browser, label, serverOpts, saveShots) {
 
     if (label === 'dist') {
       const versioned = monitors.requestedUrls.filter((u) => /\?v=[a-f0-9]{8}$/.test(u));
-      assert.ok(
-        versioned.some((u) => u.includes('/app.js?v=')),
-        'Expected cache-busted /app.js?v= request in dist'
-      );
-      assert.ok(
-        versioned.some((u) => u.includes('/js/router.js?v=')),
-        'Expected cache-busted /js/router.js?v= request in dist'
-      );
-      assert.ok(
-        versioned.some((u) => u.includes('/hyjal/dist/bundle.js?v=')),
-        'Expected cache-busted /hyjal/dist/bundle.js?v= request in dist'
-      );
-      assert.ok(
-        versioned.some((u) => u.includes('/hyjal/src/styles.css?v=')),
-        'Expected cache-busted /hyjal/src/styles.css?v= request in dist'
-      );
+      for (const frag of [
+        '/app.js?v=',
+        '/js/router.js?v=',
+        '/js/shell-clock.js?v=',
+        '/js/home-view.js?v=',
+        '/hyjal/dist/bundle.js?v=',
+        '/hyjal/src/styles.css?v=',
+      ]) {
+        assert.ok(versioned.some((u) => u.includes(frag)), `Expected cache-busted ${frag} request in dist`);
+      }
     }
 
     assert.equal(monitors.failedRequests.length, 0, `[${label}] Failed requests: ${monitors.failedRequests.join('; ')}`);
     assert.equal(monitors.consoleErrors.length, 0, `[${label}] Console errors: ${monitors.consoleErrors.join('; ')}`);
     assert.equal(monitors.pageErrors.length, 0, `[${label}] Page errors: ${monitors.pageErrors.join('; ')}`);
 
-    return { dash, raids, hyjal };
+    return { home, dash, raids, hyjal };
   } finally {
     await context.close();
     await new Promise((resolve) => server.close(resolve));
@@ -181,12 +179,12 @@ async function main() {
     );
 
     console.log(
-      `UI VERIFICATION PASS (public + dist): 19 roster/impact/matrix, 85 loot drops, ` +
+      `UI VERIFICATION PASS (public + dist): home (${distRes.home.newsItems} news items), 19 roster/impact/matrix, 85 loot drops, ` +
         `raids (${pubRes.raids.bossCards} bosses), hyjal (${distRes.hyjal.boss1Images} imgs, Boss 2 Old Gloomlurker), ` +
         `overflows 0px (desktop ${distRes.hyjal.desktopOverflow.scrollWidth}/${distRes.hyjal.desktopOverflow.innerWidth}px, ` +
         `mobile ${distRes.hyjal.mobileOverflow.scrollWidth}/${distRes.hyjal.mobileOverflow.innerWidth}px), 0 errors.`
     );
-    console.log(`Screenshots saved:\n  - ${SHOTS.raids}\n  - ${SHOTS.raidsHyjal}\n  - ${SHOTS.loot}`);
+    console.log(`Screenshots saved:\n  - ${SHOTS.home}\n  - ${SHOTS.raids}\n  - ${SHOTS.raidsHyjal}\n  - ${SHOTS.loot}`);
   } finally {
     await browser.close();
   }

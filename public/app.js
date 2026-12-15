@@ -1,4 +1,6 @@
 import { applyRoute, wireRoutingEvents } from '/js/router.js';
+import { initShellClock } from '/js/shell-clock.js';
+import { renderHomeView } from '/js/home-view.js';
 import { renderKpis, renderRosterInfographics, renderRosterTable, wireRosterEvents } from '/js/roster-view.js';
 import { renderImpactSummary, renderImpactInfographics, renderImpactTable, wireImpactEvents } from '/js/impact-view.js';
 import { renderLootView, wireLootEvents } from '/js/loot-view.js';
@@ -9,7 +11,8 @@ import { renderRaidsView } from '/js/raids-view.js';
 const state = {
   audit: null,
   loot: null,
-  activeTab: 'roster',
+  news: null,
+  activeTab: 'home',
   activePlayerSlug: null,
   sortKey: 'missingScore',
   sortDir: 'desc',
@@ -42,13 +45,17 @@ async function loadJson(url, fallbackElId = null) {
 }
 
 async function init() {
-  const [audit, loot] = await Promise.all([
+  const [audit, loot, news] = await Promise.all([
     loadJson('/data/audit.json', 'audit-data-inline'),
     loadJson('/data/loot.json').catch(() => null),
+    loadJson('/data/news.json', 'news-data-inline').catch(() => null),
   ]);
   state.audit = audit;
   state.loot = loot;
+  state.news = news;
 
+  initShellClock(state.news);
+  renderHomeView(state);
   renderKpis(state.audit);
   renderRosterInfographics(state.audit);
   renderRosterTable(state);

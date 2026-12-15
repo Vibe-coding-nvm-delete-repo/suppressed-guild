@@ -9,12 +9,15 @@ Interactive raid enchant audit, sim-grounded DPS/HPS & gold cost analyzer, and p
 
 | Route | View |
 | --- | --- |
-| `/` or `/roster` | Raid Roster Table (missing score, expandable breakdown, shopping list) |
+| `/` | Guild Homepage (Quick-Jump Cards, Top 3 Priorities, Live Wowhead News & Blizzard Blue Posts) |
+| `/roster` | Raid Roster Table (missing score, expandable breakdown, shopping list) |
 | `/impact` (or `/dps-hps`) | DPS / HPS & Gold Cost (Cheap Minimum vs Most Expensive BiS) |
+| `/loot` | Hyjal Summit Loot Council (85 Drops Ranked) |
 | `/matrix` | Raid Enchant Matrix (players &times; 10 audited slots) |
 | `/enchants` (or `/catalog`) | All Enchants Catalog (Affordable, Seen, Excluded) |
+| `/raids` | Raids Category Hub & 13-Boss Quick-Jump |
 | `/<player-name>` | Dedicated Player Profile (e.g. `/mana-check`, `/cytokine-stormz`, `/fallen-leaf`) |
-| `/hyjal/` | Hyjal Summit 20-Man Raid Guide (Light Mode visual guide with boss nav, role cards, annotated fight screenshots, & print sheet; sourced from `wow-forever-raid-infographic`) |
+| `/raids/hyjal` | Hyjal Summit 20-Man Raid Guide (Light Mode visual guide with boss nav, role cards, annotated fight screenshots, & print sheet) |
 
 ## Local Development
 
@@ -23,7 +26,13 @@ node scripts/serve.mjs
 # Open http://127.0.0.1:4173
 ```
 
-## Refresh Live Armory Data
+## Refresh Live News & Armory Data
+
+Fetches live Wowhead News RSS, Blizzard Blue Tracker posts, and US PvP realm status into `public/data/news.json`:
+
+```bash
+node scripts/fetch-news.mjs
+```
 
 Fetches live character equipment, talents, and guild metadata from `foreverarmoury.com` / `armorywowforever.com` and rebuilds `public/data/audit.json`:
 
@@ -59,6 +68,15 @@ node scripts/build-dist.mjs
 # Deploy to Cloudflare Pages
 npx --yes wrangler pages deploy dist --project-name suppressed-guild --branch main
 ```
+
+## $0 Hourly GitHub Actions Auto-Sync (2-Minute Setup)
+
+`.github/workflows/hourly-sync.yml` runs every hour (`0 * * * *`) on public GitHub Actions ($0/mo), refreshes `public/data/news.json`, rebuilds `dist/`, and deploys to Cloudflare Pages automatically when these two repository secrets are set:
+
+1. Open **GitHub Repository -> Settings -> Secrets and variables -> Actions -> New repository secret**.
+2. Add `CLOUDFLARE_API_TOKEN` (Cloudflare API Token with **Cloudflare Pages: Edit** permission).
+3. Add `CLOUDFLARE_ACCOUNT_ID` (your Cloudflare Account ID from the Workers & Pages dashboard sidebar).
+4. Trigger **Actions -> Hourly News & Status Sync -> Run workflow** to verify live deployment.
 
 ## Editing Hyjal & Contributing
 

@@ -15,6 +15,7 @@ const CSS_FILES = [
   'infographics.css',
   'loot.css',
   'raids.css',
+  'home.css',
 ];
 
 function minifyCss(css) {
@@ -145,7 +146,7 @@ function buildHeadersContent() {
   ].join('\n');
 }
 
-function buildDistIndexHtml(indexHtml, minCss, safeInlineAudit, buildVer) {
+function buildDistIndexHtml(indexHtml, minCss, safeInlineAudit, safeInlineNews, buildVer) {
   const cssBlockPattern = /(?:\s*<link\s+rel="stylesheet"\s+href="\/css\/[^"]+\.css"\s*\/?>)+/i;
   if (!cssBlockPattern.test(indexHtml)) {
     throw new Error('Could not find <link rel="stylesheet" href="/css/*.css" /> tags in public/index.html');
@@ -158,7 +159,7 @@ function buildDistIndexHtml(indexHtml, minCss, safeInlineAudit, buildVer) {
     .replace(cssBlockPattern, `\n  <style>${minCss}</style>`)
     .replace(
       appScriptPattern,
-      `<script id="audit-data-inline" type="application/json">${safeInlineAudit}</script>\n  <script type="module" src="/app.js?v=${buildVer}"></script>`
+      `<script id="audit-data-inline" type="application/json">${safeInlineAudit}</script>\n  <script id="news-data-inline" type="application/json">${safeInlineNews}</script>\n  <script type="module" src="/app.js?v=${buildVer}"></script>`
     );
 }
 
@@ -169,25 +170,28 @@ function buildDistHyjalHtml(hyjalHtml, minBaseCss, buildVer) {
   }
   const hyjalCssPattern = /href="\/hyjal\/src\/styles\.css"/i;
   const hyjalJsPattern = /src="\/hyjal\/dist\/bundle\.js"/i;
+  const shellClockPattern = /src="\/js\/shell-clock\.js"/i;
   if (!hyjalCssPattern.test(hyjalHtml) || !hyjalJsPattern.test(hyjalHtml)) {
     throw new Error('Could not find Hyjal CSS/JS links in public/raids/hyjal/index.html');
   }
   return hyjalHtml
     .replace(baseCssPattern, `<style>${minBaseCss}</style>`)
     .replace(hyjalCssPattern, `href="/hyjal/src/styles.css?v=${buildVer}"`)
-    .replace(hyjalJsPattern, `src="/hyjal/dist/bundle.js?v=${buildVer}"`);
+    .replace(hyjalJsPattern, `src="/hyjal/dist/bundle.js?v=${buildVer}"`)
+    .replace(shellClockPattern, `src="/js/shell-clock.js?v=${buildVer}"`);
 }
 
 async function buildDist() {
   buildHyjalBundle();
   const buildVer = await computeBuildVersion();
 
-  const [indexHtml, hyjalHtml, appJsRaw, auditRaw, lootRaw, ...cssParts] = await Promise.all([
+  const [indexHtml, hyjalHtml, appJsRaw, auditRaw, lootRaw, newsRaw, ...cssParts] = await Promise.all([
     fs.readFile(path.join(ROOT, 'public', 'index.html'), 'utf8'),
     fs.readFile(path.join(ROOT, 'public', 'raids', 'hyjal', 'index.html'), 'utf8'),
     fs.readFile(path.join(ROOT, 'public', 'app.js'), 'utf8'),
     fs.readFile(path.join(ROOT, 'public', 'data', 'audit.json'), 'utf8'),
     fs.readFile(path.join(ROOT, 'public', 'data', 'loot.json'), 'utf8'),
+    fs.readFile(path.join(ROOT, 'public', 'data', 'news.json'), 'utf8').catch(() => '{"serverStatus":{"realm":"US PvP","region":"US","status":"online","label":"Online"},"wowheadNews":[],"bluePosts":[]}'),
     ...CSS_FILES.map((name) => fs.readFile(path.join(ROOT, 'public', 'css', name), 'utf8')),
   ]);
 
@@ -195,8 +199,15 @@ async function buildDist() {
   const minCss = minifyCss(cssParts.join('\n'));
   const minAuditJson = JSON.stringify(JSON.parse(auditRaw));
   const minLootJson = JSON.stringify(JSON.parse(lootRaw));
+  const minNewsJson = JSON.stringify(JSON.parse(newsRaw));
 
-  const distHtml = buildDistIndexHtml(indexHtml, minCss, escapeInlineJson(minAuditJson), buildVer);
+  const distHtml = buildDistIndexHtml(
+    indexHtml,
+    minCss,
+    escapeInlineJson(minAuditJson),
+    escapeInlineJson(minNewsJson),
+    buildVer
+  );
   const distHyjalHtml = buildDistHyjalHtml(hyjalHtml, minBaseCss, buildVer);
   const distAppJs = stampEsModuleImports(appJsRaw, buildVer);
 
@@ -222,6 +233,7 @@ async function buildDist() {
     fs.writeFile(path.join(DIST_DIR, 'app.js'), distAppJs, 'utf8'),
     fs.writeFile(path.join(DIST_DIR, 'data', 'audit.json'), minAuditJson, 'utf8'),
     fs.writeFile(path.join(DIST_DIR, 'data', 'loot.json'), minLootJson, 'utf8'),
+    fs.writeFile(path.join(DIST_DIR, 'data', 'news.json'), minNewsJson, 'utf8'),
     fs.writeFile(path.join(DIST_DIR, '_headers'), buildHeadersContent(), 'utf8'),
     fs.writeFile(path.join(DIST_DIR, '_redirects'), redirectsContent, 'utf8'),
   ]);
