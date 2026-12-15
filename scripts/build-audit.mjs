@@ -7,7 +7,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const RAW_PATH = path.join(ROOT_DIR, 'data', 'roster-raw.json');
 const PUBLIC_AUDIT_PATH = path.join(ROOT_DIR, 'public', 'data', 'audit.json');
-const DATA_AUDIT_PATH = path.join(ROOT_DIR, 'data', 'audit.json');
 const GUILD_API_URL = 'https://armorywowforever.com/api/guild/forever/us/pvp/suppressed';
 
 const VERIFIED_GUILD_FALLBACK = {
@@ -106,7 +105,6 @@ async function main() {
 
   const audit = auditRoster(raw);
   await atomicWriteJson(PUBLIC_AUDIT_PATH, audit);
-  await atomicWriteJson(DATA_AUDIT_PATH, audit);
 
   console.log(
     `Built audit: ${audit.summary.verifiedCount}/${audit.summary.totalPlayers} verified, ` +

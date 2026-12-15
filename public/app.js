@@ -42,6 +42,17 @@ function escapeHtml(value) {
     .replaceAll("'", '&#39;');
 }
 
+function safeArmoryUrl(url) {
+  if (typeof url !== 'string') return '#';
+  const trimmed = url.trim();
+  if (!trimmed.startsWith('https://armorywowforever.com/')) return '#';
+  return trimmed;
+}
+
+function safeHexColor(color) {
+  return typeof color === 'string' && /^#[0-9a-f]{3,6}$/i.test(color.trim()) ? color.trim() : '#cbd5e1';
+}
+
 function formatDate(iso) {
   if (!iso) return 'Unknown';
   const d = new Date(iso);
@@ -178,7 +189,7 @@ function renderDetailRow(player) {
           <div class="detail-panel">
             <h3>
               <span>Verification Required &mdash; ${escapeHtml(player.name)}</span>
-              <a class="armory-link" href="${escapeHtml(player.armoryUrl)}" target="_blank" rel="noopener noreferrer">Open Armory</a>
+              <a class="armory-link" href="${escapeHtml(safeArmoryUrl(player.armoryUrl))}" target="_blank" rel="noopener noreferrer">Open Armory</a>
             </h3>
             <p class="section-sub">
               Level ${escapeHtml(player.level)} ${escapeHtml(player.className)} in Guild <strong>${escapeHtml(player.guild || 'Suppressed')}</strong>.
@@ -205,11 +216,11 @@ function renderDetailRow(player) {
       return `
         <tr>
           <td><strong>${escapeHtml(s.slotLabel)}</strong></td>
-          <td>${s.itemName ? `${escapeHtml(s.itemName)}${s.itemIlvl ? ` <span style="color:var(--text-muted)">(iLvl ${s.itemIlvl})</span>` : ''}` : '<span style="color:var(--text-muted)">Empty</span>'}</td>
+          <td>${s.itemName ? `${escapeHtml(s.itemName)}${s.itemIlvl ? ` <span style="color:var(--text-muted)">(iLvl ${escapeHtml(s.itemIlvl)})</span>` : ''}` : '<span style="color:var(--text-muted)">Empty</span>'}</td>
           <td>${currentText}${socketNote ? `<br>${socketNote}` : ''}</td>
           <td><span class="verdict-badge ${verdictClass(s.verdict)}" title="${escapeHtml(s.reason)}">${escapeHtml(s.verdict)}</span></td>
           <td>${recText}</td>
-          <td class="num-cell">${s.applicable ? `${s.penaltyPoints} / ${s.weight}` : '0'}</td>
+          <td class="num-cell">${s.applicable ? `${escapeHtml(s.penaltyPoints)} / ${escapeHtml(s.weight)}` : '0'}</td>
         </tr>
       `;
     })
@@ -237,7 +248,7 @@ function renderDetailRow(player) {
           <div class="detail-panel">
             <h3>
               <span>Slot Breakdown (${escapeHtml(player.weaponGroup)} weapon group)</span>
-              <span class="section-sub">Weighted Penalty: ${player.weightedMissingPoints} / ${player.totalApplicableWeight} pts</span>
+              <span class="section-sub">Weighted Penalty: ${escapeHtml(player.weightedMissingPoints)} / ${escapeHtml(player.totalApplicableWeight)} pts</span>
             </h3>
             <div class="table-scroll">
               <table class="slot-detail-table">
@@ -345,8 +356,8 @@ function renderRosterTable() {
         <td class="col-rank">${idx + 1}</td>
         <td class="player-cell">
           <div class="player-name-row">
-            <span class="player-name" style="color:${escapeHtml(p.classColor)}">${escapeHtml(p.name)}</span>
-            <a class="armory-link" href="${escapeHtml(p.armoryUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Armory</a>
+            <span class="player-name" style="color:${escapeHtml(safeHexColor(p.classColor))}">${escapeHtml(p.name)}</span>
+            <a class="armory-link" href="${escapeHtml(safeArmoryUrl(p.armoryUrl))}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Armory</a>
           </div>
           <div class="player-sub">${escapeHtml(p.className)} &middot; ${escapeHtml(p.guild || 'No Guild')}</div>
           ${renderBadges(p)}
@@ -360,8 +371,8 @@ function renderRosterTable() {
         <td>${upgradePill}</td>
         <td>${equippedPill}</td>
         <td>${missingPillsHtml}</td>
-        <td class="num-cell">${p.gearscore ?? '&mdash;'}</td>
-        <td class="num-cell">${p.logAvg !== null && p.logAvg !== undefined ? `${p.logAvg}` : '&mdash;'}</td>
+        <td class="num-cell">${p.gearscore !== null && p.gearscore !== undefined ? escapeHtml(p.gearscore) : '&mdash;'}</td>
+        <td class="num-cell">${p.logAvg !== null && p.logAvg !== undefined ? escapeHtml(p.logAvg) : '&mdash;'}</td>
       </tr>
     `);
 
@@ -416,7 +427,7 @@ function renderMatrix() {
       return `
         <tr>
           <td>
-            <strong style="color:${escapeHtml(p.classColor)}">${escapeHtml(p.name)}</strong>
+            <strong style="color:${escapeHtml(safeHexColor(p.classColor))}">${escapeHtml(p.name)}</strong>
             <div style="font-size:11px;color:var(--text-muted)">${escapeHtml(p.roleLabel)}</div>
           </td>
           ${cells}

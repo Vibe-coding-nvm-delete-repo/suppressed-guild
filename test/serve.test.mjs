@@ -1,8 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import http from 'node:http';
 import { createServer } from '../scripts/serve.mjs';
 
-test('static server serves dashboard assets, shared src modules, and audit.json with path traversal guard', async () => {
+function rawHttpGet(port, rawPath) {
+  return new Promise((resolve, reject) => {
+    const req = http.request({ host: '127.0.0.1', port, path: rawPath, method: 'GET' }, (res) => {
+      res.resume();
+      res.on('end', () => resolve(res.statusCode));
+    });
+    req.on('error', reject);
+    req.end();
+  });
+}
+
+test('static server serves dashboard assets and blocks path traversal and non-public files', async () => {
   const server = createServer();
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const { port } = server.address();
@@ -16,8 +28,23 @@ test('static server serves dashboard assets, shared src modules, and audit.json 
       assert.ok(body.length > 0, `Expected non-empty body for ${urlPath}`);
     }
 
-    const traversal = await fetch(`${base}/../package.json`);
-    assert.ok(traversal.status === 403 || traversal.status === 404);
+    const blockedPaths = [
+      '/../package.json',
+      '/%2e%2e/package.json',
+      '/%2e%2e/data/roster-raw.json',
+      '/..%5cpackage.json',
+      '/..\\package.json',
+      '/src/%2e%2e/package.json',
+      '/index.html%00.js',
+      '/package.json',
+      '/scripts/serve.mjs',
+      '/data/roster-raw.json',
+    ];
+
+    for (const p of blockedPaths) {
+      const status = await rawHttpGet(port, p);
+      assert.ok(status === 403 || status === 404, `Expected 403 or 404 for ${p}, got ${status}`);
+    }
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }

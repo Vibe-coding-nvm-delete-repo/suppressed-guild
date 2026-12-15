@@ -19,18 +19,34 @@ const MIME_TYPES = {
   '.ico': 'image/x-icon',
 };
 
-function resolveSafePath(urlPath) {
-  const cleanPath = decodeURIComponent(urlPath.split('?')[0]);
-  if (cleanPath.startsWith('/src/')) {
-    const rel = cleanPath.slice('/src/'.length);
+function resolveSafePath(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== 'string') return null;
+  const rawPath = rawUrl.split('?')[0].split('#')[0];
+  if (rawPath.includes('\0') || rawPath.includes('\\')) return null;
+
+  let decoded;
+  try {
+    decoded = decodeURIComponent(rawPath);
+  } catch {
+    return null;
+  }
+
+  if (decoded.includes('\0') || decoded.includes('\\')) return null;
+  const segments = decoded.split('/');
+  if (segments.some((seg) => seg === '..')) return null;
+
+  if (decoded.startsWith('/src/')) {
+    const rel = decoded.slice('/src/'.length);
+    if (!rel || path.isAbsolute(rel)) return null;
     const resolved = path.resolve(SRC_DIR, rel);
-    if (!resolved.startsWith(SRC_DIR + path.sep) && resolved !== SRC_DIR) return null;
+    if (!resolved.startsWith(SRC_DIR + path.sep)) return null;
     return resolved;
   }
 
-  const rel = cleanPath === '/' ? 'index.html' : cleanPath.replace(/^\/+/, '');
+  const rel = decoded === '/' ? 'index.html' : decoded.replace(/^\/+/, '');
+  if (!rel || path.isAbsolute(rel)) return null;
   const resolved = path.resolve(PUBLIC_DIR, rel);
-  if (!resolved.startsWith(PUBLIC_DIR + path.sep) && resolved !== PUBLIC_DIR) return null;
+  if (!resolved.startsWith(PUBLIC_DIR + path.sep)) return null;
   return resolved;
 }
 
