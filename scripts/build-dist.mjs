@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildBundle as buildHyjalBundle } from '../hyjal-src/scripts/build-bundle.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -59,6 +60,8 @@ async function copyDirRecursive(srcDir, destDir) {
 }
 
 async function buildDist() {
+  buildHyjalBundle();
+
   const [indexHtml, appJs, auditRaw, ...cssParts] = await Promise.all([
     fs.readFile(path.join(ROOT, 'public', 'index.html'), 'utf8'),
     fs.readFile(path.join(ROOT, 'public', 'app.js'), 'utf8'),
@@ -92,7 +95,7 @@ async function buildDist() {
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 /src/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
 /js/*
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 /app.js

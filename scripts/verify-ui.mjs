@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createServer } from './serve.mjs';
 
-const ARTIFACT_DIR = 'C:\\Users\\chris\\.gemini\\antigravity\\brain\\e145e391-4000-4cd6-bba7-13e9547621ea';
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT_DIR = path.resolve(__dirname, '..');
+const ARTIFACT_DIR = process.env.ARTIFACT_DIR || path.join(ROOT_DIR, '.verify-shots');
 const DESKTOP_SHOT = path.join(ARTIFACT_DIR, 'desktop-1440.png');
 const IMPACT_SHOT = path.join(ARTIFACT_DIR, 'impact-1440.png');
 const MOBILE_SHOT = path.join(ARTIFACT_DIR, 'mobile-390.png');
@@ -14,6 +16,7 @@ const HYJAL_SHOT = path.join(ARTIFACT_DIR, 'hyjal-1440.png');
 async function loadPlaywright() {
   const candidates = [
     'playwright',
+    'playwright-core',
     pathToFileURL('C:\\Users\\chris\\agent-console\\node_modules\\playwright\\index.mjs').href,
     pathToFileURL('C:\\Users\\chris\\Documents\\x-engage\\node_modules\\playwright\\index.mjs').href,
     pathToFileURL('C:\\Users\\chris\\thornton-place-1L\\node_modules\\playwright\\index.mjs').href,
@@ -118,7 +121,10 @@ async function main() {
     const page = await context.newPage();
 
     page.on('console', (msg) => {
-      if (msg.type() === 'error') consoleErrors.push(msg.text());
+      if (msg.type() === 'error') {
+        const loc = msg.location()?.url ? ` (${msg.location().url})` : '';
+        consoleErrors.push(`${msg.text()}${loc}`);
+      }
     });
     page.on('pageerror', (err) => pageErrors.push(err.message));
     page.on('requestfailed', (req) => failedRequests.push(`${req.url()}: ${req.failure()?.errorText || 'failed'}`));
@@ -417,9 +423,9 @@ async function main() {
     // 10. Hyjal Summit 20-Man Guide (/hyjal/) tab navigation, Boss 2 switch, images, overflow, & back link
     const hyjalInfo = await verifyHyjalGuide(page, baseUrl);
 
+    assert.equal(failedRequests.length, 0, `Failed requests: ${failedRequests.join('; ')}`);
     assert.equal(consoleErrors.length, 0, `Console errors: ${consoleErrors.join('; ')}`);
     assert.equal(pageErrors.length, 0, `Page errors: ${pageErrors.join('; ')}`);
-    assert.equal(failedRequests.length, 0, `Failed requests: ${failedRequests.join('; ')}`);
 
     console.log(
       `UI VERIFICATION PASS: 19 roster rows, 19 impact rows, 19 matrix rows, ${affordableCount}/${seenCount}/${excludedCount} catalog rows, ` +

@@ -346,7 +346,7 @@ function buildSummaryMarkdown(payload) {
     `- **Source**: ${payload.source}`,
     `- **Resolved**: ${found.length}/${payload.totalPlayers}`,
     `- **Not Found**: ${notFound.length === 0 ? 'None' : notFound.map((p) => p.name).join(', ')}`,
-    `- **Unique Enchants Seen (${uniqueEnchants.size})**: ${uniqueEnchants.join(' | ') || 'None'}`,
+    `- **Unique Enchants Seen (${uniqueEnchants.length})**: ${uniqueEnchants.join(' | ') || 'None'}`,
     '',
     '## Roster Overview',
     '',
@@ -390,7 +390,7 @@ function printSummaryReport(players, resolvedCount) {
     const enchantedCount = items.filter((it) => Boolean(it?.enchant)).length;
     console.log(`${p.name} | ${toIso(p.lastLogin)} | ${p.armory?.guild || 'None'} | ${p.armory?.averageIlvl ?? '-'} | ${enchantedCount}/${items.length}`);
   }
-  console.log(`\nUNIQUE_ENCHANTS (${uniqueEnchants.size}):`);
+  console.log(`\nUNIQUE_ENCHANTS (${uniqueEnchants.length}):`);
   for (const e of uniqueEnchants) console.log(`  - ${e}`);
 }
 

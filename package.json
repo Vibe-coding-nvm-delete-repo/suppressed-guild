@@ -7,6 +7,7 @@
     "test": "node --test",
     "lint:limits": "node scripts/lint-limits.mjs",
     "build-audit": "node scripts/build-audit.mjs",
+    "build:hyjal": "node hyjal-src/scripts/build-bundle.mjs",
     "build:dist": "node scripts/build-dist.mjs",
     "serve": "node scripts/serve.mjs",
     "fetch-roster": "node scripts/fetch-roster.mjs"

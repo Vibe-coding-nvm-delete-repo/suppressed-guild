@@ -59,3 +59,17 @@ node scripts/build-dist.mjs
 # Deploy to Cloudflare Pages
 npx --yes wrangler pages deploy dist --project-name suppressed-guild --branch main
 ```
+
+## Editing Hyjal & Contributing
+
+`@mlchang` (and guild officers) can edit any of the 13 Hyjal Summit boss guides directly in GitHub under `hyjal-src/src/data/*.js` (or update renderer/schema logic in `hyjal-src/src/`). After editing:
+
+```bash
+# Rebuild public/hyjal/dist/bundle.js from hyjal-src/
+npm run build:hyjal
+
+# Run quality gates, unit/server tests, and full production dist build (also rebuilds Hyjal bundle)
+npm run lint:limits && npm test && npm run build:dist
+```
+
+Styling for the `/hyjal/` guide lives in `public/hyjal/src/styles.css`. Pull requests to `main` automatically run `lint:limits`, `npm test`, and `npm run build:dist` via GitHub Actions.

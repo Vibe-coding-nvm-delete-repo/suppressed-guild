@@ -1,0 +1,610 @@
+export const BANDALAR = {
+  id: "bandalar",
+  name: "Bandalar, Summit Guardian",
+  wing: "Gatekeeper",
+  order: 1,
+  eyebrow: "HYJAL SUMMIT · 20-MAN RAID · BOSS 1 OF 13 · THE ROOTSPIRE",
+  subtitle: "Guards the circular Rootspire gate to Undergrove, Labyrinth, and Peaks · Execution & healer-mana check (no hard enrage)",
+  pullRules: [
+    "{warrior:Main Tank} pins Bandalar on the North rim facing strictly outward.",
+    "Healers {magic:Magic-dispel} {magic:Entangling Roots} FIRST so bomb targets can run out.",
+    "OT stacks all {adds:7 Treants} onto Bandalar to cleave while {danger:Heaven's Wrath} clears center.",
+  ],
+  statPills: [
+    { label: "Raid Comp", value: "2 Tanks · 4-5 Healers · 13-14 DPS", tone: "neutral" },
+    { label: "Fight Loop", value: "~60s Repeating Cycle · ~3m Kill", tone: "neutral" },
+    { label: "Dec 10 Hotfix", value: "-20% Boss/Adds HP · -15% Thorns", tone: "gold" },
+  ],
+  wipeRule: {
+    badge: "#1 WIPE RULE",
+    title: "ENTANGLING ROOTS -> HEAVEN'S WRATH COMBO",
+    detail: "Healers must {magic:Magic-dispel} {magic:Entangling Roots} immediately so bomb-marked players can sprint >10 yds to the outer rim before {danger:Heaven's Wrath} explodes!",
+  },
+  showcase: {
+    image: "assets/fight/00-bandalar-hero.jpg",
+    alt: "Official Blizzard in-game screenshot of Bandalar, Summit Guardian standing before the twin Hippogryph statues",
+    caption: "BANDALAR, SUMMIT GUARDIAN",
+  },
+  heroMap: {
+    title: "1. Arena Positioning: The Rootspire",
+    subtitle: "Main Tank anchors Bandalar on the North stone rim facing outward. Melee hug his hooves; Ranged/Healers stay loose behind; Bombs sprint to open East/West rims.",
+    image: "assets/fight/01-positioning.jpg",
+    alt: "Bandalar Rootspire real gameplay positioning overview",
+    annotations: {
+      spotlightMask: true,
+      cones: [
+        {
+          category: "danger",
+          origin: { x: 685, y: 295 },
+          left: { x: 545, y: 75 },
+          right: { x: 825, y: 75 },
+        },
+      ],
+      badges: [
+        { category: "danger", x: 685, y: 345, text: "MT" },
+      ],
+      ellipses: [
+        { category: "passive", cx: 715, cy: 472, rx: 108, ry: 54 },
+        {
+          category: "adds",
+          cx: 640,
+          cy: 615,
+          rx: 255,
+          ry: 62,
+          dashed: true,
+        },
+      ],
+      circles: [
+        { category: "bomb", cx: 140, cy: 520, r: 58, dashed: true },
+        { category: "bomb", cx: 1135, cy: 510, r: 58, dashed: true },
+        { category: "bomb", cx: 255, cy: 645, r: 55, dashed: true },
+      ],
+      arrows: [],
+      pills: [
+        {
+          category: "danger",
+          x: 255,
+          y: 185,
+          title: "1. MT NORTH · FACE OUT",
+          arrowTo: { x: 660, y: 345 },
+        },
+        {
+          category: "passive",
+          x: 1055,
+          y: 315,
+          title: "2. MELEE BEHIND",
+          arrowTo: { x: 820, y: 455 },
+        },
+        {
+          category: "adds",
+          x: 1085,
+          y: 665,
+          title: "3. RANGED SPREAD",
+          arrowTo: { x: 895, y: 635 },
+        },
+        {
+          category: "bomb",
+          x: 235,
+          y: 375,
+          title: "4A. WEST / SW BOMBS",
+          arrowsTo: [
+            { x: 145, y: 462 },
+            { x: 255, y: 590 },
+          ],
+        },
+        {
+          category: "bomb",
+          x: 1115,
+          y: 412,
+          title: "4B. EAST BOMB SPOT",
+          arrowTo: { x: 1135, y: 448 },
+        },
+      ],
+    },
+    legend: [
+      {
+        number: 1,
+        category: "danger",
+        title: "MT Pins North Rim",
+        detail: "{warrior:Main Tank} faces Bandalar strictly outward; zero raid members in {danger:15-yd front cone}.",
+      },
+      {
+        number: 2,
+        category: "passive",
+        title: "Melee Behind Hooves",
+        detail: "Stack tightly behind boss; healers watch {nature:Thorns Aura} reflection.",
+      },
+      {
+        number: 3,
+        category: "adds",
+        title: "Ranged & Healers Spread",
+        detail: "Loosely spread across the south stone floor for clean {danger:Heaven's Wrath} exits.",
+      },
+      {
+        number: 4,
+        category: "bomb",
+        title: "Outer Rim Bomb Spots",
+        detail: "Sprint to open West/East edges >10 yds apart on {danger:Heaven's Wrath}.",
+      },
+    ],
+  },
+  fightLoopTitle: "How the Fight Loops (~60s Repeating Cycle)",
+  fightLoop: [
+    {
+      step: 1,
+      category: "danger",
+      title: "Pull North",
+      detail: "{warrior:MT} pins boss facing outward; keep {danger:frontal cone} empty.",
+    },
+    {
+      step: 2,
+      category: "adds",
+      title: "Cleave 7 Treants (~60s)",
+      detail: "OT drags all {adds:7 rim Treants} onto Bandalar for AoE burn.",
+    },
+    {
+      step: 3,
+      category: "dispel",
+      title: "Instant Dispel Roots",
+      detail: "{magic:Magic-dispel} {magic:Entangling Roots} before {danger:Wrath} detonates.",
+    },
+    {
+      step: 4,
+      category: "bomb",
+      title: "Sprint Bombs Out (10y)",
+      detail: "3 {danger:Heaven's Wrath} marks clear center to opposite rim spots.",
+    },
+  ],
+  abilities: [
+    {
+      id: "wild-slash",
+      name: "Wild Slash",
+      category: "danger",
+      icon: "assets/icons/wild-slash.jpg",
+      tags: [
+        { text: "1s Cast", kind: "timing" },
+        { text: "15 yd", kind: "timing" },
+        { text: "Frontal Cone", kind: "role-danger" },
+        { text: "~5,311 Nature", kind: "school-nature" },
+      ],
+      see: "Live \"{danger:Wild Slash}\" cast bar on Bandalar nameplate and target bar.",
+      doLines: [
+        "Only {warrior:MT} stays in front facing North.",
+        "Everyone else stays behind Bandalar's rear hooves.",
+      ],
+      wide: false,
+      screenshot: {
+        image: "assets/fight/02-wild-slash.jpg",
+        alt: "Live Wild Slash cast bar on Bandalar and frontal cone",
+        annotations: {
+          spotlightMask: true,
+          cones: [
+            {
+              category: "danger",
+              origin: { x: 755, y: 290 },
+              left: { x: 615, y: 70 },
+              right: { x: 895, y: 70 },
+            },
+          ],
+          ellipses: [],
+          circles: [],
+          arrows: [],
+          loupes: [
+            {
+              category: "danger",
+              label: "2.2x CAST: WILD SLASH",
+              src: { x: 660, y: 204, w: 182, h: 48 },
+              dest: { x: 50, y: 290, w: 390, h: 104 },
+            },
+          ],
+          pills: [
+            {
+              category: "danger",
+              x: 245,
+              y: 165,
+              title: "15-YD CONE",
+              arrowTo: { x: 640, y: 165 },
+            },
+            {
+              category: "danger",
+              x: 1055,
+              y: 165,
+              title: "MT ONLY IN FRONT",
+              arrowTo: { x: 850, y: 165 },
+            },
+          ],
+        },
+      },
+    },
+    {
+      id: "force-of-nature",
+      name: "Force of Nature",
+      category: "adds",
+      icon: "assets/icons/force-of-nature.jpg",
+      tags: [
+        { text: "10s Channel", kind: "timing" },
+        { text: "~60s CD", kind: "timing" },
+        { text: "7 Treants (-20% HP)", kind: "adds" },
+        { text: "-20% Boss/Adds HP", kind: "hotfix" },
+      ],
+      see: "Green \"{adds:Treant 35K} (100%)\" nameplates spawning around the stone rim.",
+      doLines: [
+        "OT scoops all {adds:7 Treants} onto Bandalar to cleave.",
+        "{paladin:BoP}, LIP, or {priest:Fade} if a loose Treant hits a healer.",
+      ],
+      wide: false,
+      screenshot: {
+        image: "assets/fight/03-treants-spawn.jpg",
+        alt: "Seven Treants spawning around the Rootspire rim",
+        annotations: {
+          spotlightMask: true,
+          cones: [],
+          badges: [
+            { category: "passive", x: 865, y: 122, text: "STACK HERE" },
+          ],
+          ellipses: [
+            { category: "adds", cx: 485, cy: 215, rx: 105, ry: 65 },
+            { category: "adds", cx: 1035, cy: 195, rx: 75, ry: 55 },
+            { category: "adds", cx: 570, cy: 595, rx: 85, ry: 50 },
+            { category: "passive", cx: 865, cy: 195, rx: 88, ry: 52 },
+          ],
+          circles: [],
+          arrows: [
+            {
+              category: "adds",
+              from: { x: 590, y: 205 },
+              curve: { x: 685, y: 165 },
+              to: { x: 775, y: 190 },
+            },
+            {
+              category: "adds",
+              from: { x: 960, y: 195 },
+              curve: { x: 956, y: 168 },
+              to: { x: 952, y: 192 },
+            },
+            {
+              category: "adds",
+              from: { x: 625, y: 545 },
+              curve: { x: 715, y: 375 },
+              to: { x: 830, y: 248 },
+            },
+          ],
+          pills: [
+            {
+              category: "adds",
+              x: 210,
+              y: 145,
+              title: "7 RIM TREANTS",
+              arrowTo: { x: 382, y: 195 },
+            },
+            {
+              category: "passive",
+              x: 1010,
+              y: 515,
+              title: "OT STACKS ALL 7 ON BOSS",
+              arrowTo: { x: 880, y: 248 },
+            },
+          ],
+        },
+      },
+    },
+    {
+      id: "entangling-roots",
+      name: "Entangling Roots (Wipe Combo)",
+      category: "dispel",
+      icon: "assets/icons/entangling-roots.jpg",
+      tags: [
+        { text: "3s Cast", kind: "timing" },
+        { text: "5 Targets", kind: "timing" },
+        { text: "9s Magic Root", kind: "school-magic" },
+        { text: "Magic Dispel", kind: "school-magic" },
+      ],
+      see: "\"{magic:Snared}\" debuff alert on players right as Bandalar starts casting {danger:Heaven's Wrath}.",
+      doLines: [
+        "Healers {magic:Magic-dispel} rooted players FIRST.",
+        "Bomb targets sprint out immediately once cleared.",
+      ],
+      wide: false,
+      tier: "combo",
+      comboGroup: {
+        id: "wipe-combo-1",
+        badge: "#1 WIPE COMBO · STEP 1 -> STEP 2",
+        title: "ENTANGLING ROOTS INTO HEAVEN'S WRATH",
+        transition: "THEN 5s LATER ->",
+        sharedDoLines: [
+          "Healers {magic:Magic-dispel} {magic:Entangling Roots} FIRST ({priest:Dispel Magic} / {paladin:Cleanse}).",
+          "All 3 {danger:Heaven's Wrath} marks sprint >10 yds to the outer rim!",
+        ],
+        classTags: [
+          { cls: "priest", text: "Priest: Dispel Magic" },
+          { cls: "paladin", text: "Paladin: Cleanse" },
+        ],
+        stepLabel: "STEP 1 · ROOT TRAP",
+      },
+      screenshot: {
+        image: "assets/fight/04-roots-combo.jpg",
+        alt: "Entangling Roots Snared alert overlapping with Heavens Wrath cast bar",
+        annotations: {
+          spotlightMask: true,
+          cones: [],
+          ellipses: [
+            { category: "dispel", cx: 705, cy: 488, rx: 95, ry: 40 },
+            { category: "bomb", cx: 938, cy: 134, rx: 106, ry: 34 },
+          ],
+          circles: [],
+          arrows: [],
+          loupes: [
+            {
+              category: "dispel",
+              label: "1. DISPEL ROOTS NOW",
+              src: { x: 618, y: 452, w: 185, h: 72 },
+              dest: { x: 45, y: 445, w: 360, h: 138 },
+            },
+            {
+              category: "bomb",
+              label: "2. WRATH CASTS NEXT",
+              src: { x: 836, y: 102, w: 205, h: 64 },
+              dest: { x: 45, y: 105, w: 390, h: 122 },
+            },
+          ],
+          pills: [
+            {
+              category: "dispel",
+              x: 235,
+              y: 645,
+              title: "MAGIC-DISPEL FIRST",
+              arrowTo: { x: 610, y: 495 },
+            },
+            {
+              category: "bomb",
+              x: 645,
+              y: 46,
+              title: "WRATH FOLLOWS ROOT",
+              arrowTo: { x: 836, y: 122 },
+            },
+          ],
+        },
+      },
+    },
+    {
+      id: "heavens-wrath",
+      name: "Heaven's Wrath",
+      category: "bomb",
+      icon: "assets/icons/heavens-wrath.jpg",
+      tags: [
+        { text: "3 Marks", kind: "timing" },
+        { text: "5s Fuse", kind: "timing" },
+        { text: "10 yd", kind: "timing" },
+        { text: "~2,980 Nature", kind: "school-nature" },
+        { text: "Undispellable", kind: "role-danger" },
+      ],
+      see: "Crackling blue lightning mark on 3 players ({danger:5s fuse} before 10-yd blast ring).",
+      doLines: [
+        "Sprint immediately to open outer rim >10 yds apart.",
+        "Never overlap blast rings or linger in center.",
+      ],
+      wide: false,
+      tier: "combo",
+      comboGroup: { id: "wipe-combo-1", stepLabel: "STEP 2 · 10-YD BLAST" },
+      screenshot: {
+        image: "assets/fight/05-heavens-wrath-rings.jpg",
+        alt: "Twin crackling blue Heavens Wrath explosion rings on outer stone rim",
+        annotations: {
+          spotlightMask: true,
+          cones: [],
+          ellipses: [
+            {
+              category: "bomb",
+              cx: 135,
+              cy: 590,
+              rx: 112,
+              ry: 95,
+              dashed: true,
+            },
+            {
+              category: "bomb",
+              cx: 1135,
+              cy: 640,
+              rx: 110,
+              ry: 60,
+              dashed: true,
+            },
+          ],
+          circles: [],
+          arrows: [
+            {
+              category: "bomb",
+              from: { x: 640, y: 405 },
+              curve: { x: 430, y: 495 },
+              to: { x: 250, y: 555 },
+              dashed: true,
+            },
+            {
+              category: "bomb",
+              from: { x: 745, y: 420 },
+              curve: { x: 915, y: 525 },
+              to: { x: 1030, y: 615 },
+              dashed: true,
+            },
+          ],
+          pills: [
+            {
+              category: "bomb",
+              x: 250,
+              y: 385,
+              title: "RUN OUT >10 YDS",
+              arrowTo: { x: 155, y: 495 },
+            },
+            {
+              category: "bomb",
+              x: 1035,
+              y: 495,
+              title: "2ND BOMB OPPOSITE RIM",
+              arrowTo: { x: 1125, y: 580 },
+            },
+            { category: "adds", x: 740, y: 280, title: "CENTER STAYS CLEAR" },
+          ],
+        },
+      },
+    },
+    {
+      id: "thorns-aura",
+      name: "Thorns Aura + Stacked Cleave",
+      category: "passive",
+      icon: "assets/icons/thorns-aura.jpg",
+      tags: [
+        { text: "Always On", kind: "timing" },
+        { text: "Nature Reflect", kind: "school-nature" },
+        { text: "-15% Thorns", kind: "hotfix" },
+      ],
+      see: "All {adds:7 Treants} stacked tightly on Bandalar while melee cleave every swing.",
+      doLines: [
+        "Burn {adds:7 Treants} down with AoE cleave on Bandalar.",
+        "Splash-heal melee and keep {shaman:Nature Resistance Totem} / {hunter:Aspect of the Wild} up.",
+      ],
+      wide: true,
+      tier: "passive",
+      screenshot: {
+        image: "assets/fight/06-cleave-thorns.jpg",
+        alt: "Seven Treants stacked onto Bandalar for AoE cleave while Thorns Aura ticks",
+        annotations: {
+          spotlightMask: true,
+          cones: [],
+          ellipses: [
+            { category: "passive", cx: 775, cy: 375, rx: 138, ry: 155 },
+          ],
+          circles: [],
+          arrows: [],
+          pills: [
+            {
+              category: "adds",
+              x: 255,
+              y: 275,
+              title: "CLEAVE 7 TREANTS",
+              arrowTo: { x: 637, y: 355 },
+            },
+            {
+              category: "passive",
+              x: 1075,
+              y: 415,
+              title: "SPLASH-HEAL MELEE",
+              arrowTo: { x: 913, y: 395 },
+            },
+          ],
+        },
+      },
+    },
+  ],
+  roles: [
+    {
+      id: "tanks",
+      title: "Tanks (MT + OT)",
+      badge: "2 Tanks",
+      icon: "assets/icons/role-tank.jpg",
+      bullets: [
+        { lead: "MT:", text: "Pin Bandalar on North rim facing strictly outward." },
+        {
+          lead: "OT:",
+          text: "Scoop all {adds:7 Treants} onto boss for cleave; stay out of {danger:front cone}.",
+        },
+        {
+          lead: "Mitigate:",
+          text: "{nature:~5,311 Nature} {danger:Wild Slash} (1s cast); watch healer dispels.",
+        },
+      ],
+      classTags: [
+        { cls: "warrior", text: "Warrior: MT / Shield Wall" },
+        { cls: "druid", text: "Druid: Bear OT" },
+        { cls: "paladin", text: "Paladin: AoE Treants" },
+      ],
+    },
+    {
+      id: "healers",
+      title: "Healers",
+      badge: "4-5 Healers",
+      icon: "assets/icons/role-healer.jpg",
+      bullets: [
+        {
+          lead: "Dispel:",
+          text: "{magic:Entangling Roots} ({magic:Magic-dispel}) IMMEDIATELY before {danger:Wrath} pops.",
+        },
+        { lead: "Splash:", text: "Chain-heal / HoT melee taking {nature:Thorns Aura} every swing." },
+        {
+          lead: "Emergency:",
+          text: "{paladin:BoP} or {priest:Fade} if a loose Treant aggros a healer.",
+        },
+      ],
+      classTags: [
+        { cls: "priest", text: "Priest: Dispel Magic · Fade" },
+        { cls: "paladin", text: "Paladin: Cleanse · BoP" },
+        { cls: "shaman", text: "Shaman: Chain Heal · NR Totem" },
+        { cls: "druid", text: "Druid: Melee HoTs" },
+      ],
+    },
+    {
+      id: "melee",
+      title: "Melee DPS",
+      badge: "Behind Hooves",
+      icon: "assets/icons/role-melee.jpg",
+      bullets: [
+        { lead: "Position:", text: "Hug rear hooves; never step in front of {danger:Wild Slash}." },
+        { lead: "Cleave:", text: "Burst all {adds:7 stacked Treants} ({hotfix:-20% HP} post-nerf)." },
+        {
+          lead: "Survive:",
+          text: "Pause swings if low from {nature:Thorns}; sprint out for {danger:Heaven's Wrath}.",
+        },
+      ],
+      classTags: [
+        { cls: "warrior", text: "Warrior / Rogue: Cleave behind hooves" },
+        { cls: "druid", text: "Druid: Watch Thorns HP" },
+      ],
+    },
+    {
+      id: "ranged",
+      title: "Ranged DPS",
+      badge: "Ranged Heavy",
+      icon: "assets/icons/role-ranged.jpg",
+      bullets: [
+        { lead: "Spread:", text: "Stay loose on South stone floor for clear bomb lanes." },
+        { lead: "AoE:", text: "Blast {adds:stacked Treants} once OT anchors them on Bandalar." },
+        {
+          lead: "Bombs:",
+          text: "Run >10 yds to open rim on {danger:Heaven's Wrath} ({danger:undispellable}).",
+        },
+      ],
+      classTags: [
+        { cls: "mage", text: "Mage / Warlock: AoE 7 Treants" },
+        { cls: "hunter", text: "Hunter: Aspect of the Wild" },
+      ],
+    },
+  ],
+  prepLoot: {
+    prep: [
+      "{shaman:Nature Resistance Totem} / {hunter:Aspect of the Wild}",
+      "{magic:Magic Dispel} priority macros + Lesser Invulnerability Potion (LIP)",
+      "{nature:Nature Protection Potions} & AoE cleave cooldowns",
+    ],
+    prepClassTags: [
+      { cls: "shaman", text: "Shaman: Nature Resist Totem" },
+      { cls: "hunter", text: "Hunter: Aspect of the Wild" },
+      { cls: "priest", text: "Priest / Paladin: Magic Dispel" },
+      { cls: "paladin", text: "Paladin: BoP" },
+      { cls: "all", text: "All: LIP / Nature Prot" },
+    ],
+    loot: [
+      { badge: "ilvl 75 CHASE", badgeTone: "gold", text: "{epic:Starbreaker Gauntlets}" },
+      {
+        badge: "ilvl 65 EPIC",
+        badgeTone: "epic",
+        text: "{epic:Dreampiercer} (2H Polearm) · {epic:Seed of Eternity} (Tank Trinket)",
+      },
+      {
+        badge: "ilvl 65 EPIC",
+        badgeTone: "epic",
+        text: "{epic:Bandalar's Grasp} · {epic:Ironoak Breastplate} · {epic:Drape of the Black Thorn} · {epic:Wildkeeper's Cord}",
+      },
+    ],
+    lootNote: "Note: Tier 1 tokens drop later in Hyjal Summit (Kathris, Stillwind, and The Wild King).",
+    footer: "WoW Forever · Hyjal Summit 20-Man · Dec 10, 2026 Post-Nerf Verified Guide",
+  },
+};
