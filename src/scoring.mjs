@@ -19,8 +19,7 @@ const BASE_SLOT_WEIGHTS = {
 };
 
 const SPEC_MISMATCH_HINTS = {
-  'Whiteboi Dru': 'Healer (84 avg) in raid log, logged out Feral 9/32/0 (GS 416)',
-  'Fällën Lëäf': 'Balance in raid log, logged out Feral 0/46/5 (no Balance dual-spec active)',
+  'Fällën Lëäf': 'Balance in raid log, logged out Feral 9/33/9 (no Balance dual-spec active)',
 };
 
 const CLASS_COLORS = {
@@ -35,13 +34,17 @@ const CLASS_COLORS = {
   Druid: '#ff7c0a',
 };
 
-export function normalizeArmoryUrl(url, { region = 'us', server = 'pvp', name = '' } = {}) {
+export function normalizeArmoryUrl(url, { region = 'us', server = 'pvp', name = '', slug = '' } = {}) {
   if (typeof url === 'string' && url.trim()) {
-    return url.trim().replace('/character/forever/', '/c/forever/');
+    const trimmed = url.trim();
+    if (trimmed.startsWith('https://foreverarmoury.com/')) {
+      return trimmed;
+    }
+    return trimmed.replace('/character/forever/', '/c/forever/');
   }
-  if (!name) return null;
-  const slug = encodeURIComponent(name.trim().replace(/\s+/g, '-'));
-  return `https://armorywowforever.com/c/forever/${region || 'us'}/${server || 'pvp'}/${slug}`;
+  const resolvedSlug = slug || (name ? name.trim().toLowerCase().replace(/\s+/g, '-') : '');
+  if (!resolvedSlug) return null;
+  return `https://foreverarmoury.com/armoury?q=${encodeURIComponent(resolvedSlug)}&region=${encodeURIComponent(region || 'us')}`;
 }
 
 function toIsoOrNull(val) {
@@ -660,7 +663,7 @@ export function auditRoster(rosterData) {
   return {
     generatedAt: new Date().toISOString(),
     fetchedAt: rosterData?.fetchedAt || null,
-    source: rosterData?.source || 'https://armorywowforever.com',
+    source: rosterData?.source || 'https://foreverarmoury.com',
     summary: {
       totalPlayers: audited.length,
       verifiedCount: verifiedPlayers.length,

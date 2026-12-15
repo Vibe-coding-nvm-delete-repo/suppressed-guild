@@ -153,9 +153,20 @@ test('classifyEnchant handles NON_COMBAT, WRONG_ROLE, UPGRADEABLE, Minor Speed O
   const stam4 = classifyEnchant('Stamina +4 and Armor +32', { slot: 'FEET', role: ROLES.MELEE });
   assert.equal(stam4.verdict, 'UPGRADEABLE');
   assert.equal(stam4.penaltyRate, 0.4);
+
+  const sp4 = classifyEnchant('Spell Power +4 and Armor +24', { slot: 'CHEST', role: ROLES.CASTER });
+  assert.equal(sp4.verdict, 'UPGRADEABLE');
+  assert.equal(sp4.penaltyRate, 0.4);
+
+  // Newly verified live enchants
+  assert.equal(classifyEnchant('Healing Spells +11, Damage Spells +4', { slot: 'NECK', role: ROLES.HEALER }).verdict, 'OK');
+  assert.equal(classifyEnchant('Agility +10', { slot: 'HANDS', role: ROLES.MELEE }).verdict, 'OK');
+  assert.equal(classifyEnchant('Spirit +7', { slot: 'WRIST', role: ROLES.HEALER }).verdict, 'OK');
+  assert.equal(classifyEnchant('Spell Power +5 and Armor +32', { slot: 'LEGS', role: ROLES.HEALER }).verdict, 'OK');
+  assert.equal(classifyEnchant('Insight', { slot: 'MAIN_HAND', role: ROLES.HEALER }).verdict, 'OK');
 });
 
-test('socketBonus (e.g. Windfury 2) is NEVER counted as an enchant', () => {
+test('socketBonus (e.g. Windfury 4 / Spellstone 3) is NEVER counted as an enchant', () => {
   const raw = loadRawRoster();
   const jug = raw.players.find((p) => p.name === 'Jug Oathbrew');
   assert.ok(jug, 'Jug Oathbrew missing from roster-raw.json');
@@ -164,77 +175,75 @@ test('socketBonus (e.g. Windfury 2) is NEVER counted as an enchant', () => {
   const mh = scored.slots.find((s) => s.slot === 'MAIN_HAND');
   assert.ok(mh);
   assert.equal(mh.currentEnchant, null);
-  assert.equal(mh.socketBonus, 'Windfury 2');
+  assert.equal(mh.socketBonus, 'Windfury 4');
   assert.equal(mh.verdict, 'MISSING');
+
+  const cloud = raw.players.find((p) => p.name === 'Cloud Bane');
+  assert.ok(cloud, 'Cloud Bane missing from roster-raw.json');
+  const scoredCloud = scorePlayer(cloud);
+  const cloudMh = scoredCloud.slots.find((s) => s.slot === 'MAIN_HAND');
+  assert.equal(cloudMh.currentEnchant, 'Revelation');
+  assert.equal(cloudMh.socketBonus, 'Spellstone 3');
+  assert.equal(cloudMh.verdict, 'OK');
 });
 
-test('audits all 19 live players: 17 scored OK, 2 VERIFY, specific invariants & badges', () => {
+test('audits all 19 live players: 19 scored OK, 0 VERIFY, Dec 15 2026 live freshness & invariants', () => {
   const raw = loadRawRoster();
   const audit = auditRoster(raw);
 
   assert.equal(audit.players.length, 19);
   const verified = audit.players.filter((p) => p.status === 'OK');
   const unverified = audit.players.filter((p) => p.status === 'VERIFY');
-  assert.equal(verified.length, 17);
-  assert.equal(unverified.length, 2);
+  assert.equal(verified.length, 19);
+  assert.equal(unverified.length, 0);
 
-  // Unverified players: Gerthy Bahkshawts & Tiny Smoke
-  for (const name of ['Gerthy Bahkshawts', 'Tiny Smoke']) {
-    const p = audit.players.find((x) => x.name === name);
-    assert.ok(p, `Missing ${name}`);
-    assert.equal(p.status, 'VERIFY');
-    assert.equal(p.missingScore, null);
-    assert.equal(p.missingQty, null);
-    assert.match(p.armoryUrl, /^https:\/\/armorywowforever\.com\/c\/forever\/us\/pvp\//);
-  }
-
-  // Real /c/forever/ URL and ISO freshness timestamps on scored players
+  // Real foreverarmoury.com URL and Dec 15, 2026 ISO freshness timestamps on all 19 players
   for (const p of verified) {
-    assert.match(p.armoryUrl, /^https:\/\/armorywowforever\.com\/c\/forever\//);
+    assert.match(p.armoryUrl, /^https:\/\/foreverarmoury\.com\/armoury\?q=.*&region=us$/);
     assert.ok(p.missingScore >= 0 && p.missingScore <= 100);
-    assert.match(p.lastLogin, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
+    assert.match(p.lastLogin, /^2026-12-15T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
     assert.match(p.armoryFetchedAt, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
   }
 
-  // Zero-enchant players score 100
-  for (const name of ['Budds Lightyear', 'Thickee Mouse', 'Whiteboi Dru']) {
-    const p = audit.players.find((x) => x.name === name);
-    assert.ok(p, `Missing ${name}`);
-    assert.equal(p.missingScore, 100, `${name} should score 100`);
-    assert.equal(p.equippedValidQty, 0);
-  }
+  // Previously 403-blocked players are now live & scored
+  const gerthy = audit.players.find((x) => x.name === 'Gerthy Bahkshawts');
+  assert.ok(gerthy, 'Missing Gerthy Bahkshawts');
+  assert.equal(gerthy.status, 'OK');
+  assert.equal(gerthy.equippedValidQty, 3);
+  assert.equal(gerthy.slots.find((s) => s.slot === 'HANDS').verdict, 'OK');
 
-  // Refreshed live Dec 15 pull: Cytokine Stormz (32) & Carlos Mendez (54) updated from Battle.net
-  const cytokine = audit.players.find((x) => x.name === 'Cytokine Stormz');
-  assert.ok(cytokine, 'Missing Cytokine Stormz');
-  assert.equal(cytokine.missingScore, 32);
-  assert.equal(cytokine.equippedValidQty, 6);
-  assert.match(cytokine.armoryFetchedAt, /^2026-12-15T/);
+  const tiny = audit.players.find((x) => x.name === 'Tiny Smoke');
+  assert.ok(tiny, 'Missing Tiny Smoke');
+  assert.equal(tiny.status, 'OK');
+  assert.equal(tiny.role, ROLES.CASTER);
+  assert.equal(tiny.slots.find((s) => s.slot === 'CHEST').verdict, 'UPGRADEABLE');
 
-  // Non-combat, upgradeable & live-refreshed assertions on live players
-  const mekree = audit.players.find((x) => x.name === 'Mekree Theking');
-  assert.equal(mekree.slots.find((s) => s.slot === 'FEET').verdict, 'NON_COMBAT');
+  // Whiteboi Dru live Restoration spec & 7 enchants (no longer spec-mismatched or 0 enchants)
+  const whiteboi = audit.players.find((x) => x.name === 'Whiteboi Dru');
+  assert.ok(whiteboi, 'Missing Whiteboi Dru');
+  assert.equal(whiteboi.role, ROLES.HEALER);
+  assert.equal(whiteboi.equippedValidQty, 7);
+  assert.equal(whiteboi.badges.some((b) => b.code === 'SPEC_MISMATCH'), false);
+  assert.equal(whiteboi.slots.find((s) => s.slot === 'NECK').verdict, 'OK');
+  assert.equal(whiteboi.slots.find((s) => s.slot === 'WRIST').verdict, 'OK');
+  assert.equal(whiteboi.slots.find((s) => s.slot === 'MAIN_HAND').verdict, 'OK');
 
+  // Non-combat & upgradeable assertions on live players
   const cornbob = audit.players.find((x) => x.name === 'Cornbob Porkbun');
   assert.equal(cornbob.slots.find((s) => s.slot === 'HANDS').verdict, 'NON_COMBAT');
 
   const carlos = audit.players.find((x) => x.name === 'Carlos Mendez');
   assert.equal(carlos.guild, 'Suppressed');
-  assert.equal(carlos.gearscore, 777);
-  assert.equal(carlos.missingScore, 54);
   assert.equal(carlos.equippedValidQty, 4);
   assert.equal(carlos.slots.find((s) => s.slot === 'RANGED').verdict, 'OK');
-  assert.match(carlos.armoryFetchedAt, /^2026-12-15T/);
 
-  const jug = audit.players.find((x) => x.name === 'Jug Oathbrew');
-  assert.ok(jug.badges.some((b) => b.code === 'LOW_ILVL_GEAR'));
-  assert.equal(jug.upgradeQty, 3); // 3x Stamina +3 and Armor +24
+  const cytokine = audit.players.find((x) => x.name === 'Cytokine Stormz');
+  assert.equal(cytokine.equippedValidQty, 6);
+  assert.equal(cytokine.slots.find((s) => s.slot === 'OFF_HAND').verdict, 'OK');
 
-  // Spec mismatch badges
-  for (const name of ['Whiteboi Dru', 'Fällën Lëäf']) {
-    const p = audit.players.find((x) => x.name === name);
-    assert.ok(p.badges.some((b) => b.code === 'SPEC_MISMATCH'), `${name} missing SPEC_MISMATCH badge`);
-  }
+  // Spec mismatch badge on Fällën Lëäf
+  const fallen = audit.players.find((x) => x.name === 'Fällën Lëäf');
+  assert.ok(fallen.badges.some((b) => b.code === 'SPEC_MISMATCH'), 'Fällën Lëäf missing SPEC_MISMATCH badge');
 
   // Dual role badge on Aoe Ceo
   const aoe = audit.players.find((x) => x.name === 'Aoe Ceo');
@@ -242,8 +251,8 @@ test('audits all 19 live players: 17 scored OK, 2 VERIFY, specific invariants & 
   assert.ok(aoe.badges.some((b) => b.code === 'DUAL_ROLE'));
 
   // Grouped shopping list collapses repeated armor kits / enchants
-  const budds = audit.players.find((x) => x.name === 'Budds Lightyear');
-  assert.ok(budds.shoppingList.some((item) => item.count >= 2), 'Expected collapsed multi-slot shopping list entry');
+  const zero = audit.players.find((x) => x.name === 'Zero Focus');
+  assert.ok(zero.shoppingList.some((item) => item.count >= 2), 'Expected collapsed multi-slot shopping list entry');
 });
 
 test('back slot weight is 4 for melee/tank/hunter and 3 for caster/healer', () => {

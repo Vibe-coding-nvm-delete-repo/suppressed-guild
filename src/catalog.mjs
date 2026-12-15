@@ -118,13 +118,13 @@ export const AFFORDABLE_ENCHANTS = [
   // BACK
   {
     id: 'back-agi-3',
-    name: 'Agility +3',
+    name: 'Agility +3 / +5',
     slot: 'BACK',
     roles: PHYSICAL_ROLES,
-    effect: '+3 Agility',
-    source: 'Enchanting 225 (Lesser Nether Essence)',
+    effect: '+3 to +5 Agility',
+    source: 'Enchanting 225+ (Lesser Nether Essence / Greater Agility)',
     tier: TIERS.TIER_1_BUDGET,
-    patterns: [/^agility \+3$/i, /lesser agility/i],
+    patterns: [/^agility \+(3|5)$/i, /^\+(3|5) agility$/i, /lesser agility/i],
   },
   {
     id: 'back-armor-70',
@@ -134,7 +134,7 @@ export const AFFORDABLE_ENCHANTS = [
     effect: '+60 to +70 Armor',
     source: 'Enchanting 265-285 (Illusion Dust)',
     tier: TIERS.TIER_1_BUDGET,
-    patterns: [/^armor \+(50|60|70)$/i, /superior defense/i, /greater defense/i],
+    patterns: [/^armor \+(50|60|70)$/i, /^\+(50|60|70) armor$/i, /superior defense/i, /greater defense/i],
   },
   {
     id: 'back-res-5',
@@ -144,7 +144,7 @@ export const AFFORDABLE_ENCHANTS = [
     effect: '+5 All Resistances',
     source: 'Enchanting 265 (Dream Dust / Lesser Eternal)',
     tier: TIERS.TIER_2_MID,
-    patterns: [/all resistances \+5/i, /greater resistance/i],
+    patterns: [/all resistances \+5/i, /\+5 all resistances/i, /greater resistance/i],
   },
 
   // CHEST
@@ -170,13 +170,13 @@ export const AFFORDABLE_ENCHANTS = [
   },
   {
     id: 'chest-stam-8',
-    name: 'Stamina +8 / Health +100',
+    name: 'Stamina +8 / +10 / Health +100',
     slot: 'CHEST',
     roles: [ROLES.TANK, ROLES.MELEE],
-    effect: '+8 Stamina or +100 Health',
+    effect: '+8/+10 Stamina or +100 Health',
     source: 'Enchanting 275 (Illusion Dust / Small Brilliant)',
     tier: TIERS.TIER_1_BUDGET,
-    patterns: [/^stamina \+(7|8|10)$/i, /health \+100/i, /major health/i],
+    patterns: [/^stamina \+(7|8|10)$/i, /^\+(7|8|10) stamina$/i, /health \+100/i, /major health/i],
   },
 
   // MULTI-SLOT ARMOR KITS (CHEST, LEGS, HANDS, FEET)
@@ -190,6 +190,17 @@ export const AFFORDABLE_ENCHANTS = [
     source: 'Leatherworking (WoW Forever Rugged Kit)',
     tier: TIERS.TIER_2_MID,
     patterns: [/attack power \+10 and armor \+40/i],
+  },
+  {
+    id: 'kit-forceful-ap-8',
+    name: 'Forceful Thick Armor Kit (AP +8, Armor +32)',
+    slot: 'LEGS',
+    slots: ['CHEST', 'LEGS', 'HANDS', 'FEET'],
+    roles: PHYSICAL_ROLES,
+    effect: '+8 Attack Power and +32 Armor',
+    source: 'Leatherworking (WoW Forever Thick Kit)',
+    tier: TIERS.TIER_1_BUDGET,
+    patterns: [/attack power \+8 and armor \+32/i],
   },
   {
     id: 'kit-mystic-sp-6',
@@ -248,13 +259,13 @@ export const AFFORDABLE_ENCHANTS = [
   },
   {
     id: 'wrist-agi-5',
-    name: 'Agility +5 / +7',
+    name: 'Agility +5 / +7 / +9',
     slot: 'WRIST',
     roles: [ROLES.HUNTER, ROLES.MELEE],
-    effect: '+5 to +7 Agility',
+    effect: '+5 to +9 Agility',
     source: 'Enchanting / WoW Forever Bracer',
     tier: TIERS.TIER_1_BUDGET,
-    patterns: [/^agility \+(5|7)$/i],
+    patterns: [/^agility \+(5|7|9)$/i, /^\+(5|7|9) agility$/i],
   },
   {
     id: 'wrist-sp-16',
@@ -268,35 +279,35 @@ export const AFFORDABLE_ENCHANTS = [
   },
   {
     id: 'wrist-int-7',
-    name: 'Intellect +7',
+    name: 'Intellect +5 / +7',
     slot: 'WRIST',
     roles: CASTER_HEALER_ROLES,
-    effect: '+7 Intellect',
-    source: 'Enchanting 285 (Greater Eternal Essence)',
+    effect: '+5 to +7 Intellect',
+    source: 'Enchanting 255-285 (Greater Eternal Essence)',
     tier: TIERS.TIER_2_MID,
-    patterns: [/^intellect \+7$/i, /superior intellect/i],
+    patterns: [/^intellect \+(5|7)$/i, /^\+(5|7) intellect$/i, /superior intellect/i],
   },
   {
     id: 'wrist-spirit-9',
-    name: 'Spirit +9 (Superior Spirit)',
+    name: 'Spirit +7 / +9 (Greater / Superior Spirit)',
     slot: 'WRIST',
     roles: [ROLES.HEALER, ROLES.CASTER],
-    effect: '+9 Spirit',
-    source: 'Enchanting 270 (Lesser Eternal Essence)',
+    effect: '+7 to +9 Spirit',
+    source: 'Enchanting 240-270 (Nether / Lesser Eternal Essence)',
     tier: TIERS.TIER_1_BUDGET,
-    patterns: [/^spirit \+9$/i, /superior spirit/i],
+    patterns: [/^spirit \+(7|9)$/i, /^\+(7|9) spirit$/i, /superior spirit/i],
   },
 
   // HANDS
   {
     id: 'hands-agi-7',
-    name: 'Agility +7 (Greater Agility)',
+    name: 'Agility +7 / +10 (Greater Agility)',
     slot: 'HANDS',
     roles: [ROLES.MELEE, ROLES.HUNTER, ROLES.TANK],
-    effect: '+5 to +7 Agility',
-    source: 'Enchanting 260-270 (Illusion Dust)',
+    effect: '+5 to +10/+15 Agility',
+    source: 'Enchanting 260-270 / WoW Forever Gloves',
     tier: TIERS.TIER_1_BUDGET,
-    patterns: [/^agility \+(5|7|15)$/i],
+    patterns: [/^agility \+(5|7|10|15)$/i, /^\+(5|7|10|15) agility$/i],
   },
   {
     id: 'hands-str-10',
@@ -352,13 +363,13 @@ export const AFFORDABLE_ENCHANTS = [
   },
   {
     id: 'feet-stam-7',
-    name: 'Stamina +7',
+    name: 'Stamina +5 / +7',
     slot: 'FEET',
     roles: [ROLES.TANK, ROLES.MELEE],
-    effect: '+7 Stamina',
-    source: 'Enchanting 260 (Dream Dust)',
+    effect: '+5 to +7 Stamina',
+    source: 'Enchanting 215-260 (Soul / Dream Dust)',
     tier: TIERS.TIER_1_BUDGET,
-    patterns: [/^stamina \+7$/i],
+    patterns: [/^stamina \+(5|7)$/i, /^\+(5|7) stamina$/i],
   },
 
   // MAIN_HAND
@@ -395,6 +406,16 @@ export const AFFORDABLE_ENCHANTS = [
     patterns: [/^revelation$/i],
   },
   {
+    id: 'mh-insight',
+    name: 'Insight (Healer / Caster Weapon)',
+    slot: 'MAIN_HAND',
+    roles: CASTER_HEALER_ROLES,
+    effect: 'WoW Forever Healer/Caster Spell/Mana Weapon Enchant',
+    source: 'WoW Forever Custom Weapon Enchant',
+    tier: TIERS.TIER_2_MID,
+    patterns: [/^insight$/i],
+  },
+  {
     id: 'mh-recovery',
     name: 'Recovery (Tank / Hybrid Weapon)',
     slot: 'MAIN_HAND',
@@ -419,13 +440,13 @@ export const AFFORDABLE_ENCHANTS = [
   // OFF_HAND
   {
     id: 'oh-shield-stam-7',
-    name: 'Greater Stamina (+7 Stamina)',
+    name: 'Greater Stamina (+5 / +7 / +9 Stamina)',
     slot: 'OFF_HAND',
     roles: [ROLES.TANK],
-    effect: '+7 Stamina on Shield',
+    effect: '+5 to +9 Stamina on Shield',
     source: 'Enchanting 265 (Dream Dust)',
     tier: TIERS.TIER_1_BUDGET,
-    patterns: [/^stamina \+(7|5)$/i, /greater stamina/i],
+    patterns: [/^stamina \+(5|7|9)$/i, /^\+(5|7|9) stamina$/i, /greater stamina/i],
   },
   {
     id: 'oh-caster-wisdom',
@@ -435,7 +456,7 @@ export const AFFORDABLE_ENCHANTS = [
     effect: '+6 Intellect / +5 Spirit on Off-Hand',
     source: 'WoW Forever Off-Hand Enchant',
     tier: TIERS.TIER_1_BUDGET,
-    patterns: [/^wisdom$/i, /intellect \+6.*spirit \+5/i],
+    patterns: [/^wisdom$/i, /intellect \+6.*spirit \+5/i, /\+6 intellect.*\+5 spirit/i],
   },
 
   // RANGED (Hunter)
@@ -574,6 +595,11 @@ const LOW_TIER_PATTERNS = [
     pattern: /stamina \+4 and armor \+32/i,
     roles: ALL_COMBAT_ROLES,
     reason: 'Low-tier Thick Armor Kit (+4 Stam); upgrade to Rugged/Forceful/Mystic Kit',
+  },
+  {
+    pattern: /spell power \+4 and armor \+24/i,
+    roles: CASTER_HEALER_ROLES,
+    reason: 'Low-tier Heavy Mystic Armor Kit (+4 SP); upgrade to Thick (+5 SP) or Rugged (+6 SP) Mystic Kit',
   },
   {
     pattern: /^(minor|lesser) /i,

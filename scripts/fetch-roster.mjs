@@ -6,7 +6,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT_DIR, 'data');
 
-const BASE_URL = 'https://armorywowforever.com';
+const API_BASE = 'https://forever-armory-api.jack-taylor1809.workers.dev';
+const SITE_BASE = 'https://foreverarmoury.com';
 
 const ROSTER = [
   { name: 'Tatertot Surprise', logRoles: ['DPS'], logAvg: 52, bandalar: 85, oldGloor: 20 },
@@ -30,6 +31,18 @@ const ROSTER = [
   { name: 'Cornbob Porkbun', logRoles: ['Healer'], logAvg: 50, bandalar: 40, oldGloor: null },
 ];
 
+const CLASS_TALENT_TREES = {
+  Druid: ['Balance', 'Feral Combat', 'Restoration'],
+  Hunter: ['Beast Mastery', 'Marksmanship', 'Survival'],
+  Mage: ['Arcane', 'Fire', 'Frost'],
+  Paladin: ['Holy', 'Protection', 'Retribution'],
+  Priest: ['Discipline', 'Holy', 'Shadow Magic'],
+  Rogue: ['Assassination', 'Combat', 'Subtlety'],
+  Shaman: ['Elemental Combat', 'Enhancement', 'Restoration'],
+  Warlock: ['Affliction', 'Demonology', 'Destruction'],
+  Warrior: ['Arms', 'Fury', 'Protection'],
+};
+
 const CORE_ENCHANTABLE_SLOTS = [
   'HEAD',
   'SHOULDER',
@@ -46,21 +59,21 @@ const EXTRA_POTENTIAL_SLOTS = ['OFF_HAND', 'RANGED'];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function fetchJson(url, retries = 1) {
+async function fetchJson(url, retries = 2) {
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
       const res = await fetch(url, {
         headers: {
-          'User-Agent': 'wow-forever-raid-enchants/1.0',
+          'User-Agent': 'wow-forever-raid-enchants/2.0',
           Accept: 'application/json',
         },
+        signal: AbortSignal.timeout(15000),
       });
       if (res.status === 429) {
         const retryAfter = Number(res.headers.get('retry-after'));
         const waitMs = Number.isFinite(retryAfter) && retryAfter > 0
           ? retryAfter * 1000
-          : 2000 * (attempt + 1);
-        console.warn(`  [429] rate-limited on ${url}, waiting ${waitMs}ms (attempt ${attempt + 1}/${retries + 1})`);
+          : 1500 * (attempt + 1);
         if (attempt === retries) {
           return { ok: false, status: 429, error: 'HTTP 429 Too Many Requests', data: null };
         }
@@ -79,95 +92,155 @@ async function fetchJson(url, retries = 1) {
       if (attempt === retries) {
         return { ok: false, status: 0, error: err.message, data: null };
       }
-      await sleep(1000 * (attempt + 1));
+      await sleep(750 * (attempt + 1));
     }
   }
 }
 
 function toSlug(name) {
-  return encodeURIComponent(name.trim().replace(/\s+/g, '-'));
+  return String(name || '').trim().toLowerCase().replace(/\s+/g, '-');
 }
 
-function pickSuggestCandidate(results, targetName) {
+function pickCharacterResult(results, targetName) {
   if (!Array.isArray(results) || results.length === 0) return null;
   const norm = (s) => String(s || '').trim().toLowerCase();
-  const exact = results.filter((r) => norm(r.name) === norm(targetName));
-  const pool = exact.length > 0 ? exact : results;
-
-  const usPvp = pool.find((r) => r.region === 'us' && r.server === 'pvp');
-  if (usPvp) return usPvp;
-  const usAny = pool.find((r) => r.region === 'us');
-  if (usAny) return usAny;
-  return pool[0];
+  const targetNorm = norm(targetName);
+  const targetSlug = toSlug(targetName);
+  return (
+    results.find((r) => norm(r?.profile?.name_search) === targetNorm || norm(r?.slug) === targetSlug) ||
+    results.find((r) => r?.region === 'us') ||
+    results[0]
+  );
 }
 
-async function triggerRefresh(player, index) {
-  const slug = toSlug(player.name);
-  const primaryRefreshUrl = `${BASE_URL}/api/character/forever/us/pvp/${slug}?refresh=1`;
-  const primaryRes = await fetchJson(primaryRefreshUrl);
+function stripEnchantPrefix(displayString) {
+  if (typeof displayString !== 'string') return null;
+  const cleaned = displayString.trim().replace(/^Enchanted:\s*/i, '').trim();
+  return cleaned || null;
+}
 
-  if (primaryRes.ok && primaryRes.data && primaryRes.data.name) {
-    console.log(`[Pass 1 ${index + 1}/${ROSTER.length}] ${player.name} -> triggered (us/pvp, refreshing=${Boolean(primaryRes.data.refreshing)})`);
-    return { player, target: { region: primaryRes.data.region || 'us', server: primaryRes.data.server || 'pvp', slug }, blockedStatus: null };
+function normalizeItems(rawResult) {
+  const equipped = Array.isArray(rawResult?.equipment?.equipped_items)
+    ? rawResult.equipment.equipped_items
+    : [];
+  const summaryItems = Array.isArray(rawResult?.summary?.items)
+    ? rawResult.summary.items
+    : [];
+
+  const summaryBySlot = new Map();
+  const summaryById = new Map();
+  for (const si of summaryItems) {
+    if (!si) continue;
+    if (si.slot && si.itemLevel != null) summaryBySlot.set(si.slot.toLowerCase(), si);
+    if (si.id != null && si.itemLevel != null) summaryById.set(si.id, si);
   }
 
-  if (primaryRes.status !== 404) {
-    console.log(`[Pass 1 ${index + 1}/${ROSTER.length}] ${player.name} -> skipped (status ${primaryRes.status})`);
-    return { player, target: null, blockedStatus: primaryRes.status };
+  return equipped.map((item) => {
+    const slot = item?.slot?.type || null;
+    const slotName = item?.slot?.name || null;
+    const id = item?.item?.id ?? null;
+    const summaryMatch =
+      (slotName ? summaryBySlot.get(slotName.toLowerCase()) : null) ||
+      (id != null ? summaryById.get(id) : null);
+
+    const ilvl = item?.level?.value ?? summaryMatch?.itemLevel ?? null;
+    const enchantments = Array.isArray(item?.enchantments) ? item.enchantments : [];
+    const permanent = enchantments.find(
+      (e) => String(e?.enchantment_slot?.type || '').toUpperCase() === 'PERMANENT'
+    );
+    const temporaryList = enchantments
+      .filter((e) => String(e?.enchantment_slot?.type || '').toUpperCase() !== 'PERMANENT')
+      .map((e) => String(e?.display_string || '').trim())
+      .filter(Boolean);
+
+    return {
+      slot,
+      slotName,
+      inventoryType: item?.inventory_type?.type ?? null,
+      id,
+      name: item?.name || 'Unknown Item',
+      quality: item?.quality?.type ?? null,
+      ilvl,
+      icon: summaryMatch?.icon ?? null,
+      enchant: permanent ? stripEnchantPrefix(permanent.display_string) : null,
+      enchantId: permanent?.enchantment_id ?? null,
+      socketBonus: temporaryList.length > 0 ? temporaryList.join(', ') : null,
+    };
+  });
+}
+
+function computeAverageIlvl(rawResult, items) {
+  const apiAvg = rawResult?.summary?.avgItemLevel;
+  if (typeof apiAvg === 'number' && Number.isFinite(apiAvg)) {
+    return Math.round(apiAvg * 10) / 10;
+  }
+  const combatIlvls = items
+    .filter((it) => it.slot !== 'SHIRT' && it.slot !== 'TABARD' && typeof it.ilvl === 'number' && it.ilvl > 0)
+    .map((it) => it.ilvl);
+  if (combatIlvls.length === 0) return null;
+  const mean = combatIlvls.reduce((sum, n) => sum + n, 0) / combatIlvls.length;
+  return Math.round(mean * 10) / 10;
+}
+
+function normalizeSpecializations(specPayload, className) {
+  const data = specPayload?.data || specPayload;
+  const groups = Array.isArray(data?.specialization_groups) ? data.specialization_groups : [];
+  if (groups.length === 0) return null;
+
+  const activeGroup = groups.find((g) => g?.is_active) || groups[0];
+  const rawSpecs = Array.isArray(activeGroup?.specializations) ? activeGroup.specializations : [];
+  if (rawSpecs.length === 0) return null;
+
+  const pointsByName = new Map();
+  for (const s of rawSpecs) {
+    const treeName = s?.specialization?.name;
+    if (!treeName) continue;
+    const pts =
+      typeof s?.spent_points === 'number'
+        ? s.spent_points
+        : (s?.talents || []).reduce((sum, t) => sum + (t?.talent_rank ?? t?.rank ?? 1), 0);
+    pointsByName.set(treeName, pts);
   }
 
-  await sleep(250);
-  const suggestUrl = `${BASE_URL}/api/suggest?kind=character&flavor=forever&q=${encodeURIComponent(player.name)}`;
-  const suggestRes = await fetchJson(suggestUrl);
+  const canonicalTrees = CLASS_TALENT_TREES[className] || [];
+  const trees = [];
+  const seen = new Set();
 
-  const candidates = [];
-  if (suggestRes.ok && Array.isArray(suggestRes.data) && suggestRes.data.length > 0) {
-    const best = pickSuggestCandidate(suggestRes.data, player.name);
-    if (best) {
-      candidates.push({ region: best.region, server: best.server, slug: toSlug(best.name) });
+  for (const name of canonicalTrees) {
+    trees.push({ name, points: pointsByName.get(name) ?? 0 });
+    seen.add(name);
+  }
+  for (const [name, points] of pointsByName.entries()) {
+    if (!seen.has(name)) {
+      trees.push({ name, points });
     }
   }
 
-  for (const fallback of [
-    { region: 'us', server: 'normal', slug },
-    { region: 'eu', server: 'pvp', slug },
-    { region: 'eu', server: 'normal', slug },
-  ]) {
-    if (!candidates.some((c) => c.region === fallback.region && c.server === fallback.server && c.slug === fallback.slug)) {
-      candidates.push(fallback);
+  return [{ active: true, trees }];
+}
+
+async function fetchPlayerLive(player, index) {
+  const queries = [player.name, toSlug(player.name)];
+  let picked = null;
+  let usedUrl = null;
+
+  for (const q of queries) {
+    const apiUrl = `${API_BASE}/api/character?q=${encodeURIComponent(q)}&region=us`;
+    const res = await fetchJson(apiUrl);
+    if (res.ok && res.data && Array.isArray(res.data.results) && res.data.results.length > 0) {
+      picked = pickCharacterResult(res.data.results, player.name);
+      usedUrl = apiUrl;
+      if (picked) break;
     }
   }
 
-  for (const cand of candidates) {
-    if (cand.region === 'us' && cand.server === 'pvp' && cand.slug === slug) continue;
-    await sleep(250);
-    const apiUrl = `${BASE_URL}/api/character/forever/${cand.region}/${cand.server}/${cand.slug}?refresh=1`;
-    const charRes = await fetchJson(apiUrl);
-    if (charRes.ok && charRes.data && charRes.data.name) {
-      console.log(`[Pass 1 ${index + 1}/${ROSTER.length}] ${player.name} -> triggered (${cand.region}/${cand.server})`);
-      return { player, target: { region: charRes.data.region || cand.region, server: charRes.data.server || cand.server, slug: cand.slug }, blockedStatus: null };
-    }
-  }
-
-  console.log(`[Pass 1 ${index + 1}/${ROSTER.length}] ${player.name} -> NOT_FOUND`);
-  return { player, target: null, blockedStatus: 404 };
-}
-
-function toMs(val) {
-  if (val === null || val === undefined || val === '') return 0;
-  const ms = new Date(val).getTime();
-  return Number.isFinite(ms) ? ms : 0;
-}
-
-async function fetchFreshPlayer(entry, index, refreshStartMs) {
-  const { player, target } = entry;
-  if (!target) {
-    console.log(`[Pass 2 ${index + 1}/${ROSTER.length}] ${player.name} -> NOT_FOUND (status ${entry.blockedStatus})`);
+  if (!picked || !picked.profile) {
+    console.log(`[${index + 1}/${ROSTER.length}] ${player.name} -> NOT_FOUND`);
     return {
       ...player,
       status: 'NOT_FOUND',
-      region: null,
-      server: null,
+      region: 'us',
+      server: 'pvp',
       armoryUrl: null,
       apiUrl: null,
       armoryFetchedAt: null,
@@ -177,71 +250,71 @@ async function fetchFreshPlayer(entry, index, refreshStartMs) {
     };
   }
 
-  const apiUrl = `${BASE_URL}/api/character/forever/${target.region}/${target.server}/${target.slug}`;
-  const armoryUrl = `${BASE_URL}/c/forever/${target.region}/${target.server}/${target.slug}`;
+  const profile = picked.profile;
+  const slug = picked.slug || toSlug(player.name);
+  const className = profile.character_class?.name || null;
+  const region = picked.region || 'us';
+  const server = (profile.ruleset?.name || 'PvP').toLowerCase();
 
-  let lastData = null;
-  for (let attempt = 0; attempt <= 3; attempt++) {
-    const res = await fetchJson(apiUrl);
-    if (res.ok && res.data && res.data.name) {
-      lastData = res.data;
-      const fetchedMs = toMs(res.data.fetchedAt);
-      const isVerifyGated = res.data.verify === true && !res.data.refreshing;
-      const isFresh = !res.data.refreshing && fetchedMs >= refreshStartMs;
-      if (isFresh || isVerifyGated || attempt === 3) {
-        const stateLabel = isFresh ? 'fresh' : isVerifyGated ? 'cached-verify' : 'stale';
-        console.log(
-          `[Pass 2 ${index + 1}/${ROSTER.length}] ${player.name} -> FOUND (${target.region}/${target.server}, ${stateLabel}, attempt=${attempt + 1})`
-        );
-        return {
-          ...player,
-          status: 'FOUND',
-          region: res.data.region || target.region,
-          server: res.data.server || target.server,
-          armoryUrl,
-          apiUrl,
-          armoryFetchedAt: res.data.fetchedAt ?? null,
-          lastLogin: res.data.lastLogin ?? null,
-          armory: res.data,
-          talents: res.data.talents ?? null,
-        };
-      }
-      console.log(`  [Pass 2] ${player.name} still refreshing/stale (refreshing=${Boolean(res.data.refreshing)}), waiting 4s (retry ${attempt + 1}/3)...`);
-      await sleep(4000);
-      continue;
+  let talents = null;
+  if (picked.specializations && Array.isArray(picked.specializations.specialization_groups)) {
+    talents = normalizeSpecializations(picked.specializations, className);
+  } else {
+    const specUrl = `${API_BASE}/api/section?region=${encodeURIComponent(region)}&slug=${encodeURIComponent(slug)}&section=specializations`;
+    const specRes = await fetchJson(specUrl);
+    if (specRes.ok && specRes.data) {
+      talents = normalizeSpecializations(specRes.data, className);
     }
-
-    if (attempt === 3) break;
-    await sleep(4000);
   }
 
-  if (lastData) {
-    return {
-      ...player,
-      status: 'FOUND',
-      region: lastData.region || target.region,
-      server: lastData.server || target.server,
-      armoryUrl,
-      apiUrl,
-      armoryFetchedAt: lastData.fetchedAt ?? null,
-      lastLogin: lastData.lastLogin ?? null,
-      armory: lastData,
-      talents: lastData.talents ?? null,
-    };
-  }
+  const items = normalizeItems(picked);
+  const averageIlvl = computeAverageIlvl(picked, items);
+  const fetchedAtMs = Date.now();
+  const lastLogin = profile.last_login_timestamp ?? null;
+  const armoryUrl = `${SITE_BASE}/armoury?q=${encodeURIComponent(slug)}&region=${encodeURIComponent(region)}`;
+  const avatar = picked.media?.assets?.find((a) => a?.key === 'avatar')?.value ?? null;
 
-  console.log(`[Pass 2 ${index + 1}/${ROSTER.length}] ${player.name} -> FAILED`);
+  const armory = {
+    blizzardId: profile.id ?? null,
+    name: player.name,
+    blizzardName: profile.name_search || profile.name || player.name,
+    slug,
+    level: profile.level ?? 60,
+    race: profile.race?.name ?? null,
+    raceId: profile.race?.id ?? null,
+    className,
+    classId: profile.character_class?.id ?? null,
+    faction: profile.faction?.type ?? null,
+    gender: profile.gender?.type ?? null,
+    guild: profile.guild?.name ?? null,
+    guildSlug: profile.guild?.slug ?? null,
+    lastLogin,
+    fetchedAt: fetchedAtMs,
+    region,
+    server,
+    avatar,
+    averageIlvl,
+    gearscore: null,
+    items,
+  };
+
+  const enchCount = items.filter((it) => Boolean(it.enchant)).length;
+  const loginIso = lastLogin ? new Date(lastLogin).toISOString() : '-';
+  console.log(
+    `[${index + 1}/${ROSTER.length}] ${player.name} -> FOUND (${className} | ${formatSpec(talents)} | login=${loginIso} | avgIlvl=${averageIlvl} | ench=${enchCount}/${items.length})`
+  );
+
   return {
     ...player,
-    status: 'NOT_FOUND',
-    region: null,
-    server: null,
-    armoryUrl: null,
-    apiUrl: null,
-    armoryFetchedAt: null,
-    lastLogin: null,
-    armory: null,
-    talents: null,
+    status: 'FOUND',
+    region,
+    server,
+    armoryUrl,
+    apiUrl: usedUrl,
+    armoryFetchedAt: fetchedAtMs,
+    lastLogin,
+    armory,
+    talents,
   };
 }
 
@@ -257,7 +330,7 @@ function formatSpec(talents) {
   return `${primary.name} (${pts})`;
 }
 
-async function runWithConcurrency(items, limit, fn, delayMs = 250) {
+async function runWithConcurrency(items, limit, fn, delayMs = 150) {
   const results = new Array(items.length);
   let idx = 0;
   async function worker() {
@@ -338,7 +411,7 @@ function buildSummaryMarkdown(payload) {
 
     lines.push(`- **Class / Spec**: ${p.armory.className} — ${formatSpec(p.talents)}`);
     lines.push(`- **Guild**: ${p.armory.guild || 'None'} (${p.region}/${p.server})`);
-    lines.push(`- **Equipped Items**: ${items.length} (Avg iLvl: ${p.armory.averageIlvl ?? 'N/A'}, GS: ${p.armory.gearscore ?? 'N/A'})`);
+    lines.push(`- **Equipped Items**: ${items.length} (Avg iLvl: ${p.armory.averageIlvl ?? 'N/A'})`);
     lines.push(`- **Log Roles**: ${p.logRoles.join('/')} (Avg: ${p.logAvg})`);
     lines.push(
       `- **Current Enchants (${enchanted.length})**: ${
@@ -357,33 +430,29 @@ function buildSummaryMarkdown(payload) {
   return lines.join('\n');
 }
 
-function formatIsoShort(val) {
-  const ms = toMs(val);
-  return ms ? new Date(ms).toISOString() : '-';
+function toIso(val) {
+  if (val === null || val === undefined || val === '') return '-';
+  const d = new Date(val);
+  return Number.isNaN(d.getTime()) ? '-' : d.toISOString();
+}
+
+async function atomicWrite(targetPath, content) {
+  const tmpPath = `${targetPath}.tmp-${process.pid}`;
+  await fs.writeFile(tmpPath, content, 'utf8');
+  await fs.rename(tmpPath, targetPath);
 }
 
 async function main() {
   await fs.mkdir(DATA_DIR, { recursive: true });
-  const refreshStartMs = Date.now() - 60_000;
+  console.log(`=== Fetching live Blizzard API profiles for ${ROSTER.length} raiders via foreverarmoury.com ===`);
 
-  console.log('=== PASS 1: Triggering ?refresh=1 Battle.net sync ===');
-  const pass1Targets = await runWithConcurrency(ROSTER, 1, triggerRefresh, 250);
-
-  console.log('Waiting 6000ms for background Battle.net syncs to complete...');
-  await sleep(6000);
-
-  console.log('=== PASS 2: Fetching fresh armory snapshots ===');
-  const players = await runWithConcurrency(
-    pass1Targets,
-    1,
-    (entry, idx) => fetchFreshPlayer(entry, idx, refreshStartMs),
-    250
-  );
+  const players = await runWithConcurrency(ROSTER, 3, fetchPlayerLive, 150);
   const resolvedCount = players.filter((p) => p.status === 'FOUND').length;
 
   const payload = {
     fetchedAt: new Date().toISOString(),
-    source: BASE_URL,
+    source: SITE_BASE,
+    apiBase: API_BASE,
     totalPlayers: ROSTER.length,
     resolvedCount,
     players,
@@ -392,8 +461,8 @@ async function main() {
   const rawPath = path.join(DATA_DIR, 'roster-raw.json');
   const summaryPath = path.join(DATA_DIR, 'roster-summary.md');
 
-  await fs.writeFile(rawPath, JSON.stringify(payload, null, 2), 'utf8');
-  await fs.writeFile(summaryPath, buildSummaryMarkdown(payload), 'utf8');
+  await atomicWrite(rawPath, JSON.stringify(payload, null, 2));
+  await atomicWrite(summaryPath, buildSummaryMarkdown(payload));
 
   const uniqueEnchants = new Set();
   for (const p of players) {
@@ -403,22 +472,21 @@ async function main() {
   }
   const notFound = players.filter((p) => p.status !== 'FOUND').map((p) => p.name);
 
+  console.log('');
   console.log(`RESOLVED: ${resolvedCount}/${ROSTER.length}`);
   console.log(`NOT_FOUND: ${notFound.length ? notFound.join(', ') : 'None'}`);
   console.log('');
-  console.log('Name | armoryFetchedAt | lastLogin | Guild | Avg iLvl | GS | Enchants | Fresh?');
-  console.log('-----|-----------------|-----------|-------|----------|----|----------|-------');
+  console.log('Name | lastLogin | Guild | Avg iLvl | Enchants');
+  console.log('-----|-----------|-------|----------|---------');
   for (const p of players) {
     if (p.status !== 'FOUND') {
-      console.log(`${p.name} | - | - | ${p.guild || 'VERIFY'} | - | - | 0 | VERIFY`);
+      console.log(`${p.name} | - | - | - | NOT_FOUND`);
       continue;
     }
     const items = p.armory?.items || [];
     const enchantedCount = items.filter((it) => Boolean(it?.enchant)).length;
-    const isFresh = !p.armory?.refreshing && toMs(p.armoryFetchedAt) >= refreshStartMs;
-    const freshCol = isFresh ? 'YES' : p.armory?.verify ? 'CACHED(verify)' : 'STALE';
     console.log(
-      `${p.name} | ${formatIsoShort(p.armoryFetchedAt)} | ${formatIsoShort(p.lastLogin)} | ${p.armory?.guild || 'None'} | ${p.armory?.averageIlvl ?? '-'} | ${p.armory?.gearscore ?? '-'} | ${enchantedCount}/${items.length} | ${freshCol}`
+      `${p.name} | ${toIso(p.lastLogin)} | ${p.armory?.guild || 'None'} | ${p.armory?.averageIlvl ?? '-'} | ${enchantedCount}/${items.length}`
     );
   }
   console.log('');

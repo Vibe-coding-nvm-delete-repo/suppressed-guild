@@ -45,7 +45,12 @@ function escapeHtml(value) {
 function safeArmoryUrl(url) {
   if (typeof url !== 'string') return '#';
   const trimmed = url.trim();
-  if (!trimmed.startsWith('https://armorywowforever.com/')) return '#';
+  if (
+    !trimmed.startsWith('https://foreverarmoury.com/') &&
+    !trimmed.startsWith('https://armorywowforever.com/')
+  ) {
+    return '#';
+  }
   return trimmed;
 }
 
@@ -141,7 +146,8 @@ async function copyText(text, btn) {
 
 function renderKpis() {
   const s = state.audit.summary;
-  document.getElementById('snapshotMeta').textContent = `Live Battle.net Sync: ${formatDate(state.audit.fetchedAt)}`;
+  document.getElementById('snapshotMeta').textContent =
+    `Live Blizzard API Sync (via foreverarmoury.com) · ${s.verifiedCount}/${s.totalPlayers} Live · ${formatDate(state.audit.fetchedAt)}`;
   document.getElementById('kpiAvgScore').textContent = `${s.avgMissingScore.toFixed(1)}`;
   document.getElementById('kpiAvgSub').textContent = `Out of 100 (${s.verifiedCount} verified raiders)`;
   document.getElementById('kpiMissingTotal').textContent = `${s.totalMissingEnchants}`;
@@ -150,7 +156,8 @@ function renderKpis() {
   document.getElementById('kpiCoverage').textContent = `${s.coveragePct.toFixed(1)}%`;
   document.getElementById('kpiCoverageSub').textContent = `${s.totalEquippedValid} / ${s.totalApplicableSlots} applicable slots`;
   document.getElementById('kpiRosterCount').textContent = `${s.verifiedCount}/${s.totalPlayers}`;
-  document.getElementById('kpiSnapshotTime').textContent = `${s.unverifiedCount} VERIFY (403 blocked)`;
+  document.getElementById('kpiSnapshotTime').textContent =
+    s.unverifiedCount === 0 ? 'All 19/19 live Blizzard API' : `${s.unverifiedCount} VERIFY (403 blocked)`;
 }
 
 function getFilteredPlayers() {

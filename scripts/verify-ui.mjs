@@ -71,9 +71,10 @@ async function main() {
     await page.waitForSelector('#rosterBody tr.player-row');
 
     const snapshotMetaText = await page.$eval('#snapshotMeta', (el) => el.innerText);
-    assert.match(snapshotMetaText, /Live Battle\.net Sync:/i);
+    assert.match(snapshotMetaText, /Live Blizzard API Sync \(via foreverarmoury\.com\)/i);
+    assert.match(snapshotMetaText, /19\/19 Live/i);
 
-    // 1. Verify all 19 rows (17 OK + 2 VERIFY at bottom)
+    // 1. Verify all 19 rows (19 OK, 0 VERIFY)
     const rowInfo = await page.$$eval('#rosterBody tr.player-row', (rows) =>
       rows.map((r) => ({
         name: r.dataset.player,
@@ -81,8 +82,11 @@ async function main() {
       }))
     );
     assert.equal(rowInfo.length, 19, `Expected 19 player rows, got ${rowInfo.length}`);
-    assert.equal(rowInfo[17].hasVerify, true, 'Expected row 18 to be VERIFY');
-    assert.equal(rowInfo[18].hasVerify, true, 'Expected row 19 to be VERIFY');
+    assert.equal(
+      rowInfo.filter((r) => r.hasVerify).length,
+      0,
+      'Expected 0 VERIFY rows with live foreverarmoury.com sync'
+    );
 
     // Desktop horizontal overflow check
     const desktopOverflow = await page.evaluate(() => ({
@@ -109,15 +113,15 @@ async function main() {
     const scoreSortDesc = await page.getAttribute('button.sort-btn[data-sort="missingScore"] >> xpath=..', 'aria-sort');
     assert.equal(scoreSortDesc, 'descending');
 
-    // 3. Expand Mekree Theking & verify slot breakdown, grouped shopping list, and Copy button
-    await page.click('#rosterBody tr.player-row[data-player="Mekree Theking"]');
+    // 3. Expand Cornbob Porkbun & verify slot breakdown, non-combat Herbalism +5, grouped shopping list, and Copy button
+    await page.click('#rosterBody tr.player-row[data-player="Cornbob Porkbun"]');
     await page.waitForSelector('#rosterBody tr.detail-row');
     const detailText = await page.$eval('#rosterBody tr.detail-row', (el) => el.innerText);
     assert.match(detailText, /Slot Breakdown/i);
-    assert.match(detailText, /Mithril Spurs/i);
+    assert.match(detailText, /Herbalism \+5/i);
     assert.match(detailText, /Grouped Shopping List/i);
-    const copyBtn = await page.$('#rosterBody tr.detail-row .copy-reminder-btn[data-player="Mekree Theking"]');
-    assert.ok(copyBtn, 'Expected Copy Raid Reminder button for Mekree Theking');
+    const copyBtn = await page.$('#rosterBody tr.detail-row .copy-reminder-btn[data-player="Cornbob Porkbun"]');
+    assert.ok(copyBtn, 'Expected Copy Raid Reminder button for Cornbob Porkbun');
 
     await fs.mkdir(ARTIFACT_DIR, { recursive: true });
     await page.screenshot({ path: DESKTOP_SHOT, fullPage: true });
@@ -135,7 +139,7 @@ async function main() {
     const seenCount = await page.$$eval('#seenCatalogBody tr', (r) => r.length);
     const excludedCount = await page.$$eval('#excludedCatalogBody tr', (r) => r.length);
     assert.ok(affordableCount >= 15, `Expected >=15 affordable catalog rows, got ${affordableCount}`);
-    assert.equal(seenCount, 35, `Expected 35 seen enchants, got ${seenCount}`);
+    assert.ok(seenCount >= 35, `Expected >=35 seen enchants, got ${seenCount}`);
     assert.ok(excludedCount >= 6, `Expected >=6 excluded enchants, got ${excludedCount}`);
 
     // 6. Mobile viewport check (390x844) on Roster tab

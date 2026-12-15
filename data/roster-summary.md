@@ -1,41 +1,41 @@
 # WoW Forever Raid Roster & Enchants Summary
 
-- **Fetched At**: 2026-12-15T16:10:11.249Z
-- **Source**: https://armorywowforever.com
-- **Resolved**: 17/19
-- **Not Found**: Gerthy Bahkshawts, Tiny Smoke
-- **Unique Enchants Seen (35)**: +10 Stamina | +16 Spell Power | Agility +10 | Agility +3 | Agility +5 | Agility +7 | All Stats +3 | Armor +60 | Attack Power +10 and Armor +40 | Crusader | Defense +7 | Fiery Weapon | Haste +1% | Healing Spells +16, Damage Spells +6 | Herbalism +5 | Intellect +10 | Intellect +8 | Minor Speed Increase | Mithril Spurs | Recovery | Revelation | Scope (+7 Damage) | Spell Power +5 and Armor +32 | Spell Power +6 and Armor +40 | Spirit +5 | Spirit +9 | Stamina +3 and Armor +24 | Stamina +4 and Armor +32 | Stamina +5 and Armor +40 | Stamina +7 | Stamina +8 | Stamina +9 | Strength +10 | Strength +5 | Strength +7
+- **Fetched At**: 2026-12-15T16:48:14.101Z
+- **Source**: https://foreverarmoury.com
+- **Resolved**: 19/19
+- **Not Found**: None
+- **Unique Enchants Seen (41)**: +10 Stamina | +16 Spell Power | +5 Agility | +5 All Resistances | +6 Intellect and +5 Spirit | +9 Agility | Agility +10 | Agility +3 | Agility +5 | Agility +7 | All Stats +3 | Armor +60 | Attack Power +10 and Armor +40 | Attack Power +8 and Armor +32 | Crusader | Defense +7 | Haste +1% | Healing Spells +11, Damage Spells +4 | Healing Spells +16, Damage Spells +6 | Herbalism +5 | Insight | Intellect +10 | Intellect +5 | Intellect +8 | Minor Speed Increase | Recovery | Revelation | Scope (+7 Damage) | Spell Power +4 and Armor +24 | Spell Power +5 and Armor +32 | Spell Power +6 and Armor +40 | Spirit +5 | Spirit +7 | Stamina +5 | Stamina +5 and Armor +40 | Stamina +7 | Stamina +8 | Stamina +9 | Strength +10 | Strength +5 | Strength +7
 
 ## Roster Overview
 
 | # | Name | Class | Spec / Talents | Guild | Server | Items | Missing Core Enchants |
 |---|------|-------|----------------|-------|--------|-------|-----------------------|
-| 1 | [Tatertot Surprise](https://armorywowforever.com/c/forever/us/pvp/Tatertot-Surprise) | Mage | Arcane (32/16/3) | Suppressed | us/pvp | 19 | HEAD, SHOULDER, BACK |
-| 2 | [Mekree Theking](https://armorywowforever.com/c/forever/us/pvp/Mekree-Theking) | Rogue | Combat (21/30/0) | Suppressed | us/pvp | 20 | HEAD, SHOULDER, BACK, CHEST, WRIST, LEGS, MAIN_HAND |
-| 3 | [Lodie Thunderbeard](https://armorywowforever.com/c/forever/us/pvp/Lodie-Thunderbeard) | Shaman | Enhancement (9/31/11) | Suppressed | us/pvp | 18 | HEAD, SHOULDER |
-| 4 | [Cloud Bane](https://armorywowforever.com/c/forever/us/pvp/Cloud-Bane) | Warlock | Demonology (2/31/18) | Suppressed | us/pvp | 18 | HEAD, SHOULDER, BACK, LEGS |
-| 5 | Gerthy Bahkshawts | NOT_FOUND | - | - | - | 0 | - |
-| 6 | [Zero Focus](https://armorywowforever.com/c/forever/us/pvp/Zero-Focus) | Paladin | Retribution (0/9/31) | Suppressed | us/pvp | 17 | HEAD, SHOULDER, BACK, CHEST, HANDS, LEGS, FEET |
-| 7 | [Frendzy Zone](https://armorywowforever.com/c/forever/us/pvp/Frendzy-Zone) | Druid | Feral Combat (9/32/10) | Suppressed | us/pvp | 16 | HEAD, SHOULDER, BACK, CHEST, WRIST, LEGS |
-| 8 | [Mana Check](https://armorywowforever.com/c/forever/us/pvp/Mana-Check) | Mage | Fire (16/32/3) | Suppressed | us/pvp | 18 | HEAD, SHOULDER, LEGS |
-| 9 | [Jug Oathbrew](https://armorywowforever.com/c/forever/us/pvp/Jug-Oathbrew) | Shaman | Enhancement (3/31/2) | Suppressed | us/pvp | 16 | HEAD, SHOULDER, BACK, WRIST, HANDS, MAIN_HAND |
-| 10 | [Aoe Ceo](https://armorywowforever.com/c/forever/us/pvp/Aoe-Ceo) | Druid | Feral Combat (9/32/10) | Suppressed | us/pvp | 18 | HEAD, SHOULDER |
-| 11 | [Budds Lightyear](https://armorywowforever.com/c/forever/us/pvp/Budds-Lightyear) | Mage | Arcane (32/16/3) | Suppressed | us/pvp | 18 | HEAD, SHOULDER, BACK, CHEST, WRIST, HANDS, LEGS, FEET, MAIN_HAND |
-| 12 | Tiny Smoke | NOT_FOUND | - | - | - | 0 | - |
-| 13 | [Carlos Mendez](https://armorywowforever.com/c/forever/us/pvp/Carlos-Mendez) | Hunter | Survival (0/20/31) | Suppressed | us/pvp | 19 | HEAD, SHOULDER, CHEST, LEGS, FEET, MAIN_HAND |
-| 14 | [Brother Grippy](https://armorywowforever.com/c/forever/us/pvp/Brother-Grippy) | Warrior | Fury (17/34/0) | Suppressed | us/pvp | 20 | HEAD, SHOULDER, CHEST, LEGS |
-| 15 | [Fällën Lëäf](https://armorywowforever.com/c/forever/us/pvp/F%C3%A4ll%C3%ABn-L%C3%AB%C3%A4f) | Druid | Feral Combat (0/46/5) | Suppressed | us/pvp | 18 | HEAD, SHOULDER, BACK, CHEST, WRIST, HANDS, LEGS, MAIN_HAND |
-| 16 | [Cytokine Stormz](https://armorywowforever.com/c/forever/us/pvp/Cytokine-Stormz) | Warrior | Protection (2/17/32) | Suppressed | us/pvp | 20 | HEAD, SHOULDER, BACK, LEGS |
-| 17 | [Whiteboi Dru](https://armorywowforever.com/c/forever/us/pvp/Whiteboi-Dru) | Druid | Feral Combat (9/32/0) | Suppressed | us/pvp | 17 | HEAD, SHOULDER, BACK, CHEST, WRIST, HANDS, LEGS, MAIN_HAND |
-| 18 | [Thickee Mouse](https://armorywowforever.com/c/forever/us/pvp/Thickee-Mouse) | Priest | Discipline (31/20/0) | Suppressed | us/pvp | 17 | HEAD, SHOULDER, BACK, CHEST, WRIST, HANDS, LEGS, FEET, MAIN_HAND |
-| 19 | [Cornbob Porkbun](https://armorywowforever.com/c/forever/us/pvp/Cornbob-Porkbun) | Druid | Restoration (19/0/32) | Suppressed | us/pvp | 18 | HEAD, SHOULDER, BACK, LEGS, MAIN_HAND |
+| 1 | [Tatertot Surprise](https://foreverarmoury.com/armoury?q=tatertot-surprise&region=us) | Mage | Arcane (32/16/3) | Suppressed | us/pvp | 19 | HEAD, SHOULDER, BACK |
+| 2 | [Mekree Theking](https://foreverarmoury.com/armoury?q=mekree-theking&region=us) | Rogue | Combat (21/30/0) | Suppressed | us/pvp | 20 | HEAD, SHOULDER |
+| 3 | [Lodie Thunderbeard](https://foreverarmoury.com/armoury?q=lodie-thunderbeard&region=us) | Shaman | Enhancement (17/34/0) | Suppressed | us/pvp | 18 | HEAD, SHOULDER |
+| 4 | [Cloud Bane](https://foreverarmoury.com/armoury?q=cloud-bane&region=us) | Warlock | Affliction (35/11/5) | Suppressed | us/pvp | 18 | HEAD, SHOULDER, BACK |
+| 5 | [Gerthy Bahkshawts](https://foreverarmoury.com/armoury?q=gerthy-bahkshawts&region=us) | Rogue | Combat (16/35/0) | Suppressed | us/pvp | 20 | HEAD, SHOULDER, BACK, CHEST, WRIST, LEGS, FEET |
+| 6 | [Zero Focus](https://foreverarmoury.com/armoury?q=zero-focus&region=us) | Paladin | Retribution (12/8/31) | Suppressed | us/pvp | 18 | HEAD, SHOULDER, BACK, CHEST, WRIST, HANDS, LEGS, FEET |
+| 7 | [Frendzy Zone](https://foreverarmoury.com/armoury?q=frendzy-zone&region=us) | Druid | Feral Combat (0/35/16) | Suppressed | us/pvp | 16 | HEAD, SHOULDER, BACK, CHEST, WRIST, LEGS |
+| 8 | [Mana Check](https://foreverarmoury.com/armoury?q=mana-check&region=us) | Mage | Arcane (32/16/3) | Suppressed | us/pvp | 18 | HEAD, SHOULDER |
+| 9 | [Jug Oathbrew](https://foreverarmoury.com/armoury?q=jug-oathbrew&region=us) | Shaman | Enhancement (17/34/0) | Suppressed | us/pvp | 15 | HEAD, SHOULDER, BACK, CHEST, MAIN_HAND |
+| 10 | [Aoe Ceo](https://foreverarmoury.com/armoury?q=aoe-ceo&region=us) | Druid | Feral Combat (0/41/10) | Suppressed | us/pvp | 18 | HEAD, SHOULDER, LEGS |
+| 11 | [Budds Lightyear](https://foreverarmoury.com/armoury?q=budds-lightyear&region=us) | Mage | Arcane (32/16/3) | Suppressed | us/pvp | 19 | HEAD, SHOULDER, BACK, WRIST |
+| 12 | [Tiny Smoke](https://foreverarmoury.com/armoury?q=tiny-smoke&region=us) | Priest | Shadow Magic (17/0/34) | Suppressed | us/pvp | 19 | HEAD, SHOULDER, BACK, WRIST, HANDS, LEGS, FEET, MAIN_HAND |
+| 13 | [Carlos Mendez](https://foreverarmoury.com/armoury?q=carlos-mendez&region=us) | Hunter | Survival (0/20/31) | Suppressed | us/pvp | 19 | HEAD, SHOULDER, CHEST, LEGS, FEET, MAIN_HAND |
+| 14 | [Brother Grippy](https://foreverarmoury.com/armoury?q=brother-grippy&region=us) | Warrior | Fury (17/34/0) | Suppressed | us/pvp | 20 | HEAD, SHOULDER, CHEST, LEGS |
+| 15 | [Fällën Lëäf](https://foreverarmoury.com/armoury?q=f%C3%A4ll%C3%ABn-l%C3%AB%C3%A4f&region=us) | Druid | Feral Combat (9/33/9) | Suppressed | us/pvp | 18 | HEAD, SHOULDER, WRIST, LEGS |
+| 16 | [Cytokine Stormz](https://foreverarmoury.com/armoury?q=cytokine-stormz&region=us) | Warrior | Protection (2/17/32) | Suppressed | us/pvp | 20 | HEAD, SHOULDER, BACK, LEGS |
+| 17 | [Whiteboi Dru](https://foreverarmoury.com/armoury?q=whiteboi-dru&region=us) | Druid | Restoration (18/0/33) | Suppressed | us/pvp | 18 | HEAD, SHOULDER, FEET |
+| 18 | [Thickee Mouse](https://foreverarmoury.com/armoury?q=thickee-mouse&region=us) | Priest | Holy (17/34/0) | Suppressed | us/pvp | 16 | HEAD, SHOULDER, BACK, WRIST, MAIN_HAND |
+| 19 | [Cornbob Porkbun](https://foreverarmoury.com/armoury?q=cornbob-porkbun&region=us) | Druid | Restoration (19/0/32) | Suppressed | us/pvp | 18 | HEAD, SHOULDER, BACK, LEGS, MAIN_HAND |
 
 ## Per-Player Enchant Details
 
 ### 1. Tatertot Surprise
 - **Class / Spec**: Mage — Arcane (32/16/3)
 - **Guild**: Suppressed (us/pvp)
-- **Equipped Items**: 19 (Avg iLvl: 60, GS: 756)
+- **Equipped Items**: 19 (Avg iLvl: 60.2)
 - **Log Roles**: DPS (Avg: 52)
 - **Current Enchants (6)**: CHEST: `Intellect +10`, LEGS: `Spell Power +5 and Armor +32`, FEET: `Spell Power +5 and Armor +32`, WRIST: `Stamina +7`, HANDS: `Spell Power +6 and Armor +40`, MAIN_HAND: `Revelation`
 - **Empty Core Enchantable Slots**: HEAD, SHOULDER, BACK
@@ -44,93 +44,105 @@
 ### 2. Mekree Theking
 - **Class / Spec**: Rogue — Combat (21/30/0)
 - **Guild**: Suppressed (us/pvp)
-- **Equipped Items**: 20 (Avg iLvl: 58, GS: 720)
+- **Equipped Items**: 20 (Avg iLvl: 60.6)
 - **Log Roles**: DPS (Avg: 39)
-- **Current Enchants (2)**: FEET: `Mithril Spurs`, HANDS: `Agility +7`
-- **Empty Core Enchantable Slots**: HEAD, SHOULDER, BACK, CHEST, WRIST, LEGS, MAIN_HAND
-- **Empty Off-Hand/Ranged Equipped Slots**: OFF_HAND (Distracting Dagger), RANGED (Riphook)
+- **Current Enchants (8)**: CHEST: `Stamina +8`, LEGS: `Attack Power +8 and Armor +32`, FEET: `Agility +7`, WRIST: `+9 Agility`, HANDS: `Agility +7`, BACK: `+5 Agility`, MAIN_HAND: `Crusader`, OFF_HAND: `Crusader`
+- **Empty Core Enchantable Slots**: HEAD, SHOULDER
+- **Empty Off-Hand/Ranged Equipped Slots**: RANGED (Riphook)
 
 ### 3. Lodie Thunderbeard
-- **Class / Spec**: Shaman — Enhancement (9/31/11)
+- **Class / Spec**: Shaman — Enhancement (17/34/0)
 - **Guild**: Suppressed (us/pvp)
-- **Equipped Items**: 18 (Avg iLvl: 60, GS: 770)
+- **Equipped Items**: 18 (Avg iLvl: 61.5)
 - **Log Roles**: DPS (Avg: 35)
-- **Current Enchants (8)**: NECK: `Strength +5`, CHEST: `All Stats +3`, LEGS: `Spell Power +6 and Armor +40`, FEET: `Agility +5`, WRIST: `Strength +7`, HANDS: `Haste +1%`, BACK: `Agility +3`, MAIN_HAND: `Crusader`
+- **Current Enchants (8)**: NECK: `Strength +5`, CHEST: `All Stats +3`, LEGS: `Spell Power +6 and Armor +40`, FEET: `Agility +5`, WRIST: `Strength +7`, HANDS: `Haste +1%`, BACK: `+5 All Resistances`, MAIN_HAND: `Crusader`
 - **Empty Core Enchantable Slots**: HEAD, SHOULDER
 - **Empty Off-Hand/Ranged Equipped Slots**: RANGED (Totem of the Maelstrom)
 
 ### 4. Cloud Bane
-- **Class / Spec**: Warlock — Demonology (2/31/18)
+- **Class / Spec**: Warlock — Affliction (35/11/5)
 - **Guild**: Suppressed (us/pvp)
-- **Equipped Items**: 18 (Avg iLvl: 61, GS: 764)
+- **Equipped Items**: 18 (Avg iLvl: 61.4)
 - **Log Roles**: DPS (Avg: 29)
-- **Current Enchants (5)**: CHEST: `Spell Power +6 and Armor +40`, FEET: `Minor Speed Increase`, WRIST: `+16 Spell Power`, HANDS: `Haste +1%`, MAIN_HAND: `Revelation`
-- **Empty Core Enchantable Slots**: HEAD, SHOULDER, BACK, LEGS
-- **Empty Off-Hand/Ranged Equipped Slots**: OFF_HAND (Tome of the Lost), RANGED (Ritssyn's Wand of Bad Mojo)
+- **Current Enchants (7)**: CHEST: `Spell Power +6 and Armor +40`, LEGS: `Spell Power +5 and Armor +32`, FEET: `Minor Speed Increase`, WRIST: `+16 Spell Power`, HANDS: `Haste +1%`, MAIN_HAND: `Revelation`, OFF_HAND: `+6 Intellect and +5 Spirit`
+- **Empty Core Enchantable Slots**: HEAD, SHOULDER, BACK
+- **Empty Off-Hand/Ranged Equipped Slots**: RANGED (Ritssyn's Wand of Bad Mojo)
 
 ### 5. Gerthy Bahkshawts
-- **Status**: NOT_FOUND
+- **Class / Spec**: Rogue — Combat (16/35/0)
+- **Guild**: Suppressed (us/pvp)
+- **Equipped Items**: 20 (Avg iLvl: 59.4)
+- **Log Roles**: DPS (Avg: 23)
+- **Current Enchants (3)**: HANDS: `Agility +10`, MAIN_HAND: `Crusader`, OFF_HAND: `Crusader`
+- **Empty Core Enchantable Slots**: HEAD, SHOULDER, BACK, CHEST, WRIST, LEGS, FEET
+- **Empty Off-Hand/Ranged Equipped Slots**: RANGED (Houndmaster's Bow)
 
 ### 6. Zero Focus
-- **Class / Spec**: Paladin — Retribution (0/9/31)
+- **Class / Spec**: Paladin — Retribution (12/8/31)
 - **Guild**: Suppressed (us/pvp)
-- **Equipped Items**: 17 (Avg iLvl: N/A, GS: 512)
+- **Equipped Items**: 18 (Avg iLvl: 59.4)
 - **Log Roles**: DPS (Avg: 23)
-- **Current Enchants (2)**: WRIST: `Strength +7`, MAIN_HAND: `Crusader`
-- **Empty Core Enchantable Slots**: HEAD, SHOULDER, BACK, CHEST, HANDS, LEGS, FEET
+- **Current Enchants (1)**: MAIN_HAND: `Crusader`
+- **Empty Core Enchantable Slots**: HEAD, SHOULDER, BACK, CHEST, WRIST, HANDS, LEGS, FEET
+- **Empty Off-Hand/Ranged Equipped Slots**: RANGED (Libram of Truth)
 
 ### 7. Frendzy Zone
-- **Class / Spec**: Druid — Feral Combat (9/32/10)
+- **Class / Spec**: Druid — Feral Combat (0/35/16)
 - **Guild**: Suppressed (us/pvp)
-- **Equipped Items**: 16 (Avg iLvl: 54, GS: 689)
+- **Equipped Items**: 16 (Avg iLvl: 52.3)
 - **Log Roles**: DPS (Avg: 22)
 - **Current Enchants (3)**: FEET: `Agility +7`, HANDS: `Attack Power +10 and Armor +40`, MAIN_HAND: `Crusader`
 - **Empty Core Enchantable Slots**: HEAD, SHOULDER, BACK, CHEST, WRIST, LEGS
 - **Empty Off-Hand/Ranged Equipped Slots**: RANGED (Idol of Shifting Tides)
 
 ### 8. Mana Check
-- **Class / Spec**: Mage — Fire (16/32/3)
+- **Class / Spec**: Mage — Arcane (32/16/3)
 - **Guild**: Suppressed (us/pvp)
-- **Equipped Items**: 18 (Avg iLvl: 60, GS: 749)
+- **Equipped Items**: 18 (Avg iLvl: 60.1)
 - **Log Roles**: DPS (Avg: 21)
-- **Current Enchants (6)**: CHEST: `Intellect +8`, FEET: `Minor Speed Increase`, WRIST: `Healing Spells +16, Damage Spells +6`, HANDS: `Haste +1%`, BACK: `Armor +60`, MAIN_HAND: `Revelation`
-- **Empty Core Enchantable Slots**: HEAD, SHOULDER, LEGS
+- **Current Enchants (7)**: CHEST: `Intellect +8`, LEGS: `Spell Power +5 and Armor +32`, FEET: `Spell Power +5 and Armor +32`, WRIST: `Healing Spells +16, Damage Spells +6`, HANDS: `Spell Power +5 and Armor +32`, BACK: `+5 All Resistances`, MAIN_HAND: `Revelation`
+- **Empty Core Enchantable Slots**: HEAD, SHOULDER
 - **Empty Off-Hand/Ranged Equipped Slots**: OFF_HAND (Personal Spellbook), RANGED (Felflick's Fire Flicker)
 
 ### 9. Jug Oathbrew
-- **Class / Spec**: Shaman — Enhancement (3/31/2)
+- **Class / Spec**: Shaman — Enhancement (17/34/0)
 - **Guild**: Suppressed (us/pvp)
-- **Equipped Items**: 16 (Avg iLvl: 40, GS: 442)
+- **Equipped Items**: 15 (Avg iLvl: 56.9)
 - **Log Roles**: DPS (Avg: 20)
-- **Current Enchants (3)**: CHEST: `Stamina +3 and Armor +24`, LEGS: `Stamina +3 and Armor +24`, FEET: `Stamina +3 and Armor +24`
-- **Empty Core Enchantable Slots**: HEAD, SHOULDER, BACK, WRIST, HANDS, MAIN_HAND
-- **Empty Off-Hand/Ranged Equipped Slots**: RANGED (Totem of Charged Flames)
+- **Current Enchants (4)**: LEGS: `Spell Power +5 and Armor +32`, FEET: `Stamina +5`, WRIST: `Strength +7`, HANDS: `Strength +7`
+- **Empty Core Enchantable Slots**: HEAD, SHOULDER, BACK, CHEST, MAIN_HAND
 
 ### 10. Aoe Ceo
-- **Class / Spec**: Druid — Feral Combat (9/32/10)
+- **Class / Spec**: Druid — Feral Combat (0/41/10)
 - **Guild**: Suppressed (us/pvp)
-- **Equipped Items**: 18 (Avg iLvl: 60, GS: 734)
+- **Equipped Items**: 18 (Avg iLvl: 55.1)
 - **Log Roles**: DPS/Tank (Avg: 19)
-- **Current Enchants (7)**: CHEST: `Stamina +8`, LEGS: `Stamina +5 and Armor +40`, FEET: `Stamina +5 and Armor +40`, WRIST: `Defense +7`, HANDS: `Stamina +5 and Armor +40`, BACK: `Armor +60`, MAIN_HAND: `Recovery`
-- **Empty Core Enchantable Slots**: HEAD, SHOULDER
+- **Current Enchants (6)**: CHEST: `Stamina +5 and Armor +40`, FEET: `Stamina +5 and Armor +40`, WRIST: `Defense +7`, HANDS: `Stamina +5 and Armor +40`, BACK: `Armor +60`, MAIN_HAND: `Recovery`
+- **Empty Core Enchantable Slots**: HEAD, SHOULDER, LEGS
 - **Empty Off-Hand/Ranged Equipped Slots**: RANGED (Idol of Shifting Tides)
 
 ### 11. Budds Lightyear
 - **Class / Spec**: Mage — Arcane (32/16/3)
 - **Guild**: Suppressed (us/pvp)
-- **Equipped Items**: 18 (Avg iLvl: 57, GS: 718)
+- **Equipped Items**: 19 (Avg iLvl: 57.8)
 - **Log Roles**: DPS (Avg: 11)
-- **Current Enchants (0)**: None
-- **Empty Core Enchantable Slots**: HEAD, SHOULDER, BACK, CHEST, WRIST, HANDS, LEGS, FEET, MAIN_HAND
-- **Empty Off-Hand/Ranged Equipped Slots**: RANGED (Felflick's Fire Flicker)
+- **Current Enchants (5)**: CHEST: `Spell Power +5 and Armor +32`, LEGS: `Spell Power +6 and Armor +40`, FEET: `Spell Power +5 and Armor +32`, HANDS: `Spell Power +5 and Armor +32`, MAIN_HAND: `Revelation`
+- **Empty Core Enchantable Slots**: HEAD, SHOULDER, BACK, WRIST
+- **Empty Off-Hand/Ranged Equipped Slots**: OFF_HAND (Tome of the Lost), RANGED (Bonecreeper Stylus)
 
 ### 12. Tiny Smoke
-- **Status**: NOT_FOUND
+- **Class / Spec**: Priest — Shadow Magic (17/0/34)
+- **Guild**: Suppressed (us/pvp)
+- **Equipped Items**: 19 (Avg iLvl: 60.4)
+- **Log Roles**: DPS (Avg: 11)
+- **Current Enchants (1)**: CHEST: `Spell Power +4 and Armor +24`
+- **Empty Core Enchantable Slots**: HEAD, SHOULDER, BACK, WRIST, HANDS, LEGS, FEET, MAIN_HAND
+- **Empty Off-Hand/Ranged Equipped Slots**: OFF_HAND (Spirit of Aquementas), RANGED (Woestave)
 
 ### 13. Carlos Mendez
 - **Class / Spec**: Hunter — Survival (0/20/31)
 - **Guild**: Suppressed (us/pvp)
-- **Equipped Items**: 19 (Avg iLvl: 60, GS: 777)
+- **Equipped Items**: 19 (Avg iLvl: 60.4)
 - **Log Roles**: DPS (Avg: 10)
 - **Current Enchants (4)**: WRIST: `Agility +5`, HANDS: `Agility +10`, BACK: `Agility +3`, RANGED: `Scope (+7 Damage)`
 - **Empty Core Enchantable Slots**: HEAD, SHOULDER, CHEST, LEGS, FEET, MAIN_HAND
@@ -138,53 +150,53 @@
 ### 14. Brother Grippy
 - **Class / Spec**: Warrior — Fury (17/34/0)
 - **Guild**: Suppressed (us/pvp)
-- **Equipped Items**: 20 (Avg iLvl: 57, GS: 725)
+- **Equipped Items**: 20 (Avg iLvl: 60.4)
 - **Log Roles**: DPS (Avg: 9)
-- **Current Enchants (6)**: FEET: `Agility +5`, WRIST: `Strength +7`, HANDS: `Strength +10`, BACK: `Armor +60`, MAIN_HAND: `Fiery Weapon`, OFF_HAND: `Fiery Weapon`
+- **Current Enchants (6)**: FEET: `Agility +5`, WRIST: `Strength +7`, HANDS: `Strength +10`, BACK: `Agility +3`, MAIN_HAND: `Crusader`, OFF_HAND: `Crusader`
 - **Empty Core Enchantable Slots**: HEAD, SHOULDER, CHEST, LEGS
 - **Empty Off-Hand/Ranged Equipped Slots**: RANGED (Bloodseeker)
 
 ### 15. Fällën Lëäf
-- **Class / Spec**: Druid — Feral Combat (0/46/5)
+- **Class / Spec**: Druid — Feral Combat (9/33/9)
 - **Guild**: Suppressed (us/pvp)
-- **Equipped Items**: 18 (Avg iLvl: 51, GS: 604)
+- **Equipped Items**: 18 (Avg iLvl: 60.4)
 - **Log Roles**: DPS (Avg: 4)
-- **Current Enchants (1)**: FEET: `Stamina +4 and Armor +32`
-- **Empty Core Enchantable Slots**: HEAD, SHOULDER, BACK, CHEST, WRIST, HANDS, LEGS, MAIN_HAND
-- **Empty Off-Hand/Ranged Equipped Slots**: RANGED (Idol of Shifting Tides)
+- **Current Enchants (5)**: CHEST: `+10 Stamina`, FEET: `Attack Power +10 and Armor +40`, HANDS: `Attack Power +10 and Armor +40`, BACK: `Armor +60`, MAIN_HAND: `Recovery`
+- **Empty Core Enchantable Slots**: HEAD, SHOULDER, WRIST, LEGS
+- **Empty Off-Hand/Ranged Equipped Slots**: RANGED (Idol of Brutality)
 
 ### 16. Cytokine Stormz
 - **Class / Spec**: Warrior — Protection (2/17/32)
 - **Guild**: Suppressed (us/pvp)
-- **Equipped Items**: 20 (Avg iLvl: 60, GS: 763)
+- **Equipped Items**: 20 (Avg iLvl: 60.3)
 - **Log Roles**: Tank (Avg: 41)
 - **Current Enchants (6)**: CHEST: `+10 Stamina`, FEET: `Stamina +7`, WRIST: `Stamina +7`, HANDS: `Strength +7`, MAIN_HAND: `Crusader`, OFF_HAND: `Stamina +9`
 - **Empty Core Enchantable Slots**: HEAD, SHOULDER, BACK, LEGS
 - **Empty Off-Hand/Ranged Equipped Slots**: RANGED (Crystalstring Hornbow)
 
 ### 17. Whiteboi Dru
-- **Class / Spec**: Druid — Feral Combat (9/32/0)
+- **Class / Spec**: Druid — Restoration (18/0/33)
 - **Guild**: Suppressed (us/pvp)
-- **Equipped Items**: 17 (Avg iLvl: N/A, GS: 416)
+- **Equipped Items**: 18 (Avg iLvl: 59.7)
 - **Log Roles**: Healer (Avg: 84)
-- **Current Enchants (1)**: FEET: `Mithril Spurs`
-- **Empty Core Enchantable Slots**: HEAD, SHOULDER, BACK, CHEST, WRIST, HANDS, LEGS, MAIN_HAND
-- **Empty Off-Hand/Ranged Equipped Slots**: RANGED (Idol of Shifting Tides)
+- **Current Enchants (7)**: NECK: `Healing Spells +11, Damage Spells +4`, CHEST: `Spell Power +6 and Armor +40`, LEGS: `Spell Power +5 and Armor +32`, WRIST: `Spirit +7`, HANDS: `Spell Power +6 and Armor +40`, BACK: `+5 All Resistances`, MAIN_HAND: `Insight`
+- **Empty Core Enchantable Slots**: HEAD, SHOULDER, FEET
+- **Empty Off-Hand/Ranged Equipped Slots**: OFF_HAND (Penelope's Rose), RANGED (Idol of Synthesis)
 
 ### 18. Thickee Mouse
-- **Class / Spec**: Priest — Discipline (31/20/0)
+- **Class / Spec**: Priest — Holy (17/34/0)
 - **Guild**: Suppressed (us/pvp)
-- **Equipped Items**: 17 (Avg iLvl: 55, GS: 666)
+- **Equipped Items**: 16 (Avg iLvl: 61.3)
 - **Log Roles**: Healer (Avg: 78)
-- **Current Enchants (0)**: None
-- **Empty Core Enchantable Slots**: HEAD, SHOULDER, BACK, CHEST, WRIST, HANDS, LEGS, FEET, MAIN_HAND
+- **Current Enchants (4)**: CHEST: `Spell Power +6 and Armor +40`, LEGS: `Spell Power +5 and Armor +32`, FEET: `Spell Power +6 and Armor +40`, HANDS: `Spell Power +6 and Armor +40`
+- **Empty Core Enchantable Slots**: HEAD, SHOULDER, BACK, WRIST, MAIN_HAND
 - **Empty Off-Hand/Ranged Equipped Slots**: RANGED (Bonecreeper Stylus)
 
 ### 19. Cornbob Porkbun
 - **Class / Spec**: Druid — Restoration (19/0/32)
 - **Guild**: Suppressed (us/pvp)
-- **Equipped Items**: 18 (Avg iLvl: 56, GS: 688)
+- **Equipped Items**: 18 (Avg iLvl: 56.9)
 - **Log Roles**: Healer (Avg: 50)
-- **Current Enchants (4)**: CHEST: `Intellect +10`, FEET: `Spirit +5`, WRIST: `Spirit +9`, HANDS: `Herbalism +5`
+- **Current Enchants (4)**: CHEST: `Intellect +10`, FEET: `Spirit +5`, WRIST: `Intellect +5`, HANDS: `Herbalism +5`
 - **Empty Core Enchantable Slots**: HEAD, SHOULDER, BACK, LEGS, MAIN_HAND
-- **Empty Off-Hand/Ranged Equipped Slots**: RANGED (Idol of Shifting Tides)
+- **Empty Off-Hand/Ranged Equipped Slots**: RANGED (Idol of Synthesis)

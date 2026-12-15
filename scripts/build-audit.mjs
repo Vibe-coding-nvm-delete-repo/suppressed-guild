@@ -70,7 +70,8 @@ async function main() {
   const rawText = await fs.readFile(RAW_PATH, 'utf8');
   const raw = JSON.parse(rawText);
 
-  const liveGuildMap = await fetchSuppressedGuildMap();
+  const hasUnverified = (raw.players || []).some((p) => p.status !== 'FOUND');
+  const liveGuildMap = hasUnverified ? await fetchSuppressedGuildMap() : null;
 
   for (const p of raw.players || []) {
     if (p.status === 'FOUND') {
@@ -78,6 +79,7 @@ async function main() {
         region: p.region || 'us',
         server: p.server || 'pvp',
         name: p.name,
+        slug: p.armory?.slug || '',
       });
       continue;
     }
@@ -97,7 +99,7 @@ async function main() {
         name: p.name,
       });
       p.verifyReason =
-        'Armory character endpoint returned HTTP 403 anti-bot gate; Level 60 & Class verified via Suppressed guild API';
+        'Armory character endpoint unavailable; Level 60 & Class verified via Suppressed guild API';
     }
   }
 
