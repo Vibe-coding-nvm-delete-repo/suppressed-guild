@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T19:51:38.626Z",
+  "generatedAt": "2026-12-15T20:00:58.592Z",
   "fetchedAt": "2026-12-15T18:33:12.547Z",
   "source": "https://foreverarmoury.com",
   "summary": {
@@ -2886,8 +2886,8 @@
         "fightExtraHealCheapMid": 0,
         "fightExtraHealBisMid": 0
       },
-      "gearPointsTotal": 502.1,
-      "medianSlotPts": 20.8,
+      "gearPointsTotal": 542.9,
+      "medianSlotPts": 24,
       "easyUpgrades": [
         {
           "slot": "RANGED",
@@ -2896,10 +2896,22 @@
           "ilvl": 57,
           "quality": "RARE",
           "slotPts": 0,
-          "gapPts": 20.8,
+          "gapPts": 24,
           "ilvlGap": 3,
           "tier": "TIER_A",
-          "reason": "<55% median (0.0 vs 20.8)"
+          "reason": "<55% median (0.0 vs 24.0)"
+        },
+        {
+          "slot": "TRINKET_2",
+          "slotLabel": "Trinket 2",
+          "itemName": "Hand of Justice",
+          "ilvl": 58,
+          "quality": "RARE",
+          "slotPts": 12,
+          "gapPts": 12,
+          "ilvlGap": 2,
+          "tier": "TIER_A",
+          "reason": "<55% median (12.0 vs 24.0)"
         },
         {
           "slot": "SHOULDER",
@@ -2907,8 +2919,8 @@
           "itemName": "Earthslag Shoulders",
           "ilvl": 52,
           "quality": "RARE",
-          "slotPts": 15.7,
-          "gapPts": 5.1,
+          "slotPts": 20,
+          "gapPts": 4,
           "ilvlGap": 8,
           "tier": "TIER_A",
           "reason": "iLvl 52 <= 52"
@@ -2924,18 +2936,6 @@
           "ilvlGap": 9,
           "tier": "TIER_A",
           "reason": "iLvl 51 <= 52 · UNCOMMON"
-        },
-        {
-          "slot": "TRINKET_2",
-          "slotLabel": "Trinket 2",
-          "itemName": "Hand of Justice",
-          "ilvl": 58,
-          "quality": "RARE",
-          "slotPts": 12,
-          "gapPts": 8.8,
-          "ilvlGap": 2,
-          "tier": "TIER_B",
-          "reason": "iLvl 58 (<75% median: 12.0 vs 20.8)"
         }
       ],
       "raidPrepChecklist": {
@@ -4226,8 +4226,8 @@
         "fightExtraHealCheapMid": 0,
         "fightExtraHealBisMid": 0
       },
-      "gearPointsTotal": 650.9,
-      "medianSlotPts": 31.7,
+      "gearPointsTotal": 585.9,
+      "medianSlotPts": 30.8,
       "easyUpgrades": [
         {
           "slot": "TRINKET_1",
@@ -4236,10 +4236,10 @@
           "ilvl": 61,
           "quality": "RARE",
           "slotPts": 2,
-          "gapPts": 29.7,
+          "gapPts": 28.8,
           "ilvlGap": 0,
           "tier": "TIER_A",
-          "reason": "<55% median (2.0 vs 31.7)"
+          "reason": "<55% median (2.0 vs 30.8)"
         },
         {
           "slot": "RANGED",
@@ -4248,10 +4248,10 @@
           "ilvl": 53,
           "quality": "RARE",
           "slotPts": 15.9,
-          "gapPts": 15.8,
+          "gapPts": 14.9,
           "ilvlGap": 7,
           "tier": "TIER_A",
-          "reason": "<55% median (15.9 vs 31.7)"
+          "reason": "<55% median (15.9 vs 30.8)"
         },
         {
           "slot": "FINGER_2",
@@ -4260,10 +4260,10 @@
           "ilvl": 57,
           "quality": "RARE",
           "slotPts": 16.5,
-          "gapPts": 15.2,
+          "gapPts": 14.3,
           "ilvlGap": 3,
           "tier": "TIER_A",
-          "reason": "<55% median (16.5 vs 31.7)"
+          "reason": "<55% median (16.5 vs 30.8)"
         },
         {
           "slot": "OFF_HAND",
@@ -4284,10 +4284,10 @@
           "ilvl": 57,
           "quality": "RARE",
           "slotPts": 18.2,
-          "gapPts": 13.5,
+          "gapPts": 12.6,
           "ilvlGap": 3,
           "tier": "TIER_B",
-          "reason": "iLvl 57 (<75% median: 18.2 vs 31.7)"
+          "reason": "iLvl 57 (<75% median: 18.2 vs 30.8)"
         },
         {
           "slot": "WAIST",
@@ -4296,10 +4296,10 @@
           "ilvl": 58,
           "quality": "RARE",
           "slotPts": 20.1,
-          "gapPts": 11.6,
+          "gapPts": 10.7,
           "ilvlGap": 2,
           "tier": "TIER_B",
-          "reason": "iLvl 58 (<75% median: 20.1 vs 31.7)"
+          "reason": "iLvl 58 (<75% median: 20.1 vs 30.8)"
         }
       ],
       "raidPrepChecklist": {
@@ -5474,8 +5474,8 @@
         "fightExtraHealCheapMid": 4970,
         "fightExtraHealBisMid": 14872
       },
-      "gearPointsTotal": 407.8,
-      "medianSlotPts": 27.9,
+      "gearPointsTotal": 462.8,
+      "medianSlotPts": 31.4,
       "easyUpgrades": [
         {
           "slot": "TRINKET_1",
@@ -5484,22 +5484,10 @@
           "ilvl": 1,
           "quality": "RARE",
           "slotPts": 0,
-          "gapPts": 27.9,
+          "gapPts": 31.4,
           "ilvlGap": 59,
           "tier": "TIER_A",
-          "reason": "iLvl 1 <= 52 · <55% median (0.0 vs 27.9)"
-        },
-        {
-          "slot": "FINGER_1",
-          "slotLabel": "Ring 1",
-          "itemName": "Band of the Hierophant",
-          "ilvl": 60,
-          "quality": "RARE",
-          "slotPts": 10.9,
-          "gapPts": 17,
-          "ilvlGap": 0,
-          "tier": "TIER_A",
-          "reason": "<55% median (10.9 vs 27.9)"
+          "reason": "iLvl 1 <= 52 · <55% median (0.0 vs 31.4)"
         },
         {
           "slot": "MAIN_HAND",
@@ -5507,11 +5495,23 @@
           "itemName": "Crackling Staff",
           "ilvl": null,
           "quality": "RARE",
-          "slotPts": 13,
-          "gapPts": 14.9,
+          "slotPts": 14.3,
+          "gapPts": 17.1,
           "ilvlGap": 0,
           "tier": "TIER_A",
-          "reason": "<55% median (13.0 vs 27.9)"
+          "reason": "<55% median (14.3 vs 31.4)"
+        },
+        {
+          "slot": "FINGER_1",
+          "slotLabel": "Ring 1",
+          "itemName": "Band of the Hierophant",
+          "ilvl": 60,
+          "quality": "RARE",
+          "slotPts": 14.7,
+          "gapPts": 16.7,
+          "ilvlGap": 0,
+          "tier": "TIER_A",
+          "reason": "<55% median (14.7 vs 31.4)"
         }
       ],
       "raidPrepChecklist": {
@@ -6690,8 +6690,8 @@
         "fightExtraHealCheapMid": 0,
         "fightExtraHealBisMid": 0
       },
-      "gearPointsTotal": 470,
-      "medianSlotPts": 21.8,
+      "gearPointsTotal": 399.1,
+      "medianSlotPts": 20.7,
       "easyUpgrades": [
         {
           "slot": "BACK",
@@ -6700,22 +6700,10 @@
           "ilvl": 47,
           "quality": "RARE",
           "slotPts": 1.9,
-          "gapPts": 19.9,
+          "gapPts": 18.8,
           "ilvlGap": 13,
           "tier": "TIER_A",
-          "reason": "iLvl 47 <= 52 · <55% median (1.9 vs 21.8)"
-        },
-        {
-          "slot": "FINGER_2",
-          "slotLabel": "Ring 2",
-          "itemName": "Magma Forged Band",
-          "ilvl": 57,
-          "quality": "RARE",
-          "slotPts": 11.7,
-          "gapPts": 10.1,
-          "ilvlGap": 3,
-          "tier": "TIER_A",
-          "reason": "<55% median (11.7 vs 21.8)"
+          "reason": "iLvl 47 <= 52 · <55% median (1.9 vs 20.7)"
         },
         {
           "slot": "WAIST",
@@ -6724,7 +6712,7 @@
           "ilvl": 49,
           "quality": "RARE",
           "slotPts": 13.1,
-          "gapPts": 8.7,
+          "gapPts": 7.6,
           "ilvlGap": 11,
           "tier": "TIER_A",
           "reason": "iLvl 49 <= 52"
@@ -6736,7 +6724,7 @@
           "ilvl": 44,
           "quality": "RARE",
           "slotPts": 15.6,
-          "gapPts": 6.2,
+          "gapPts": 5.1,
           "ilvlGap": 16,
           "tier": "TIER_A",
           "reason": "iLvl 44 <= 52"
@@ -6752,6 +6740,18 @@
           "ilvlGap": 9,
           "tier": "TIER_A",
           "reason": "iLvl 51 <= 52 · UNCOMMON"
+        },
+        {
+          "slot": "FINGER_2",
+          "slotLabel": "Ring 2",
+          "itemName": "Magma Forged Band",
+          "ilvl": 57,
+          "quality": "RARE",
+          "slotPts": 11.7,
+          "gapPts": 9,
+          "ilvlGap": 3,
+          "tier": "TIER_B",
+          "reason": "iLvl 57 (<75% median: 11.7 vs 20.7)"
         }
       ],
       "raidPrepChecklist": {
@@ -9149,8 +9149,8 @@
         "fightExtraHealCheapMid": 0,
         "fightExtraHealBisMid": 0
       },
-      "gearPointsTotal": 708.2,
-      "medianSlotPts": 36.5,
+      "gearPointsTotal": 643.2,
+      "medianSlotPts": 34.8,
       "easyUpgrades": [
         {
           "slot": "SHOULDER",
@@ -9159,10 +9159,10 @@
           "ilvl": 60,
           "quality": "RARE",
           "slotPts": 16.4,
-          "gapPts": 20.1,
+          "gapPts": 18.4,
           "ilvlGap": 0,
           "tier": "TIER_A",
-          "reason": "<55% median (16.4 vs 36.5)"
+          "reason": "<55% median (16.4 vs 34.8)"
         },
         {
           "slot": "WRIST",
@@ -9171,10 +9171,10 @@
           "ilvl": 57,
           "quality": "RARE",
           "slotPts": 18.6,
-          "gapPts": 17.9,
+          "gapPts": 16.2,
           "ilvlGap": 3,
           "tier": "TIER_A",
-          "reason": "<55% median (18.6 vs 36.5)"
+          "reason": "<55% median (18.6 vs 34.8)"
         }
       ],
       "raidPrepChecklist": {
@@ -10233,8 +10233,8 @@
         "fightExtraHealCheapMid": 3609,
         "fightExtraHealBisMid": 13122
       },
-      "gearPointsTotal": 500.5,
-      "medianSlotPts": 30.4,
+      "gearPointsTotal": 506.3,
+      "medianSlotPts": 30.9,
       "easyUpgrades": [
         {
           "slot": "TRINKET_1",
@@ -10243,10 +10243,10 @@
           "ilvl": 52,
           "quality": "RARE",
           "slotPts": 12.4,
-          "gapPts": 18,
+          "gapPts": 18.5,
           "ilvlGap": 8,
           "tier": "TIER_A",
-          "reason": "iLvl 52 <= 52 · <55% median (12.4 vs 30.4)"
+          "reason": "iLvl 52 <= 52 · <55% median (12.4 vs 30.9)"
         },
         {
           "slot": "RANGED",
@@ -10254,11 +10254,11 @@
           "itemName": "Bonecreeper Stylus",
           "ilvl": 62,
           "quality": "RARE",
-          "slotPts": 13,
-          "gapPts": 17.4,
+          "slotPts": 13.3,
+          "gapPts": 17.6,
           "ilvlGap": 0,
           "tier": "TIER_A",
-          "reason": "<55% median (13.0 vs 30.4)"
+          "reason": "<55% median (13.3 vs 30.9)"
         },
         {
           "slot": "FINGER_1",
@@ -10266,11 +10266,11 @@
           "itemName": "Seal of Rivendare",
           "ilvl": 63,
           "quality": "RARE",
-          "slotPts": 14.8,
-          "gapPts": 15.6,
+          "slotPts": 15.7,
+          "gapPts": 15.2,
           "ilvlGap": 0,
           "tier": "TIER_A",
-          "reason": "<55% median (14.8 vs 30.4)"
+          "reason": "<55% median (15.7 vs 30.9)"
         }
       ],
       "raidPrepChecklist": {
@@ -11208,7 +11208,7 @@
         "fightExtraHealCheapMid": 0,
         "fightExtraHealBisMid": 0
       },
-      "gearPointsTotal": 740.5,
+      "gearPointsTotal": 675.5,
       "medianSlotPts": 35.5,
       "easyUpgrades": [
         {
@@ -12194,8 +12194,8 @@
         "fightExtraHealCheapMid": 0,
         "fightExtraHealBisMid": 0
       },
-      "gearPointsTotal": 319.7,
-      "medianSlotPts": 16.5,
+      "gearPointsTotal": 254.7,
+      "medianSlotPts": 14.8,
       "easyUpgrades": [
         {
           "slot": "RANGED",
@@ -12204,10 +12204,10 @@
           "ilvl": null,
           "quality": "RARE",
           "slotPts": 0,
-          "gapPts": 16.5,
+          "gapPts": 14.8,
           "ilvlGap": 0,
           "tier": "TIER_A",
-          "reason": "<55% median (0.0 vs 16.5)"
+          "reason": "<55% median (0.0 vs 14.8)"
         },
         {
           "slot": "FINGER_1",
@@ -12216,22 +12216,10 @@
           "ilvl": null,
           "quality": "RARE",
           "slotPts": 1.5,
-          "gapPts": 15,
+          "gapPts": 13.3,
           "ilvlGap": 0,
           "tier": "TIER_A",
-          "reason": "<55% median (1.5 vs 16.5)"
-        },
-        {
-          "slot": "FEET",
-          "slotLabel": "Feet",
-          "itemName": "Ash Covered Boots",
-          "ilvl": 61,
-          "quality": "RARE",
-          "slotPts": 8.8,
-          "gapPts": 7.7,
-          "ilvlGap": 0,
-          "tier": "TIER_A",
-          "reason": "<55% median (8.8 vs 16.5)"
+          "reason": "<55% median (1.5 vs 14.8)"
         },
         {
           "slot": "LEGS",
@@ -12240,10 +12228,10 @@
           "ilvl": 55,
           "quality": "RARE",
           "slotPts": 10.9,
-          "gapPts": 5.6,
+          "gapPts": 3.9,
           "ilvlGap": 5,
           "tier": "TIER_B",
-          "reason": "iLvl 55 (<75% median: 10.9 vs 16.5)"
+          "reason": "iLvl 55 (<75% median: 10.9 vs 14.8)"
         }
       ],
       "raidPrepChecklist": {
@@ -14291,8 +14279,8 @@
         "fightExtraHealCheapMid": 0,
         "fightExtraHealBisMid": 0
       },
-      "gearPointsTotal": 787.3,
-      "medianSlotPts": 41.6,
+      "gearPointsTotal": 974.9,
+      "medianSlotPts": 52,
       "easyUpgrades": [
         {
           "slot": "TRINKET_2",
@@ -14300,11 +14288,11 @@
           "itemName": "Adaptive Combat Assistant",
           "ilvl": null,
           "quality": "RARE",
-          "slotPts": 11,
-          "gapPts": 30.6,
+          "slotPts": 8.8,
+          "gapPts": 43.2,
           "ilvlGap": 0,
           "tier": "TIER_A",
-          "reason": "<55% median (11.0 vs 41.6)"
+          "reason": "<55% median (8.8 vs 52.0)"
         },
         {
           "slot": "TRINKET_1",
@@ -14312,23 +14300,11 @@
           "itemName": "Cleansed Vilebranch Medallion",
           "ilvl": 51,
           "quality": "UNCOMMON",
-          "slotPts": 11.9,
-          "gapPts": 29.7,
+          "slotPts": 9.8,
+          "gapPts": 42.2,
           "ilvlGap": 9,
           "tier": "TIER_A",
-          "reason": "iLvl 51 <= 52 · UNCOMMON · <55% median (11.9 vs 41.6)"
-        },
-        {
-          "slot": "FINGER_2",
-          "slotLabel": "Ring 2",
-          "itemName": "Zarmok's Plated Signet",
-          "ilvl": 45,
-          "quality": "RARE",
-          "slotPts": 13.8,
-          "gapPts": 27.8,
-          "ilvlGap": 15,
-          "tier": "TIER_A",
-          "reason": "iLvl 45 <= 52 · <55% median (13.8 vs 41.6)"
+          "reason": "iLvl 51 <= 52 · UNCOMMON · <55% median (9.8 vs 52.0)"
         },
         {
           "slot": "FINGER_1",
@@ -14336,11 +14312,23 @@
           "itemName": "Magni's Will",
           "ilvl": 60,
           "quality": "RARE",
-          "slotPts": 14.6,
-          "gapPts": 27,
+          "slotPts": 18.4,
+          "gapPts": 33.6,
           "ilvlGap": 0,
           "tier": "TIER_A",
-          "reason": "<55% median (14.6 vs 41.6)"
+          "reason": "<55% median (18.4 vs 52.0)"
+        },
+        {
+          "slot": "FINGER_2",
+          "slotLabel": "Ring 2",
+          "itemName": "Zarmok's Plated Signet",
+          "ilvl": 45,
+          "quality": "RARE",
+          "slotPts": 18.7,
+          "gapPts": 33.3,
+          "ilvlGap": 15,
+          "tier": "TIER_A",
+          "reason": "iLvl 45 <= 52 · <55% median (18.7 vs 52.0)"
         },
         {
           "slot": "RANGED",
@@ -14348,23 +14336,11 @@
           "itemName": "Crystalstring Hornbow",
           "ilvl": null,
           "quality": "EPIC",
-          "slotPts": 19.2,
-          "gapPts": 22.4,
+          "slotPts": 20.2,
+          "gapPts": 31.8,
           "ilvlGap": 0,
           "tier": "TIER_A",
-          "reason": "<55% median (19.2 vs 41.6)"
-        },
-        {
-          "slot": "BACK",
-          "slotLabel": "Back",
-          "itemName": "Stalwart Cloak",
-          "ilvl": 65,
-          "quality": "RARE",
-          "slotPts": 20.9,
-          "gapPts": 20.7,
-          "ilvlGap": 0,
-          "tier": "TIER_A",
-          "reason": "<55% median (20.9 vs 41.6)"
+          "reason": "<55% median (20.2 vs 52.0)"
         }
       ],
       "raidPrepChecklist": {
@@ -16291,8 +16267,8 @@
         "fightExtraHealCheapMid": 0,
         "fightExtraHealBisMid": 0
       },
-      "gearPointsTotal": 846.3,
-      "medianSlotPts": 37.3,
+      "gearPointsTotal": 979.7,
+      "medianSlotPts": 46.2,
       "easyUpgrades": [
         {
           "slot": "RANGED",
@@ -16301,34 +16277,10 @@
           "ilvl": 16,
           "quality": "UNCOMMON",
           "slotPts": 0,
-          "gapPts": 37.3,
+          "gapPts": 46.2,
           "ilvlGap": 44,
           "tier": "TIER_A",
-          "reason": "iLvl 16 <= 52 · UNCOMMON · <55% median (0.0 vs 37.3)"
-        },
-        {
-          "slot": "BACK",
-          "slotLabel": "Back",
-          "itemName": "Stoneshield Cloak",
-          "ilvl": null,
-          "quality": "RARE",
-          "slotPts": 8.1,
-          "gapPts": 29.2,
-          "ilvlGap": 0,
-          "tier": "TIER_A",
-          "reason": "<55% median (8.1 vs 37.3)"
-        },
-        {
-          "slot": "FINGER_1",
-          "slotLabel": "Ring 1",
-          "itemName": "Ring of Protection",
-          "ilvl": null,
-          "quality": "RARE",
-          "slotPts": 8.7,
-          "gapPts": 28.6,
-          "ilvlGap": 0,
-          "tier": "TIER_A",
-          "reason": "<55% median (8.7 vs 37.3)"
+          "reason": "iLvl 16 <= 52 · UNCOMMON · <55% median (0.0 vs 46.2)"
         },
         {
           "slot": "TRINKET_1",
@@ -16336,11 +16288,35 @@
           "itemName": "Adaptive Combat Assistant",
           "ilvl": null,
           "quality": "RARE",
-          "slotPts": 11,
-          "gapPts": 26.3,
+          "slotPts": 8.8,
+          "gapPts": 37.4,
           "ilvlGap": 0,
           "tier": "TIER_A",
-          "reason": "<55% median (11.0 vs 37.3)"
+          "reason": "<55% median (8.8 vs 46.2)"
+        },
+        {
+          "slot": "BACK",
+          "slotLabel": "Back",
+          "itemName": "Stoneshield Cloak",
+          "ilvl": null,
+          "quality": "RARE",
+          "slotPts": 14.8,
+          "gapPts": 31.4,
+          "ilvlGap": 0,
+          "tier": "TIER_A",
+          "reason": "<55% median (14.8 vs 46.2)"
+        },
+        {
+          "slot": "FINGER_1",
+          "slotLabel": "Ring 1",
+          "itemName": "Ring of Protection",
+          "ilvl": null,
+          "quality": "RARE",
+          "slotPts": 16.8,
+          "gapPts": 29.4,
+          "ilvlGap": 0,
+          "tier": "TIER_A",
+          "reason": "<55% median (16.8 vs 46.2)"
         },
         {
           "slot": "FINGER_2",
@@ -16348,11 +16324,11 @@
           "itemName": "Ouroboros Ring",
           "ilvl": 62,
           "quality": "RARE",
-          "slotPts": 12.8,
-          "gapPts": 24.5,
+          "slotPts": 22.8,
+          "gapPts": 23.4,
           "ilvlGap": 0,
           "tier": "TIER_A",
-          "reason": "<55% median (12.8 vs 37.3)"
+          "reason": "<55% median (22.8 vs 46.2)"
         }
       ],
       "raidPrepChecklist": {
@@ -18663,8 +18639,8 @@
         "fightExtraHealCheapMid": 0,
         "fightExtraHealBisMid": 0
       },
-      "gearPointsTotal": 456.4,
-      "medianSlotPts": 24.8,
+      "gearPointsTotal": 401.4,
+      "medianSlotPts": 24.5,
       "easyUpgrades": [
         {
           "slot": "MAIN_HAND",
@@ -18673,10 +18649,10 @@
           "ilvl": 62,
           "quality": "RARE",
           "slotPts": 3,
-          "gapPts": 21.8,
+          "gapPts": 21.5,
           "ilvlGap": 0,
           "tier": "TIER_A",
-          "reason": "<55% median (3.0 vs 24.8)"
+          "reason": "<55% median (3.0 vs 24.5)"
         },
         {
           "slot": "TRINKET_2",
@@ -18685,10 +18661,10 @@
           "ilvl": 61,
           "quality": "RARE",
           "slotPts": 11.5,
-          "gapPts": 13.3,
+          "gapPts": 13,
           "ilvlGap": 0,
           "tier": "TIER_A",
-          "reason": "<55% median (11.5 vs 24.8)"
+          "reason": "<55% median (11.5 vs 24.5)"
         },
         {
           "slot": "RANGED",
@@ -18697,10 +18673,10 @@
           "ilvl": 63,
           "quality": "RARE",
           "slotPts": 11.6,
-          "gapPts": 13.2,
+          "gapPts": 12.9,
           "ilvlGap": 0,
           "tier": "TIER_A",
-          "reason": "<55% median (11.6 vs 24.8)"
+          "reason": "<55% median (11.6 vs 24.5)"
         },
         {
           "slot": "CHEST",
@@ -18709,10 +18685,10 @@
           "ilvl": 63,
           "quality": "RARE",
           "slotPts": 12.6,
-          "gapPts": 12.2,
+          "gapPts": 11.9,
           "ilvlGap": 0,
           "tier": "TIER_A",
-          "reason": "<55% median (12.6 vs 24.8)"
+          "reason": "<55% median (12.6 vs 24.5)"
         },
         {
           "slot": "WRIST",
@@ -18721,10 +18697,10 @@
           "ilvl": 65,
           "quality": "RARE",
           "slotPts": 13.2,
-          "gapPts": 11.6,
+          "gapPts": 11.3,
           "ilvlGap": 0,
           "tier": "TIER_A",
-          "reason": "<55% median (13.2 vs 24.8)"
+          "reason": "<55% median (13.2 vs 24.5)"
         }
       ],
       "raidPrepChecklist": {
@@ -19421,8 +19397,8 @@
         "fightExtraHealCheapMid": 0,
         "fightExtraHealBisMid": 0
       },
-      "gearPointsTotal": 525.4,
-      "medianSlotPts": 26.9,
+      "gearPointsTotal": 482.4,
+      "medianSlotPts": 21,
       "easyUpgrades": [
         {
           "slot": "TRINKET_2",
@@ -19431,10 +19407,10 @@
           "ilvl": 61,
           "quality": "RARE",
           "slotPts": 2,
-          "gapPts": 24.9,
+          "gapPts": 19,
           "ilvlGap": 0,
           "tier": "TIER_A",
-          "reason": "<55% median (2.0 vs 26.9)"
+          "reason": "<55% median (2.0 vs 21.0)"
         },
         {
           "slot": "WRIST",
@@ -19442,11 +19418,11 @@
           "itemName": "Bands of The Five Thunders",
           "ilvl": 65,
           "quality": "RARE",
-          "slotPts": 12.9,
-          "gapPts": 14,
+          "slotPts": 11.3,
+          "gapPts": 9.7,
           "ilvlGap": 0,
           "tier": "TIER_A",
-          "reason": "<55% median (12.9 vs 26.9)"
+          "reason": "<55% median (11.3 vs 21.0)"
         }
       ],
       "raidPrepChecklist": {
@@ -20018,8 +19994,8 @@
         "fightExtraHealCheapMid": 0,
         "fightExtraHealBisMid": 0
       },
-      "gearPointsTotal": 481.2,
-      "medianSlotPts": 30.9,
+      "gearPointsTotal": 529.4,
+      "medianSlotPts": 34.3,
       "easyUpgrades": [
         {
           "slot": "MAIN_HAND",
@@ -20027,23 +20003,11 @@
           "itemName": "Gift of the Elven Magi",
           "ilvl": 63,
           "quality": "RARE",
-          "slotPts": 8.6,
-          "gapPts": 22.3,
+          "slotPts": 11.2,
+          "gapPts": 23.1,
           "ilvlGap": 0,
           "tier": "TIER_A",
-          "reason": "<55% median (8.6 vs 30.9)"
-        },
-        {
-          "slot": "BACK",
-          "slotLabel": "Back",
-          "itemName": "Priestess Cloak",
-          "ilvl": 40,
-          "quality": "RARE",
-          "slotPts": 24.3,
-          "gapPts": 6.6,
-          "ilvlGap": 20,
-          "tier": "TIER_A",
-          "reason": "iLvl 40 <= 52"
+          "reason": "<55% median (11.2 vs 34.3)"
         },
         {
           "slot": "TRINKET_2",
@@ -20052,10 +20016,34 @@
           "ilvl": 58,
           "quality": "RARE",
           "slotPts": 17.6,
-          "gapPts": 13.3,
+          "gapPts": 16.7,
           "ilvlGap": 2,
-          "tier": "TIER_B",
-          "reason": "iLvl 58 (<75% median: 17.6 vs 30.9)"
+          "tier": "TIER_A",
+          "reason": "<55% median (17.6 vs 34.3)"
+        },
+        {
+          "slot": "FINGER_2",
+          "slotLabel": "Ring 2",
+          "itemName": "Blood of the Martyr",
+          "ilvl": 61,
+          "quality": "RARE",
+          "slotPts": 17.7,
+          "gapPts": 16.6,
+          "ilvlGap": 0,
+          "tier": "TIER_A",
+          "reason": "<55% median (17.7 vs 34.3)"
+        },
+        {
+          "slot": "BACK",
+          "slotLabel": "Back",
+          "itemName": "Priestess Cloak",
+          "ilvl": 40,
+          "quality": "RARE",
+          "slotPts": 24.7,
+          "gapPts": 9.6,
+          "ilvlGap": 20,
+          "tier": "TIER_A",
+          "reason": "iLvl 40 <= 52"
         }
       ],
       "raidPrepChecklist": {

@@ -13,7 +13,9 @@ const LOOT_VERDICT_CLASS = {
   '#1 BiS Priority': 'verdict-bis',
   'Major Upgrade': 'verdict-major',
   'Moderate Upgrade': 'verdict-moderate',
+  'Minor Upgrade': 'verdict-moderate',
   'Token / Manual LC': 'verdict-token',
+  'Keep Current': 'verdict-sidegrade',
   Sidegrade: 'verdict-sidegrade',
 };
 
@@ -36,16 +38,16 @@ function computeTopBisHolders(drops) {
 
 function buildWeightsPanelHtml(loot) {
   const rows = [
-    ['Tank', 'Def 12.0 · Dodge/Parry/Block% 9.0 · Hit/Exp% 10.0 · Stam 0.55 · Armor 0.025 · Str 0.45 · Feral Agi 0.70'],
-    ['Healer', 'Heal 1.00 · MP5 2.2 · Spirit 0.55 · Int 0.40 · Crit% 6.0 · Stam 0.12 · Hybrid SP 0.85'],
-    ['Melee DPS', 'AP 1.00 · Str 1.00 (Enh 0.65 / Rogue 0.30) · Agi 0.55 (Rogue 1.15) · Hit/Exp% 15.0 · Crit% 13.0 · WpnDPS 2.0 (OH 0.8x)'],
-    ['Caster DPS', 'SP 1.00 · Hit% 17.0 · Crit% 11.0 · MP5 0.9 · Int 0.38 · Spi 0.18 (SPriest 0.45) · School SP 1.00'],
-    ['Hunter', 'AP 1.00 · Agi 1.15 · Hit% 15.0 · Crit% 13.0 · Ranged WpnDPS 2.0 · Stam 0.08'],
+    ['Tank', 'Def 12.0 · Stam 1.2 · Armor 0.04 · Dodge/Parry/Block% 9.0 · BlkVal 0.35 · Agi 0.45 (Feral 0.85) · Str 0.45 · AP 0.30 · Hit/Exp% 8.0 · Crit% 4.0 · SP/Int/MP5 0'],
+    ['Healer', 'Heal 1.00 · SP 0.85 · MP5 2.2 · Spi 0.55 (Resto Druid 0.85) · Int 0.45 · Crit% 6.0 · Stam 0.12 · Hit/Str/Agi/AP/Def 0'],
+    ['Melee DPS', 'AP 1.00 · Str 1.00 (Enh 0.65 / Rogue 0.30) · Agi 0.55 (Rogue 1.15) · Hit/Exp% 15.0 · Crit% 13.0 · WpnDPS 2.0 (OH 0.8x) · Pure SP/Int/MP5 0 · Ret/Enh Mail/Plate/Wpn/Jewel: SP 0.30 / Int 0.12 / MP5 0.20'],
+    ['Caster DPS', 'SP 1.00 · Hit% 17.0 · Crit% 11.0 · MP5 0.9 · Int 0.38 · Spi 0.18 (SPriest 0.45) · School SP 1.00 · Str/Agi/AP/Def/Avoid 0'],
+    ['Hunter', 'AP 1.00 · Agi 1.15 · Hit% 15.0 · Crit% 13.0 · Ranged WpnDPS 2.0 · Int 0.15 · Stam 0.08 · SP/Heal/Str/Spi/Def 0'],
   ].map(([n, d]) => `<div class="loot-weight-box"><h4>${escapeHtml(n)}</h4><div>${escapeHtml(d)}</div></div>`).join('');
   return `<section id="weightsFormulaPanel" class="loot-formula-panel" hidden>
     <div class="prep-summary-row"><div>
       <h3 style="margin:0;font-size:15px;">Transparent Loot Council Point Formula</h3>
-      <p class="section-sub" style="margin:2px 0 0;">Rating Divisor: <strong>${escapeHtml(loot.ratingDivisor || 10)} rating = 1%</strong> &middot; Gates: (1) Class restriction, (2) Armor/Weapon proficiency (Skill tomes excluded), (3) Defense &rarr; Tank / Healing-dominant &rarr; Healer. Tokens &amp; Libram flagged <strong>Token / Manual LC</strong>.</p>
+      <p class="section-sub" style="margin:2px 0 0;">Rating Divisor: <strong>${escapeHtml(loot.ratingDivisor || 10)} rating = 1%</strong> &middot; Gates: (1) Class &amp; Relic locks (Libram/Idol/Totem), (2) Armor/Weapon proficiency (Prot Warrior excluded from 2H), (3) Item-Archetype Gate (Tank / Healer-Only / Caster-Healer / Physical) &amp; zero cross-role stat leakage.</p>
     </div></div>
     <div class="loot-formula-grid">${rows}</div>
   </section>`;

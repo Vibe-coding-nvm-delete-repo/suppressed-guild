@@ -18,22 +18,24 @@ export const ARCHETYPE_WEIGHTS = {
   [ROLES.TANK]: {
     primaryStat: 'defense / stamina',
     defense: 12.0,
-    stamina: 0.55,
-    armor: 0.025,
+    stamina: 1.2,
+    armor: 0.04,
     dodgePct: 9.0,
     parryPct: 9.0,
     blockPct: 9.0,
     blockValue: 0.35,
-    agility: 0.35,
-    feralAgility: 0.70,
+    agility: 0.45,
+    feralAgility: 0.85,
     strength: 0.45,
-    attackPower: 0.35,
-    critPct: 5.0,
-    hitPct: 10.0,
-    expertisePct: 10.0,
-    spellPower: 0.25,
-    intellect: 0.15,
-    mp5: 0.5,
+    attackPower: 0.30,
+    critPct: 4.0,
+    hitPct: 8.0,
+    expertisePct: 8.0,
+    spellPower: 0,
+    healingPower: 0,
+    intellect: 0,
+    spirit: 0,
+    mp5: 0,
     weaponDps: 0.8,
     feralWeaponDps: 0,
     resist: 0.3,
@@ -41,11 +43,19 @@ export const ARCHETYPE_WEIGHTS = {
   [ROLES.HEALER]: {
     primaryStat: 'healingPower',
     healingPower: 1.00,
+    spellPower: 0.85,
     spellPowerHybridFallback: 0.85,
-    intellect: 0.40,
+    intellect: 0.45,
     spirit: 0.55,
+    druidSpirit: 0.85,
     mp5: 2.2,
     critPct: 6.0,
+    hitPct: 0,
+    spellHitPct: 0,
+    strength: 0,
+    agility: 0,
+    attackPower: 0,
+    defense: 0,
     stamina: 0.12,
     armor: 0.03,
     resist: 0.2,
@@ -65,8 +75,14 @@ export const ARCHETYPE_WEIGHTS = {
     stamina: 0.08,
     weaponDps: 2.0,
     ohWeaponDpsMult: 0.80,
-    spellPowerEnh: 0.35,
-    intellectEnh: 0.25,
+    spellPower: 0,
+    healingPower: 0,
+    intellect: 0,
+    spirit: 0,
+    mp5: 0,
+    spellPowerHybrid: 0.30,
+    intellectHybrid: 0.12,
+    mp5Hybrid: 0.20,
     armor: 0.005,
     resist: 0.15,
   },
@@ -82,6 +98,13 @@ export const ARCHETYPE_WEIGHTS = {
     stamina: 0.12,
     schoolPower: 1.00,
     offSchoolPower: 0.35,
+    strength: 0,
+    agility: 0,
+    attackPower: 0,
+    defense: 0,
+    dodgePct: 0,
+    parryPct: 0,
+    blockPct: 0,
     armor: 0.005,
     resist: 0.15,
   },
@@ -93,6 +116,11 @@ export const ARCHETYPE_WEIGHTS = {
     hitPct: 15.0,
     stamina: 0.08,
     intellect: 0.15,
+    spellPower: 0,
+    healingPower: 0,
+    strength: 0,
+    spirit: 0,
+    defense: 0,
     rangedWeaponDps: 2.0,
     armor: 0.005,
     resist: 0.15,
@@ -187,6 +215,7 @@ function createEmptyNormalizedStats(item) {
   out.hitPct = Math.max(Number(src.hitPct) || 0, Number(src.spellHitPct) || 0);
   out.critPct = Math.max(Number(src.critPct) || 0, Number(src.spellCritPct) || 0);
   out.isWand = src.itemSubclass === 'Wand';
+  out.itemSubclass = src.itemSubclass || '';
   out.itemSlot = src.slot || '';
   return out;
 }
@@ -209,6 +238,15 @@ function applyArrayStats(out, statsArr) {
   }
 }
 
+function parseEffectCombatStats(out, line) {
+  const vsApMatch = line.match(/\+(\d+)\s+Attack Power against/i);
+  if (vsApMatch) out.vsCreatureAp += parseInt(vsApMatch[1], 10);
+  const vsSpMatch = line.match(/damage done to \w+ by magical spells and effects by up to (\d+)/i);
+  if (vsSpMatch) out.vsCreatureSp += parseInt(vsSpMatch[1], 10);
+  const spPenMatch = line.match(/spells pierce (\d+) Magical Resistance/i);
+  if (spPenMatch) out.spellPen += parseInt(spPenMatch[1], 10);
+}
+
 function parseEffectLine(out, line) {
   const blockMatch = line.match(/chance to Block attacks with a shield by ([\d.]+)%/i);
   if (blockMatch) out.blockPct += parseFloat(blockMatch[1]);
@@ -225,10 +263,7 @@ function parseEffectLine(out, line) {
     const key = `${schoolMatch[1].toLowerCase()}Power`;
     out[key] = (out[key] || 0) + parseInt(schoolMatch[2], 10);
   }
-  const vsApMatch = line.match(/\+(\d+)\s+Attack Power against/i);
-  if (vsApMatch) out.vsCreatureAp += parseInt(vsApMatch[1], 10);
-  const vsSpMatch = line.match(/damage done to \w+ by magical spells and effects by up to (\d+)/i);
-  if (vsSpMatch) out.vsCreatureSp += parseInt(vsSpMatch[1], 10);
+  parseEffectCombatStats(out, line);
   if (/^(?:Chance on hit|Use:|Equip: Chance on)/i.test(line) || /Chance on harmful/i.test(line)) {
     out.hasProcOrUse = true;
     out.procNotes.push(line);
@@ -236,6 +271,7 @@ function parseEffectLine(out, line) {
 }
 
 function parseRosterSpellStats(out, line) {
+  if (/^Use:/i.test(line)) return;
   const critMatch = line.match(/Critical Strike.*?by ([\d.]+)%/i);
   if (critMatch) out.critPct += parseFloat(critMatch[1]);
   const hitMatch = line.match(/chance to hit.*?by ([\d.]+)%/i);
@@ -283,9 +319,7 @@ function scoreTank(s, w, className, slot, opts) {
     s.critPct * w.critPct +
     s.hitPct * w.hitPct +
     s.expertisePct * w.expertisePct +
-    s.spellPower * w.spellPower +
     s.weaponDps * wpnDpsW;
-  const hpsPts = s.intellect * w.intellect + s.mp5 * w.mp5;
   const resSum = s.fireRes + s.natureRes + s.shadowRes + s.frostRes + s.arcaneRes;
   const survPts =
     s.defense * w.defense +
@@ -297,29 +331,55 @@ function scoreTank(s, w, className, slot, opts) {
     s.blockValue * w.blockValue +
     s.agility * agiW +
     resSum * w.resist;
-  return { totalPts: r1(dpsPts + hpsPts + survPts), dpsPts: r1(dpsPts), hpsPts: r1(hpsPts), survPts: r1(survPts) };
+  return { totalPts: r1(dpsPts + survPts), dpsPts: r1(dpsPts), hpsPts: 0, survPts: r1(survPts) };
 }
 
-function scoreHealer(s, w) {
-  const effectiveHeal = Math.max(s.healingPower * w.healingPower, s.spellPower * w.spellPowerHybridFallback);
-  const hpsPts = effectiveHeal + s.intellect * w.intellect + s.spirit * w.spirit + s.mp5 * w.mp5 + s.critPct * w.critPct;
+function scoreHealer(s, w, className) {
+  const spiritW = className === 'Druid' ? w.druidSpirit : w.spirit;
+  const effectiveHeal = Math.max(s.healingPower * w.healingPower, s.spellPower * w.spellPower);
+  const hpsPts = effectiveHeal + s.intellect * w.intellect + s.spirit * spiritW + s.mp5 * w.mp5 + s.critPct * w.critPct;
   const resSum = s.fireRes + s.natureRes + s.shadowRes + s.frostRes + s.arcaneRes;
   const survPts = s.stamina * w.stamina + s.armor * w.armor + resSum * w.resist;
   return { totalPts: r1(hpsPts + survPts), dpsPts: 0, hpsPts: r1(hpsPts), survPts: r1(survPts) };
 }
 
-function getMeleeStatWeights(className, w) {
-  if (className === 'Rogue') return { strW: w.rogueStrength, agiW: w.rogueAgility, spW: 0, intW: 0 };
-  if (className === 'Shaman') return { strW: w.enhStrength, agiW: w.agility, spW: w.spellPowerEnh, intW: w.intellectEnh };
-  return { strW: w.strength, agiW: w.agility, spW: 0, intW: 0 };
+function getMeleeStatWeights(className, itemSubclass, w) {
+  if (className === 'Rogue') return { strW: w.rogueStrength, agiW: w.rogueAgility, spW: 0, intW: 0, mp5W: 0, hybridOk: false };
+  const hybridOk = (className === 'Shaman' || className === 'Paladin') && itemSubclass !== 'Cloth' && itemSubclass !== 'Leather';
+  if (className === 'Shaman' || className === 'Paladin') {
+    const strW = className === 'Shaman' ? w.enhStrength : w.strength;
+    return {
+      strW,
+      agiW: w.agility,
+      spW: hybridOk ? w.spellPowerHybrid : 0,
+      intW: hybridOk ? w.intellectHybrid : 0,
+      mp5W: hybridOk ? w.mp5Hybrid : 0,
+      hybridOk,
+    };
+  }
+  return { strW: w.strength, agiW: w.agility, spW: 0, intW: 0, mp5W: 0, hybridOk: false };
+}
+
+const MELEE_WEAPON_SLOTS = new Set(['MAIN_HAND', 'ONE_HAND', 'TWO_HAND', 'OFF_HAND']);
+
+function computeMeleeWeaponMult(s, w, className, slot, opts) {
+  const isFeral = className === 'Druid' || opts.isFeral;
+  const isRangedOrWand = s.isWand || s.itemSlot === 'RANGED' || slot === 'RANGED';
+  if (isFeral || isRangedOrWand || !MELEE_WEAPON_SLOTS.has(slot)) return 0;
+  return opts.isOffHand ? w.ohWeaponDpsMult : 1.0;
+}
+
+function computeMeleeSchoolBonus(s, className, hybridOk) {
+  if (!hybridOk) return 0;
+  if (className === 'Shaman') return s.naturePower * 0.30;
+  if (className === 'Paladin') return s.holyPower * 0.30;
+  return 0;
 }
 
 function scoreMelee(s, w, className, slot, opts) {
-  const { strW, agiW, spW, intW } = getMeleeStatWeights(className, w);
-  const isFeral = className === 'Druid' || opts.isFeral;
-  const isRangedOrWand = s.isWand || s.itemSlot === 'RANGED' || slot === 'RANGED';
-  const isWeapon = !isRangedOrWand && (slot === 'MAIN_HAND' || slot === 'ONE_HAND' || slot === 'TWO_HAND' || slot === 'OFF_HAND');
-  const wpnMult = !isWeapon || isFeral ? 0 : opts.isOffHand ? w.ohWeaponDpsMult : 1.0;
+  const { strW, agiW, spW, intW, mp5W, hybridOk } = getMeleeStatWeights(className, s.itemSubclass, w);
+  const wpnMult = computeMeleeWeaponMult(s, w, className, slot, opts);
+  const schoolBonus = computeMeleeSchoolBonus(s, className, hybridOk);
   const dpsPts =
     s.attackPower * w.attackPower +
     s.strength * strW +
@@ -330,7 +390,8 @@ function scoreMelee(s, w, className, slot, opts) {
     s.expertisePct * w.expertisePct +
     s.spellPower * spW +
     s.intellect * intW +
-    s.naturePower * (className === 'Shaman' ? 0.35 : 0) +
+    s.mp5 * mp5W +
+    schoolBonus +
     s.vsCreatureAp * 0.25 +
     s.weaponDps * w.weaponDps * wpnMult;
   const resSum = s.fireRes + s.natureRes + s.shadowRes + s.frostRes + s.arcaneRes;
@@ -380,7 +441,7 @@ export function scoreItemForRole(normStats, roleKey, className = 'Unknown', slot
   const s = normStats || createEmptyNormalizedStats(null);
   const w = ARCHETYPE_WEIGHTS[roleKey] || ARCHETYPE_WEIGHTS[ROLES.MELEE];
   if (roleKey === ROLES.TANK) return scoreTank(s, w, className, slot, opts);
-  if (roleKey === ROLES.HEALER) return scoreHealer(s, w);
+  if (roleKey === ROLES.HEALER) return scoreHealer(s, w, className);
   if (roleKey === ROLES.CASTER) return scoreCaster(s, w, className);
   if (roleKey === ROLES.HUNTER) return scoreHunter(s, w, slot);
   return scoreMelee(s, w, className, slot, opts);

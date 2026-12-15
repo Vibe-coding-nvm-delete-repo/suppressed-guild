@@ -152,3 +152,57 @@ test('buildBossPrepChecklist produces role-tailored consumables and all 13 Hyjal
   assert.ok(tankChecklist.roleConsumables.some((c) => /Titans/i.test(c.name)));
   assert.ok(tankChecklist.bossChecklists.some((b) => b.resists.includes('Nature Resist')));
 });
+
+test('regression: zero cross-role leakage, relic/2H locks, and strict #1 BiS verdict gate across all 85 drops', () => {
+  const { loot, players } = loadFixtures();
+
+  const wildkeeper = loot.items.find((i) => i.name === "Wildkeeper's Cord");
+  const wkNames = rankDropForRoster(wildkeeper, players).rankings.map((r) => r.name);
+  assert.deepEqual(wkNames.sort(), ['Cornbob Porkbun', 'Whiteboi Dru']);
+  for (const excluded of ['Aoe Ceo', 'Fällën Lëäf', 'Frendzy Zone']) {
+    assert.equal(wkNames.includes(excluded), false, `Wildkeeper's Cord must exclude ${excluded}`);
+  }
+
+  const libram = loot.items.find((i) => i.name === 'Libram of the Wild Sky');
+  const libNames = rankDropForRoster(libram, players).rankings.map((r) => r.name);
+  assert.deepEqual(libNames, ['Zero Focus']);
+
+  for (const twoHandName of ['Halberd of Regret', 'Dreampiercer']) {
+    const drop = loot.items.find((i) => i.name === twoHandName);
+    const names = rankDropForRoster(drop, players).rankings.map((r) => r.name);
+    assert.equal(names.includes('Cytokine Stormz'), false, `${twoHandName} must exclude Prot Warrior Cytokine Stormz`);
+  }
+
+  for (const drop of loot.items) {
+    const ranked = rankDropForRoster(drop, players);
+    for (const row of ranked.rankings) {
+      if (row.deltaPts <= 0) {
+        assert.notEqual(row.verdict, '#1 BiS Priority', `${drop.name} gave #1 BiS Priority to <=0 delta (${row.name})`);
+      }
+    }
+  }
+});
+
+test('regression: zero cross-role weights and Use: cooldown crit not counted as passive crit', () => {
+  const casterBelt = normalizeItemStats({
+    itemSubclass: 'Leather',
+    intellect: 11,
+    spellPower: 16,
+    healingPower: 16,
+    mp5: 5,
+    hitPct: 1.5,
+  });
+  assert.equal(scoreItemForRole(casterBelt, 'TANK', 'Druid', 'WAIST').hpsPts, 0);
+  const tankCasterBeltOnlySp = normalizeItemStats({ spellPower: 20, intellect: 15, spirit: 10, mp5: 5 });
+  assert.equal(scoreItemForRole(tankCasterBeltOnlySp, 'TANK', 'Warrior', 'WAIST').totalPts, 0);
+  assert.equal(scoreItemForRole(tankCasterBeltOnlySp, 'MELEE', 'Rogue', 'WAIST').totalPts, 0);
+  assert.equal(scoreItemForRole(normalizeItemStats({ hitPct: 2, strength: 10 }), 'HEALER', 'Druid', 'HANDS').totalPts, 0);
+
+  const blackhands = normalizeItemStats({
+    spells: [
+      { description: 'Equip: Improves your chance to get a Critical Strike with Melee and Ranged attacks by 1.0%.' },
+      { description: 'Use: Marks your target, increasing your Critical Strike chance against them by 5% for 20 sec.' },
+    ],
+  });
+  assert.equal(blackhands.critPct, 1.0);
+});

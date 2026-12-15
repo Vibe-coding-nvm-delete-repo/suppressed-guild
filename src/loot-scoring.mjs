@@ -14,6 +14,8 @@ export { buildBossPrepChecklist };
 
 const ARMOR_SUBCLASSES = new Set(['Cloth', 'Leather', 'Mail', 'Plate']);
 const SHARED_ACCESSORY_SUBCLASSES = new Set(['Cloak', 'Neck', 'Ring', 'Trinket']);
+const TWO_HAND_SUBCLASSES = new Set(['Polearm', '2H Mace', '2H Axe', '2H Sword', 'Staff']);
+const WEAPON_SLOTS = new Set(['MAIN_HAND', 'ONE_HAND', 'TWO_HAND', 'OFF_HAND', 'RANGED']);
 export const GEAR_SLOT_LABELS = {
   ...SLOT_LABELS,
   HEAD: 'Head',
@@ -63,7 +65,15 @@ export function inferDisplaySlot(drop) {
   return isNonGearBook(drop) ? 'TOME' : 'UNKNOWN';
 }
 
-function checkProficiencyGate(drop, className) {
+function isTwoHandDrop(drop) {
+  return (
+    drop.slot === 'TWO_HAND' ||
+    String(drop.inventoryType || '').toUpperCase() === 'TWOHWEAPON' ||
+    TWO_HAND_SUBCLASSES.has(drop.itemSubclass)
+  );
+}
+
+function checkProficiencyGate(drop, className, playerRole) {
   const sub = drop.itemSubclass;
   if (!sub || SHARED_ACCESSORY_SUBCLASSES.has(sub)) return { ok: true };
   if (RELIC_AND_OFFHAND_CLASSES[sub]) {
@@ -74,23 +84,62 @@ function checkProficiencyGate(drop, className) {
     const prof = CLASS_ARMOR_PROFICIENCY[className];
     return prof?.has(sub) ? { ok: true } : { ok: false, reason: `${className} does not prioritize ${sub} armor` };
   }
+  if (playerRole === ROLES.TANK && className === 'Warrior' && isTwoHandDrop(drop)) {
+    return { ok: false, reason: 'Prot Warrior (1H + Shield) excluded from Two-Hand weapons' };
+  }
   const wpnProf = CLASS_WEAPON_PROFICIENCY[className];
   return wpnProf?.has(sub) ? { ok: true } : { ok: false, reason: `${className} cannot equip ${sub}` };
 }
 
+function isTankItem(norm) {
+  return norm.defense > 0 || norm.dodgePct > 0 || norm.parryPct > 0 || norm.blockPct > 0 || norm.blockValue > 0;
+}
+
+function isHealerOnlyItem(norm) {
+  return norm.healingPower > norm.spellPower * 1.35 || (norm.mp5 >= 4 && norm.spellPower === 0 && norm.hitPct === 0);
+}
+
+const CASTER_STAT_KEYS = [
+  'spellPower', 'healingPower', 'mp5', 'vsCreatureSp',
+  'shadowPower', 'frostPower', 'firePower', 'arcanePower',
+];
+const PHYS_STAT_KEYS = ['strength', 'agility', 'attackPower', 'vsCreatureAp'];
+
+function isCasterHealerItem(norm) {
+  const hasCaster = norm.intellect >= 8 || CASTER_STAT_KEYS.some((k) => norm[k] > 0);
+  const hasPhys = PHYS_STAT_KEYS.some((k) => norm[k] > 0);
+  return hasCaster && !hasPhys;
+}
+
+function isPhysicalItem(drop, norm) {
+  const isPhysWpn = WEAPON_SLOTS.has(drop.slot) && norm.weaponDps > 0 && drop.itemSubclass !== 'Wand' && norm.spellPower === 0;
+  const hasPhysAttr = norm.strength > 0 || norm.agility > 0 || norm.attackPower > 0 || isPhysWpn;
+  return hasPhysAttr && norm.defense === 0 && !(norm.healingPower > norm.spellPower * 1.35);
+}
+
 function checkArchetypeGate(drop, player) {
   const norm = normalizeItemStats(drop);
-  if ((norm.defense > 0 || norm.blockPct > 0) && player.role !== ROLES.TANK) {
-    return { eligible: false, gate: 'ARCHETYPE_TANK', reason: 'Defense / block tank item (Tanks only)' };
+  if (isTankItem(norm)) {
+    return player.role === ROLES.TANK
+      ? null
+      : { eligible: false, gate: 'ARCHETYPE_TANK', reason: 'Defense / avoidance tank item (Tanks only)' };
   }
-  if (norm.healingPower > norm.spellPower * 1.5 && player.role !== ROLES.HEALER) {
-    return { eligible: false, gate: 'ARCHETYPE_HEALER', reason: 'Healing-dominant item (Healers only)' };
+  if (isHealerOnlyItem(norm)) {
+    return player.role === ROLES.HEALER
+      ? null
+      : { eligible: false, gate: 'ARCHETYPE_HEALER', reason: 'Healing-dominant item (Healers only)' };
+  }
+  if (isCasterHealerItem(norm) && player.role !== ROLES.CASTER && player.role !== ROLES.HEALER) {
+    return { eligible: false, gate: 'ARCHETYPE_CASTER_HEALER', reason: 'Caster / Healer stat item (Casters & Healers only)' };
+  }
+  if (isPhysicalItem(drop, norm) && (player.role === ROLES.CASTER || player.role === ROLES.HEALER)) {
+    return { eligible: false, gate: 'ARCHETYPE_PHYSICAL', reason: 'Physical / Tank item (Physical DPS & Tanks only)' };
   }
   return null;
 }
 
 /**
- * Checks 3 eligibility gates: (1) drop.classes, (2) armor/weapon proficiency, (3) archetype gate.
+ * Checks 3 eligibility gates: (1) drop.classes, (2) armor/weapon/relic proficiency, (3) archetype gate.
  */
 export function checkEligibility(drop, player) {
   if (!drop || !player) return { eligible: false, gate: 'INVALID', reason: 'Missing drop or player' };
@@ -101,9 +150,10 @@ export function checkEligibility(drop, player) {
     return { eligible: false, gate: 'CLASS_RESTRICTION', reason: `Restricted to ${drop.classes.join(', ')}` };
   }
 
+  const profCheck = checkProficiencyGate(drop, className, player.role);
+  if (!profCheck.ok) return { eligible: false, gate: 'PROFICIENCY', reason: profCheck.reason };
+
   if (!isManualTokenDrop(drop)) {
-    const profCheck = checkProficiencyGate(drop, className);
-    if (!profCheck.ok) return { eligible: false, gate: 'PROFICIENCY', reason: profCheck.reason };
     const archFail = checkArchetypeGate(drop, player);
     if (archFail) return archFail;
   }
@@ -173,12 +223,15 @@ function getCurrentComparison(drop, player) {
   };
 }
 
-function assignVerdict(deltaPts, rankIndex, manualToken) {
+function assignVerdict(row, rankIndex, manualToken) {
   if (manualToken) return 'Token / Manual LC';
-  if (rankIndex === 0 && deltaPts >= 8) return '#1 BiS Priority';
+  const { deltaPts, deltaSurvPts, role } = row;
+  if (deltaPts <= 0) return 'Keep Current';
+  const tankSurvOk = role !== ROLES.TANK || deltaSurvPts >= -2;
+  if (rankIndex === 0 && deltaPts >= 5 && tankSurvOk) return '#1 BiS Priority';
   if (deltaPts >= 15) return 'Major Upgrade';
-  if (deltaPts >= 4) return 'Moderate Upgrade';
-  return 'Sidegrade';
+  if (deltaPts >= 5) return 'Moderate Upgrade';
+  return 'Minor Upgrade';
 }
 
 function buildUpgradeReason(drop, currentName, currentIlvl, deltaPts, manualToken) {
@@ -245,7 +298,7 @@ export function rankDropForRoster(drop, players) {
 
   candidates.forEach((row, idx) => {
     row.rank = idx + 1;
-    row.verdict = assignVerdict(row.deltaPts, idx, manualToken);
+    row.verdict = assignVerdict(row, idx, manualToken);
     row.reason = buildUpgradeReason(drop, row.currentItem, row.currentIlvl, row.deltaPts, manualToken);
   });
 
