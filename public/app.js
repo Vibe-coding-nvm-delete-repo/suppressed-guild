@@ -1,5 +1,29 @@
-import { compareAuditedPlayers } from '/src/scoring.mjs';
+import { compareAuditedPlayers, playerSlug } from '/src/scoring.mjs';
 import { compareImpactPlayers } from '/src/impact.mjs';
+
+const TAB_ROUTES = {
+  '/': 'roster',
+  '/roster': 'roster',
+  '/impact': 'impact',
+  '/dps-hps': 'impact',
+  '/matrix': 'matrix',
+  '/enchants': 'catalog',
+  '/catalog': 'catalog',
+};
+
+const TAB_CANONICAL_PATH = {
+  roster: '/roster',
+  impact: '/impact',
+  matrix: '/matrix',
+  catalog: '/enchants',
+};
+
+const TAB_TITLES = {
+  roster: 'WoW Forever Raid Enchant Audit — Suppressed',
+  impact: 'DPS / HPS & Gold Cost — WoW Forever Raid Enchant Audit',
+  matrix: 'Raid Enchant Matrix — WoW Forever Raid Enchant Audit',
+  catalog: 'All Enchants Catalog — WoW Forever Raid Enchant Audit',
+};
 
 const MATRIX_SLOTS = [
   { key: 'NECK', label: 'Neck' },
@@ -29,6 +53,7 @@ const LIGHT_CLASS_COLORS = {
 const state = {
   audit: null,
   activeTab: 'roster',
+  activePlayerSlug: null,
   sortKey: 'missingScore',
   sortDir: 'desc',
   expandedPlayers: new Set(),
@@ -72,6 +97,19 @@ function safeArmoryUrl(url) {
     return '#';
   }
   return trimmed;
+}
+
+function getPlayerSlug(player) {
+  return player?.slug || playerSlug(player?.name || '');
+}
+
+function renderPlayerProfileLink(player, extraClass = '') {
+  const slug = getPlayerSlug(player);
+  const href = `/${encodeURIComponent(slug)}`;
+  const cls = extraClass ? `player-name player-profile-link ${extraClass}` : 'player-name player-profile-link';
+  return `<a class="${cls}" href="${escapeHtml(href)}" data-route="/${escapeHtml(slug)}" style="color:${escapeHtml(
+    getPlayerClassColor(player)
+  )}">${escapeHtml(player.name)}</a>`;
 }
 
 function getPlayerClassColor(player) {
@@ -449,7 +487,7 @@ function renderRosterTable() {
         <td class="col-rank">${idx + 1}</td>
         <td class="player-cell">
           <div class="player-name-row">
-            <span class="player-name" style="color:${escapeHtml(getPlayerClassColor(p))}">${escapeHtml(p.name)}</span>
+            ${renderPlayerProfileLink(p)}
             <a class="armory-link" href="${escapeHtml(safeArmoryUrl(p.armoryUrl))}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Armory</a>
           </div>
           <div class="player-sub">${escapeHtml(p.className)} &middot; ${escapeHtml(p.guild || 'No Guild')}${lastLoginLabel ? ` &middot; Last Login: ${escapeHtml(lastLoginLabel)}` : ''}</div>
@@ -520,7 +558,7 @@ function renderMatrix() {
       return `
         <tr>
           <td>
-            <strong style="color:${escapeHtml(getPlayerClassColor(p))}">${escapeHtml(p.name)}</strong>
+            ${renderPlayerProfileLink(p)}
             <div style="font-size:12px;color:var(--text-muted)">${escapeHtml(p.roleLabel)}</div>
           </td>
           ${cells}
@@ -838,7 +876,7 @@ function renderImpactTable() {
         <td class="col-rank">${idx + 1}</td>
         <td class="player-cell">
           <div class="player-name-row">
-            <span class="player-name" style="color:${escapeHtml(getPlayerClassColor(p))}">${escapeHtml(p.name)}</span>
+            ${renderPlayerProfileLink(p)}
           </div>
           <div class="player-sub">${escapeHtml(p.className)} &middot; ${escapeHtml(imp.specProfileLabel)}</div>
         </td>
@@ -870,6 +908,354 @@ function renderImpactTable() {
   tbody.innerHTML = rowsHtml.join('');
 }
 
+function renderProfilePage(player) {
+  const panel = document.getElementById('panel-profile');
+  const slug = getPlayerSlug(player);
+  const players = state.audit.players || [];
+  const idx = players.findIndex((p) => getPlayerSlug(p) === slug);
+  const prevPlayer = players.length > 1 ? players[(idx - 1 + players.length) % players.length] : null;
+  const nextPlayer = players.length > 1 ? players[(idx + 1) % players.length] : null;
+  const prevSlug = prevPlayer ? getPlayerSlug(prevPlayer) : '';
+  const nextSlug = nextPlayer ? getPlayerSlug(nextPlayer) : '';
+
+  const imp = player.impact;
+  const isVerify = player.status !== 'OK';
+  const applicableSlots = (player.slots || []).filter((s) => s.applicable);
+  const impBySlot = new Map((imp?.slotBreakdown || []).map((s) => [s.slot, s]));
+
+  const isHeal = imp?.primaryMetric === 'HPS';
+  const isTank = imp?.primaryMetric === 'MITIGATION';
+  const unit = isHeal ? 'eHPS' : 'DPS';
+
+  // KPI 1: Enchant Score
+  const scoreMain = isVerify ? 'VERIFY (403)' : `${player.missingScore.toFixed(1)} / 100`;
+  const scoreSub = isVerify
+    ? 'Armory endpoint blocked; verify in-game'
+    : `${player.equippedValidQty}/${applicableSlots.length} covered &middot; ${player.missingQty} missing &middot; ${player.upgradeQty} upgrades`;
+
+  // KPI 2: DPS / HPS Recoverable
+  let throughputMain = '0 DPS (Mitigation)';
+  let throughputSub = 'Tank survivability &amp; threat mitigation slots only';
+  if (!isTank && imp) {
+    const cheapVal = isHeal ? imp.cheap.hpsMid : imp.cheap.dpsMid;
+    const bisVal = isHeal ? imp.bis.hpsMid : imp.bis.dpsMid;
+    const fightCheap = isHeal ? imp.fightExtraHealCheapMid : imp.fightExtraDmgCheapMid;
+    const fightBis = isHeal ? imp.fightExtraHealBisMid : imp.fightExtraDmgBisMid;
+    const fightUnit = isHeal ? 'eHeal' : 'dmg';
+    throughputMain = `<span class="${isHeal ? 'impact-hps' : 'impact-dps'}">+${formatNum(cheapVal, 2)} ${unit}</span> <span class="kpi-muted">Cheap</span> vs +${formatNum(bisVal, 2)} ${unit} <span class="kpi-muted">BiS</span>`;
+    throughputSub = `+${formatInt(fightCheap)} Cheap / +${formatInt(fightBis)} BiS ${fightUnit} over 10m 48s fight`;
+  }
+
+  // KPI 3: Survivability & Mana Lost
+  const cheapSurv = imp?.cheap?.surv || { stamina: 0, hp: 0, armor: 0, defense: 0, intellect: 0, mana: 0, spirit: 0, minorSpeed: 0 };
+  const bisSurv = imp?.bis?.surv || cheapSurv;
+  const survMain = `+${formatInt(cheapSurv.armor)} Armor &middot; +${formatInt(cheapSurv.hp)} HP (+${formatInt(cheapSurv.stamina)} Stam)`;
+  const survSub = `+${formatInt(cheapSurv.mana)} Mana (+${formatInt(cheapSurv.intellect)} Int) &middot; +${formatInt(cheapSurv.spirit)} Spirit &middot; +${formatInt(cheapSurv.defense)} Def &middot; ${formatInt(cheapSurv.minorSpeed)} Minor Speed${
+    !survEquals(cheapSurv, bisSurv) ? ` &middot; BiS: ${escapeHtml(formatSurvParts(bisSurv).join(' · ') || '0')}` : ''
+  }`;
+
+  // KPI 4: Estimated Gold Cost
+  const goldMain = imp
+    ? `<span class="impact-ok">~${formatNum(imp.cheap.goldMid, 1)}g</span> <span class="kpi-muted">Cheap</span> vs ~${formatNum(imp.bis.goldMid, 1)}g <span class="kpi-muted">BiS</span>`
+    : '0g';
+  const goldSub = imp
+    ? `Cheap [${formatNum(imp.cheap.goldLow, 0)}&ndash;${formatNum(imp.cheap.goldHigh, 0)}g] &middot; BiS [${formatNum(imp.bis.goldLow, 0)}&ndash;${formatNum(imp.bis.goldHigh, 0)}g] &middot; Save ~${formatNum(imp.deltaGoldMid, 1)}g`
+    : 'No missing slots';
+
+  const formatSlotTier = (tierData, fallbackText) => {
+    if (!tierData) return `<span style="color:var(--text-muted)">${fallbackText}</span>`;
+    const tagHtml = tierData.tag ? ` <span class="badge badge-spec">${escapeHtml(tierData.tag)}</span>` : '';
+    const gainHtml = isTank
+      ? '<span class="badge badge-mitigation">Mitigation</span>'
+      : `<span class="${isHeal ? 'impact-hps' : 'impact-dps'}">+${formatNum(
+          isHeal ? tierData.hpsMid : tierData.dpsMid,
+          2
+        )} ${unit}</span>`;
+    return `
+      <div><strong>${escapeHtml(tierData.enchantName)}</strong>${tagHtml}</div>
+      <div class="profile-slot-sub">${escapeHtml(tierData.statGain)}</div>
+      <div class="profile-slot-metrics">${gainHtml} &middot; <strong>~${formatNum(tierData.goldMid, 0)}g</strong> <span style="color:var(--text-muted)">[${formatNum(tierData.goldLow, 0)}&ndash;${formatNum(tierData.goldHigh, 0)}g]</span></div>
+    `;
+  };
+
+  const slotRowsHtml = isVerify
+    ? `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:20px;">Armory returned HTTP 403 anti-bot gate for ${escapeHtml(player.name)}. Verify enchants in-game.</td></tr>`
+    : (player.slots || [])
+        .map((s) => {
+          const impSlot = impBySlot.get(s.slot);
+          const itemDisplay = s.itemName
+            ? `<strong>${escapeHtml(s.itemName)}</strong>${s.itemIlvl ? ` <span style="color:var(--text-muted)">(iLvl ${escapeHtml(s.itemIlvl)})</span>` : ''}`
+            : '<span style="color:var(--text-muted)">Empty</span>';
+          const currentDisplay = s.currentEnchant
+            ? escapeHtml(s.currentEnchant)
+            : '<span style="color:var(--text-muted)">None</span>';
+          const socketNote = s.socketBonus
+            ? `<div class="socket-note">Coating (${escapeHtml(s.socketBonus)}) ignored</div>`
+            : '';
+
+          let cheapHtml;
+          let bisHtml;
+          if (impSlot) {
+            cheapHtml = formatSlotTier(impSlot.cheap, '&mdash;');
+            bisHtml = formatSlotTier(impSlot.bis, '&mdash;');
+          } else if (s.verdict === 'OK') {
+            cheapHtml = '<span style="color:var(--ok-text);font-weight:600">Covered (0g)</span>';
+            bisHtml = '<span style="color:var(--ok-text);font-weight:600">Covered</span>';
+          } else {
+            cheapHtml = '<span style="color:var(--text-muted)">&mdash;</span>';
+            bisHtml = '<span style="color:var(--text-muted)">&mdash;</span>';
+          }
+
+          return `
+            <tr>
+              <td>
+                <strong>${escapeHtml(s.slotLabel)}</strong>
+                <div style="font-size:11.5px;color:var(--text-muted)">${s.applicable ? `${s.weight} pts` : 'N/A'}</div>
+              </td>
+              <td>${itemDisplay}</td>
+              <td>${currentDisplay}${socketNote}</td>
+              <td><span class="verdict-badge ${verdictClass(s.verdict)}" title="${escapeHtml(s.reason)}">${escapeHtml(s.verdict)}</span></td>
+              <td>${cheapHtml}</td>
+              <td>${bisHtml}</td>
+            </tr>
+          `;
+        })
+        .join('');
+
+  const shoppingHtml =
+    !player.shoppingList || player.shoppingList.length === 0
+      ? '<p class="section-sub">All applicable raid enchant slots are covered!</p>'
+      : `<ul class="shopping-list">${player.shoppingList
+          .map(
+            (item) => `
+            <li class="shopping-item">
+              <div class="shopping-title">${escapeHtml(item.label)}</div>
+              <div class="shopping-meta">Slots: ${escapeHtml(item.slots.join(', '))} &middot; ${escapeHtml(item.effect)}</div>
+              <div class="shopping-meta">${escapeHtml(item.source)}</div>
+            </li>
+          `
+          )
+          .join('')}</ul>`;
+
+  panel.innerHTML = `
+    <div class="profile-topbar">
+      <div class="profile-nav-left">
+        <a class="btn btn-subtle" href="/roster" data-route="/roster">&larr; Back to Roster</a>
+        ${
+          prevPlayer
+            ? `<a class="btn btn-subtle" href="/${escapeHtml(prevSlug)}" data-route="/${escapeHtml(prevSlug)}">&larr; ${escapeHtml(prevPlayer.name)}</a>`
+            : ''
+        }
+        ${
+          nextPlayer
+            ? `<a class="btn btn-subtle" href="/${escapeHtml(nextSlug)}" data-route="/${escapeHtml(nextSlug)}">${escapeHtml(nextPlayer.name)} &rarr;</a>`
+            : ''
+        }
+      </div>
+      <div class="profile-nav-right">
+        <button type="button" class="btn btn-subtle copy-profile-link-btn" data-slug="${escapeHtml(slug)}">Copy Profile Link</button>
+        <a class="btn btn-primary" href="${escapeHtml(safeArmoryUrl(player.armoryUrl))}" target="_blank" rel="noopener noreferrer">Forever Armoury &nearr;</a>
+      </div>
+    </div>
+
+    <section class="profile-hero-card">
+      <div class="profile-hero-main">
+        <div>
+          <div class="profile-eyebrow">Suppressed &middot; Level ${escapeHtml(player.level)} ${escapeHtml(player.className)} &middot; ${escapeHtml(player.roleLabel)}</div>
+          <h2 class="profile-player-name" style="color:${escapeHtml(getPlayerClassColor(player))}">${escapeHtml(player.name)}</h2>
+          <div class="profile-meta-line">
+            Spec: <strong>${escapeHtml(player.specLabel)}</strong> &middot;
+            Guild: <strong>${escapeHtml(player.guild || 'Suppressed')}</strong> &middot;
+            Last Login: <strong>${escapeHtml(formatDate(player.lastLogin))}</strong>
+          </div>
+          <div class="profile-meta-line">
+            Avg iLvl: <strong>${player.averageIlvl ?? '&mdash;'}</strong> &middot;
+            GearScore: <strong>${player.gearscore ?? '&mdash;'}</strong> &middot;
+            Weapon Group: <strong>${escapeHtml(player.weaponGroup)}</strong>
+          </div>
+          ${renderBadges(player)}
+        </div>
+
+        <div class="profile-parses-box">
+          <div class="kpi-label">Last 20-Man Hyjal Raid Parses</div>
+          <div class="profile-parses-grid">
+            <div class="parse-stat">
+              <span class="parse-label">Log Avg</span>
+              <span class="parse-value">${player.logAvg !== null && player.logAvg !== undefined ? escapeHtml(player.logAvg) : '&mdash;'}</span>
+            </div>
+            <div class="parse-stat">
+              <span class="parse-label">Bandalar 3:56</span>
+              <span class="parse-value">${player.bandalar !== null && player.bandalar !== undefined ? escapeHtml(player.bandalar) : '&mdash;'}</span>
+            </div>
+            <div class="parse-stat">
+              <span class="parse-label">Old Gloomlurker 6:52</span>
+              <span class="parse-value">${player.oldGloor !== null && player.oldGloor !== undefined ? escapeHtml(player.oldGloor) : '&mdash;'}</span>
+            </div>
+            ${
+              player.tankAvg !== null && player.tankAvg !== undefined
+                ? `<div class="parse-stat"><span class="parse-label">Tank Avg</span><span class="parse-value">${escapeHtml(player.tankAvg)}</span></div>`
+                : ''
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kpi-grid profile-kpi-grid" aria-label="Player Enchant Summary">
+      <article class="kpi-card">
+        <div class="kpi-label">Enchant Score</div>
+        <div class="kpi-value">${scoreMain}</div>
+        <div class="kpi-sub">${scoreSub}</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">DPS / HPS Recoverable</div>
+        <div class="kpi-value kpi-value-sm">${throughputMain}</div>
+        <div class="kpi-sub">${throughputSub}</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Survivability &amp; Mana Lost</div>
+        <div class="kpi-value kpi-value-sm">${survMain}</div>
+        <div class="kpi-sub">${survSub}</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Estimated Gold Cost</div>
+        <div class="kpi-value kpi-value-sm">${goldMain}</div>
+        <div class="kpi-sub">${goldSub}</div>
+      </article>
+    </section>
+
+    <div class="profile-content-grid">
+      <div class="detail-panel profile-slots-panel">
+        <h3>
+          <span>Slot-by-Slot Gear &amp; Enchant Audit</span>
+          <span class="section-sub">Weighted Penalty: ${escapeHtml(player.weightedMissingPoints ?? 0)} / ${escapeHtml(player.totalApplicableWeight ?? 0)} pts</span>
+        </h3>
+        <div class="table-scroll">
+          <table class="audit-table profile-slot-table">
+            <thead>
+              <tr>
+                <th scope="col">Slot</th>
+                <th scope="col">Equipped Item</th>
+                <th scope="col">Current Enchant</th>
+                <th scope="col">Verdict</th>
+                <th scope="col">Cheap Minimum</th>
+                <th scope="col">Most Expensive BiS</th>
+              </tr>
+            </thead>
+            <tbody>${slotRowsHtml}</tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="detail-panel profile-shopping-panel">
+        <h3>
+          <span>Grouped Shopping List</span>
+          <button type="button" class="btn btn-primary btn-sm copy-reminder-btn" data-player="${escapeHtml(player.name)}">
+            Copy Whisper / Discord Reminder
+          </button>
+        </h3>
+        ${shoppingHtml}
+      </div>
+    </div>
+  `;
+}
+
+function findPlayerByRouteSegment(segment) {
+  let decoded = segment;
+  try {
+    decoded = decodeURIComponent(segment);
+  } catch {
+    return null;
+  }
+  const normalizedSlug = playerSlug(decoded);
+  const lowerDecoded = decoded.toLowerCase();
+  return (
+    (state.audit.players || []).find(
+      (p) => getPlayerSlug(p) === normalizedSlug || p.name.toLowerCase() === lowerDecoded
+    ) || null
+  );
+}
+
+function resolveRoute(pathname) {
+  let clean = pathname || '/';
+  if (clean.length > 1 && clean.endsWith('/')) {
+    clean = clean.slice(0, -1);
+  }
+  const lower = clean.toLowerCase();
+  if (TAB_ROUTES[lower]) {
+    return { view: 'tab', tab: TAB_ROUTES[lower], fallbackNotice: null };
+  }
+  if (/^\/[^/]+$/.test(clean)) {
+    const player = findPlayerByRouteSegment(clean.slice(1));
+    if (player) {
+      return { view: 'profile', player, fallbackNotice: null };
+    }
+  }
+  return {
+    view: 'tab',
+    tab: 'roster',
+    fallbackNotice: `Route "${clean}" was not found. Showing Raid Roster Table.`,
+  };
+}
+
+function applyRoute(pathname, { push = false, replace = false } = {}) {
+  const resolved = resolveRoute(pathname);
+  const banner = document.getElementById('routeFallbackBanner');
+  if (banner) {
+    if (resolved.fallbackNotice) {
+      banner.innerHTML = `<span>${escapeHtml(resolved.fallbackNotice)}</span><button type="button" class="btn btn-subtle btn-sm dismiss-banner-btn">Dismiss</button>`;
+      banner.hidden = false;
+    } else {
+      banner.hidden = true;
+      banner.innerHTML = '';
+    }
+  }
+
+  const raidKpiGrid = document.getElementById('raidKpiGrid');
+  const profilePanel = document.getElementById('panel-profile');
+
+  if (resolved.view === 'profile') {
+    const slug = getPlayerSlug(resolved.player);
+    state.activeTab = 'profile';
+    state.activePlayerSlug = slug;
+    if (raidKpiGrid) raidKpiGrid.hidden = true;
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.classList.remove('active');
+      btn.setAttribute('aria-selected', 'false');
+    });
+    document.querySelectorAll('.tab-panel').forEach((panel) => {
+      const isProfile = panel.id === 'panel-profile';
+      panel.classList.toggle('active', isProfile);
+      panel.hidden = !isProfile;
+    });
+
+    renderProfilePage(resolved.player);
+    document.title = `${resolved.player.name} — WoW Forever Raid Enchant Audit`;
+
+    const targetUrl = `/${slug}`;
+    if (push && window.location.pathname !== targetUrl) {
+      window.history.pushState({ route: targetUrl }, '', targetUrl);
+    } else if (replace && window.location.pathname !== targetUrl) {
+      window.history.replaceState({ route: targetUrl }, '', targetUrl);
+    }
+    return;
+  }
+
+  state.activePlayerSlug = null;
+  if (raidKpiGrid) raidKpiGrid.hidden = false;
+  if (profilePanel) profilePanel.hidden = true;
+  switchTab(resolved.tab);
+  document.title = TAB_TITLES[resolved.tab] || TAB_TITLES.roster;
+
+  const targetUrl = TAB_CANONICAL_PATH[resolved.tab] || '/roster';
+  if (push && window.location.pathname !== targetUrl) {
+    window.history.pushState({ route: targetUrl }, '', targetUrl);
+  } else if ((replace || resolved.fallbackNotice) && window.location.pathname !== targetUrl) {
+    window.history.replaceState({ route: targetUrl }, '', targetUrl);
+  }
+}
+
 function switchTab(tabName) {
   state.activeTab = tabName;
   document.querySelectorAll('.tab-btn').forEach((btn) => {
@@ -885,8 +1271,48 @@ function switchTab(tabName) {
 }
 
 function wireEvents() {
-  document.querySelectorAll('.tab-btn').forEach((btn) => {
-    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  document.addEventListener('click', (e) => {
+    const dismissBtn = e.target.closest('.dismiss-banner-btn');
+    if (dismissBtn) {
+      const banner = document.getElementById('routeFallbackBanner');
+      if (banner) banner.hidden = true;
+      return;
+    }
+
+    const routeLink = e.target.closest('a[data-route]');
+    if (
+      routeLink &&
+      e.button === 0 &&
+      !e.metaKey &&
+      !e.ctrlKey &&
+      !e.shiftKey &&
+      !e.altKey
+    ) {
+      e.preventDefault();
+      e.stopPropagation();
+      applyRoute(routeLink.getAttribute('data-route'), { push: true });
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  });
+
+  window.addEventListener('popstate', () => {
+    applyRoute(window.location.pathname);
+  });
+
+  const profilePanel = document.getElementById('panel-profile');
+  profilePanel.addEventListener('click', (e) => {
+    const copyLinkBtn = e.target.closest('.copy-profile-link-btn');
+    if (copyLinkBtn) {
+      const slug = copyLinkBtn.dataset.slug;
+      copyText(`${window.location.origin}/${slug}`, copyLinkBtn);
+      return;
+    }
+
+    const copyReminderBtn = e.target.closest('.copy-reminder-btn');
+    if (copyReminderBtn) {
+      const player = state.audit.players.find((p) => p.name === copyReminderBtn.dataset.player);
+      if (player) copyText(buildReminderText(player), copyReminderBtn);
+    }
   });
 
   document.querySelectorAll('#rosterTable thead .sort-btn').forEach((btn) => {
@@ -912,6 +1338,7 @@ function wireEvents() {
       return;
     }
 
+    if (e.target.closest('a, button')) return;
     const row = e.target.closest('.player-row');
     if (!row) return;
     const name = row.dataset.player;
@@ -922,6 +1349,7 @@ function wireEvents() {
 
   rosterBody.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
+    if (e.target.closest('a, button')) return;
     const row = e.target.closest('.player-row');
     if (!row || e.target.closest('a,button')) return;
     e.preventDefault();
@@ -1037,6 +1465,7 @@ function wireEvents() {
 
   const impactBody = document.getElementById('impactBody');
   impactBody.addEventListener('click', (e) => {
+    if (e.target.closest('a, button')) return;
     const row = e.target.closest('.impact-player-row');
     if (!row) return;
     const name = row.dataset.player;
@@ -1047,6 +1476,7 @@ function wireEvents() {
 
   impactBody.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
+    if (e.target.closest('a, button')) return;
     const row = e.target.closest('.impact-player-row');
     if (!row || e.target.closest('a,button')) return;
     e.preventDefault();
@@ -1086,6 +1516,7 @@ async function init() {
   renderMatrix();
   renderCatalog();
   wireEvents();
+  applyRoute(window.location.pathname);
 }
 
 init().catch((err) => {

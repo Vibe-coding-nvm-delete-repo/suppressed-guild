@@ -21,11 +21,28 @@ test('static server serves dashboard assets and blocks path traversal and non-pu
   const base = `http://127.0.0.1:${port}`;
 
   try {
-    for (const urlPath of ['/', '/styles.css', '/app.js', '/src/scoring.mjs', '/src/catalog.mjs', '/data/audit.json']) {
+    for (const urlPath of [
+      '/',
+      '/styles.css',
+      '/app.js',
+      '/src/scoring.mjs',
+      '/src/catalog.mjs',
+      '/data/audit.json',
+      '/roster',
+      '/impact',
+      '/matrix',
+      '/enchants',
+      '/mana-check',
+      '/fallen-leaf',
+    ]) {
       const res = await fetch(`${base}${urlPath}`);
       assert.equal(res.status, 200, `Expected 200 for ${urlPath}`);
       const body = await res.text();
       assert.ok(body.length > 0, `Expected non-empty body for ${urlPath}`);
+      if (!urlPath.includes('.')) {
+        assert.match(res.headers.get('content-type') || '', /text\/html/i, `Expected HTML content-type for ${urlPath}`);
+        assert.match(body, /<title>.*<\/title>/i, `Expected SPA index.html for ${urlPath}`);
+      }
     }
 
     const blockedPaths = [

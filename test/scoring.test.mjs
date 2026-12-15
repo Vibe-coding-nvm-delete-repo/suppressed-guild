@@ -12,6 +12,7 @@ import {
   getRecommendedEnchant,
 } from '../src/catalog.mjs';
 import {
+  playerSlug,
   detectWeaponGroup,
   detectPlayerRole,
   scorePlayer,
@@ -326,4 +327,23 @@ test('hostile & corrupt input resilience (nulls, missing armory/items, unknown r
 
   const rec = getRecommendedEnchant('CHEST', 'UNKNOWN_ROLE');
   assert.ok(rec, 'Fallback recommendation should still exist for unknown role');
+});
+
+test('playerSlug folds accents deterministically and produces 19 unique slugs on live roster', () => {
+  assert.equal(playerSlug('Mana Check'), 'mana-check');
+  assert.equal(playerSlug('Fällën Lëäf'), 'fallen-leaf');
+  assert.equal(playerSlug('Tatertot Surprise'), 'tatertot-surprise');
+  assert.equal(playerSlug('Cytokine Stormz'), 'cytokine-stormz');
+  assert.equal(playerSlug(null), '');
+
+  const raw = loadRawRoster();
+  const audit = auditRoster(raw);
+  const slugs = audit.players.map((p) => p.slug);
+  assert.equal(slugs.length, 19);
+  assert.equal(new Set(slugs).size, 19, 'Expected all 19 roster player slugs to be unique');
+  for (const s of slugs) {
+    assert.match(s, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+  }
+  assert.equal(audit.players.find((p) => p.name === 'Fällën Lëäf').slug, 'fallen-leaf');
+  assert.equal(audit.players.find((p) => p.name === 'Mana Check').slug, 'mana-check');
 });

@@ -11,14 +11,16 @@
     <header class="top-header">
       <div class="header-main">
         <div class="brand-row">
-          <span class="brand-crest" aria-hidden="true">WF</span>
-          <div>
-            <h1>WoW Forever Raid Enchant Audit</h1>
-            <p class="subtitle">
-              Suppressed Roster &middot; Affordable Impact Scoring (0&ndash;100 Missing) &middot;
-              <span id="snapshotMeta">Loading snapshot...</span>
-            </p>
-          </div>
+          <a href="/roster" data-route="/roster" class="brand-link">
+            <span class="brand-crest" aria-hidden="true">WF</span>
+            <div>
+              <h1>WoW Forever Raid Enchant Audit</h1>
+              <p class="subtitle">
+                Suppressed Roster &middot; Affordable Impact Scoring (0&ndash;100 Missing) &middot;
+                <span id="snapshotMeta">Loading snapshot...</span>
+              </p>
+            </div>
+          </a>
         </div>
         <div class="header-actions">
           <button id="copyAllSummaryBtn" type="button" class="btn btn-primary">
@@ -28,7 +30,9 @@
       </div>
     </header>
 
-    <section class="kpi-grid" aria-label="Raid Enchant Summary">
+    <div id="routeFallbackBanner" class="route-banner" role="status" hidden></div>
+
+    <section id="raidKpiGrid" class="kpi-grid" aria-label="Raid Enchant Summary">
       <article class="kpi-card">
         <div class="kpi-label">Raid Throughput Lost</div>
         <div class="kpi-value" id="kpiThroughput">--</div>
@@ -52,50 +56,54 @@
     </section>
 
     <nav class="tab-bar" role="tablist" aria-label="Dashboard Views">
-      <button
+      <a
         id="tab-roster"
         class="tab-btn active"
         role="tab"
-        type="button"
         aria-selected="true"
         aria-controls="panel-roster"
         data-tab="roster"
+        data-route="/roster"
+        href="/roster"
       >
         Raid Roster Table
-      </button>
-      <button
+      </a>
+      <a
         id="tab-impact"
         class="tab-btn"
         role="tab"
-        type="button"
         aria-selected="false"
         aria-controls="panel-impact"
         data-tab="impact"
+        data-route="/impact"
+        href="/impact"
       >
         DPS / HPS &amp; Gold Cost
-      </button>
-      <button
+      </a>
+      <a
         id="tab-matrix"
         class="tab-btn"
         role="tab"
-        type="button"
         aria-selected="false"
         aria-controls="panel-matrix"
         data-tab="matrix"
+        data-route="/matrix"
+        href="/matrix"
       >
         Raid Enchant Matrix
-      </button>
-      <button
+      </a>
+      <a
         id="tab-catalog"
         class="tab-btn"
         role="tab"
-        type="button"
         aria-selected="false"
         aria-controls="panel-catalog"
         data-tab="catalog"
+        data-route="/enchants"
+        href="/enchants"
       >
         All Enchants Catalog
-      </button>
+      </a>
     </nav>
 
     <main>
@@ -399,6 +407,9 @@
           </div>
         </section>
       </section>
+
+      <!-- DEDICATED PLAYER PROFILE VIEW -->
+      <section id="panel-profile" class="tab-panel" aria-label="Player Enchant Profile" hidden></section>
     </main>
   </div>
 

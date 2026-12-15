@@ -91,6 +91,14 @@ body {
   gap: 14px;
 }
 
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: inherit;
+}
+
 .brand-crest {
   width: 40px;
   height: 40px;
@@ -133,6 +141,7 @@ body {
   font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
+  text-decoration: none;
   transition: background-color 0.15s ease, border-color 0.15s ease;
   color: var(--text-primary);
   background: var(--bg-surface);
@@ -236,6 +245,8 @@ a:focus-visible {
 }
 
 .tab-btn {
+  display: inline-flex;
+  align-items: center;
   background: var(--bg-surface);
   color: var(--text-secondary);
   border: 1px solid var(--border-subtle);
@@ -244,6 +255,7 @@ a:focus-visible {
   font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
+  text-decoration: none;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
@@ -456,6 +468,15 @@ th[aria-sort="descending"] .sort-btn::after {
 .player-name {
   font-weight: 700;
   font-size: 14.5px;
+}
+
+.player-profile-link {
+  text-decoration: none;
+}
+
+.player-profile-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .armory-link {
@@ -974,11 +995,143 @@ th[aria-sort="descending"] .sort-btn::after {
   padding-bottom: 10px;
 }
 
+/* Route Fallback Notice & Player Profile View */
+.route-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  border: 1px solid var(--warn-border);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.kpi-grid[hidden],
+.route-banner[hidden] {
+  display: none;
+}
+
+.profile-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.profile-nav-left,
+.profile-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.profile-hero-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 16px;
+}
+
+.profile-hero-main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.profile-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.profile-player-name {
+  margin: 4px 0 6px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.profile-meta-line {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  margin-top: 3px;
+}
+
+.profile-parses-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  min-width: 280px;
+}
+
+.profile-parses-grid {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.parse-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.parse-label {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.parse-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.profile-content-grid {
+  display: grid;
+  grid-template-columns: 2.15fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.profile-slot-sub {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.profile-slot-metrics {
+  font-size: 12px;
+  color: var(--text-primary);
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
 @media (max-width: 1150px) {
   .kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .detail-grid {
+  .detail-grid,
+  .profile-content-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -995,6 +1148,13 @@ th[aria-sort="descending"] .sort-btn::after {
   }
   .top-header h1 {
     font-size: 17px;
+  }
+  .profile-parses-box {
+    width: 100%;
+    min-width: 0;
+  }
+  .profile-player-name {
+    font-size: 22px;
   }
   .audit-table th,
   .audit-table td,

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T17:18:23.204Z",
+  "generatedAt": "2026-12-15T17:40:36.799Z",
   "fetchedAt": "2026-12-15T16:48:14.101Z",
   "source": "https://foreverarmoury.com",
   "summary": {
@@ -88,6 +88,7 @@
   "players": [
     {
       "name": "Tiny Smoke",
+      "slug": "tiny-smoke",
       "className": "Priest",
       "classColor": "#334155",
       "level": 60,
@@ -1440,6 +1441,7 @@
     },
     {
       "name": "Zero Focus",
+      "slug": "zero-focus",
       "className": "Paladin",
       "classColor": "#BE185D",
       "level": 60,
@@ -2549,6 +2551,7 @@
     },
     {
       "name": "Gerthy Bahkshawts",
+      "slug": "gerthy-bahkshawts",
       "className": "Rogue",
       "classColor": "#A16207",
       "level": 60,
@@ -3540,6 +3543,7 @@
     },
     {
       "name": "Cornbob Porkbun",
+      "slug": "cornbob-porkbun",
       "className": "Druid",
       "classColor": "#C2410C",
       "level": 60,
@@ -4414,6 +4418,7 @@
     },
     {
       "name": "Jug Oathbrew",
+      "slug": "jug-oathbrew",
       "className": "Shaman",
       "classColor": "#1D4ED8",
       "level": 60,
@@ -5295,6 +5300,7 @@
     },
     {
       "name": "Frendzy Zone",
+      "slug": "frendzy-zone",
       "className": "Druid",
       "classColor": "#C2410C",
       "level": 60,
@@ -6169,6 +6175,7 @@
     },
     {
       "name": "Carlos Mendez",
+      "slug": "carlos-mendez",
       "className": "Hunter",
       "classColor": "#15803D",
       "level": 60,
@@ -7045,6 +7052,7 @@
     },
     {
       "name": "Thickee Mouse",
+      "slug": "thickee-mouse",
       "className": "Priest",
       "classColor": "#334155",
       "level": 60,
@@ -7795,6 +7803,7 @@
     },
     {
       "name": "Brother Grippy",
+      "slug": "brother-grippy",
       "className": "Warrior",
       "classColor": "#7C2D12",
       "level": 60,
@@ -8431,6 +8440,7 @@
     },
     {
       "name": "Fällën Lëäf",
+      "slug": "fallen-leaf",
       "className": "Druid",
       "classColor": "#C2410C",
       "level": 60,
@@ -9072,6 +9082,7 @@
     },
     {
       "name": "Budds Lightyear",
+      "slug": "budds-lightyear",
       "className": "Mage",
       "classColor": "#0369A1",
       "level": 60,
@@ -9826,6 +9837,7 @@
     },
     {
       "name": "Cytokine Stormz",
+      "slug": "cytokine-stormz",
       "className": "Warrior",
       "classColor": "#7C2D12",
       "level": 60,
@@ -10469,6 +10481,7 @@
     },
     {
       "name": "Tatertot Surprise",
+      "slug": "tatertot-surprise",
       "className": "Mage",
       "classColor": "#0369A1",
       "level": 60,
@@ -11224,6 +11237,7 @@
     },
     {
       "name": "Aoe Ceo",
+      "slug": "aoe-ceo",
       "className": "Druid",
       "classColor": "#C2410C",
       "level": 60,
@@ -11747,6 +11761,7 @@
     },
     {
       "name": "Whiteboi Dru",
+      "slug": "whiteboi-dru",
       "className": "Druid",
       "classColor": "#C2410C",
       "level": 60,
@@ -12263,6 +12278,7 @@
     },
     {
       "name": "Cloud Bane",
+      "slug": "cloud-bane",
       "className": "Warlock",
       "classColor": "#6D28D9",
       "level": 60,
@@ -12779,6 +12795,7 @@
     },
     {
       "name": "Mana Check",
+      "slug": "mana-check",
       "className": "Mage",
       "classColor": "#0369A1",
       "level": 60,
@@ -13287,6 +13304,7 @@
     },
     {
       "name": "Mekree Theking",
+      "slug": "mekree-theking",
       "className": "Rogue",
       "classColor": "#A16207",
       "level": 60,
@@ -13676,6 +13694,7 @@
     },
     {
       "name": "Lodie Thunderbeard",
+      "slug": "lodie-thunderbeard",
       "className": "Shaman",
       "classColor": "#1D4ED8",
       "level": 60,

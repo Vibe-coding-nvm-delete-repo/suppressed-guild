@@ -65,6 +65,9 @@ async function buildDist() {
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 `;
 
+  const redirectsContent = `/* /index.html 200
+`;
+
   await fs.rm(DIST_DIR, { recursive: true, force: true });
   await fs.mkdir(path.join(DIST_DIR, 'data'), { recursive: true });
   await fs.mkdir(path.join(DIST_DIR, 'src'), { recursive: true });
@@ -77,6 +80,7 @@ async function buildDist() {
     fs.writeFile(path.join(DIST_DIR, 'src', 'catalog.mjs'), catalogMjs, 'utf8'),
     fs.writeFile(path.join(DIST_DIR, 'src', 'impact.mjs'), impactMjs, 'utf8'),
     fs.writeFile(path.join(DIST_DIR, '_headers'), headersContent, 'utf8'),
+    fs.writeFile(path.join(DIST_DIR, '_redirects'), redirectsContent, 'utf8'),
   ]);
 
   const htmlBytes = Buffer.byteLength(distHtml, 'utf8');

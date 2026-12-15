@@ -8,6 +8,7 @@ const ARTIFACT_DIR = 'C:\\Users\\chris\\.gemini\\antigravity\\brain\\e145e391-40
 const DESKTOP_SHOT = path.join(ARTIFACT_DIR, 'desktop-1440.png');
 const IMPACT_SHOT = path.join(ARTIFACT_DIR, 'impact-1440.png');
 const MOBILE_SHOT = path.join(ARTIFACT_DIR, 'mobile-390.png');
+const PROFILE_SHOT = path.join(ARTIFACT_DIR, 'profile-mana-check-1440.png');
 
 async function loadPlaywright() {
   const candidates = [
@@ -249,16 +250,100 @@ async function main() {
     );
     await page.screenshot({ path: MOBILE_SHOT, fullPage: true });
 
+    // 8. Direct cold navigation to /impact
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`${baseUrl}/impact`, { waitUntil: 'networkidle' });
+    await page.waitForSelector('#panel-impact:not([hidden]) #impactBody tr.impact-player-row');
+    assert.match(await page.title(), /DPS \/ HPS & Gold Cost/i);
+
+    // 9. Direct cold navigation to /mana-check and /fallen-leaf profile pages
+    await page.goto(`${baseUrl}/mana-check`, { waitUntil: 'networkidle' });
+    await page.waitForSelector('#panel-profile:not([hidden]) .profile-hero-card');
+    assert.match(await page.title(), /^Mana Check/i);
+
+    const profileText = await page.$eval('#panel-profile', (el) => el.innerText);
+    assert.match(profileText, /Mana Check/i);
+    assert.match(profileText, /Last 20-Man Hyjal Raid Parses/i);
+    assert.match(profileText, /Bandalar 3:56/i);
+    assert.match(profileText, /Old Gloomlurker 6:52/i);
+    assert.match(profileText, /Grouped Shopping List/i);
+
+    const profileKpis = await page.$$eval('#panel-profile .profile-kpi-grid .kpi-card', (els) => els.length);
+    assert.equal(profileKpis, 4, `Expected 4 profile KPI cards, got ${profileKpis}`);
+
+    const profileSlotRows = await page.$$eval('#panel-profile .profile-slot-table tbody tr', (els) => els.length);
+    assert.equal(profileSlotRows, 10, `Expected 10 slot rows on Mana Check profile, got ${profileSlotRows}`);
+
+    const copyProfileBtn = await page.$('#panel-profile .copy-profile-link-btn');
+    assert.ok(copyProfileBtn, 'Expected Copy Profile Link button');
+    const copyReminderProfileBtn = await page.$('#panel-profile .copy-reminder-btn');
+    assert.ok(copyReminderProfileBtn, 'Expected Copy Whisper / Discord Reminder button');
+
+    const profileThemeAudit = await page.evaluate(() => {
+      const thick = [];
+      for (const el of document.querySelectorAll('*')) {
+        const cs = getComputedStyle(el);
+        for (const [sp, wp] of [
+          ['borderTopStyle', 'borderTopWidth'],
+          ['borderRightStyle', 'borderRightWidth'],
+          ['borderBottomStyle', 'borderBottomWidth'],
+          ['borderLeftStyle', 'borderLeftWidth'],
+          ['outlineStyle', 'outlineWidth'],
+        ]) {
+          if (cs[sp] === 'none') continue;
+          const val = parseFloat(cs[wp]);
+          if (Number.isFinite(val) && val >= 3) thick.push(`${el.tagName}.${el.className}:${wp}=${val}`);
+        }
+      }
+      return {
+        thick,
+        scrollWidth: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth,
+      };
+    });
+    assert.equal(profileThemeAudit.thick.length, 0, `Profile CSS border/outline >= 3px: ${profileThemeAudit.thick.join(', ')}`);
+    assert.ok(
+      profileThemeAudit.scrollWidth <= profileThemeAudit.innerWidth + 2,
+      `Profile desktop overflow: ${profileThemeAudit.scrollWidth} > ${profileThemeAudit.innerWidth}`
+    );
+
+    await page.screenshot({ path: PROFILE_SHOT, fullPage: true });
+
+    // Mobile check on profile page
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(150);
+    const profileMobileOverflow = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+    }));
+    assert.ok(
+      profileMobileOverflow.scrollWidth <= profileMobileOverflow.innerWidth + 2,
+      `Profile mobile overflow: ${profileMobileOverflow.scrollWidth} > ${profileMobileOverflow.innerWidth}`
+    );
+
+    // Back to Roster link
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.click('#panel-profile a[data-route="/roster"]');
+    await page.waitForSelector('#panel-roster:not([hidden])');
+    assert.equal(new URL(page.url()).pathname, '/roster');
+
+    // Direct cold navigation to /fallen-leaf (accent-folded slug)
+    await page.goto(`${baseUrl}/fallen-leaf`, { waitUntil: 'networkidle' });
+    await page.waitForSelector('#panel-profile:not([hidden]) .profile-player-name');
+    const fallenName = await page.$eval('#panel-profile .profile-player-name', (el) => el.innerText);
+    assert.equal(fallenName, 'Fällën Lëäf');
+
     assert.equal(consoleErrors.length, 0, `Console errors: ${consoleErrors.join('; ')}`);
     assert.equal(pageErrors.length, 0, `Page errors: ${pageErrors.join('; ')}`);
     assert.equal(failedRequests.length, 0, `Failed requests: ${failedRequests.join('; ')}`);
 
     console.log(
       `UI VERIFICATION PASS: 19 roster rows, 19 impact rows, 19 matrix rows, ${affordableCount}/${seenCount}/${excludedCount} catalog rows, ` +
-        `desktop (${desktopOverflow.scrollWidth}/${desktopOverflow.innerWidth}px), impact (${impactOverflow.scrollWidth}/${impactOverflow.innerWidth}px), mobile (${mobileOverflow.scrollWidth}/${mobileOverflow.innerWidth}px), ` +
-        `0 console/page/network errors.`
+        `profile (/mana-check, /fallen-leaf), desktop (${desktopOverflow.scrollWidth}/${desktopOverflow.innerWidth}px), ` +
+        `impact (${impactOverflow.scrollWidth}/${impactOverflow.innerWidth}px), profile (${profileThemeAudit.scrollWidth}/${profileThemeAudit.innerWidth}px), ` +
+        `mobile (${mobileOverflow.scrollWidth}/${mobileOverflow.innerWidth}px), 0 console/page/network errors.`
     );
-    console.log(`Screenshots saved:\n  - ${DESKTOP_SHOT}\n  - ${IMPACT_SHOT}\n  - ${MOBILE_SHOT}`);
+    console.log(`Screenshots saved:\n  - ${DESKTOP_SHOT}\n  - ${IMPACT_SHOT}\n  - ${MOBILE_SHOT}\n  - ${PROFILE_SHOT}`);
   } finally {
     await browser.close();
     await new Promise((resolve) => server.close(resolve));

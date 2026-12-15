@@ -40,27 +40,34 @@ function resolveSafePath(rawUrl) {
     if (!rel || path.isAbsolute(rel)) return null;
     const resolved = path.resolve(SRC_DIR, rel);
     if (!resolved.startsWith(SRC_DIR + path.sep)) return null;
-    return resolved;
+    return { targetPath: resolved, isCleanSpaRoute: false };
   }
 
   const rel = decoded === '/' ? 'index.html' : decoded.replace(/^\/+/, '');
   if (!rel || path.isAbsolute(rel)) return null;
   const resolved = path.resolve(PUBLIC_DIR, rel);
   if (!resolved.startsWith(PUBLIC_DIR + path.sep)) return null;
-  return resolved;
+  const isCleanSpaRoute = /^\/[^/.]+\/?$/.test(decoded);
+  return { targetPath: resolved, isCleanSpaRoute };
 }
 
 export function createServer() {
   return http.createServer(async (req, res) => {
     try {
-      const targetPath = resolveSafePath(req.url || '/');
-      if (!targetPath) {
+      const resolved = resolveSafePath(req.url || '/');
+      if (!resolved) {
         res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
         res.end('Forbidden');
         return;
       }
 
-      const stat = await fs.stat(targetPath).catch(() => null);
+      let { targetPath, isCleanSpaRoute } = resolved;
+      let stat = await fs.stat(targetPath).catch(() => null);
+      if ((!stat || !stat.isFile()) && isCleanSpaRoute) {
+        targetPath = path.join(PUBLIC_DIR, 'index.html');
+        stat = await fs.stat(targetPath).catch(() => null);
+      }
+
       if (!stat || !stat.isFile()) {
         res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
         res.end('Not Found');

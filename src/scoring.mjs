@@ -35,6 +35,19 @@ const CLASS_COLORS = {
   Druid: '#C2410C',
 };
 
+/**
+ * Deterministic URL-safe slug for a player name (NFD accent-folding + lowercase + hyphenation).
+ */
+export function playerSlug(name) {
+  if (typeof name !== 'string') return '';
+  return name
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
 export function normalizeArmoryUrl(url, { region = 'us', server = 'pvp', name = '', slug = '' } = {}) {
   if (typeof url === 'string' && url.trim()) {
     const trimmed = url.trim();
@@ -245,6 +258,7 @@ export function scorePlayer(player) {
   if (!player || typeof player !== 'object') {
     return {
       name: 'Unknown',
+      slug: 'unknown',
       className: 'Unknown',
       classColor: '#9ca3af',
       level: 60,
@@ -320,6 +334,7 @@ export function scorePlayer(player) {
 
     return {
       name: player.name,
+      slug: playerSlug(player.name),
       className,
       classColor,
       level,
@@ -459,6 +474,7 @@ export function scorePlayer(player) {
 
   return {
     name: player.name,
+    slug: playerSlug(player.name),
     className,
     classColor,
     level,
