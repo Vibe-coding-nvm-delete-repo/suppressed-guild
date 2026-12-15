@@ -1,0 +1,12 @@
+{
+  "name": "wow-forever-raid-enchants",
+  "version": "1.0.0",
+  "description": "WoW Forever Raid Enchant Audit engine and interactive raid-leader dashboard",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "build-audit": "node scripts/build-audit.mjs",
+    "serve": "node scripts/serve.mjs",
+    "fetch-roster": "node scripts/fetch-roster.mjs"
+  }
+}

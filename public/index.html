@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WoW Forever Raid Enchant Audit — Suppressed</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="header-main">
+        <div class="brand-row">
+          <span class="brand-crest" aria-hidden="true">WF</span>
+          <div>
+            <h1>WoW Forever Raid Enchant Audit</h1>
+            <p class="subtitle">
+              Suppressed Roster &middot; Affordable Impact Scoring (0&ndash;100 Missing) &middot;
+              <span id="snapshotMeta">Loading snapshot...</span>
+            </p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="copyAllSummaryBtn" type="button" class="btn btn-gold">
+            Copy Raid Summary
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="Raid Enchant Summary">
+      <article class="kpi-card">
+        <div class="kpi-label">Verified Roster Avg Score</div>
+        <div class="kpi-value" id="kpiAvgScore">--</div>
+        <div class="kpi-sub" id="kpiAvgSub">Higher = more affordable enchants missing</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Total Missing Enchants</div>
+        <div class="kpi-value" id="kpiMissingTotal">--</div>
+        <div class="kpi-sub" id="kpiMissingSub">Across verified raiders</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Players at 100% Missing</div>
+        <div class="kpi-value" id="kpiAt100">--</div>
+        <div class="kpi-sub">Zero valid combat enchants equipped</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Raid Enchant Coverage</div>
+        <div class="kpi-value" id="kpiCoverage">--</div>
+        <div class="kpi-sub" id="kpiCoverageSub">Valid combat enchants / applicable slots</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Audited Roster</div>
+        <div class="kpi-value" id="kpiRosterCount">--</div>
+        <div class="kpi-sub" id="kpiSnapshotTime">--</div>
+      </article>
+    </section>
+
+    <nav class="tab-bar" role="tablist" aria-label="Dashboard Views">
+      <button
+        id="tab-roster"
+        class="tab-btn active"
+        role="tab"
+        type="button"
+        aria-selected="true"
+        aria-controls="panel-roster"
+        data-tab="roster"
+      >
+        Raid Roster Table
+      </button>
+      <button
+        id="tab-matrix"
+        class="tab-btn"
+        role="tab"
+        type="button"
+        aria-selected="false"
+        aria-controls="panel-matrix"
+        data-tab="matrix"
+      >
+        Raid Enchant Matrix
+      </button>
+      <button
+        id="tab-catalog"
+        class="tab-btn"
+        role="tab"
+        type="button"
+        aria-selected="false"
+        aria-controls="panel-catalog"
+        data-tab="catalog"
+      >
+        All Enchants Catalog
+      </button>
+    </nav>
+
+    <main>
+      <!-- TAB 1: RAID ROSTER TABLE -->
+      <section id="panel-roster" class="tab-panel active" role="tabpanel" aria-labelledby="tab-roster">
+        <div class="controls-bar">
+          <div class="control-group search-group">
+            <label for="rosterSearch" class="sr-only">Search players, classes, or enchants</label>
+            <input
+              id="rosterSearch"
+              type="search"
+              placeholder="Search player, class, spec, or missing slot..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="control-group">
+            <label for="roleFilter" class="control-label">Role</label>
+            <select id="roleFilter">
+              <option value="ALL">All Roles</option>
+              <option value="TANK">Tank</option>
+              <option value="HEALER">Healer</option>
+              <option value="MELEE">Melee DPS</option>
+              <option value="CASTER">Caster DPS</option>
+              <option value="HUNTER">Hunter</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="statusFilter" class="control-label">Status</label>
+            <select id="statusFilter">
+              <option value="ALL">All Statuses</option>
+              <option value="MISSING_ANY">Missing Enchants (&gt;0)</option>
+              <option value="SCORE_100">100% Missing</option>
+              <option value="HAS_UPGRADES">Has Upgradeable</option>
+              <option value="VERIFY">Needs Verification</option>
+            </select>
+          </div>
+
+          <label class="toggle-chip">
+            <input id="toggleUnverified" type="checkbox" checked />
+            <span>Show Unverified</span>
+          </label>
+
+          <label class="toggle-chip">
+            <input id="toggleSpecMismatch" type="checkbox" checked />
+            <span>Show Spec-Mismatch</span>
+          </label>
+
+          <button id="resetFiltersBtn" type="button" class="btn btn-subtle">Reset</button>
+        </div>
+
+        <div class="table-meta-bar">
+          <span id="rosterVisibleCount">Showing 0 of 0 players</span>
+          <span class="hint-text">Click any player row to inspect slot breakdown, grouped shopping list &amp; copy reminder</span>
+        </div>
+
+        <div class="table-scroll">
+          <table class="audit-table" id="rosterTable">
+            <thead>
+              <tr>
+                <th scope="col" class="col-rank">#</th>
+                <th scope="col" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="name">Player</button>
+                </th>
+                <th scope="col" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="role">Role / Spec</button>
+                </th>
+                <th scope="col" aria-sort="descending">
+                  <button type="button" class="sort-btn active-sort" data-sort="missingScore">Missing Score</button>
+                </th>
+                <th scope="col" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="missingQty">Missing</button>
+                </th>
+                <th scope="col" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="upgradeQty">Upgrades</button>
+                </th>
+                <th scope="col" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="equippedValidQty">Equipped</button>
+                </th>
+                <th scope="col">Missing Impactful Enchants</th>
+                <th scope="col" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="gearscore">GS</button>
+                </th>
+                <th scope="col" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="logAvg">Log Avg</button>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="rosterBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 2: RAID ENCHANT MATRIX -->
+      <section id="panel-matrix" class="tab-panel" role="tabpanel" aria-labelledby="tab-matrix" hidden>
+        <div class="matrix-header">
+          <div>
+            <h2>Raid Enchant Matrix (Players &times; Slots)</h2>
+            <p class="section-sub">Click any player name or cell to inspect exact enchant details and affordable upgrades.</p>
+          </div>
+          <div class="legend-row">
+            <span class="legend-pill verdict-ok">OK</span>
+            <span class="legend-pill verdict-upgradeable">Upgradeable (40%)</span>
+            <span class="legend-pill verdict-missing">Missing (100%)</span>
+            <span class="legend-pill verdict-bad">Non-Combat / Wrong Role</span>
+            <span class="legend-pill verdict-na">N/A</span>
+            <span class="legend-pill verdict-verify">Verify (403)</span>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="matrix-table" id="matrixTable">
+            <thead id="matrixHead"></thead>
+            <tbody id="matrixBody"></tbody>
+          </table>
+        </div>
+        <div id="matrixInspector" class="matrix-inspector" hidden></div>
+      </section>
+
+      <!-- TAB 3: ALL ENCHANTS CATALOG -->
+      <section id="panel-catalog" class="tab-panel" role="tabpanel" aria-labelledby="tab-catalog" hidden>
+        <div class="controls-bar">
+          <div class="control-group search-group">
+            <label for="catalogSearch" class="sr-only">Search enchant catalog</label>
+            <input
+              id="catalogSearch"
+              type="search"
+              placeholder="Search enchant name, stat effect, or material source..."
+              autocomplete="off"
+            />
+          </div>
+          <div class="control-group">
+            <label for="catalogSlotFilter" class="control-label">Slot</label>
+            <select id="catalogSlotFilter">
+              <option value="ALL">All Slots</option>
+              <option value="NECK">Neck</option>
+              <option value="BACK">Back</option>
+              <option value="CHEST">Chest</option>
+              <option value="WRIST">Wrist</option>
+              <option value="HANDS">Hands</option>
+              <option value="LEGS">Legs</option>
+              <option value="FEET">Feet</option>
+              <option value="MAIN_HAND">Main Hand</option>
+              <option value="OFF_HAND">Off Hand</option>
+              <option value="RANGED">Ranged</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="catalogTierFilter" class="control-label">Tier</label>
+            <select id="catalogTierFilter">
+              <option value="ALL">All Tiers</option>
+              <option value="TIER_1_BUDGET">Tier 1 Budget</option>
+              <option value="TIER_2_MID">Tier 2 Mid-Budget</option>
+            </select>
+          </div>
+        </div>
+
+        <section class="catalog-section">
+          <div class="section-head">
+            <h2>Affordable Impactful Enchants (Scored Targets)</h2>
+            <p class="section-sub">
+              Budget &amp; mid-budget enchants factored into missing scores and player shopping lists.
+              Live AH gold prices are not exposed by armorywowforever.com; tiers reflect recipe skill, Merchant's Favor cost, and material scarcity.
+            </p>
+          </div>
+          <div class="table-scroll">
+            <table class="catalog-table" id="affordableCatalogTable">
+              <thead>
+                <tr>
+                  <th scope="col">Slot</th>
+                  <th scope="col">Enchant Name</th>
+                  <th scope="col">Effect</th>
+                  <th scope="col">Roles</th>
+                  <th scope="col">Source / Materials</th>
+                  <th scope="col">Tier</th>
+                  <th scope="col">Equipped</th>
+                  <th scope="col">Needed</th>
+                </tr>
+              </thead>
+              <tbody id="affordableCatalogBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="catalog-section">
+          <div class="section-head">
+            <h2>Currently Seen Enchants Across Raid</h2>
+            <p class="section-sub">Every enchant string observed across the 17 live armory snapshots.</p>
+          </div>
+          <div class="table-scroll">
+            <table class="catalog-table" id="seenCatalogTable">
+              <thead>
+                <tr>
+                  <th scope="col">Enchant Seen</th>
+                  <th scope="col">Count</th>
+                  <th scope="col">Slots</th>
+                  <th scope="col">Audit Verdict</th>
+                  <th scope="col">Equipped By</th>
+                </tr>
+              </thead>
+              <tbody id="seenCatalogBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="catalog-section">
+          <div class="section-head">
+            <h2>Excluded Expensive / Raid-Gated Enchants (Zero Missing Penalty)</h2>
+            <p class="section-sub">
+              Excluded from the affordable missing score due to Righteous Orb, raid recipe, or exalted reputation gating.
+              Players who equip these still receive full <strong>OK</strong> credit.
+            </p>
+          </div>
+          <div class="table-scroll">
+            <table class="catalog-table" id="excludedCatalogTable">
+              <thead>
+                <tr>
+                  <th scope="col">Slot</th>
+                  <th scope="col">Enchant / Arcanum</th>
+                  <th scope="col">Effect</th>
+                  <th scope="col">Source</th>
+                  <th scope="col">Why Excluded from Missing Penalty</th>
+                </tr>
+              </thead>
+              <tbody id="excludedCatalogBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
