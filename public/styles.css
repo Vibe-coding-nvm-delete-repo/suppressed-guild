@@ -851,8 +851,77 @@ th[aria-sort="descending"] .sort-btn::after {
   border-color: var(--gold-border);
 }
 
+/* Impact & Gold Cost Tab */
+.impact-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.impact-value-row {
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.impact-vs {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.impact-dps {
+  color: var(--warn-text);
+  font-weight: 700;
+}
+
+.impact-hps {
+  color: var(--ok-text);
+  font-weight: 700;
+}
+
+.impact-ok {
+  color: var(--ok-text);
+}
+
+.impact-gold {
+  color: var(--gold);
+}
+
+.impact-num-main {
+  font-weight: 700;
+}
+
+.impact-num-range {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.impact-market-note {
+  font-size: 11px;
+  color: var(--text-muted);
+  flex: 1 1 320px;
+}
+
+.badge-mitigation {
+  background: var(--info-bg);
+  color: var(--info-text);
+  border-color: var(--info-border);
+}
+
+.impact-total-foot td {
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 0;
+  background: var(--bg-elevated);
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
 @media (max-width: 1100px) {
   .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .impact-summary-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .detail-grid {
@@ -864,7 +933,8 @@ th[aria-sort="descending"] .sort-btn::after {
   .app-shell {
     padding: 12px 10px 36px;
   }
-  .kpi-grid {
+  .kpi-grid,
+  .impact-summary-grid {
     grid-template-columns: 1fr;
   }
   .top-header {

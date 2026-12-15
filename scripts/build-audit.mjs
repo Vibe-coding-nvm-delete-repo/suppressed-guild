@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { auditRoster, normalizeArmoryUrl } from '../src/scoring.mjs';
+import { computePlayerImpact, computeRaidImpact } from '../src/impact.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -106,12 +107,23 @@ async function main() {
   await atomicWriteJson(RAW_PATH, raw);
 
   const audit = auditRoster(raw);
+  for (const player of audit.players) {
+    if (!player.impact) {
+      player.impact = computePlayerImpact(player);
+    }
+  }
+  audit.summary.impact = computeRaidImpact(audit.players);
   await atomicWriteJson(PUBLIC_AUDIT_PATH, audit);
 
+  const imp = audit.summary.impact;
   console.log(
     `Built audit: ${audit.summary.verifiedCount}/${audit.summary.totalPlayers} verified, ` +
       `avg missing score ${audit.summary.avgMissingScore}, ` +
       `total missing enchants ${audit.summary.totalMissingEnchants}`
+  );
+  console.log(
+    `Raid Impact: Cheap +${imp.cheap.dpsMid} DPS / +${imp.cheap.hpsMid} eHPS (${imp.cheap.goldMid}g) | ` +
+      `BiS +${imp.bis.dpsMid} DPS / +${imp.bis.hpsMid} eHPS (${imp.bis.goldMid}g)`
   );
   console.log('Top 5 highest missing scores:');
   for (const p of audit.players.filter((x) => x.status === 'OK').slice(0, 5)) {

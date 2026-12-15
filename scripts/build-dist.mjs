@@ -23,13 +23,14 @@ function escapeInlineJson(jsonStr) {
 }
 
 async function buildDist() {
-  const [indexHtml, stylesCss, appJs, auditRaw, scoringMjs, catalogMjs] = await Promise.all([
+  const [indexHtml, stylesCss, appJs, auditRaw, scoringMjs, catalogMjs, impactMjs] = await Promise.all([
     fs.readFile(path.join(ROOT, 'public', 'index.html'), 'utf8'),
     fs.readFile(path.join(ROOT, 'public', 'styles.css'), 'utf8'),
     fs.readFile(path.join(ROOT, 'public', 'app.js'), 'utf8'),
     fs.readFile(path.join(ROOT, 'public', 'data', 'audit.json'), 'utf8'),
     fs.readFile(path.join(ROOT, 'src', 'scoring.mjs'), 'utf8'),
     fs.readFile(path.join(ROOT, 'src', 'catalog.mjs'), 'utf8'),
+    fs.readFile(path.join(ROOT, 'src', 'impact.mjs'), 'utf8'),
   ]);
 
   const minCss = minifyCss(stylesCss);
@@ -74,6 +75,7 @@ async function buildDist() {
     fs.writeFile(path.join(DIST_DIR, 'data', 'audit.json'), minAuditJson, 'utf8'),
     fs.writeFile(path.join(DIST_DIR, 'src', 'scoring.mjs'), scoringMjs, 'utf8'),
     fs.writeFile(path.join(DIST_DIR, 'src', 'catalog.mjs'), catalogMjs, 'utf8'),
+    fs.writeFile(path.join(DIST_DIR, 'src', 'impact.mjs'), impactMjs, 'utf8'),
     fs.writeFile(path.join(DIST_DIR, '_headers'), headersContent, 'utf8'),
   ]);
 

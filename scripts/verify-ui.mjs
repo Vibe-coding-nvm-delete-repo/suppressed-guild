@@ -6,6 +6,7 @@ import { createServer } from './serve.mjs';
 
 const ARTIFACT_DIR = 'C:\\Users\\chris\\.gemini\\antigravity\\brain\\e145e391-4000-4cd6-bba7-13e9547621ea';
 const DESKTOP_SHOT = path.join(ARTIFACT_DIR, 'desktop-1440.png');
+const IMPACT_SHOT = path.join(ARTIFACT_DIR, 'impact-1440.png');
 const MOBILE_SHOT = path.join(ARTIFACT_DIR, 'mobile-390.png');
 
 async function loadPlaywright() {
@@ -126,7 +127,46 @@ async function main() {
     await fs.mkdir(ARTIFACT_DIR, { recursive: true });
     await page.screenshot({ path: DESKTOP_SHOT, fullPage: true });
 
-    // 4. Switch to Raid Enchant Matrix tab and verify 19 rows
+    // 4. Switch to DPS / HPS & Gold Cost tab and verify 19 rows, sorting, expandable comparison, and screenshot
+    await page.click('#tab-impact');
+    await page.waitForSelector('#impactBody tr.impact-player-row');
+    const impactRows = await page.$$eval('#impactBody tr.impact-player-row', (rows) => rows.length);
+    assert.equal(impactRows, 19, `Expected 19 impact rows, got ${impactRows}`);
+
+    // Verify sorting on Cheap Cost (ascending -> Lodie Thunderbeard 7g first)
+    await page.click('#impactTable button.sort-btn[data-sort="cheapGold"]');
+    const cheapGoldSortDesc = await page.getAttribute('#impactTable button.sort-btn[data-sort="cheapGold"] >> xpath=..', 'aria-sort');
+    assert.equal(cheapGoldSortDesc, 'descending');
+    await page.click('#impactTable button.sort-btn[data-sort="cheapGold"]');
+    const cheapGoldSortAsc = await page.getAttribute('#impactTable button.sort-btn[data-sort="cheapGold"] >> xpath=..', 'aria-sort');
+    assert.equal(cheapGoldSortAsc, 'ascending');
+    const firstCheapAsc = await page.$eval('#impactBody tr.impact-player-row', (r) => r.dataset.player);
+    assert.equal(firstCheapAsc, 'Lodie Thunderbeard', 'Expected Lodie Thunderbeard (7g) first on ascending cheapGold');
+
+    // Restore default sort (BiS Impact DESC)
+    await page.click('#impactTable button.sort-btn[data-sort="bisImpact"]');
+    const bisImpactDesc = await page.getAttribute('#impactTable button.sort-btn[data-sort="bisImpact"] >> xpath=..', 'aria-sort');
+    assert.equal(bisImpactDesc, 'descending');
+
+    // Expand Jug Oathbrew row and verify Cheap vs BiS slot comparison
+    await page.click('#impactBody tr.impact-player-row[data-player="Jug Oathbrew"]');
+    await page.waitForSelector('#impactBody tr.impact-detail-row');
+    const impactDetailText = await page.$eval('#impactBody tr.impact-detail-row', (el) => el.innerText);
+    assert.match(impactDetailText, /Slot-by-Slot Comparison/i);
+    assert.match(impactDetailText, /Fiery Weapon/i);
+    assert.match(impactDetailText, /Crusader/i);
+
+    const impactOverflow = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+    }));
+    assert.ok(
+      impactOverflow.scrollWidth <= impactOverflow.innerWidth + 2,
+      `Impact desktop overflow: ${impactOverflow.scrollWidth} > ${impactOverflow.innerWidth}`
+    );
+    await page.screenshot({ path: IMPACT_SHOT, fullPage: true });
+
+    // 5. Switch to Raid Enchant Matrix tab and verify 19 rows
     await page.click('#tab-matrix');
     await page.waitForSelector('#matrixBody tr');
     const matrixRows = await page.$$eval('#matrixBody tr', (rows) => rows.length);
@@ -142,9 +182,20 @@ async function main() {
     assert.ok(seenCount >= 35, `Expected >=35 seen enchants, got ${seenCount}`);
     assert.ok(excludedCount >= 6, `Expected >=6 excluded enchants, got ${excludedCount}`);
 
-    // 6. Mobile viewport check (390x844) on Roster tab
-    await page.click('#tab-roster');
+    // 7. Mobile viewport check (390x844) on Roster & Impact tabs
+    await page.click('#tab-impact');
     await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(150);
+    const impactMobileOverflow = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+    }));
+    assert.ok(
+      impactMobileOverflow.scrollWidth <= impactMobileOverflow.innerWidth + 2,
+      `Impact mobile overflow: ${impactMobileOverflow.scrollWidth} > ${impactMobileOverflow.innerWidth}`
+    );
+
+    await page.click('#tab-roster');
     await page.waitForTimeout(150);
     const mobileOverflow = await page.evaluate(() => ({
       scrollWidth: document.documentElement.scrollWidth,
@@ -161,11 +212,11 @@ async function main() {
     assert.equal(failedRequests.length, 0, `Failed requests: ${failedRequests.join('; ')}`);
 
     console.log(
-      `UI VERIFICATION PASS: 19 roster rows, 19 matrix rows, ${affordableCount}/${seenCount}/${excludedCount} catalog rows, ` +
-        `desktop (${desktopOverflow.scrollWidth}/${desktopOverflow.innerWidth}px), mobile (${mobileOverflow.scrollWidth}/${mobileOverflow.innerWidth}px), ` +
+      `UI VERIFICATION PASS: 19 roster rows, 19 impact rows, 19 matrix rows, ${affordableCount}/${seenCount}/${excludedCount} catalog rows, ` +
+        `desktop (${desktopOverflow.scrollWidth}/${desktopOverflow.innerWidth}px), impact (${impactOverflow.scrollWidth}/${impactOverflow.innerWidth}px), mobile (${mobileOverflow.scrollWidth}/${mobileOverflow.innerWidth}px), ` +
         `0 console/page/network errors.`
     );
-    console.log(`Screenshots saved:\n  - ${DESKTOP_SHOT}\n  - ${MOBILE_SHOT}`);
+    console.log(`Screenshots saved:\n  - ${DESKTOP_SHOT}\n  - ${IMPACT_SHOT}\n  - ${MOBILE_SHOT}`);
   } finally {
     await browser.close();
     await new Promise((resolve) => server.close(resolve));

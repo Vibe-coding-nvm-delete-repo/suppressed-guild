@@ -1,4 +1,5 @@
 import { compareAuditedPlayers } from '/src/scoring.mjs';
+import { compareImpactPlayers } from '/src/impact.mjs';
 
 const MATRIX_SLOTS = [
   { key: 'NECK', label: 'Neck' },
@@ -19,6 +20,13 @@ const state = {
   sortKey: 'missingScore',
   sortDir: 'desc',
   expandedPlayers: new Set(),
+  impactSortKey: 'bisImpact',
+  impactSortDir: 'desc',
+  expandedImpactPlayers: new Set(),
+  impactFilters: {
+    search: '',
+    role: 'ALL',
+  },
   filters: {
     search: '',
     role: 'ALL',
@@ -531,6 +539,267 @@ function renderCatalog() {
     .join('');
 }
 
+function formatNum(n, decimals = 1) {
+  if (!Number.isFinite(n)) return '0';
+  return Number(n).toFixed(decimals);
+}
+
+function formatInt(n) {
+  if (!Number.isFinite(n)) return '0';
+  return Math.round(n).toLocaleString();
+}
+
+function formatThroughputCell(metric, stats) {
+  if (metric === 'MITIGATION') {
+    return `<span class="badge badge-mitigation" title="Tank stats provide Mitigation / Survivability rather than DPS">0 (Mitigation)</span>`;
+  }
+  const isHeal = metric === 'HPS';
+  const mid = isHeal ? stats.hpsMid : stats.dpsMid;
+  const low = isHeal ? stats.hpsLow : stats.dpsLow;
+  const high = isHeal ? stats.hpsHigh : stats.dpsHigh;
+  const unit = isHeal ? 'eHPS' : 'DPS';
+  if (mid === 0) {
+    return `<span style="color:var(--text-muted)">0 ${unit}</span>`;
+  }
+  return `
+    <div class="impact-num-main ${isHeal ? 'impact-hps' : 'impact-dps'}">+${formatNum(mid, 2)} ${unit}</div>
+    <div class="impact-num-range">[${formatNum(low, 1)}&ndash;${formatNum(high, 1)}]</div>
+  `;
+}
+
+function renderImpactSummary() {
+  const imp = state.audit?.summary?.impact;
+  if (!imp) return;
+
+  document.getElementById('impactRaidDps').innerHTML =
+    `<span class="impact-dps">+${formatNum(imp.cheap.dpsMid, 1)}</span> <span class="impact-vs">vs</span> <span class="impact-gold">+${formatNum(imp.bis.dpsMid, 1)} DPS</span>`;
+  document.getElementById('impactRaidDpsSub').textContent =
+    `Bandalar + Old Gloomlurker (${imp.fightDurations.totalLabel}): +${formatInt(imp.projections.totalFightExtraDmgCheap)} Cheap / +${formatInt(imp.projections.totalFightExtraDmgBis)} BiS dmg`;
+
+  document.getElementById('impactRaidHps').innerHTML =
+    `<span class="impact-hps">+${formatNum(imp.cheap.hpsMid, 1)}</span> <span class="impact-vs">vs</span> <span class="impact-gold">+${formatNum(imp.bis.hpsMid, 1)} eHPS</span>`;
+  document.getElementById('impactRaidHpsSub').textContent =
+    `Over ${imp.fightDurations.totalLabel}: +${formatInt(imp.projections.totalFightExtraHealCheap)} Cheap / +${formatInt(imp.projections.totalFightExtraHealBis)} BiS eff. heal`;
+
+  document.getElementById('impactGuildGold').innerHTML =
+    `<span class="impact-ok">~${formatInt(imp.cheap.goldMid)}g</span> <span class="impact-vs">vs</span> <span class="impact-gold">~${formatInt(imp.bis.goldMid)}g</span>`;
+  document.getElementById('impactGuildGoldSub').textContent =
+    `Cheap [${formatInt(imp.cheap.goldLow)}-${formatInt(imp.cheap.goldHigh)}g] · BiS [${formatInt(imp.bis.goldLow)}-${formatInt(imp.bis.goldHigh)}g] · Save ~${formatInt(imp.deltaGoldMid)}g`;
+
+  document.getElementById('impactValueInsight').innerHTML =
+    `<span class="impact-ok">${formatNum(imp.cheapPctOfBisDps, 1)}% DPS</span> <span class="impact-vs">at</span> <span class="impact-gold">${formatNum(imp.cheapPctOfBisGold, 1)}% Gold</span>`;
+  document.getElementById('impactValueInsightSub').textContent =
+    `Cheap Minimum also captures ${formatNum(imp.cheapPctOfBisHps, 1)}% of BiS eHPS across ${imp.totalMissingSlots} missing/upgradeable slots`;
+
+  document.getElementById('impactMarketNote').textContent = imp.marketNote;
+}
+
+function updateImpactSortHeaders() {
+  const buttons = document.querySelectorAll('#impactTable thead .sort-btn');
+  for (const btn of buttons) {
+    const th = btn.closest('th');
+    const key = btn.dataset.sort;
+    if (key === state.impactSortKey) {
+      th.setAttribute('aria-sort', state.impactSortDir === 'asc' ? 'ascending' : 'descending');
+    } else {
+      th.setAttribute('aria-sort', 'none');
+    }
+  }
+}
+
+function getFilteredImpactPlayers() {
+  const f = state.impactFilters;
+  const q = f.search.trim().toLowerCase();
+
+  const filtered = state.audit.players.filter((p) => {
+    if (f.role !== 'ALL' && p.role !== f.role) return false;
+    if (q) {
+      const slots = (p.impact?.slotBreakdown || [])
+        .map((s) => `${s.slotLabel} ${s.cheap.enchantName} ${s.bis.enchantName}`)
+        .join(' ');
+      const hay = `${p.name} ${p.className} ${p.roleLabel} ${p.specLabel} ${p.impact?.specProfileLabel || ''} ${slots}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const usingDefaultSort = state.impactSortKey === 'bisImpact' && state.impactSortDir === 'desc';
+  return filtered.sort((a, b) =>
+    usingDefaultSort
+      ? compareImpactPlayers(a, b, 'default')
+      : compareImpactPlayers(a, b, state.impactSortKey, state.impactSortDir)
+  );
+}
+
+function renderImpactDetailRow(player) {
+  const imp = player.impact;
+  if (!imp || imp.slotBreakdown.length === 0) {
+    return `
+      <tr class="detail-row impact-detail-row">
+        <td colspan="10">
+          <div class="detail-panel">
+            <p class="section-sub">No missing or upgradeable slots for ${escapeHtml(player.name)} (all equipped slots already OK — zero double-counting).</p>
+          </div>
+        </td>
+      </tr>
+    `;
+  }
+
+  const isHeal = imp.primaryMetric === 'HPS';
+  const isTank = imp.primaryMetric === 'MITIGATION';
+  const unit = isHeal ? 'eHPS' : 'DPS';
+
+  const slotRows = imp.slotBreakdown
+    .map((s) => {
+      const cheapGain = isTank
+        ? '<span class="badge badge-mitigation">Mitigation</span>'
+        : `+${formatNum(isHeal ? s.cheap.hpsMid : s.cheap.dpsMid, 2)} ${unit} <span style="color:var(--text-muted)">[${formatNum(
+            isHeal ? s.cheap.hpsLow : s.cheap.dpsLow,
+            1
+          )}-${formatNum(isHeal ? s.cheap.hpsHigh : s.cheap.dpsHigh, 1)}]</span>`;
+
+      const bisGain = isTank
+        ? '<span class="badge badge-mitigation">Mitigation</span>'
+        : `+${formatNum(isHeal ? s.bis.hpsMid : s.bis.dpsMid, 2)} ${unit} <span style="color:var(--text-muted)">[${formatNum(
+            isHeal ? s.bis.hpsLow : s.bis.dpsLow,
+            1
+          )}-${formatNum(isHeal ? s.bis.hpsHigh : s.bis.dpsHigh, 1)}]</span>`;
+
+      const cheapTag = s.cheap.tag ? ` <span class="badge badge-spec">${escapeHtml(s.cheap.tag)}</span>` : '';
+      const bisTag = s.bis.tag ? ` <span class="badge badge-spec">${escapeHtml(s.bis.tag)}</span>` : '';
+
+      return `
+        <tr>
+          <td>
+            <strong>${escapeHtml(s.slotLabel)}</strong>
+            <div style="font-size:11px;color:var(--text-muted)">${escapeHtml(s.verdict)}${s.currentEnchant ? `: ${escapeHtml(s.currentEnchant)}` : ''}</div>
+          </td>
+          <td>
+            <strong>${escapeHtml(s.cheap.enchantName)}</strong>${cheapTag}
+            <div style="font-size:11px;color:var(--text-secondary)">${escapeHtml(s.cheap.statGain)}${s.cheap.note ? ` · ${escapeHtml(s.cheap.note)}` : ''}</div>
+          </td>
+          <td class="num-cell">${cheapGain}</td>
+          <td class="num-cell">~${formatNum(s.cheap.goldMid, 0)}g <span style="color:var(--text-muted)">[${formatNum(s.cheap.goldLow, 0)}-${formatNum(s.cheap.goldHigh, 0)}]</span></td>
+          <td>
+            <strong>${escapeHtml(s.bis.enchantName)}</strong>${bisTag}
+            <div style="font-size:11px;color:var(--text-secondary)">${escapeHtml(s.bis.statGain)}${s.bis.note ? ` · ${escapeHtml(s.bis.note)}` : ''}</div>
+          </td>
+          <td class="num-cell">${bisGain}</td>
+          <td class="num-cell">~${formatNum(s.bis.goldMid, 0)}g <span style="color:var(--text-muted)">[${formatNum(s.bis.goldLow, 0)}-${formatNum(s.bis.goldHigh, 0)}]</span></td>
+        </tr>
+      `;
+    })
+    .join('');
+
+  return `
+    <tr class="detail-row impact-detail-row">
+      <td colspan="10">
+        <div class="detail-panel">
+          <h3>
+            <span>Slot-by-Slot Comparison &mdash; ${escapeHtml(player.name)} (${escapeHtml(imp.specProfileLabel)})</span>
+            <span class="section-sub">Already-equipped OK enchants excluded (0 double-counting) &middot; Save ~${formatNum(imp.deltaGoldMid, 1)}g with Cheap Minimum</span>
+          </h3>
+          <div class="table-scroll">
+            <table class="slot-detail-table">
+              <thead>
+                <tr>
+                  <th>Slot / Status</th>
+                  <th>Cheap Minimum Enchant</th>
+                  <th>Cheap Gain</th>
+                  <th>Cheap Gold</th>
+                  <th>Most Expensive BiS</th>
+                  <th>BiS Gain</th>
+                  <th>BiS Gold</th>
+                </tr>
+              </thead>
+              <tbody>${slotRows}</tbody>
+              <tfoot>
+                <tr class="impact-total-foot">
+                  <td><strong>Total (${imp.missingSlotsCount} slots)</strong></td>
+                  <td>Cheap Minimum Total</td>
+                  <td class="num-cell"><strong>${
+                    isTank ? '0 (Mitigation)' : `+${formatNum(isHeal ? imp.cheap.hpsMid : imp.cheap.dpsMid, 2)} ${unit}`
+                  }</strong></td>
+                  <td class="num-cell"><strong>~${formatNum(imp.cheap.goldMid, 1)}g</strong></td>
+                  <td>Most Expensive BiS Total</td>
+                  <td class="num-cell"><strong>${
+                    isTank ? '0 (Mitigation)' : `+${formatNum(isHeal ? imp.bis.hpsMid : imp.bis.dpsMid, 2)} ${unit}`
+                  }</strong></td>
+                  <td class="num-cell"><strong>~${formatNum(imp.bis.goldMid, 1)}g</strong></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </td>
+    </tr>
+  `;
+}
+
+function renderImpactTable() {
+  updateImpactSortHeaders();
+  const players = getFilteredImpactPlayers();
+  document.getElementById('impactVisibleCount').textContent = `Showing ${players.length} of ${state.audit.players.length} players`;
+
+  const tbody = document.getElementById('impactBody');
+  if (players.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:var(--text-muted);padding:24px;">No players match the current filters.</td></tr>';
+    return;
+  }
+
+  const rowsHtml = [];
+  players.forEach((p, idx) => {
+    const imp = p.impact;
+    const isExpanded = state.expandedImpactPlayers.has(p.name);
+    const isTank = imp.primaryMetric === 'MITIGATION';
+    const isHeal = imp.primaryMetric === 'HPS';
+    const unit = isHeal ? 'eHPS' : 'DPS';
+
+    const valueDisplay = isTank
+      ? '<span style="color:var(--text-muted)">Mitigation</span>'
+      : `<div><strong>${formatNum(imp.valuePer100gCheap, 1)}</strong> <span style="color:var(--text-muted)">${unit}/100g</span></div>
+         <div class="impact-num-range">BiS: ${formatNum(imp.valuePer100gBis, 1)}</div>`;
+
+    rowsHtml.push(`
+      <tr class="player-row impact-player-row ${isExpanded ? 'expanded' : ''}" data-player="${escapeHtml(p.name)}" tabindex="0" aria-expanded="${isExpanded}">
+        <td class="col-rank">${idx + 1}</td>
+        <td class="player-cell">
+          <div class="player-name-row">
+            <span class="player-name" style="color:${escapeHtml(safeHexColor(p.classColor))}">${escapeHtml(p.name)}</span>
+          </div>
+          <div class="player-sub">${escapeHtml(p.className)} &middot; ${escapeHtml(imp.specProfileLabel)}</div>
+        </td>
+        <td>
+          <span class="role-pill">${escapeHtml(p.roleLabel)}</span>
+          <div class="spec-sub">${escapeHtml(p.specLabel)}</div>
+        </td>
+        <td><span class="qty-pill ${imp.missingSlotsCount > 0 ? 'qty-warn' : 'qty-ok'}">${imp.missingSlotsCount}</span></td>
+        <td class="num-cell">${formatThroughputCell(imp.primaryMetric, imp.cheap)}</td>
+        <td class="num-cell">${formatThroughputCell(imp.primaryMetric, imp.bis)}</td>
+        <td class="num-cell">
+          <div><strong>~${formatNum(imp.cheap.goldMid, 1)}g</strong></div>
+          <div class="impact-num-range">[${formatNum(imp.cheap.goldLow, 0)}&ndash;${formatNum(imp.cheap.goldHigh, 0)}g]</div>
+        </td>
+        <td class="num-cell">
+          <div><strong>~${formatNum(imp.bis.goldMid, 1)}g</strong></div>
+          <div class="impact-num-range">[${formatNum(imp.bis.goldLow, 0)}&ndash;${formatNum(imp.bis.goldHigh, 0)}g]</div>
+        </td>
+        <td class="num-cell">
+          <div>+${formatNum(imp.deltaGoldMid, 1)}g</div>
+          <div class="impact-num-range">[+${formatNum(imp.deltaGoldLow, 0)}&ndash;${formatNum(imp.deltaGoldHigh, 0)}g]</div>
+        </td>
+        <td class="num-cell">${valueDisplay}</td>
+      </tr>
+    `);
+
+    if (isExpanded) {
+      rowsHtml.push(renderImpactDetailRow(p));
+    }
+  });
+
+  tbody.innerHTML = rowsHtml.join('');
+}
+
 function switchTab(tabName) {
   state.activeTab = tabName;
   document.querySelectorAll('.tab-btn').forEach((btn) => {
@@ -682,6 +951,50 @@ function wireEvents() {
     const summary = `WoW Forever Raid Enchant Audit (${state.audit.summary.verifiedCount}/${state.audit.summary.totalPlayers} verified, Avg Missing Score: ${state.audit.summary.avgMissingScore}):\n${top}`;
     copyText(summary, e.currentTarget);
   });
+
+  document.querySelectorAll('#impactTable thead .sort-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.sort;
+      if (state.impactSortKey === key) {
+        state.impactSortDir = state.impactSortDir === 'desc' ? 'asc' : 'desc';
+      } else {
+        state.impactSortKey = key;
+        state.impactSortDir = key === 'name' || key === 'role' ? 'asc' : 'desc';
+      }
+      renderImpactTable();
+    });
+  });
+
+  const impactBody = document.getElementById('impactBody');
+  impactBody.addEventListener('click', (e) => {
+    const row = e.target.closest('.impact-player-row');
+    if (!row) return;
+    const name = row.dataset.player;
+    if (state.expandedImpactPlayers.has(name)) state.expandedImpactPlayers.delete(name);
+    else state.expandedImpactPlayers.add(name);
+    renderImpactTable();
+  });
+
+  impactBody.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const row = e.target.closest('.impact-player-row');
+    if (!row || e.target.closest('a,button')) return;
+    e.preventDefault();
+    const name = row.dataset.player;
+    if (state.expandedImpactPlayers.has(name)) state.expandedImpactPlayers.delete(name);
+    else state.expandedImpactPlayers.add(name);
+    renderImpactTable();
+  });
+
+  document.getElementById('impactSearch').addEventListener('input', (e) => {
+    state.impactFilters.search = e.target.value;
+    renderImpactTable();
+  });
+
+  document.getElementById('impactRoleFilter').addEventListener('change', (e) => {
+    state.impactFilters.role = e.target.value;
+    renderImpactTable();
+  });
 }
 
 async function loadData() {
@@ -698,6 +1011,8 @@ async function init() {
   state.audit = await loadData();
   renderKpis();
   renderRosterTable();
+  renderImpactSummary();
+  renderImpactTable();
   renderMatrix();
   renderCatalog();
   wireEvents();

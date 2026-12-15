@@ -8,6 +8,7 @@ import {
   classifyEnchant,
   getRecommendedEnchant,
 } from './catalog.mjs';
+import { computePlayerImpact, computeRaidImpact } from './impact.mjs';
 
 const BASE_SLOT_WEIGHTS = {
   CHEST: 7,
@@ -566,7 +567,15 @@ export function compareAuditedPlayers(a, b, sortKey = 'default', sortDir = 'desc
  */
 export function auditRoster(rosterData) {
   const rawPlayers = Array.isArray(rosterData?.players) ? rosterData.players : [];
-  const audited = rawPlayers.map(scorePlayer).sort((a, b) => compareAuditedPlayers(a, b, 'default'));
+  const audited = rawPlayers
+    .map((raw) => {
+      const scored = scorePlayer(raw);
+      return {
+        ...scored,
+        impact: computePlayerImpact(scored),
+      };
+    })
+    .sort((a, b) => compareAuditedPlayers(a, b, 'default'));
 
   const verifiedPlayers = audited.filter((p) => p.status === 'OK');
   const unverifiedPlayers = audited.filter((p) => p.status !== 'OK');
@@ -660,6 +669,8 @@ export function auditRoster(rosterData) {
     }))
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 
+  const raidImpact = computeRaidImpact(audited);
+
   return {
     generatedAt: new Date().toISOString(),
     fetchedAt: rosterData?.fetchedAt || null,
@@ -675,6 +686,7 @@ export function auditRoster(rosterData) {
       totalApplicableSlots,
       coveragePct,
       playersAt100,
+      impact: raidImpact,
     },
     players: audited,
     catalog: {

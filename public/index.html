@@ -69,6 +69,17 @@
         Raid Roster Table
       </button>
       <button
+        id="tab-impact"
+        class="tab-btn"
+        role="tab"
+        type="button"
+        aria-selected="false"
+        aria-controls="panel-impact"
+        data-tab="impact"
+      >
+        DPS / HPS &amp; Gold Cost
+      </button>
+      <button
         id="tab-matrix"
         class="tab-btn"
         role="tab"
@@ -184,7 +195,100 @@
         </div>
       </section>
 
-      <!-- TAB 2: RAID ENCHANT MATRIX -->
+      <!-- TAB 2: DPS / HPS & GOLD COST -->
+      <section id="panel-impact" class="tab-panel" role="tabpanel" aria-labelledby="tab-impact" hidden>
+        <section class="impact-summary-grid" aria-label="Raid Impact Summary">
+          <article class="kpi-card">
+            <div class="kpi-label">Raid DPS Recoverable</div>
+            <div class="kpi-value impact-value-row" id="impactRaidDps">--</div>
+            <div class="kpi-sub" id="impactRaidDpsSub">--</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-label">Raid HPS Recoverable</div>
+            <div class="kpi-value impact-value-row" id="impactRaidHps">--</div>
+            <div class="kpi-sub" id="impactRaidHpsSub">--</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-label">Guild Gold Cost (Cheap vs BiS)</div>
+            <div class="kpi-value impact-value-row" id="impactGuildGold">--</div>
+            <div class="kpi-sub" id="impactGuildGoldSub">--</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-label">Best Value Insight</div>
+            <div class="kpi-value impact-value-row" id="impactValueInsight">--</div>
+            <div class="kpi-sub" id="impactValueInsightSub">--</div>
+          </article>
+        </section>
+
+        <div class="controls-bar">
+          <div class="control-group search-group">
+            <label for="impactSearch" class="sr-only">Search players or specs in impact table</label>
+            <input
+              id="impactSearch"
+              type="search"
+              placeholder="Search player, class, spec, or missing slot..."
+              autocomplete="off"
+            />
+          </div>
+          <div class="control-group">
+            <label for="impactRoleFilter" class="control-label">Role</label>
+            <select id="impactRoleFilter">
+              <option value="ALL">All Roles</option>
+              <option value="TANK">Tank</option>
+              <option value="HEALER">Healer</option>
+              <option value="MELEE">Melee DPS</option>
+              <option value="CASTER">Caster DPS</option>
+              <option value="HUNTER">Hunter</option>
+            </select>
+          </div>
+          <div class="impact-market-note" id="impactMarketNote"></div>
+        </div>
+
+        <div class="table-meta-bar">
+          <span id="impactVisibleCount">Showing 0 of 0 players</span>
+          <span class="hint-text">Click any player row for side-by-side Slot-by-Slot Cheap Minimum vs Most Expensive BiS comparison</span>
+        </div>
+
+        <div class="table-scroll">
+          <table class="audit-table impact-table" id="impactTable">
+            <thead>
+              <tr>
+                <th scope="col" class="col-rank">#</th>
+                <th scope="col" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="name">Player</button>
+                </th>
+                <th scope="col" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="role">Role / Spec</button>
+                </th>
+                <th scope="col" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="missingSlots">Missing Slots</button>
+                </th>
+                <th scope="col" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="cheapImpact">Cheap DPS / HPS (+)</button>
+                </th>
+                <th scope="col" aria-sort="descending">
+                  <button type="button" class="sort-btn" data-sort="bisImpact">BiS DPS / HPS (+)</button>
+                </th>
+                <th scope="col" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="cheapGold">Cheap Cost (g)</button>
+                </th>
+                <th scope="col" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="bisGold">BiS Cost (g)</button>
+                </th>
+                <th scope="col" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="deltaGold">Delta Cost (g)</button>
+                </th>
+                <th scope="col" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="valuePer100g">Value (/ 100g)</button>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="impactBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 3: RAID ENCHANT MATRIX -->
       <section id="panel-matrix" class="tab-panel" role="tabpanel" aria-labelledby="tab-matrix" hidden>
         <div class="matrix-header">
           <div>
