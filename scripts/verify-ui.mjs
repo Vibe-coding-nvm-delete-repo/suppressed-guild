@@ -135,7 +135,7 @@ async function main() {
     const seenCount = await page.$$eval('#seenCatalogBody tr', (r) => r.length);
     const excludedCount = await page.$$eval('#excludedCatalogBody tr', (r) => r.length);
     assert.ok(affordableCount >= 15, `Expected >=15 affordable catalog rows, got ${affordableCount}`);
-    assert.equal(seenCount, 34, `Expected 34 seen enchants, got ${seenCount}`);
+    assert.equal(seenCount, 35, `Expected 35 seen enchants, got ${seenCount}`);
     assert.ok(excludedCount >= 6, `Expected >=6 excluded enchants, got ${excludedCount}`);
 
     // 6. Mobile viewport check (390x844) on Roster tab

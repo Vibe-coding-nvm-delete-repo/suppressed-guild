@@ -101,46 +101,22 @@ function pickSuggestCandidate(results, targetName) {
   return pool[0];
 }
 
-async function resolvePlayer(player, index) {
+async function triggerRefresh(player, index) {
   const slug = toSlug(player.name);
+  const primaryRefreshUrl = `${BASE_URL}/api/character/forever/us/pvp/${slug}?refresh=1`;
+  const primaryRes = await fetchJson(primaryRefreshUrl);
 
-  // Fast path: try us/pvp directly first (1 request per player) with ?refresh=1
-  const primaryApiUrl = `${BASE_URL}/api/character/forever/us/pvp/${slug}?refresh=1`;
-  const primaryRes = await fetchJson(primaryApiUrl);
   if (primaryRes.ok && primaryRes.data && primaryRes.data.name) {
-    console.log(`[${index + 1}/${ROSTER.length}] ${player.name} -> FOUND (us/pvp)`);
-    return {
-      ...player,
-      status: 'FOUND',
-      region: primaryRes.data.region || 'us',
-      server: primaryRes.data.server || 'pvp',
-      armoryUrl: `${BASE_URL}/c/forever/us/pvp/${slug}`,
-      apiUrl: primaryApiUrl,
-      armoryFetchedAt: primaryRes.data.fetchedAt ?? null,
-      lastLogin: primaryRes.data.lastLogin ?? null,
-      armory: primaryRes.data,
-      talents: primaryRes.data.talents ?? null,
-    };
+    console.log(`[Pass 1 ${index + 1}/${ROSTER.length}] ${player.name} -> triggered (us/pvp, refreshing=${Boolean(primaryRes.data.refreshing)})`);
+    return { player, target: { region: primaryRes.data.region || 'us', server: primaryRes.data.server || 'pvp', slug }, blockedStatus: null };
   }
 
   if (primaryRes.status !== 404) {
-    console.log(`[${index + 1}/${ROSTER.length}] ${player.name} -> FAILED (status ${primaryRes.status})`);
-    return {
-      ...player,
-      status: 'NOT_FOUND',
-      region: null,
-      server: null,
-      armoryUrl: null,
-      apiUrl: null,
-      armoryFetchedAt: null,
-      lastLogin: null,
-      armory: null,
-      talents: null,
-    };
+    console.log(`[Pass 1 ${index + 1}/${ROSTER.length}] ${player.name} -> skipped (status ${primaryRes.status})`);
+    return { player, target: null, blockedStatus: primaryRes.status };
   }
 
-  // Fallback only on 404: query suggest, then remaining region/server combinations
-  await sleep(300);
+  await sleep(250);
   const suggestUrl = `${BASE_URL}/api/suggest?kind=character&flavor=forever&q=${encodeURIComponent(player.name)}`;
   const suggestRes = await fetchJson(suggestUrl);
 
@@ -164,28 +140,97 @@ async function resolvePlayer(player, index) {
 
   for (const cand of candidates) {
     if (cand.region === 'us' && cand.server === 'pvp' && cand.slug === slug) continue;
-    await sleep(300);
+    await sleep(250);
     const apiUrl = `${BASE_URL}/api/character/forever/${cand.region}/${cand.server}/${cand.slug}?refresh=1`;
     const charRes = await fetchJson(apiUrl);
     if (charRes.ok && charRes.data && charRes.data.name) {
-      const armoryUrl = `${BASE_URL}/c/forever/${cand.region}/${cand.server}/${cand.slug}`;
-      console.log(`[${index + 1}/${ROSTER.length}] ${player.name} -> FOUND (${cand.region}/${cand.server})`);
-      return {
-        ...player,
-        status: 'FOUND',
-        region: charRes.data.region || cand.region,
-        server: charRes.data.server || cand.server,
-        armoryUrl,
-        apiUrl,
-        armoryFetchedAt: charRes.data.fetchedAt ?? null,
-        lastLogin: charRes.data.lastLogin ?? null,
-        armory: charRes.data,
-        talents: charRes.data.talents ?? null,
-      };
+      console.log(`[Pass 1 ${index + 1}/${ROSTER.length}] ${player.name} -> triggered (${cand.region}/${cand.server})`);
+      return { player, target: { region: charRes.data.region || cand.region, server: charRes.data.server || cand.server, slug: cand.slug }, blockedStatus: null };
     }
   }
 
-  console.log(`[${index + 1}/${ROSTER.length}] ${player.name} -> NOT_FOUND`);
+  console.log(`[Pass 1 ${index + 1}/${ROSTER.length}] ${player.name} -> NOT_FOUND`);
+  return { player, target: null, blockedStatus: 404 };
+}
+
+function toMs(val) {
+  if (val === null || val === undefined || val === '') return 0;
+  const ms = new Date(val).getTime();
+  return Number.isFinite(ms) ? ms : 0;
+}
+
+async function fetchFreshPlayer(entry, index, refreshStartMs) {
+  const { player, target } = entry;
+  if (!target) {
+    console.log(`[Pass 2 ${index + 1}/${ROSTER.length}] ${player.name} -> NOT_FOUND (status ${entry.blockedStatus})`);
+    return {
+      ...player,
+      status: 'NOT_FOUND',
+      region: null,
+      server: null,
+      armoryUrl: null,
+      apiUrl: null,
+      armoryFetchedAt: null,
+      lastLogin: null,
+      armory: null,
+      talents: null,
+    };
+  }
+
+  const apiUrl = `${BASE_URL}/api/character/forever/${target.region}/${target.server}/${target.slug}`;
+  const armoryUrl = `${BASE_URL}/c/forever/${target.region}/${target.server}/${target.slug}`;
+
+  let lastData = null;
+  for (let attempt = 0; attempt <= 3; attempt++) {
+    const res = await fetchJson(apiUrl);
+    if (res.ok && res.data && res.data.name) {
+      lastData = res.data;
+      const fetchedMs = toMs(res.data.fetchedAt);
+      const isVerifyGated = res.data.verify === true && !res.data.refreshing;
+      const isFresh = !res.data.refreshing && fetchedMs >= refreshStartMs;
+      if (isFresh || isVerifyGated || attempt === 3) {
+        const stateLabel = isFresh ? 'fresh' : isVerifyGated ? 'cached-verify' : 'stale';
+        console.log(
+          `[Pass 2 ${index + 1}/${ROSTER.length}] ${player.name} -> FOUND (${target.region}/${target.server}, ${stateLabel}, attempt=${attempt + 1})`
+        );
+        return {
+          ...player,
+          status: 'FOUND',
+          region: res.data.region || target.region,
+          server: res.data.server || target.server,
+          armoryUrl,
+          apiUrl,
+          armoryFetchedAt: res.data.fetchedAt ?? null,
+          lastLogin: res.data.lastLogin ?? null,
+          armory: res.data,
+          talents: res.data.talents ?? null,
+        };
+      }
+      console.log(`  [Pass 2] ${player.name} still refreshing/stale (refreshing=${Boolean(res.data.refreshing)}), waiting 4s (retry ${attempt + 1}/3)...`);
+      await sleep(4000);
+      continue;
+    }
+
+    if (attempt === 3) break;
+    await sleep(4000);
+  }
+
+  if (lastData) {
+    return {
+      ...player,
+      status: 'FOUND',
+      region: lastData.region || target.region,
+      server: lastData.server || target.server,
+      armoryUrl,
+      apiUrl,
+      armoryFetchedAt: lastData.fetchedAt ?? null,
+      lastLogin: lastData.lastLogin ?? null,
+      armory: lastData,
+      talents: lastData.talents ?? null,
+    };
+  }
+
+  console.log(`[Pass 2 ${index + 1}/${ROSTER.length}] ${player.name} -> FAILED`);
   return {
     ...player,
     status: 'NOT_FOUND',
@@ -212,14 +257,14 @@ function formatSpec(talents) {
   return `${primary.name} (${pts})`;
 }
 
-async function runWithConcurrency(items, limit, fn) {
+async function runWithConcurrency(items, limit, fn, delayMs = 250) {
   const results = new Array(items.length);
   let idx = 0;
   async function worker() {
     while (idx < items.length) {
       const current = idx++;
       results[current] = await fn(items[current], current);
-      if (idx < items.length) await sleep(300);
+      if (idx < items.length) await sleep(delayMs);
     }
   }
   await Promise.all(Array.from({ length: Math.min(limit, items.length) }, () => worker()));
@@ -312,9 +357,28 @@ function buildSummaryMarkdown(payload) {
   return lines.join('\n');
 }
 
+function formatIsoShort(val) {
+  const ms = toMs(val);
+  return ms ? new Date(ms).toISOString() : '-';
+}
+
 async function main() {
   await fs.mkdir(DATA_DIR, { recursive: true });
-  const players = await runWithConcurrency(ROSTER, 1, resolvePlayer);
+  const refreshStartMs = Date.now() - 60_000;
+
+  console.log('=== PASS 1: Triggering ?refresh=1 Battle.net sync ===');
+  const pass1Targets = await runWithConcurrency(ROSTER, 1, triggerRefresh, 250);
+
+  console.log('Waiting 6000ms for background Battle.net syncs to complete...');
+  await sleep(6000);
+
+  console.log('=== PASS 2: Fetching fresh armory snapshots ===');
+  const players = await runWithConcurrency(
+    pass1Targets,
+    1,
+    (entry, idx) => fetchFreshPlayer(entry, idx, refreshStartMs),
+    250
+  );
   const resolvedCount = players.filter((p) => p.status === 'FOUND').length;
 
   const payload = {
@@ -342,17 +406,19 @@ async function main() {
   console.log(`RESOLVED: ${resolvedCount}/${ROSTER.length}`);
   console.log(`NOT_FOUND: ${notFound.length ? notFound.join(', ') : 'None'}`);
   console.log('');
-  console.log('Name | lastLogin | armoryFetchedAt | Class | Guild | Avg iLvl | Enchants');
-  console.log('-----|-----------|-----------------|-------|-------|----------|---------');
+  console.log('Name | armoryFetchedAt | lastLogin | Guild | Avg iLvl | GS | Enchants | Fresh?');
+  console.log('-----|-----------------|-----------|-------|----------|----|----------|-------');
   for (const p of players) {
     if (p.status !== 'FOUND') {
-      console.log(`${p.name} | - | - | ${p.className || 'VERIFY'} | ${p.guild || '-'} | - | 0`);
+      console.log(`${p.name} | - | - | ${p.guild || 'VERIFY'} | - | - | 0 | VERIFY`);
       continue;
     }
     const items = p.armory?.items || [];
     const enchantedCount = items.filter((it) => Boolean(it?.enchant)).length;
+    const isFresh = !p.armory?.refreshing && toMs(p.armoryFetchedAt) >= refreshStartMs;
+    const freshCol = isFresh ? 'YES' : p.armory?.verify ? 'CACHED(verify)' : 'STALE';
     console.log(
-      `${p.name} | ${p.lastLogin || '-'} | ${p.armoryFetchedAt || '-'} | ${p.armory?.className || 'Unknown'} | ${p.armory?.guild || 'None'} | ${p.armory?.averageIlvl ?? '-'} | ${enchantedCount}/${items.length}`
+      `${p.name} | ${formatIsoShort(p.armoryFetchedAt)} | ${formatIsoShort(p.lastLogin)} | ${p.armory?.guild || 'None'} | ${p.armory?.averageIlvl ?? '-'} | ${p.armory?.gearscore ?? '-'} | ${enchantedCount}/${items.length} | ${freshCol}`
     );
   }
   console.log('');

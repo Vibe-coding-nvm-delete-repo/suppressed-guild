@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-15T16:04:56.858Z",
-  "fetchedAt": "2026-12-15T16:03:27.885Z",
+  "generatedAt": "2026-12-15T16:10:53.608Z",
+  "fetchedAt": "2026-12-15T16:10:11.249Z",
   "source": "https://armorywowforever.com",
   "summary": {
     "totalPlayers": 19,
     "verifiedCount": 17,
     "unverifiedCount": 2,
-    "avgMissingScore": 59.8,
-    "totalMissingEnchants": 85,
-    "totalUpgradeableEnchants": 7,
-    "totalEquippedValid": 51,
+    "avgMissingScore": 57.6,
+    "totalMissingEnchants": 82,
+    "totalUpgradeableEnchants": 6,
+    "totalEquippedValid": 55,
     "totalApplicableSlots": 143,
-    "coveragePct": 35.7,
+    "coveragePct": 38.5,
     "playersAt100": 3
   },
   "players": [
@@ -2840,771 +2840,6 @@
             "MAIN_HAND"
           ],
           "label": "Fiery Weapon"
-        }
-      ]
-    },
-    {
-      "name": "Carlos Mendez",
-      "className": "Hunter",
-      "classColor": "#aad372",
-      "level": 60,
-      "guild": "Smash Bros",
-      "region": "us",
-      "server": "pvp",
-      "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Carlos-Mendez",
-      "lastLogin": "2026-11-12T02:15:15.000Z",
-      "armoryFetchedAt": "2026-11-12T09:14:54.120Z",
-      "status": "OK",
-      "role": "HUNTER",
-      "roleLabel": "Hunter",
-      "specLabel": "Survival (0/0/27)",
-      "isEnhancementShaman": false,
-      "logRoles": [
-        "DPS"
-      ],
-      "logAvg": 10,
-      "bandalar": 12,
-      "oldGloor": 8,
-      "tankAvg": null,
-      "averageIlvl": 30,
-      "gearscore": 364,
-      "badges": [
-        {
-          "code": "LOW_ILVL_GEAR",
-          "label": "LOW ILVL",
-          "detail": "Avg iLvl 30 (< 45): may be wearing alt/leveling/farming gear"
-        }
-      ],
-      "missingScore": 90.4,
-      "missingQty": 8,
-      "upgradeQty": 1,
-      "equippedValidQty": 0,
-      "weightedMissingPoints": 45.2,
-      "totalApplicableWeight": 50,
-      "weaponGroup": "HUNTER_RANGED",
-      "slots": [
-        {
-          "slot": "NECK",
-          "slotLabel": "Neck",
-          "applicable": true,
-          "weight": 5,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 5,
-          "itemName": "Cerulean Talisman of the Bandit",
-          "itemIlvl": 32,
-          "itemQuality": "UNCOMMON",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "neck-agi-5",
-            "name": "Agility +5",
-            "slot": "NECK",
-            "roles": [
-              "HUNTER",
-              "MELEE",
-              "TANK"
-            ],
-            "effect": "+5 Agility",
-            "source": "Merchant's Favor (120 Favor)",
-            "tier": "TIER_1_BUDGET",
-            "patterns": [
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        },
-        {
-          "slot": "BACK",
-          "slotLabel": "Back",
-          "applicable": true,
-          "weight": 4,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 4,
-          "itemName": "Explorer's League Dustcover",
-          "itemIlvl": 33,
-          "itemQuality": "RARE",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "back-agi-3",
-            "name": "Agility +3",
-            "slot": "BACK",
-            "roles": [
-              "TANK",
-              "MELEE",
-              "HUNTER"
-            ],
-            "effect": "+3 Agility",
-            "source": "Enchanting 225 (Lesser Nether Essence)",
-            "tier": "TIER_1_BUDGET",
-            "patterns": [
-              {},
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        },
-        {
-          "slot": "CHEST",
-          "slotLabel": "Chest",
-          "applicable": true,
-          "weight": 7,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 7,
-          "itemName": "Blackrock Harness",
-          "itemIlvl": 26,
-          "itemQuality": "RARE",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "kit-forceful-ap",
-            "name": "Forceful Rugged Armor Kit (AP +10, Armor +40)",
-            "slot": "LEGS",
-            "slots": [
-              "CHEST",
-              "LEGS",
-              "HANDS",
-              "FEET"
-            ],
-            "roles": [
-              "TANK",
-              "MELEE",
-              "HUNTER"
-            ],
-            "effect": "+10 Attack Power and +40 Armor",
-            "source": "Leatherworking (WoW Forever Rugged Kit)",
-            "tier": "TIER_2_MID",
-            "patterns": [
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        },
-        {
-          "slot": "WRIST",
-          "slotLabel": "Wrist",
-          "applicable": true,
-          "weight": 5,
-          "verdict": "WRONG_ROLE",
-          "penaltyRate": 1,
-          "penaltyPoints": 5,
-          "itemName": "Cultist's Armguards",
-          "itemIlvl": 29,
-          "itemQuality": "RARE",
-          "currentEnchant": "Strength +5",
-          "currentEnchantId": 856,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "wrist-agi-5",
-            "name": "Agility +5 / +7",
-            "slot": "WRIST",
-            "roles": [
-              "HUNTER",
-              "MELEE"
-            ],
-            "effect": "+5 to +7 Agility",
-            "source": "Enchanting / WoW Forever Bracer",
-            "tier": "TIER_1_BUDGET",
-            "patterns": [
-              {}
-            ]
-          },
-          "reason": "Strength +5 does not match Hunter"
-        },
-        {
-          "slot": "HANDS",
-          "slotLabel": "Hands",
-          "applicable": true,
-          "weight": 6,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 6,
-          "itemName": "Defias Jailbreakers",
-          "itemIlvl": 31,
-          "itemQuality": "RARE",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "kit-forceful-ap",
-            "name": "Forceful Rugged Armor Kit (AP +10, Armor +40)",
-            "slot": "LEGS",
-            "slots": [
-              "CHEST",
-              "LEGS",
-              "HANDS",
-              "FEET"
-            ],
-            "roles": [
-              "TANK",
-              "MELEE",
-              "HUNTER"
-            ],
-            "effect": "+10 Attack Power and +40 Armor",
-            "source": "Leatherworking (WoW Forever Rugged Kit)",
-            "tier": "TIER_2_MID",
-            "patterns": [
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        },
-        {
-          "slot": "LEGS",
-          "slotLabel": "Legs",
-          "applicable": true,
-          "weight": 7,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 7,
-          "itemName": "Triprunner Dungarees",
-          "itemIlvl": 37,
-          "itemQuality": "RARE",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "kit-forceful-ap",
-            "name": "Forceful Rugged Armor Kit (AP +10, Armor +40)",
-            "slot": "LEGS",
-            "slots": [
-              "CHEST",
-              "LEGS",
-              "HANDS",
-              "FEET"
-            ],
-            "roles": [
-              "TANK",
-              "MELEE",
-              "HUNTER"
-            ],
-            "effect": "+10 Attack Power and +40 Armor",
-            "source": "Leatherworking (WoW Forever Rugged Kit)",
-            "tier": "TIER_2_MID",
-            "patterns": [
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        },
-        {
-          "slot": "FEET",
-          "slotLabel": "Feet",
-          "applicable": true,
-          "weight": 6,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 6,
-          "itemName": "Disjointed Shoes",
-          "itemIlvl": 28,
-          "itemQuality": "UNCOMMON",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "feet-agi-5",
-            "name": "Agility +5 / +7",
-            "slot": "FEET",
-            "roles": [
-              "TANK",
-              "MELEE",
-              "HUNTER"
-            ],
-            "effect": "+5 to +7 Agility",
-            "source": "Enchanting 255-295 (Greater Eternal / Illusion Dust)",
-            "tier": "TIER_1_BUDGET",
-            "patterns": [
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        },
-        {
-          "slot": "MAIN_HAND",
-          "slotLabel": "Main Hand",
-          "applicable": true,
-          "weight": 2,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 2,
-          "itemName": "Felbough Arm",
-          "itemIlvl": 34,
-          "itemQuality": "RARE",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "mh-agi-hunter",
-            "name": "Agility +15 / +25 (Hunter Stat Stick)",
-            "slot": "MAIN_HAND",
-            "slots": [
-              "MAIN_HAND",
-              "OFF_HAND"
-            ],
-            "roles": [
-              "HUNTER"
-            ],
-            "effect": "+15 (1H) or +25 (2H) Agility",
-            "source": "Enchanting (Timbermaw Hold)",
-            "tier": "TIER_2_MID",
-            "patterns": [
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        },
-        {
-          "slot": "OFF_HAND",
-          "slotLabel": "Off Hand",
-          "applicable": false,
-          "weight": 0,
-          "verdict": "N/A",
-          "penaltyRate": 0,
-          "penaltyPoints": 0,
-          "itemName": null,
-          "itemIlvl": null,
-          "itemQuality": null,
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": null,
-          "reason": "Slot empty"
-        },
-        {
-          "slot": "RANGED",
-          "slotLabel": "Ranged",
-          "applicable": true,
-          "weight": 8,
-          "verdict": "UPGRADEABLE",
-          "penaltyRate": 0.4,
-          "penaltyPoints": 3.2,
-          "itemName": "Harpyclaw Short Bow",
-          "itemIlvl": 32,
-          "itemQuality": "RARE",
-          "currentEnchant": "Scope (+2 Damage)",
-          "currentEnchantId": 32,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "ranged-deadly-scope",
-            "name": "Deadly Scope (+5 Damage)",
-            "slot": "RANGED",
-            "roles": [
-              "HUNTER"
-            ],
-            "effect": "+5 Ranged Weapon Damage",
-            "source": "Engineering 210 (Thorium / Aquamarine)",
-            "tier": "TIER_1_BUDGET",
-            "patterns": [
-              {},
-              {}
-            ]
-          },
-          "reason": "Low-tier scope (+2); upgrade to Deadly (+5) or Sniper (+7) Scope"
-        }
-      ],
-      "missingImpactful": [
-        {
-          "slot": "NECK",
-          "slotLabel": "Neck",
-          "applicable": true,
-          "weight": 5,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 5,
-          "itemName": "Cerulean Talisman of the Bandit",
-          "itemIlvl": 32,
-          "itemQuality": "UNCOMMON",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "neck-agi-5",
-            "name": "Agility +5",
-            "slot": "NECK",
-            "roles": [
-              "HUNTER",
-              "MELEE",
-              "TANK"
-            ],
-            "effect": "+5 Agility",
-            "source": "Merchant's Favor (120 Favor)",
-            "tier": "TIER_1_BUDGET",
-            "patterns": [
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        },
-        {
-          "slot": "BACK",
-          "slotLabel": "Back",
-          "applicable": true,
-          "weight": 4,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 4,
-          "itemName": "Explorer's League Dustcover",
-          "itemIlvl": 33,
-          "itemQuality": "RARE",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "back-agi-3",
-            "name": "Agility +3",
-            "slot": "BACK",
-            "roles": [
-              "TANK",
-              "MELEE",
-              "HUNTER"
-            ],
-            "effect": "+3 Agility",
-            "source": "Enchanting 225 (Lesser Nether Essence)",
-            "tier": "TIER_1_BUDGET",
-            "patterns": [
-              {},
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        },
-        {
-          "slot": "CHEST",
-          "slotLabel": "Chest",
-          "applicable": true,
-          "weight": 7,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 7,
-          "itemName": "Blackrock Harness",
-          "itemIlvl": 26,
-          "itemQuality": "RARE",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "kit-forceful-ap",
-            "name": "Forceful Rugged Armor Kit (AP +10, Armor +40)",
-            "slot": "LEGS",
-            "slots": [
-              "CHEST",
-              "LEGS",
-              "HANDS",
-              "FEET"
-            ],
-            "roles": [
-              "TANK",
-              "MELEE",
-              "HUNTER"
-            ],
-            "effect": "+10 Attack Power and +40 Armor",
-            "source": "Leatherworking (WoW Forever Rugged Kit)",
-            "tier": "TIER_2_MID",
-            "patterns": [
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        },
-        {
-          "slot": "WRIST",
-          "slotLabel": "Wrist",
-          "applicable": true,
-          "weight": 5,
-          "verdict": "WRONG_ROLE",
-          "penaltyRate": 1,
-          "penaltyPoints": 5,
-          "itemName": "Cultist's Armguards",
-          "itemIlvl": 29,
-          "itemQuality": "RARE",
-          "currentEnchant": "Strength +5",
-          "currentEnchantId": 856,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "wrist-agi-5",
-            "name": "Agility +5 / +7",
-            "slot": "WRIST",
-            "roles": [
-              "HUNTER",
-              "MELEE"
-            ],
-            "effect": "+5 to +7 Agility",
-            "source": "Enchanting / WoW Forever Bracer",
-            "tier": "TIER_1_BUDGET",
-            "patterns": [
-              {}
-            ]
-          },
-          "reason": "Strength +5 does not match Hunter"
-        },
-        {
-          "slot": "HANDS",
-          "slotLabel": "Hands",
-          "applicable": true,
-          "weight": 6,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 6,
-          "itemName": "Defias Jailbreakers",
-          "itemIlvl": 31,
-          "itemQuality": "RARE",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "kit-forceful-ap",
-            "name": "Forceful Rugged Armor Kit (AP +10, Armor +40)",
-            "slot": "LEGS",
-            "slots": [
-              "CHEST",
-              "LEGS",
-              "HANDS",
-              "FEET"
-            ],
-            "roles": [
-              "TANK",
-              "MELEE",
-              "HUNTER"
-            ],
-            "effect": "+10 Attack Power and +40 Armor",
-            "source": "Leatherworking (WoW Forever Rugged Kit)",
-            "tier": "TIER_2_MID",
-            "patterns": [
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        },
-        {
-          "slot": "LEGS",
-          "slotLabel": "Legs",
-          "applicable": true,
-          "weight": 7,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 7,
-          "itemName": "Triprunner Dungarees",
-          "itemIlvl": 37,
-          "itemQuality": "RARE",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "kit-forceful-ap",
-            "name": "Forceful Rugged Armor Kit (AP +10, Armor +40)",
-            "slot": "LEGS",
-            "slots": [
-              "CHEST",
-              "LEGS",
-              "HANDS",
-              "FEET"
-            ],
-            "roles": [
-              "TANK",
-              "MELEE",
-              "HUNTER"
-            ],
-            "effect": "+10 Attack Power and +40 Armor",
-            "source": "Leatherworking (WoW Forever Rugged Kit)",
-            "tier": "TIER_2_MID",
-            "patterns": [
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        },
-        {
-          "slot": "FEET",
-          "slotLabel": "Feet",
-          "applicable": true,
-          "weight": 6,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 6,
-          "itemName": "Disjointed Shoes",
-          "itemIlvl": 28,
-          "itemQuality": "UNCOMMON",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "feet-agi-5",
-            "name": "Agility +5 / +7",
-            "slot": "FEET",
-            "roles": [
-              "TANK",
-              "MELEE",
-              "HUNTER"
-            ],
-            "effect": "+5 to +7 Agility",
-            "source": "Enchanting 255-295 (Greater Eternal / Illusion Dust)",
-            "tier": "TIER_1_BUDGET",
-            "patterns": [
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        },
-        {
-          "slot": "MAIN_HAND",
-          "slotLabel": "Main Hand",
-          "applicable": true,
-          "weight": 2,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 2,
-          "itemName": "Felbough Arm",
-          "itemIlvl": 34,
-          "itemQuality": "RARE",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "mh-agi-hunter",
-            "name": "Agility +15 / +25 (Hunter Stat Stick)",
-            "slot": "MAIN_HAND",
-            "slots": [
-              "MAIN_HAND",
-              "OFF_HAND"
-            ],
-            "roles": [
-              "HUNTER"
-            ],
-            "effect": "+15 (1H) or +25 (2H) Agility",
-            "source": "Enchanting (Timbermaw Hold)",
-            "tier": "TIER_2_MID",
-            "patterns": [
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        }
-      ],
-      "upgradeableSlots": [
-        {
-          "slot": "RANGED",
-          "slotLabel": "Ranged",
-          "applicable": true,
-          "weight": 8,
-          "verdict": "UPGRADEABLE",
-          "penaltyRate": 0.4,
-          "penaltyPoints": 3.2,
-          "itemName": "Harpyclaw Short Bow",
-          "itemIlvl": 32,
-          "itemQuality": "RARE",
-          "currentEnchant": "Scope (+2 Damage)",
-          "currentEnchantId": 32,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "ranged-deadly-scope",
-            "name": "Deadly Scope (+5 Damage)",
-            "slot": "RANGED",
-            "roles": [
-              "HUNTER"
-            ],
-            "effect": "+5 Ranged Weapon Damage",
-            "source": "Engineering 210 (Thorium / Aquamarine)",
-            "tier": "TIER_1_BUDGET",
-            "patterns": [
-              {},
-              {}
-            ]
-          },
-          "reason": "Low-tier scope (+2); upgrade to Deadly (+5) or Sniper (+7) Scope"
-        }
-      ],
-      "shoppingList": [
-        {
-          "id": "neck-agi-5",
-          "enchantName": "Agility +5",
-          "tier": "TIER_1_BUDGET",
-          "source": "Merchant's Favor (120 Favor)",
-          "effect": "+5 Agility",
-          "count": 1,
-          "slots": [
-            "NECK"
-          ],
-          "label": "Agility +5"
-        },
-        {
-          "id": "back-agi-3",
-          "enchantName": "Agility +3",
-          "tier": "TIER_1_BUDGET",
-          "source": "Enchanting 225 (Lesser Nether Essence)",
-          "effect": "+3 Agility",
-          "count": 1,
-          "slots": [
-            "BACK"
-          ],
-          "label": "Agility +3"
-        },
-        {
-          "id": "kit-forceful-ap",
-          "enchantName": "Forceful Rugged Armor Kit (AP +10, Armor +40)",
-          "tier": "TIER_2_MID",
-          "source": "Leatherworking (WoW Forever Rugged Kit)",
-          "effect": "+10 Attack Power and +40 Armor",
-          "count": 3,
-          "slots": [
-            "CHEST",
-            "HANDS",
-            "LEGS"
-          ],
-          "label": "3x Forceful Rugged Armor Kit (AP +10, Armor +40)"
-        },
-        {
-          "id": "wrist-agi-5",
-          "enchantName": "Agility +5 / +7",
-          "tier": "TIER_1_BUDGET",
-          "source": "Enchanting / WoW Forever Bracer",
-          "effect": "+5 to +7 Agility",
-          "count": 1,
-          "slots": [
-            "WRIST"
-          ],
-          "label": "Agility +5 / +7"
-        },
-        {
-          "id": "feet-agi-5",
-          "enchantName": "Agility +5 / +7",
-          "tier": "TIER_1_BUDGET",
-          "source": "Enchanting 255-295 (Greater Eternal / Illusion Dust)",
-          "effect": "+5 to +7 Agility",
-          "count": 1,
-          "slots": [
-            "FEET"
-          ],
-          "label": "Agility +5 / +7"
-        },
-        {
-          "id": "mh-agi-hunter",
-          "enchantName": "Agility +15 / +25 (Hunter Stat Stick)",
-          "tier": "TIER_2_MID",
-          "source": "Enchanting (Timbermaw Hold)",
-          "effect": "+15 (1H) or +25 (2H) Agility",
-          "count": 1,
-          "slots": [
-            "MAIN_HAND"
-          ],
-          "label": "Agility +15 / +25 (Hunter Stat Stick)"
-        },
-        {
-          "id": "ranged-deadly-scope",
-          "enchantName": "Deadly Scope (+5 Damage)",
-          "tier": "TIER_1_BUDGET",
-          "source": "Engineering 210 (Thorium / Aquamarine)",
-          "effect": "+5 Ranged Weapon Damage",
-          "count": 1,
-          "slots": [
-            "RANGED"
-          ],
-          "label": "Deadly Scope (+5 Damage)"
         }
       ]
     },
@@ -6633,6 +5868,529 @@
       ]
     },
     {
+      "name": "Carlos Mendez",
+      "className": "Hunter",
+      "classColor": "#aad372",
+      "level": 60,
+      "guild": "Suppressed",
+      "region": "us",
+      "server": "pvp",
+      "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Carlos-Mendez",
+      "lastLogin": "2026-12-15T04:51:57.000Z",
+      "armoryFetchedAt": "2026-12-15T16:06:32.594Z",
+      "status": "OK",
+      "role": "HUNTER",
+      "roleLabel": "Hunter",
+      "specLabel": "Survival (0/20/31)",
+      "isEnhancementShaman": false,
+      "logRoles": [
+        "DPS"
+      ],
+      "logAvg": 10,
+      "bandalar": 12,
+      "oldGloor": 8,
+      "tankAvg": null,
+      "averageIlvl": 60,
+      "gearscore": 777,
+      "badges": [],
+      "missingScore": 54,
+      "missingQty": 5,
+      "upgradeQty": 0,
+      "equippedValidQty": 4,
+      "weightedMissingPoints": 27,
+      "totalApplicableWeight": 50,
+      "weaponGroup": "HUNTER_RANGED",
+      "slots": [
+        {
+          "slot": "NECK",
+          "slotLabel": "Neck",
+          "applicable": true,
+          "weight": 5,
+          "verdict": "MISSING",
+          "penaltyRate": 1,
+          "penaltyPoints": 5,
+          "itemName": "Mark of Fordring",
+          "itemIlvl": 63,
+          "itemQuality": "RARE",
+          "currentEnchant": null,
+          "currentEnchantId": null,
+          "socketBonus": null,
+          "recommendedEnchant": {
+            "id": "neck-agi-5",
+            "name": "Agility +5",
+            "slot": "NECK",
+            "roles": [
+              "HUNTER",
+              "MELEE",
+              "TANK"
+            ],
+            "effect": "+5 Agility",
+            "source": "Merchant's Favor (120 Favor)",
+            "tier": "TIER_1_BUDGET",
+            "patterns": [
+              {}
+            ]
+          },
+          "reason": "No enchant equipped on slot"
+        },
+        {
+          "slot": "BACK",
+          "slotLabel": "Back",
+          "applicable": true,
+          "weight": 4,
+          "verdict": "OK",
+          "penaltyRate": 0,
+          "penaltyPoints": 0,
+          "itemName": "Cape of the Black Baron",
+          "itemIlvl": 63,
+          "itemQuality": "RARE",
+          "currentEnchant": "Agility +3",
+          "currentEnchantId": 849,
+          "socketBonus": null,
+          "recommendedEnchant": null,
+          "reason": "Valid Tier 1 Budget enchant"
+        },
+        {
+          "slot": "CHEST",
+          "slotLabel": "Chest",
+          "applicable": true,
+          "weight": 7,
+          "verdict": "MISSING",
+          "penaltyRate": 1,
+          "penaltyPoints": 7,
+          "itemName": "Dawn Armor",
+          "itemIlvl": 61,
+          "itemQuality": "EPIC",
+          "currentEnchant": null,
+          "currentEnchantId": null,
+          "socketBonus": null,
+          "recommendedEnchant": {
+            "id": "kit-forceful-ap",
+            "name": "Forceful Rugged Armor Kit (AP +10, Armor +40)",
+            "slot": "LEGS",
+            "slots": [
+              "CHEST",
+              "LEGS",
+              "HANDS",
+              "FEET"
+            ],
+            "roles": [
+              "TANK",
+              "MELEE",
+              "HUNTER"
+            ],
+            "effect": "+10 Attack Power and +40 Armor",
+            "source": "Leatherworking (WoW Forever Rugged Kit)",
+            "tier": "TIER_2_MID",
+            "patterns": [
+              {}
+            ]
+          },
+          "reason": "No enchant equipped on slot"
+        },
+        {
+          "slot": "WRIST",
+          "slotLabel": "Wrist",
+          "applicable": true,
+          "weight": 5,
+          "verdict": "OK",
+          "penaltyRate": 0,
+          "penaltyPoints": 0,
+          "itemName": "Beaststalker's Bindings",
+          "itemIlvl": 57,
+          "itemQuality": "RARE",
+          "currentEnchant": "Agility +5",
+          "currentEnchantId": 904,
+          "socketBonus": null,
+          "recommendedEnchant": null,
+          "reason": "Valid Tier 1 Budget enchant"
+        },
+        {
+          "slot": "HANDS",
+          "slotLabel": "Hands",
+          "applicable": true,
+          "weight": 6,
+          "verdict": "OK",
+          "penaltyRate": 0,
+          "penaltyPoints": 0,
+          "itemName": "Longwatch Handguards",
+          "itemIlvl": 65,
+          "itemQuality": "EPIC",
+          "currentEnchant": "Agility +10",
+          "currentEnchantId": 8206,
+          "socketBonus": null,
+          "recommendedEnchant": null,
+          "reason": "Combat enchant equipped"
+        },
+        {
+          "slot": "LEGS",
+          "slotLabel": "Legs",
+          "applicable": true,
+          "weight": 7,
+          "verdict": "MISSING",
+          "penaltyRate": 1,
+          "penaltyPoints": 7,
+          "itemName": "Beaststalker's Pants",
+          "itemIlvl": 61,
+          "itemQuality": "RARE",
+          "currentEnchant": null,
+          "currentEnchantId": null,
+          "socketBonus": null,
+          "recommendedEnchant": {
+            "id": "kit-forceful-ap",
+            "name": "Forceful Rugged Armor Kit (AP +10, Armor +40)",
+            "slot": "LEGS",
+            "slots": [
+              "CHEST",
+              "LEGS",
+              "HANDS",
+              "FEET"
+            ],
+            "roles": [
+              "TANK",
+              "MELEE",
+              "HUNTER"
+            ],
+            "effect": "+10 Attack Power and +40 Armor",
+            "source": "Leatherworking (WoW Forever Rugged Kit)",
+            "tier": "TIER_2_MID",
+            "patterns": [
+              {}
+            ]
+          },
+          "reason": "No enchant equipped on slot"
+        },
+        {
+          "slot": "FEET",
+          "slotLabel": "Feet",
+          "applicable": true,
+          "weight": 6,
+          "verdict": "MISSING",
+          "penaltyRate": 1,
+          "penaltyPoints": 6,
+          "itemName": "Shadowcraft Boots",
+          "itemIlvl": 59,
+          "itemQuality": "RARE",
+          "currentEnchant": null,
+          "currentEnchantId": null,
+          "socketBonus": null,
+          "recommendedEnchant": {
+            "id": "feet-agi-5",
+            "name": "Agility +5 / +7",
+            "slot": "FEET",
+            "roles": [
+              "TANK",
+              "MELEE",
+              "HUNTER"
+            ],
+            "effect": "+5 to +7 Agility",
+            "source": "Enchanting 255-295 (Greater Eternal / Illusion Dust)",
+            "tier": "TIER_1_BUDGET",
+            "patterns": [
+              {}
+            ]
+          },
+          "reason": "No enchant equipped on slot"
+        },
+        {
+          "slot": "MAIN_HAND",
+          "slotLabel": "Main Hand",
+          "applicable": true,
+          "weight": 2,
+          "verdict": "MISSING",
+          "penaltyRate": 1,
+          "penaltyPoints": 2,
+          "itemName": "Dreadforge Retaliator",
+          "itemIlvl": 59,
+          "itemQuality": "RARE",
+          "currentEnchant": null,
+          "currentEnchantId": null,
+          "socketBonus": null,
+          "recommendedEnchant": {
+            "id": "mh-agi-hunter",
+            "name": "Agility +15 / +25 (Hunter Stat Stick)",
+            "slot": "MAIN_HAND",
+            "slots": [
+              "MAIN_HAND",
+              "OFF_HAND"
+            ],
+            "roles": [
+              "HUNTER"
+            ],
+            "effect": "+15 (1H) or +25 (2H) Agility",
+            "source": "Enchanting (Timbermaw Hold)",
+            "tier": "TIER_2_MID",
+            "patterns": [
+              {}
+            ]
+          },
+          "reason": "No enchant equipped on slot"
+        },
+        {
+          "slot": "OFF_HAND",
+          "slotLabel": "Off Hand",
+          "applicable": false,
+          "weight": 0,
+          "verdict": "N/A",
+          "penaltyRate": 0,
+          "penaltyPoints": 0,
+          "itemName": null,
+          "itemIlvl": null,
+          "itemQuality": null,
+          "currentEnchant": null,
+          "currentEnchantId": null,
+          "socketBonus": null,
+          "recommendedEnchant": null,
+          "reason": "Slot empty"
+        },
+        {
+          "slot": "RANGED",
+          "slotLabel": "Ranged",
+          "applicable": true,
+          "weight": 8,
+          "verdict": "OK",
+          "penaltyRate": 0,
+          "penaltyPoints": 0,
+          "itemName": "Blackcrow",
+          "itemIlvl": 59,
+          "itemQuality": "RARE",
+          "currentEnchant": "Scope (+7 Damage)",
+          "currentEnchantId": 664,
+          "socketBonus": null,
+          "recommendedEnchant": null,
+          "reason": "Valid Tier 2 Mid-Budget enchant"
+        }
+      ],
+      "missingImpactful": [
+        {
+          "slot": "NECK",
+          "slotLabel": "Neck",
+          "applicable": true,
+          "weight": 5,
+          "verdict": "MISSING",
+          "penaltyRate": 1,
+          "penaltyPoints": 5,
+          "itemName": "Mark of Fordring",
+          "itemIlvl": 63,
+          "itemQuality": "RARE",
+          "currentEnchant": null,
+          "currentEnchantId": null,
+          "socketBonus": null,
+          "recommendedEnchant": {
+            "id": "neck-agi-5",
+            "name": "Agility +5",
+            "slot": "NECK",
+            "roles": [
+              "HUNTER",
+              "MELEE",
+              "TANK"
+            ],
+            "effect": "+5 Agility",
+            "source": "Merchant's Favor (120 Favor)",
+            "tier": "TIER_1_BUDGET",
+            "patterns": [
+              {}
+            ]
+          },
+          "reason": "No enchant equipped on slot"
+        },
+        {
+          "slot": "CHEST",
+          "slotLabel": "Chest",
+          "applicable": true,
+          "weight": 7,
+          "verdict": "MISSING",
+          "penaltyRate": 1,
+          "penaltyPoints": 7,
+          "itemName": "Dawn Armor",
+          "itemIlvl": 61,
+          "itemQuality": "EPIC",
+          "currentEnchant": null,
+          "currentEnchantId": null,
+          "socketBonus": null,
+          "recommendedEnchant": {
+            "id": "kit-forceful-ap",
+            "name": "Forceful Rugged Armor Kit (AP +10, Armor +40)",
+            "slot": "LEGS",
+            "slots": [
+              "CHEST",
+              "LEGS",
+              "HANDS",
+              "FEET"
+            ],
+            "roles": [
+              "TANK",
+              "MELEE",
+              "HUNTER"
+            ],
+            "effect": "+10 Attack Power and +40 Armor",
+            "source": "Leatherworking (WoW Forever Rugged Kit)",
+            "tier": "TIER_2_MID",
+            "patterns": [
+              {}
+            ]
+          },
+          "reason": "No enchant equipped on slot"
+        },
+        {
+          "slot": "LEGS",
+          "slotLabel": "Legs",
+          "applicable": true,
+          "weight": 7,
+          "verdict": "MISSING",
+          "penaltyRate": 1,
+          "penaltyPoints": 7,
+          "itemName": "Beaststalker's Pants",
+          "itemIlvl": 61,
+          "itemQuality": "RARE",
+          "currentEnchant": null,
+          "currentEnchantId": null,
+          "socketBonus": null,
+          "recommendedEnchant": {
+            "id": "kit-forceful-ap",
+            "name": "Forceful Rugged Armor Kit (AP +10, Armor +40)",
+            "slot": "LEGS",
+            "slots": [
+              "CHEST",
+              "LEGS",
+              "HANDS",
+              "FEET"
+            ],
+            "roles": [
+              "TANK",
+              "MELEE",
+              "HUNTER"
+            ],
+            "effect": "+10 Attack Power and +40 Armor",
+            "source": "Leatherworking (WoW Forever Rugged Kit)",
+            "tier": "TIER_2_MID",
+            "patterns": [
+              {}
+            ]
+          },
+          "reason": "No enchant equipped on slot"
+        },
+        {
+          "slot": "FEET",
+          "slotLabel": "Feet",
+          "applicable": true,
+          "weight": 6,
+          "verdict": "MISSING",
+          "penaltyRate": 1,
+          "penaltyPoints": 6,
+          "itemName": "Shadowcraft Boots",
+          "itemIlvl": 59,
+          "itemQuality": "RARE",
+          "currentEnchant": null,
+          "currentEnchantId": null,
+          "socketBonus": null,
+          "recommendedEnchant": {
+            "id": "feet-agi-5",
+            "name": "Agility +5 / +7",
+            "slot": "FEET",
+            "roles": [
+              "TANK",
+              "MELEE",
+              "HUNTER"
+            ],
+            "effect": "+5 to +7 Agility",
+            "source": "Enchanting 255-295 (Greater Eternal / Illusion Dust)",
+            "tier": "TIER_1_BUDGET",
+            "patterns": [
+              {}
+            ]
+          },
+          "reason": "No enchant equipped on slot"
+        },
+        {
+          "slot": "MAIN_HAND",
+          "slotLabel": "Main Hand",
+          "applicable": true,
+          "weight": 2,
+          "verdict": "MISSING",
+          "penaltyRate": 1,
+          "penaltyPoints": 2,
+          "itemName": "Dreadforge Retaliator",
+          "itemIlvl": 59,
+          "itemQuality": "RARE",
+          "currentEnchant": null,
+          "currentEnchantId": null,
+          "socketBonus": null,
+          "recommendedEnchant": {
+            "id": "mh-agi-hunter",
+            "name": "Agility +15 / +25 (Hunter Stat Stick)",
+            "slot": "MAIN_HAND",
+            "slots": [
+              "MAIN_HAND",
+              "OFF_HAND"
+            ],
+            "roles": [
+              "HUNTER"
+            ],
+            "effect": "+15 (1H) or +25 (2H) Agility",
+            "source": "Enchanting (Timbermaw Hold)",
+            "tier": "TIER_2_MID",
+            "patterns": [
+              {}
+            ]
+          },
+          "reason": "No enchant equipped on slot"
+        }
+      ],
+      "upgradeableSlots": [],
+      "shoppingList": [
+        {
+          "id": "neck-agi-5",
+          "enchantName": "Agility +5",
+          "tier": "TIER_1_BUDGET",
+          "source": "Merchant's Favor (120 Favor)",
+          "effect": "+5 Agility",
+          "count": 1,
+          "slots": [
+            "NECK"
+          ],
+          "label": "Agility +5"
+        },
+        {
+          "id": "kit-forceful-ap",
+          "enchantName": "Forceful Rugged Armor Kit (AP +10, Armor +40)",
+          "tier": "TIER_2_MID",
+          "source": "Leatherworking (WoW Forever Rugged Kit)",
+          "effect": "+10 Attack Power and +40 Armor",
+          "count": 2,
+          "slots": [
+            "CHEST",
+            "LEGS"
+          ],
+          "label": "2x Forceful Rugged Armor Kit (AP +10, Armor +40)"
+        },
+        {
+          "id": "feet-agi-5",
+          "enchantName": "Agility +5 / +7",
+          "tier": "TIER_1_BUDGET",
+          "source": "Enchanting 255-295 (Greater Eternal / Illusion Dust)",
+          "effect": "+5 to +7 Agility",
+          "count": 1,
+          "slots": [
+            "FEET"
+          ],
+          "label": "Agility +5 / +7"
+        },
+        {
+          "id": "mh-agi-hunter",
+          "enchantName": "Agility +15 / +25 (Hunter Stat Stick)",
+          "tier": "TIER_2_MID",
+          "source": "Enchanting (Timbermaw Hold)",
+          "effect": "+15 (1H) or +25 (2H) Agility",
+          "count": 1,
+          "slots": [
+            "MAIN_HAND"
+          ],
+          "label": "Agility +15 / +25 (Hunter Stat Stick)"
+        }
+      ]
+    },
+    {
       "name": "Brother Grippy",
       "className": "Warrior",
       "classColor": "#c69b6d",
@@ -9474,8 +9232,8 @@
         "effect": "+3 Agility",
         "source": "Enchanting 225 (Lesser Nether Essence)",
         "tier": "TIER_1_BUDGET",
-        "equippedCount": 1,
-        "neededCount": 7
+        "equippedCount": 2,
+        "neededCount": 6
       },
       {
         "id": "back-armor-70",
@@ -9569,7 +9327,7 @@
         "source": "Leatherworking (WoW Forever Rugged Kit)",
         "tier": "TIER_2_MID",
         "equippedCount": 1,
-        "neededCount": 22
+        "neededCount": 21
       },
       {
         "id": "kit-mystic-sp-6",
@@ -9653,8 +9411,8 @@
         "effect": "+5 to +7 Agility",
         "source": "Enchanting / WoW Forever Bracer",
         "tier": "TIER_1_BUDGET",
-        "equippedCount": 0,
-        "neededCount": 1
+        "equippedCount": 1,
+        "neededCount": 0
       },
       {
         "id": "wrist-sp-16",
@@ -9912,7 +9670,7 @@
         "source": "Engineering 210 (Thorium / Aquamarine)",
         "tier": "TIER_1_BUDGET",
         "equippedCount": 0,
-        "neededCount": 1
+        "neededCount": 0
       },
       {
         "id": "ranged-sniper-scope",
@@ -9924,7 +9682,7 @@
         "effect": "+7 Ranged Weapon Damage",
         "source": "Engineering 240 (Truesilver / Star Ruby)",
         "tier": "TIER_2_MID",
-        "equippedCount": 0,
+        "equippedCount": 1,
         "neededCount": 0
       }
     ],
@@ -10076,6 +9834,22 @@
         ]
       },
       {
+        "name": "Agility +5",
+        "count": 3,
+        "players": [
+          "Carlos Mendez",
+          "Brother Grippy",
+          "Lodie Thunderbeard"
+        ],
+        "slots": [
+          "WRIST",
+          "FEET"
+        ],
+        "verdicts": [
+          "OK"
+        ]
+      },
+      {
         "name": "Armor +60",
         "count": 3,
         "players": [
@@ -10185,14 +9959,14 @@
         ]
       },
       {
-        "name": "Agility +5",
+        "name": "Agility +3",
         "count": 2,
         "players": [
-          "Brother Grippy",
+          "Carlos Mendez",
           "Lodie Thunderbeard"
         ],
         "slots": [
-          "FEET"
+          "BACK"
         ],
         "verdicts": [
           "OK"
@@ -10284,22 +10058,6 @@
         ]
       },
       {
-        "name": "Strength +5",
-        "count": 2,
-        "players": [
-          "Carlos Mendez",
-          "Lodie Thunderbeard"
-        ],
-        "slots": [
-          "WRIST",
-          "NECK"
-        ],
-        "verdicts": [
-          "WRONG_ROLE",
-          "OK"
-        ]
-      },
-      {
         "name": "+10 Stamina",
         "count": 1,
         "players": [
@@ -10326,13 +10084,13 @@
         ]
       },
       {
-        "name": "Agility +3",
+        "name": "Agility +10",
         "count": 1,
         "players": [
-          "Lodie Thunderbeard"
+          "Carlos Mendez"
         ],
         "slots": [
-          "BACK"
+          "HANDS"
         ],
         "verdicts": [
           "OK"
@@ -10430,7 +10188,7 @@
         ]
       },
       {
-        "name": "Scope (+2 Damage)",
+        "name": "Scope (+7 Damage)",
         "count": 1,
         "players": [
           "Carlos Mendez"
@@ -10439,7 +10197,7 @@
           "RANGED"
         ],
         "verdicts": [
-          "UPGRADEABLE"
+          "OK"
         ]
       },
       {
@@ -10515,6 +10273,19 @@
         ],
         "slots": [
           "HANDS"
+        ],
+        "verdicts": [
+          "OK"
+        ]
+      },
+      {
+        "name": "Strength +5",
+        "count": 1,
+        "players": [
+          "Lodie Thunderbeard"
+        ],
+        "slots": [
+          "NECK"
         ],
         "verdicts": [
           "OK"

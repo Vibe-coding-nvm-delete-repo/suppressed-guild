@@ -1,10 +1,10 @@
 # WoW Forever Raid Roster & Enchants Summary
 
-- **Fetched At**: 2026-12-15T16:03:27.885Z
+- **Fetched At**: 2026-12-15T16:10:11.249Z
 - **Source**: https://armorywowforever.com
 - **Resolved**: 17/19
 - **Not Found**: Gerthy Bahkshawts, Tiny Smoke
-- **Unique Enchants Seen (34)**: +10 Stamina | +16 Spell Power | Agility +3 | Agility +5 | Agility +7 | All Stats +3 | Armor +60 | Attack Power +10 and Armor +40 | Crusader | Defense +7 | Fiery Weapon | Haste +1% | Healing Spells +16, Damage Spells +6 | Herbalism +5 | Intellect +10 | Intellect +8 | Minor Speed Increase | Mithril Spurs | Recovery | Revelation | Scope (+2 Damage) | Spell Power +5 and Armor +32 | Spell Power +6 and Armor +40 | Spirit +5 | Spirit +9 | Stamina +3 and Armor +24 | Stamina +4 and Armor +32 | Stamina +5 and Armor +40 | Stamina +7 | Stamina +8 | Stamina +9 | Strength +10 | Strength +5 | Strength +7
+- **Unique Enchants Seen (35)**: +10 Stamina | +16 Spell Power | Agility +10 | Agility +3 | Agility +5 | Agility +7 | All Stats +3 | Armor +60 | Attack Power +10 and Armor +40 | Crusader | Defense +7 | Fiery Weapon | Haste +1% | Healing Spells +16, Damage Spells +6 | Herbalism +5 | Intellect +10 | Intellect +8 | Minor Speed Increase | Mithril Spurs | Recovery | Revelation | Scope (+7 Damage) | Spell Power +5 and Armor +32 | Spell Power +6 and Armor +40 | Spirit +5 | Spirit +9 | Stamina +3 and Armor +24 | Stamina +4 and Armor +32 | Stamina +5 and Armor +40 | Stamina +7 | Stamina +8 | Stamina +9 | Strength +10 | Strength +5 | Strength +7
 
 ## Roster Overview
 
@@ -22,7 +22,7 @@
 | 10 | [Aoe Ceo](https://armorywowforever.com/c/forever/us/pvp/Aoe-Ceo) | Druid | Feral Combat (9/32/10) | Suppressed | us/pvp | 18 | HEAD, SHOULDER |
 | 11 | [Budds Lightyear](https://armorywowforever.com/c/forever/us/pvp/Budds-Lightyear) | Mage | Arcane (32/16/3) | Suppressed | us/pvp | 18 | HEAD, SHOULDER, BACK, CHEST, WRIST, HANDS, LEGS, FEET, MAIN_HAND |
 | 12 | Tiny Smoke | NOT_FOUND | - | - | - | 0 | - |
-| 13 | [Carlos Mendez](https://armorywowforever.com/c/forever/us/pvp/Carlos-Mendez) | Hunter | Survival (0/0/27) | Smash Bros | us/pvp | 18 | HEAD, SHOULDER, BACK, CHEST, HANDS, LEGS, FEET, MAIN_HAND |
+| 13 | [Carlos Mendez](https://armorywowforever.com/c/forever/us/pvp/Carlos-Mendez) | Hunter | Survival (0/20/31) | Suppressed | us/pvp | 19 | HEAD, SHOULDER, CHEST, LEGS, FEET, MAIN_HAND |
 | 14 | [Brother Grippy](https://armorywowforever.com/c/forever/us/pvp/Brother-Grippy) | Warrior | Fury (17/34/0) | Suppressed | us/pvp | 20 | HEAD, SHOULDER, CHEST, LEGS |
 | 15 | [Fällën Lëäf](https://armorywowforever.com/c/forever/us/pvp/F%C3%A4ll%C3%ABn-L%C3%AB%C3%A4f) | Druid | Feral Combat (0/46/5) | Suppressed | us/pvp | 18 | HEAD, SHOULDER, BACK, CHEST, WRIST, HANDS, LEGS, MAIN_HAND |
 | 16 | [Cytokine Stormz](https://armorywowforever.com/c/forever/us/pvp/Cytokine-Stormz) | Warrior | Protection (2/17/32) | Suppressed | us/pvp | 20 | HEAD, SHOULDER, BACK, LEGS |
@@ -128,12 +128,12 @@
 - **Status**: NOT_FOUND
 
 ### 13. Carlos Mendez
-- **Class / Spec**: Hunter — Survival (0/0/27)
-- **Guild**: Smash Bros (us/pvp)
-- **Equipped Items**: 18 (Avg iLvl: 30, GS: 364)
+- **Class / Spec**: Hunter — Survival (0/20/31)
+- **Guild**: Suppressed (us/pvp)
+- **Equipped Items**: 19 (Avg iLvl: 60, GS: 777)
 - **Log Roles**: DPS (Avg: 10)
-- **Current Enchants (2)**: WRIST: `Strength +5`, RANGED: `Scope (+2 Damage)`
-- **Empty Core Enchantable Slots**: HEAD, SHOULDER, BACK, CHEST, HANDS, LEGS, FEET, MAIN_HAND
+- **Current Enchants (4)**: WRIST: `Agility +5`, HANDS: `Agility +10`, BACK: `Agility +3`, RANGED: `Scope (+7 Damage)`
+- **Empty Core Enchantable Slots**: HEAD, SHOULDER, CHEST, LEGS, FEET, MAIN_HAND
 
 ### 14. Brother Grippy
 - **Class / Spec**: Warrior — Fury (17/34/0)

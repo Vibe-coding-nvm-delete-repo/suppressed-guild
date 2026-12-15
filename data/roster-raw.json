@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-15T16:03:27.885Z",
+  "fetchedAt": "2026-12-15T16:10:11.249Z",
   "source": "https://armorywowforever.com",
   "totalPlayers": 19,
   "resolvedCount": 17,
@@ -16,7 +16,7 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Tatertot-Surprise",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Tatertot-Surprise?refresh=1",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Tatertot-Surprise",
       "armoryFetchedAt": 1797341334305,
       "lastLogin": 1797335328000,
       "armory": {
@@ -1164,7 +1164,7 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Mekree-Theking",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Mekree-Theking?refresh=1",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Mekree-Theking",
       "armoryFetchedAt": 1796237368217,
       "lastLogin": 1796181416000,
       "armory": {
@@ -2395,7 +2395,7 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Lodie-Thunderbeard",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Lodie-Thunderbeard?refresh=1",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Lodie-Thunderbeard",
       "armoryFetchedAt": 1796917435627,
       "lastLogin": 1796915162000,
       "armory": {
@@ -3524,7 +3524,7 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Cloud-Bane",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Cloud-Bane?refresh=1",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Cloud-Bane",
       "armoryFetchedAt": 1796917177806,
       "lastLogin": 1796914453000,
       "armory": {
@@ -4670,7 +4670,7 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Zero-Focus",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Zero-Focus?refresh=1",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Zero-Focus",
       "armoryFetchedAt": 1795657035348,
       "lastLogin": 1795576250000,
       "armory": {
@@ -5388,7 +5388,7 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Frendzy-Zone",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Frendzy-Zone?refresh=1",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Frendzy-Zone",
       "armoryFetchedAt": 1796551990163,
       "lastLogin": 1796534642000,
       "armory": {
@@ -6464,7 +6464,7 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Mana-Check",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Mana-Check?refresh=1",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Mana-Check",
       "armoryFetchedAt": 1797022822957,
       "lastLogin": 1796961983000,
       "armory": {
@@ -7559,7 +7559,7 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Jug-Oathbrew",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Jug-Oathbrew?refresh=1",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Jug-Oathbrew",
       "armoryFetchedAt": 1794922749538,
       "lastLogin": 1794919825000,
       "armory": {
@@ -8477,7 +8477,7 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Aoe-Ceo",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Aoe-Ceo?refresh=1",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Aoe-Ceo",
       "armoryFetchedAt": 1796923111841,
       "lastLogin": 1796911469000,
       "armory": {
@@ -9596,7 +9596,7 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Budds-Lightyear",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Budds-Lightyear?refresh=1",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Budds-Lightyear",
       "armoryFetchedAt": 1796543588958,
       "lastLogin": 1796526074000,
       "armory": {
@@ -10723,9 +10723,9 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Carlos-Mendez",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Carlos-Mendez?refresh=1",
-      "armoryFetchedAt": 1794474894120,
-      "lastLogin": 1794449715000,
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Carlos-Mendez",
+      "armoryFetchedAt": 1797350792594,
+      "lastLogin": 1797310317000,
       "armory": {
         "schema": 10,
         "blizzardId": 6277915,
@@ -10737,26 +10737,26 @@
         "classId": 3,
         "faction": "ALLIANCE",
         "gender": "MALE",
-        "guild": "Smash Bros",
-        "guildSlug": "smash-bros",
+        "guild": "Suppressed",
+        "guildSlug": "suppressed",
         "guildServer": null,
-        "lastLogin": 1794449715000,
+        "lastLogin": 1797310317000,
         "region": "us",
         "server": "pvp",
         "serverName": null,
         "serverType": "pvp",
-        "avatar": "https://render.worldofwarcraft.com/forever-us/character/27/6277915-avatar.jpg",
-        "render": "https://render.worldofwarcraft.com/forever-us/character/27/6277915-main-raw.png",
+        "avatar": "https://render.worldofwarcraft.com/forever-us/character/6800/27/6277915-avatar.jpg",
+        "render": "https://render.worldofwarcraft.com/forever-us/character/6800/27/6277915-main-raw.png",
         "items": [
           {
             "slot": "HEAD",
             "slotName": "Head",
             "inventoryType": "HEAD",
-            "id": 8176,
-            "name": "Nightscape Headband",
-            "quality": "UNCOMMON",
-            "ilvl": 41,
-            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_belt_24.jpg",
+            "id": 252605,
+            "name": "Black Dragonscale Helm",
+            "quality": "EPIC",
+            "ilvl": 61,
+            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_helmet_09.jpg",
             "setName": null,
             "setPieces": [],
             "enchant": null,
@@ -10768,11 +10768,11 @@
             "slot": "NECK",
             "slotName": "Neck",
             "inventoryType": "NECK",
-            "id": 12019,
-            "name": "Cerulean Talisman of the Bandit",
-            "quality": "UNCOMMON",
-            "ilvl": 32,
-            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_necklace_01.jpg",
+            "id": 15411,
+            "name": "Mark of Fordring",
+            "quality": "RARE",
+            "ilvl": 63,
+            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_talisman_07.jpg",
             "setName": null,
             "setPieces": [],
             "enchant": null,
@@ -10784,13 +10784,17 @@
             "slot": "SHOULDER",
             "slotName": "Shoulders",
             "inventoryType": "SHOULDER",
-            "id": 273047,
-            "name": "Unstable Crystalline Shoulderpads",
+            "id": 16679,
+            "name": "Beaststalker's Mantle",
             "quality": "RARE",
-            "ilvl": 33,
-            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_shoulder_07.jpg",
-            "setName": null,
-            "setPieces": [],
+            "ilvl": 60,
+            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_shoulder_10.jpg",
+            "setName": "Beaststalker Armor",
+            "setPieces": [
+              16681,
+              16678,
+              16679
+            ],
             "enchant": null,
             "enchantId": null,
             "gems": [],
@@ -10800,11 +10804,11 @@
             "slot": "SHIRT",
             "slotName": "Shirt",
             "inventoryType": "BODY",
-            "id": 3342,
-            "name": "Captain Sander's Shirt",
+            "id": 270334,
+            "name": "Sweat-Stained Shirt",
             "quality": "COMMON",
-            "ilvl": 15,
-            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_shirt_14.jpg",
+            "ilvl": 1,
+            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_shirt_05.jpg",
             "setName": null,
             "setPieces": [],
             "enchant": null,
@@ -10816,11 +10820,11 @@
             "slot": "CHEST",
             "slotName": "Chest",
             "inventoryType": "CHEST",
-            "id": 273805,
-            "name": "Blackrock Harness",
-            "quality": "RARE",
-            "ilvl": 26,
-            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_chest_leather_04.jpg",
+            "id": 252483,
+            "name": "Dawn Armor",
+            "quality": "EPIC",
+            "ilvl": 61,
+            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_chest_leather_08.jpg",
             "setName": null,
             "setPieces": [],
             "enchant": null,
@@ -10832,11 +10836,11 @@
             "slot": "WAIST",
             "slotName": "Waist",
             "inventoryType": "WAIST",
-            "id": 274042,
-            "name": "Skullduggery Belt",
-            "quality": "RARE",
-            "ilvl": 34,
-            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_belt_12.jpg",
+            "id": 272397,
+            "name": "Ranger's Belt",
+            "quality": "EPIC",
+            "ilvl": 60,
+            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_belt_25.jpg",
             "setName": null,
             "setPieces": [],
             "enchant": null,
@@ -10848,13 +10852,17 @@
             "slot": "LEGS",
             "slotName": "Legs",
             "inventoryType": "LEGS",
-            "id": 9624,
-            "name": "Triprunner Dungarees",
+            "id": 16678,
+            "name": "Beaststalker's Pants",
             "quality": "RARE",
-            "ilvl": 37,
-            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_pants_08.jpg",
-            "setName": null,
-            "setPieces": [],
+            "ilvl": 61,
+            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_pants_03.jpg",
+            "setName": "Beaststalker Armor",
+            "setPieces": [
+              16681,
+              16678,
+              16679
+            ],
             "enchant": null,
             "enchantId": null,
             "gems": [],
@@ -10864,13 +10872,15 @@
             "slot": "FEET",
             "slotName": "Feet",
             "inventoryType": "FEET",
-            "id": 277226,
-            "name": "Disjointed Shoes",
-            "quality": "UNCOMMON",
-            "ilvl": 28,
-            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_boots_06.jpg",
-            "setName": null,
-            "setPieces": [],
+            "id": 16711,
+            "name": "Shadowcraft Boots",
+            "quality": "RARE",
+            "ilvl": 59,
+            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_boots_08.jpg",
+            "setName": "Shadowcraft Armor",
+            "setPieces": [
+              16711
+            ],
             "enchant": null,
             "enchantId": null,
             "gems": [],
@@ -10880,15 +10890,19 @@
             "slot": "WRIST",
             "slotName": "Wrist",
             "inventoryType": "WRIST",
-            "id": 270032,
-            "name": "Cultist's Armguards",
+            "id": 16681,
+            "name": "Beaststalker's Bindings",
             "quality": "RARE",
-            "ilvl": 29,
-            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_bracer_12.jpg",
-            "setName": null,
-            "setPieces": [],
-            "enchant": "Strength +5",
-            "enchantId": 856,
+            "ilvl": 57,
+            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_bracer_17.jpg",
+            "setName": "Beaststalker Armor",
+            "setPieces": [
+              16681,
+              16678,
+              16679
+            ],
+            "enchant": "Agility +5",
+            "enchantId": 904,
             "gems": [],
             "socketBonus": null
           },
@@ -10896,15 +10910,15 @@
             "slot": "HANDS",
             "slotName": "Hands",
             "inventoryType": "HAND",
-            "id": 273824,
-            "name": "Defias Jailbreakers",
-            "quality": "RARE",
-            "ilvl": 31,
-            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_gauntlets_24.jpg",
+            "id": 278205,
+            "name": "Longwatch Handguards",
+            "quality": "EPIC",
+            "ilvl": 65,
+            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_gauntlets_26.jpg",
             "setName": null,
             "setPieces": [],
-            "enchant": null,
-            "enchantId": null,
+            "enchant": "Agility +10",
+            "enchantId": 8206,
             "gems": [],
             "socketBonus": null
           },
@@ -10912,11 +10926,11 @@
             "slot": "FINGER_1",
             "slotName": "Ring 1",
             "inventoryType": "FINGER",
-            "id": 9538,
-            "name": "Talvash's Gold Ring",
+            "id": 17713,
+            "name": "Blackstone Ring",
             "quality": "RARE",
-            "ilvl": 37,
-            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_ring_03.jpg",
+            "ilvl": 54,
+            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_ring_17.jpg",
             "setName": null,
             "setPieces": [],
             "enchant": null,
@@ -10928,11 +10942,11 @@
             "slot": "FINGER_2",
             "slotName": "Ring 2",
             "inventoryType": "FINGER",
-            "id": 2933,
-            "name": "Seal of Wrynn",
+            "id": 272408,
+            "name": "Cutthroat's Signet",
             "quality": "RARE",
-            "ilvl": 31,
-            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_ring_05.jpg",
+            "ilvl": 65,
+            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_ring_01.jpg",
             "setName": null,
             "setPieces": [],
             "enchant": null,
@@ -10944,11 +10958,11 @@
             "slot": "TRINKET_1",
             "slotName": "Trinket 1",
             "inventoryType": "TRINKET",
-            "id": 4381,
-            "name": "Minor Recombobulator",
-            "quality": "UNCOMMON",
-            "ilvl": 28,
-            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_gizmo_07.jpg",
+            "id": 280065,
+            "name": "Behemoth Bones",
+            "quality": "RARE",
+            "ilvl": 61,
+            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_misc_bone_01.jpg",
             "setName": null,
             "setPieces": [],
             "enchant": null,
@@ -10960,11 +10974,11 @@
             "slot": "TRINKET_2",
             "slotName": "Trinket 2",
             "inventoryType": "TRINKET",
-            "id": 280766,
-            "name": "Satchel of Potions",
-            "quality": "UNCOMMON",
-            "ilvl": 33,
-            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_misc_bag_08.jpg",
+            "id": 13965,
+            "name": "Blackhand's Breadth",
+            "quality": "RARE",
+            "ilvl": 63,
+            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_misc_armorkit_09.jpg",
             "setName": null,
             "setPieces": [],
             "enchant": null,
@@ -10976,15 +10990,15 @@
             "slot": "BACK",
             "slotName": "Back",
             "inventoryType": "CLOAK",
-            "id": 271716,
-            "name": "Explorer's League Dustcover",
+            "id": 13340,
+            "name": "Cape of the Black Baron",
             "quality": "RARE",
-            "ilvl": 33,
-            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_misc_cape_21.jpg",
+            "ilvl": 63,
+            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_misc_cape_20.jpg",
             "setName": null,
             "setPieces": [],
-            "enchant": null,
-            "enchantId": null,
+            "enchant": "Agility +3",
+            "enchantId": 849,
             "gems": [],
             "socketBonus": null
           },
@@ -10992,11 +11006,11 @@
             "slot": "MAIN_HAND",
             "slotName": "Main Hand",
             "inventoryType": "TWOHWEAPON",
-            "id": 273037,
-            "name": "Felbough Arm",
+            "id": 11931,
+            "name": "Dreadforge Retaliator",
             "quality": "RARE",
-            "ilvl": 34,
-            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_spear_08.jpg",
+            "ilvl": 59,
+            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_axe_22.jpg",
             "setName": null,
             "setPieces": [],
             "enchant": null,
@@ -11007,16 +11021,32 @@
           {
             "slot": "RANGED",
             "slotName": "Ranged",
-            "inventoryType": "RANGED",
-            "id": 13019,
-            "name": "Harpyclaw Short Bow",
+            "inventoryType": "RANGEDRIGHT",
+            "id": 12651,
+            "name": "Blackcrow",
             "quality": "RARE",
-            "ilvl": 32,
-            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_weapon_bow_11.jpg",
+            "ilvl": 59,
+            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_weapon_crossbow_04.jpg",
             "setName": null,
             "setPieces": [],
-            "enchant": "Scope (+2 Damage)",
-            "enchantId": 32,
+            "enchant": "Scope (+7 Damage)",
+            "enchantId": 664,
+            "gems": [],
+            "socketBonus": null
+          },
+          {
+            "slot": "TABARD",
+            "slotName": "Tabard",
+            "inventoryType": "TABARD",
+            "id": 275042,
+            "name": "Farholde Keep Tabard",
+            "quality": "COMMON",
+            "ilvl": 20,
+            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_tabard_rivergladesc60_b_01.jpg",
+            "setName": null,
+            "setPieces": [],
+            "enchant": null,
+            "enchantId": null,
             "gems": [],
             "socketBonus": null
           },
@@ -11024,11 +11054,11 @@
             "slot": "AMMO",
             "slotName": "Ammo",
             "inventoryType": "AMMO",
-            "id": 3030,
-            "name": "Razor Arrow",
+            "id": 11285,
+            "name": "Jagged Arrow",
             "quality": "COMMON",
-            "ilvl": 30,
-            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_ammo_arrow_02.jpg",
+            "ilvl": 45,
+            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_weapon_shortblade_25.jpg",
             "setName": null,
             "setPieces": [],
             "enchant": null,
@@ -11037,31 +11067,34 @@
             "socketBonus": null
           }
         ],
-        "averageIlvl": 30,
-        "gearscore": 364,
+        "averageIlvl": 60,
+        "gearscore": 777,
         "stats": {
-          "health": 1672,
-          "power": 1620,
+          "health": 3866,
+          "power": 3660,
           "powerType": "Mana",
-          "strength": 46,
-          "agility": 143,
-          "stamina": 121,
-          "intellect": 59,
-          "spirit": 58,
-          "spellPower": 5,
-          "healing": 5,
-          "spellCrit": 5.16,
+          "strength": 58,
+          "agility": 411,
+          "stamina": 164,
+          "intellect": 148,
+          "spirit": 86,
+          "spellPower": 0,
+          "schoolPower": null,
+          "healing": 0,
+          "spellCrit": 16.04,
           "spellHaste": 2,
           "spellPenetration": 0,
-          "manaRegen": 2,
-          "attackPower": 301,
-          "meleeCrit": 3.97,
+          "manaRegen": 0,
+          "attackPower": 889,
+          "rangedAttackPower": 1242,
+          "meleeCrit": 18.77,
           "meleeHaste": 2,
-          "rangedCrit": 4.65,
-          "armor": 913,
-          "defense": 174,
-          "dodge": 9.03,
-          "parry": 9.56,
+          "rangedCrit": 18.77,
+          "rangedHaste": 15,
+          "armor": 2694,
+          "defense": 299,
+          "dodge": 15.45,
+          "parry": 5.89,
           "block": 0
         },
         "talents": [
@@ -11077,27 +11110,70 @@
               {
                 "id": 363,
                 "name": "Marksmanship",
-                "points": 0,
-                "talents": []
+                "points": 20,
+                "talents": [
+                  {
+                    "id": 105011,
+                    "spellId": 19426,
+                    "name": "Lethal Attacks",
+                    "description": "Increases your critical strike chance with all attacks by 5%.",
+                    "rank": 5
+                  },
+                  {
+                    "id": 110870,
+                    "spellId": 1310661,
+                    "name": "Improved Stings",
+                    "description": "Increases the damage of your Serpent Sting ability by 20%, reduces the cooldown of your Viper Sting ability by 6 sec, and increases the duration of your Scorpid Sting ability by 45 sec.",
+                    "rank": 3
+                  },
+                  {
+                    "id": 105008,
+                    "spellId": 1223984,
+                    "name": "Careful Aim",
+                    "description": "Increases your Attack Power by 100% of your Intellect.",
+                    "rank": 5
+                  },
+                  {
+                    "id": 105006,
+                    "spellId": 19454,
+                    "name": "Improved Arcane Shot",
+                    "description": "Reduces the cooldown of your Arcane Shot by 0.3 sec. Does not affect the cooldown of abilities which share a cooldown with Arcane Shot.",
+                    "rank": 1
+                  },
+                  {
+                    "id": 105007,
+                    "spellId": 415370,
+                    "name": "Lone Wolf",
+                    "description": "You deal 15% increased damage with all attacks while you do not have an active pet.",
+                    "rank": 1
+                  },
+                  {
+                    "id": 105004,
+                    "spellId": 1299346,
+                    "name": "Trueshot Aura",
+                    "description": "Increases the Ranged Attack Power of party or raid members within 45 yds by 15.",
+                    "rank": 1
+                  },
+                  {
+                    "id": 105002,
+                    "spellId": 19485,
+                    "name": "Mortal Shots",
+                    "description": "Increases the critical strike damage bonus on all ranged abilities by 24%.",
+                    "rank": 4
+                  }
+                ]
               },
               {
                 "id": 362,
                 "name": "Survival",
-                "points": 27,
+                "points": 31,
                 "talents": [
                   {
-                    "id": 104995,
-                    "spellId": 19295,
-                    "name": "Deflection",
-                    "description": "Increases your Parry chance by 5%.",
+                    "id": 104996,
+                    "spellId": 24293,
+                    "name": "Improved Tracking",
+                    "description": "While tracking Beasts, Demons, Dragonkin, Elementals, Giants, Humanoids, or Undead, all damage you deal to the tracked creature type is increased by 5%.",
                     "rank": 5
-                  },
-                  {
-                    "id": 104994,
-                    "spellId": 19184,
-                    "name": "Entrapment",
-                    "description": "When your traps are triggered, all affected targets are Entrapped, preventing them from moving for 1 sec.",
-                    "rank": 1
                   },
                   {
                     "id": 104993,
@@ -11110,8 +11186,8 @@
                     "id": 104992,
                     "spellId": 19255,
                     "name": "Survivalist",
-                    "description": "Increases your total Health by 4%.",
-                    "rank": 2
+                    "description": "Increases your total Health by 6%.",
+                    "rank": 3
                   },
                   {
                     "id": 104991,
@@ -11128,25 +11204,11 @@
                     "rank": 3
                   },
                   {
-                    "id": 104986,
-                    "spellId": 19263,
-                    "name": "Deterrence",
-                    "description": "When activated, increases your Dodge and Parry chance by 25% for 10 sec.",
-                    "rank": 1
-                  },
-                  {
                     "id": 110861,
                     "spellId": 1310627,
                     "name": "Predator's Edge",
-                    "description": "Increases your melee ability critical strike damage by 18% and your Off Hand weapon damage by 30%.",
-                    "rank": 3
-                  },
-                  {
-                    "id": 104989,
-                    "spellId": 19306,
-                    "name": "Counterattack",
-                    "description": "A strike that becomes active after parrying an opponent's attack. This attack deals 50% weapon damage plus 13 and immobilizes the target for 5 sec. Counterattack cannot be blocked, dodged, or parried.",
-                    "rank": 1
+                    "description": "Increases your melee ability critical strike damage by 30% and your Off Hand weapon damage by 50%.",
+                    "rank": 5
                   },
                   {
                     "id": 104983,
@@ -11166,25 +11228,306 @@
                     "id": 110860,
                     "spellId": 1310496,
                     "name": "Survivalist's Discipline",
-                    "description": "Reduces the cooldown of your Trap and Deterrence abilities by 40%.",
-                    "rank": 2
+                    "description": "Reduces the cooldown of your Trap and Deterrence abilities by 20%.",
+                    "rank": 1
                   },
                   {
-                    "id": 104981,
-                    "spellId": 1317257,
-                    "name": "Strider Kick",
-                    "description": "A powerful kick that deals 100% melee weapon damage and increases movement speed by 30% for 3 sec.",
+                    "id": 110859,
+                    "spellId": 19168,
+                    "name": "Lightning Reflexes",
+                    "description": "Increases your Agility by 15%.",
+                    "rank": 5
+                  },
+                  {
+                    "id": 104984,
+                    "spellId": 1310533,
+                    "name": "Lacerating Strikes",
+                    "description": "Your Mongoose Bite also causes the target to Bleed for damage equal to 40% of the damage done by Mongoose Bite over 21 sec",
                     "rank": 1
                   }
                 ]
               }
             ]
+          },
+          {
+            "active": false,
+            "trees": [
+              {
+                "id": 361,
+                "name": "Beast Mastery",
+                "points": 13,
+                "talents": [
+                  {
+                    "id": 104960,
+                    "spellId": 19552,
+                    "name": "Deadly Aspects",
+                    "description": "While Aspect of the Hawk is active, Auto Shot has a 2% chance of increasing ranged attack speed by 30% for 12 sec. While Aspect of the Beast is active, all melee auto attacks have a 2% chance of increasing melee attack speed by 30% for 12 sec.",
+                    "rank": 1
+                  },
+                  {
+                    "id": 104976,
+                    "spellId": 19583,
+                    "name": "Endurance Training",
+                    "description": "Increases the Health and Armor of your pets by 15%.",
+                    "rank": 5
+                  },
+                  {
+                    "id": 104975,
+                    "spellId": 1223755,
+                    "name": "Focused Fire",
+                    "description": "Increases all damage you and your pet deal by 2% while your pet is active.",
+                    "rank": 2
+                  },
+                  {
+                    "id": 104972,
+                    "spellId": 24443,
+                    "name": "Improved Revive Pet",
+                    "description": "Revive Pet's casting time is reduced by 6 sec, mana cost is reduced by 40%, and increases the health your pet returns with by an additional 30%.",
+                    "rank": 2
+                  },
+                  {
+                    "id": 104973,
+                    "spellId": 19559,
+                    "name": "Pathfinding",
+                    "description": "Increases the speed bonus of your Aspect of the Cheetah and Aspect of the Pack by 6%.",
+                    "rank": 2
+                  },
+                  {
+                    "id": 104970,
+                    "spellId": 19596,
+                    "name": "Bestial Swiftness",
+                    "description": "Increases the movement speed of your pets by 30%.",
+                    "rank": 1
+                  }
+                ]
+              },
+              {
+                "id": 363,
+                "name": "Marksmanship",
+                "points": 38,
+                "talents": [
+                  {
+                    "id": 105013,
+                    "spellId": 19498,
+                    "name": "Hawk Eye",
+                    "description": "Increases the range of your ranged weapons by 6 yards.",
+                    "rank": 3
+                  },
+                  {
+                    "id": 105011,
+                    "spellId": 19426,
+                    "name": "Lethal Attacks",
+                    "description": "Increases your critical strike chance with all attacks by 5%.",
+                    "rank": 5
+                  },
+                  {
+                    "id": 110870,
+                    "spellId": 1310661,
+                    "name": "Improved Stings",
+                    "description": "Increases the damage of your Serpent Sting ability by 20%, reduces the cooldown of your Viper Sting ability by 6 sec, and increases the duration of your Scorpid Sting ability by 45 sec.",
+                    "rank": 3
+                  },
+                  {
+                    "id": 105009,
+                    "spellId": 19416,
+                    "name": "Efficiency",
+                    "description": "Reduces the Mana cost of your Shots, Stings, and melee abilities by 15%.",
+                    "rank": 5
+                  },
+                  {
+                    "id": 105008,
+                    "spellId": 1223984,
+                    "name": "Careful Aim",
+                    "description": "Increases your Attack Power by 100% of your Intellect.",
+                    "rank": 5
+                  },
+                  {
+                    "id": 105005,
+                    "spellId": 415405,
+                    "name": "Rapid Killing",
+                    "description": "Reduces the cooldown on your Rapid Fire ability by 2 min. In addition, when you kill a non-trivial enemy or it dies while afflicted by your Serpent Sting, you gain Rapid Killing, increasing the damage of your next Shot ability within 20 sec by 20%.",
+                    "rank": 2
+                  },
+                  {
+                    "id": 105004,
+                    "spellId": 1299346,
+                    "name": "Trueshot Aura",
+                    "description": "Increases the Ranged Attack Power of party or raid members within 45 yds by 15.",
+                    "rank": 1
+                  },
+                  {
+                    "id": 105002,
+                    "spellId": 19485,
+                    "name": "Mortal Shots",
+                    "description": "Increases the critical strike damage bonus on all ranged abilities by 30%.",
+                    "rank": 5
+                  },
+                  {
+                    "id": 104999,
+                    "spellId": 1223987,
+                    "name": "Rapid Recuperation",
+                    "description": "Afflicting a target with Serpent Sting allows 50% of your Mana Regeneration to continue while casting for 15 sec, increased to 100% when Rapid Killing is consumed.",
+                    "rank": 2
+                  },
+                  {
+                    "id": 105000,
+                    "spellId": 19503,
+                    "name": "Scatter Shot",
+                    "description": "A short-range shot that deals 50% weapon damage and disorients the target for 4 sec.  Any damage caused will remove the effect.  Turns off your attack when used.",
+                    "rank": 1
+                  },
+                  {
+                    "id": 104998,
+                    "spellId": 19507,
+                    "name": "Ranged Weapon Specialization",
+                    "description": "Increases the damage you deal with ranged weapons by 5%.",
+                    "rank": 5
+                  },
+                  {
+                    "id": 104997,
+                    "spellId": 1310687,
+                    "name": "Sniper Shot",
+                    "description": "A long-range shot that deals ranged damage plus 368 and increases the range of your next 3 Shots by 10 yards for 10 sec.",
+                    "rank": 1
+                  }
+                ]
+              },
+              {
+                "id": 362,
+                "name": "Survival",
+                "points": 0,
+                "talents": []
+              }
+            ]
           }
         ],
-        "model": null,
-        "fetchedAt": 1794474894120,
+        "model": {
+          "race": 95,
+          "gender": 0,
+          "modelId": 218,
+          "customizations": [
+            {
+              "optionId": 9020,
+              "choiceId": 60769
+            },
+            {
+              "optionId": 9021,
+              "choiceId": 62225
+            },
+            {
+              "optionId": 9022,
+              "choiceId": 60821
+            },
+            {
+              "optionId": 9023,
+              "choiceId": 62831
+            },
+            {
+              "optionId": 9024,
+              "choiceId": 60867
+            },
+            {
+              "optionId": 9025,
+              "choiceId": 60872
+            },
+            {
+              "optionId": 9026,
+              "choiceId": 60875
+            },
+            {
+              "optionId": 9027,
+              "choiceId": 60882
+            },
+            {
+              "optionId": 9028,
+              "choiceId": 63085
+            },
+            {
+              "optionId": 9029,
+              "choiceId": 63086
+            },
+            {
+              "optionId": 9030,
+              "choiceId": 62435
+            },
+            {
+              "optionId": 9031,
+              "choiceId": 60941
+            },
+            {
+              "optionId": 9217,
+              "choiceId": 62870
+            },
+            {
+              "optionId": 9220,
+              "choiceId": 62908
+            },
+            {
+              "optionId": 9229,
+              "choiceId": 63028
+            },
+            {
+              "optionId": 9231,
+              "choiceId": 63089
+            },
+            {
+              "optionId": 9232,
+              "choiceId": 63093
+            }
+          ],
+          "items": [
+            [
+              1,
+              760282
+            ],
+            [
+              3,
+              31409
+            ],
+            [
+              4,
+              740276
+            ],
+            [
+              5,
+              714396
+            ],
+            [
+              6,
+              34646
+            ],
+            [
+              7,
+              31403
+            ],
+            [
+              8,
+              28162
+            ],
+            [
+              9,
+              31405
+            ],
+            [
+              10,
+              741890
+            ],
+            [
+              16,
+              24013
+            ],
+            [
+              17,
+              28719
+            ],
+            [
+              19,
+              744531
+            ]
+          ]
+        },
+        "fetchedAt": 1797350792594,
         "fromCache": true,
-        "verify": true,
         "raceRanks": {
           "cls": "hunter",
           "region": "us",
@@ -11208,27 +11551,70 @@
             {
               "id": 363,
               "name": "Marksmanship",
-              "points": 0,
-              "talents": []
+              "points": 20,
+              "talents": [
+                {
+                  "id": 105011,
+                  "spellId": 19426,
+                  "name": "Lethal Attacks",
+                  "description": "Increases your critical strike chance with all attacks by 5%.",
+                  "rank": 5
+                },
+                {
+                  "id": 110870,
+                  "spellId": 1310661,
+                  "name": "Improved Stings",
+                  "description": "Increases the damage of your Serpent Sting ability by 20%, reduces the cooldown of your Viper Sting ability by 6 sec, and increases the duration of your Scorpid Sting ability by 45 sec.",
+                  "rank": 3
+                },
+                {
+                  "id": 105008,
+                  "spellId": 1223984,
+                  "name": "Careful Aim",
+                  "description": "Increases your Attack Power by 100% of your Intellect.",
+                  "rank": 5
+                },
+                {
+                  "id": 105006,
+                  "spellId": 19454,
+                  "name": "Improved Arcane Shot",
+                  "description": "Reduces the cooldown of your Arcane Shot by 0.3 sec. Does not affect the cooldown of abilities which share a cooldown with Arcane Shot.",
+                  "rank": 1
+                },
+                {
+                  "id": 105007,
+                  "spellId": 415370,
+                  "name": "Lone Wolf",
+                  "description": "You deal 15% increased damage with all attacks while you do not have an active pet.",
+                  "rank": 1
+                },
+                {
+                  "id": 105004,
+                  "spellId": 1299346,
+                  "name": "Trueshot Aura",
+                  "description": "Increases the Ranged Attack Power of party or raid members within 45 yds by 15.",
+                  "rank": 1
+                },
+                {
+                  "id": 105002,
+                  "spellId": 19485,
+                  "name": "Mortal Shots",
+                  "description": "Increases the critical strike damage bonus on all ranged abilities by 24%.",
+                  "rank": 4
+                }
+              ]
             },
             {
               "id": 362,
               "name": "Survival",
-              "points": 27,
+              "points": 31,
               "talents": [
                 {
-                  "id": 104995,
-                  "spellId": 19295,
-                  "name": "Deflection",
-                  "description": "Increases your Parry chance by 5%.",
+                  "id": 104996,
+                  "spellId": 24293,
+                  "name": "Improved Tracking",
+                  "description": "While tracking Beasts, Demons, Dragonkin, Elementals, Giants, Humanoids, or Undead, all damage you deal to the tracked creature type is increased by 5%.",
                   "rank": 5
-                },
-                {
-                  "id": 104994,
-                  "spellId": 19184,
-                  "name": "Entrapment",
-                  "description": "When your traps are triggered, all affected targets are Entrapped, preventing them from moving for 1 sec.",
-                  "rank": 1
                 },
                 {
                   "id": 104993,
@@ -11241,8 +11627,8 @@
                   "id": 104992,
                   "spellId": 19255,
                   "name": "Survivalist",
-                  "description": "Increases your total Health by 4%.",
-                  "rank": 2
+                  "description": "Increases your total Health by 6%.",
+                  "rank": 3
                 },
                 {
                   "id": 104991,
@@ -11259,25 +11645,11 @@
                   "rank": 3
                 },
                 {
-                  "id": 104986,
-                  "spellId": 19263,
-                  "name": "Deterrence",
-                  "description": "When activated, increases your Dodge and Parry chance by 25% for 10 sec.",
-                  "rank": 1
-                },
-                {
                   "id": 110861,
                   "spellId": 1310627,
                   "name": "Predator's Edge",
-                  "description": "Increases your melee ability critical strike damage by 18% and your Off Hand weapon damage by 30%.",
-                  "rank": 3
-                },
-                {
-                  "id": 104989,
-                  "spellId": 19306,
-                  "name": "Counterattack",
-                  "description": "A strike that becomes active after parrying an opponent's attack. This attack deals 50% weapon damage plus 13 and immobilizes the target for 5 sec. Counterattack cannot be blocked, dodged, or parried.",
-                  "rank": 1
+                  "description": "Increases your melee ability critical strike damage by 30% and your Off Hand weapon damage by 50%.",
+                  "rank": 5
                 },
                 {
                   "id": 104983,
@@ -11297,17 +11669,175 @@
                   "id": 110860,
                   "spellId": 1310496,
                   "name": "Survivalist's Discipline",
-                  "description": "Reduces the cooldown of your Trap and Deterrence abilities by 40%.",
-                  "rank": 2
+                  "description": "Reduces the cooldown of your Trap and Deterrence abilities by 20%.",
+                  "rank": 1
                 },
                 {
-                  "id": 104981,
-                  "spellId": 1317257,
-                  "name": "Strider Kick",
-                  "description": "A powerful kick that deals 100% melee weapon damage and increases movement speed by 30% for 3 sec.",
+                  "id": 110859,
+                  "spellId": 19168,
+                  "name": "Lightning Reflexes",
+                  "description": "Increases your Agility by 15%.",
+                  "rank": 5
+                },
+                {
+                  "id": 104984,
+                  "spellId": 1310533,
+                  "name": "Lacerating Strikes",
+                  "description": "Your Mongoose Bite also causes the target to Bleed for damage equal to 40% of the damage done by Mongoose Bite over 21 sec",
                   "rank": 1
                 }
               ]
+            }
+          ]
+        },
+        {
+          "active": false,
+          "trees": [
+            {
+              "id": 361,
+              "name": "Beast Mastery",
+              "points": 13,
+              "talents": [
+                {
+                  "id": 104960,
+                  "spellId": 19552,
+                  "name": "Deadly Aspects",
+                  "description": "While Aspect of the Hawk is active, Auto Shot has a 2% chance of increasing ranged attack speed by 30% for 12 sec. While Aspect of the Beast is active, all melee auto attacks have a 2% chance of increasing melee attack speed by 30% for 12 sec.",
+                  "rank": 1
+                },
+                {
+                  "id": 104976,
+                  "spellId": 19583,
+                  "name": "Endurance Training",
+                  "description": "Increases the Health and Armor of your pets by 15%.",
+                  "rank": 5
+                },
+                {
+                  "id": 104975,
+                  "spellId": 1223755,
+                  "name": "Focused Fire",
+                  "description": "Increases all damage you and your pet deal by 2% while your pet is active.",
+                  "rank": 2
+                },
+                {
+                  "id": 104972,
+                  "spellId": 24443,
+                  "name": "Improved Revive Pet",
+                  "description": "Revive Pet's casting time is reduced by 6 sec, mana cost is reduced by 40%, and increases the health your pet returns with by an additional 30%.",
+                  "rank": 2
+                },
+                {
+                  "id": 104973,
+                  "spellId": 19559,
+                  "name": "Pathfinding",
+                  "description": "Increases the speed bonus of your Aspect of the Cheetah and Aspect of the Pack by 6%.",
+                  "rank": 2
+                },
+                {
+                  "id": 104970,
+                  "spellId": 19596,
+                  "name": "Bestial Swiftness",
+                  "description": "Increases the movement speed of your pets by 30%.",
+                  "rank": 1
+                }
+              ]
+            },
+            {
+              "id": 363,
+              "name": "Marksmanship",
+              "points": 38,
+              "talents": [
+                {
+                  "id": 105013,
+                  "spellId": 19498,
+                  "name": "Hawk Eye",
+                  "description": "Increases the range of your ranged weapons by 6 yards.",
+                  "rank": 3
+                },
+                {
+                  "id": 105011,
+                  "spellId": 19426,
+                  "name": "Lethal Attacks",
+                  "description": "Increases your critical strike chance with all attacks by 5%.",
+                  "rank": 5
+                },
+                {
+                  "id": 110870,
+                  "spellId": 1310661,
+                  "name": "Improved Stings",
+                  "description": "Increases the damage of your Serpent Sting ability by 20%, reduces the cooldown of your Viper Sting ability by 6 sec, and increases the duration of your Scorpid Sting ability by 45 sec.",
+                  "rank": 3
+                },
+                {
+                  "id": 105009,
+                  "spellId": 19416,
+                  "name": "Efficiency",
+                  "description": "Reduces the Mana cost of your Shots, Stings, and melee abilities by 15%.",
+                  "rank": 5
+                },
+                {
+                  "id": 105008,
+                  "spellId": 1223984,
+                  "name": "Careful Aim",
+                  "description": "Increases your Attack Power by 100% of your Intellect.",
+                  "rank": 5
+                },
+                {
+                  "id": 105005,
+                  "spellId": 415405,
+                  "name": "Rapid Killing",
+                  "description": "Reduces the cooldown on your Rapid Fire ability by 2 min. In addition, when you kill a non-trivial enemy or it dies while afflicted by your Serpent Sting, you gain Rapid Killing, increasing the damage of your next Shot ability within 20 sec by 20%.",
+                  "rank": 2
+                },
+                {
+                  "id": 105004,
+                  "spellId": 1299346,
+                  "name": "Trueshot Aura",
+                  "description": "Increases the Ranged Attack Power of party or raid members within 45 yds by 15.",
+                  "rank": 1
+                },
+                {
+                  "id": 105002,
+                  "spellId": 19485,
+                  "name": "Mortal Shots",
+                  "description": "Increases the critical strike damage bonus on all ranged abilities by 30%.",
+                  "rank": 5
+                },
+                {
+                  "id": 104999,
+                  "spellId": 1223987,
+                  "name": "Rapid Recuperation",
+                  "description": "Afflicting a target with Serpent Sting allows 50% of your Mana Regeneration to continue while casting for 15 sec, increased to 100% when Rapid Killing is consumed.",
+                  "rank": 2
+                },
+                {
+                  "id": 105000,
+                  "spellId": 19503,
+                  "name": "Scatter Shot",
+                  "description": "A short-range shot that deals 50% weapon damage and disorients the target for 4 sec.  Any damage caused will remove the effect.  Turns off your attack when used.",
+                  "rank": 1
+                },
+                {
+                  "id": 104998,
+                  "spellId": 19507,
+                  "name": "Ranged Weapon Specialization",
+                  "description": "Increases the damage you deal with ranged weapons by 5%.",
+                  "rank": 5
+                },
+                {
+                  "id": 104997,
+                  "spellId": 1310687,
+                  "name": "Sniper Shot",
+                  "description": "A long-range shot that deals ranged damage plus 368 and increases the range of your next 3 Shots by 10 yards for 10 sec.",
+                  "rank": 1
+                }
+              ]
+            },
+            {
+              "id": 362,
+              "name": "Survival",
+              "points": 0,
+              "talents": []
             }
           ]
         }
@@ -11325,7 +11855,7 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Brother-Grippy",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Brother-Grippy?refresh=1",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Brother-Grippy",
       "armoryFetchedAt": 1796211272625,
       "lastLogin": 1796188324000,
       "armory": {
@@ -12457,7 +12987,7 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/F%C3%A4ll%C3%ABn-L%C3%AB%C3%A4f",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/F%C3%A4ll%C3%ABn-L%C3%AB%C3%A4f?refresh=1",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/F%C3%A4ll%C3%ABn-L%C3%AB%C3%A4f",
       "armoryFetchedAt": 1796216418257,
       "lastLogin": 1796105073000,
       "armory": {
@@ -13255,7 +13785,7 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Cytokine-Stormz",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Cytokine-Stormz?refresh=1",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Cytokine-Stormz",
       "armoryFetchedAt": 1797350581542,
       "lastLogin": 1797334680000,
       "armory": {
@@ -14391,7 +14921,7 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Whiteboi-Dru",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Whiteboi-Dru?refresh=1",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Whiteboi-Dru",
       "armoryFetchedAt": 1795832928784,
       "lastLogin": 1795821360000,
       "armory": {
@@ -15337,7 +15867,7 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Thickee-Mouse",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Thickee-Mouse?refresh=1",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Thickee-Mouse",
       "armoryFetchedAt": 1796457799422,
       "lastLogin": 1795846189000,
       "armory": {
@@ -16359,7 +16889,7 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Cornbob-Porkbun",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Cornbob-Porkbun?refresh=1",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Cornbob-Porkbun",
       "armoryFetchedAt": 1797039376688,
       "lastLogin": 1796997185000,
       "armory": {

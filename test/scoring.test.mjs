@@ -204,13 +204,14 @@ test('audits all 19 live players: 17 scored OK, 2 VERIFY, specific invariants & 
     assert.equal(p.equippedValidQty, 0);
   }
 
-  // Refreshed live Dec 15 pull: Cytokine Stormz now has 6 valid enchants (score 32)
+  // Refreshed live Dec 15 pull: Cytokine Stormz (32) & Carlos Mendez (54) updated from Battle.net
   const cytokine = audit.players.find((x) => x.name === 'Cytokine Stormz');
   assert.ok(cytokine, 'Missing Cytokine Stormz');
   assert.equal(cytokine.missingScore, 32);
   assert.equal(cytokine.equippedValidQty, 6);
+  assert.match(cytokine.armoryFetchedAt, /^2026-12-15T/);
 
-  // Non-combat & wrong-role assertions on live players
+  // Non-combat, upgradeable & live-refreshed assertions on live players
   const mekree = audit.players.find((x) => x.name === 'Mekree Theking');
   assert.equal(mekree.slots.find((s) => s.slot === 'FEET').verdict, 'NON_COMBAT');
 
@@ -218,9 +219,12 @@ test('audits all 19 live players: 17 scored OK, 2 VERIFY, specific invariants & 
   assert.equal(cornbob.slots.find((s) => s.slot === 'HANDS').verdict, 'NON_COMBAT');
 
   const carlos = audit.players.find((x) => x.name === 'Carlos Mendez');
-  assert.equal(carlos.slots.find((s) => s.slot === 'WRIST').verdict, 'WRONG_ROLE');
-  assert.equal(carlos.slots.find((s) => s.slot === 'RANGED').verdict, 'UPGRADEABLE');
-  assert.ok(carlos.badges.some((b) => b.code === 'LOW_ILVL_GEAR'));
+  assert.equal(carlos.guild, 'Suppressed');
+  assert.equal(carlos.gearscore, 777);
+  assert.equal(carlos.missingScore, 54);
+  assert.equal(carlos.equippedValidQty, 4);
+  assert.equal(carlos.slots.find((s) => s.slot === 'RANGED').verdict, 'OK');
+  assert.match(carlos.armoryFetchedAt, /^2026-12-15T/);
 
   const jug = audit.players.find((x) => x.name === 'Jug Oathbrew');
   assert.ok(jug.badges.some((b) => b.code === 'LOW_ILVL_GEAR'));
