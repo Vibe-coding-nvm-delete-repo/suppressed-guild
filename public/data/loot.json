@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T18:49:40.789Z",
+  "generatedAt": "2026-12-15T19:51:38.653Z",
   "ratingDivisor": 10,
   "weightsLegend": {
     "TANK": {
@@ -90,88 +90,103 @@
       "id": "bandalar",
       "order": 1,
       "name": "Bandalar, Summit Guardian",
-      "wing": "Gatekeeper"
+      "wing": "Gatekeeper",
+      "bossImage": "/hyjal/assets/fight/00-bandalar-hero.jpg"
     },
     {
       "id": "old-gloomlurker",
       "order": 2,
       "name": "Old Gloomlurker",
-      "wing": "North: Undergrove"
+      "wing": "North: Undergrove",
+      "bossImage": "/hyjal/assets/fight/old-gloomlurker/00-hero.jpg"
     },
     {
       "id": "gharalis",
       "order": 3,
       "name": "Gharalis the Abyssal",
-      "wing": "North: Undergrove"
+      "wing": "North: Undergrove",
+      "bossImage": "/hyjal/assets/fight/gharalis/00-hero.jpg"
     },
     {
       "id": "kathris",
       "order": 4,
       "name": "Kathris the Haunted",
-      "wing": "North: Undergrove"
+      "wing": "North: Undergrove",
+      "bossImage": "/hyjal/assets/fight/kathris/00-hero.jpg"
     },
     {
       "id": "ancient-of-decay",
       "order": 5,
       "name": "Ancient of Decay",
-      "wing": "East: Labyrinth"
+      "wing": "East: Labyrinth",
+      "bossImage": "/hyjal/assets/fight/ancient-of-decay/00-hero.jpg"
     },
     {
       "id": "time-lost-battalion",
       "order": 6,
       "name": "Time-Lost Battalion",
-      "wing": "East: Labyrinth"
+      "wing": "East: Labyrinth",
+      "bossImage": "/hyjal/assets/fight/time-lost-battalion/00-hero.jpg"
     },
     {
       "id": "sylvestris",
       "order": 7,
       "name": "Sylvestris Dusksong",
-      "wing": "East: Labyrinth"
+      "wing": "East: Labyrinth",
+      "bossImage": "/hyjal/assets/fight/sylvestris/00-hero.jpg"
     },
     {
       "id": "anara",
       "order": 8,
       "name": "Anara Chillwind",
-      "wing": "South: Peaks"
+      "wing": "South: Peaks",
+      "bossImage": "/hyjal/assets/fight/anara/00-hero.jpg"
     },
     {
       "id": "elder-minderel",
       "order": 9,
       "name": "Elder Minderel",
-      "wing": "South: Peaks"
+      "wing": "South: Peaks",
+      "bossImage": "/hyjal/assets/fight/elder-minderel/00-hero.jpg"
     },
     {
       "id": "tracker-stillwind",
       "order": 10,
       "name": "Tracker Stillwind",
-      "wing": "South: Peaks"
+      "wing": "South: Peaks",
+      "bossImage": "/hyjal/assets/fight/tracker-stillwind/00-hero.jpg"
     },
     {
       "id": "council-of-thorns",
       "order": 11,
       "name": "Council of Thorns",
-      "wing": "Finale"
+      "wing": "Finale",
+      "bossImage": "/hyjal/assets/fight/council-of-thorns/00-hero.jpg"
     },
     {
       "id": "nythus",
       "order": 12,
       "name": "Nythus the Dreambound",
-      "wing": "Finale"
+      "wing": "Finale",
+      "bossImage": "/hyjal/assets/fight/nythus/00-hero.jpg"
     },
     {
       "id": "the-wild-king",
       "order": 13,
       "name": "The Wild King (Valdrus Blackthorne)",
-      "wing": "Finale"
+      "wing": "Finale",
+      "bossImage": "/hyjal/assets/fight/the-wild-king/00-hero.jpg"
     }
   ],
   "drops": [
     {
       "id": 278496,
       "name": "Starbreaker Gauntlets",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_gauntlets_30.jpg",
       "bossId": "bandalar",
       "bossOrder": 1,
       "bossName": "Bandalar, Summit Guardian",
+      "bossImage": "/hyjal/assets/fight/00-bandalar-hero.jpg",
       "wing": "Gatekeeper",
       "badge": "ilvl 75 CHASE",
       "quality": "EPIC",
@@ -259,9 +274,11 @@
     {
       "id": 278209,
       "name": "Bandalar's Grasp",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_hand_1h_raidhyjalc60_d_01.jpg",
       "bossId": "bandalar",
       "bossOrder": 1,
       "bossName": "Bandalar, Summit Guardian",
+      "bossImage": "/hyjal/assets/fight/00-bandalar-hero.jpg",
       "wing": "Gatekeeper",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -520,9 +537,11 @@
     {
       "id": 278215,
       "name": "Drape of the Black Thorn",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_misc_cape_01.jpg",
       "bossId": "bandalar",
       "bossOrder": 1,
       "bossName": "Bandalar, Summit Guardian",
+      "bossImage": "/hyjal/assets/fight/00-bandalar-hero.jpg",
       "wing": "Gatekeeper",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -913,9 +932,11 @@
     {
       "id": 278202,
       "name": "Dreampiercer",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_polearm_2h_emeralddreamoutdoor_d_01.jpg",
       "bossId": "bandalar",
       "bossOrder": 1,
       "bossName": "Bandalar, Summit Guardian",
+      "bossImage": "/hyjal/assets/fight/00-bandalar-hero.jpg",
       "wing": "Gatekeeper",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -1020,9 +1041,11 @@
     {
       "id": 278207,
       "name": "Ironoak Breastplate",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_chest_plate11.jpg",
       "bossId": "bandalar",
       "bossOrder": 1,
       "bossName": "Bandalar, Summit Guardian",
+      "bossImage": "/hyjal/assets/fight/00-bandalar-hero.jpg",
       "wing": "Gatekeeper",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -1070,9 +1093,11 @@
     {
       "id": 278208,
       "name": "Seed of Eternity",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/spell_lifegivingseed.jpg",
       "bossId": "bandalar",
       "bossOrder": 1,
       "bossName": "Bandalar, Summit Guardian",
+      "bossImage": "/hyjal/assets/fight/00-bandalar-hero.jpg",
       "wing": "Gatekeeper",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -1138,9 +1163,11 @@
     {
       "id": 278204,
       "name": "Wildkeeper's Cord",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_belt_22.jpg",
       "bossId": "bandalar",
       "bossOrder": 1,
       "bossName": "Bandalar, Summit Guardian",
+      "bossImage": "/hyjal/assets/fight/00-bandalar-hero.jpg",
       "wing": "Gatekeeper",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -1306,9 +1333,11 @@
     {
       "id": 278503,
       "name": "Boots of Hidden Tracks",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_boots_cloth_15.jpg",
       "bossId": "old-gloomlurker",
       "bossOrder": 2,
       "bossName": "Old Gloomlurker",
+      "bossImage": "/hyjal/assets/fight/old-gloomlurker/00-hero.jpg",
       "wing": "North: Undergrove",
       "badge": "ilvl 75 CHASE",
       "quality": "EPIC",
@@ -1469,9 +1498,11 @@
     {
       "id": 278227,
       "name": "Dreadmire Hatchet",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_axe_1h_raidhyjalc60_d_01.jpg",
       "bossId": "old-gloomlurker",
       "bossOrder": 2,
       "bossName": "Old Gloomlurker",
+      "bossImage": "/hyjal/assets/fight/old-gloomlurker/00-hero.jpg",
       "wing": "North: Undergrove",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -1613,9 +1644,11 @@
     {
       "id": 278424,
       "name": "Girdle of the Drowned",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_belt_27.jpg",
       "bossId": "old-gloomlurker",
       "bossOrder": 2,
       "bossName": "Old Gloomlurker",
+      "bossImage": "/hyjal/assets/fight/old-gloomlurker/00-hero.jpg",
       "wing": "North: Undergrove",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -1704,9 +1737,11 @@
     {
       "id": 278426,
       "name": "Gloomrunner's Ring",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_ring_08.jpg",
       "bossId": "old-gloomlurker",
       "bossOrder": 2,
       "bossName": "Old Gloomlurker",
+      "bossImage": "/hyjal/assets/fight/old-gloomlurker/00-hero.jpg",
       "wing": "North: Undergrove",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -2095,9 +2130,11 @@
     {
       "id": 278419,
       "name": "Old Gloomlurker Eye",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_elemental_primal_life.jpg",
       "bossId": "old-gloomlurker",
       "bossOrder": 2,
       "bossName": "Old Gloomlurker",
+      "bossImage": "/hyjal/assets/fight/old-gloomlurker/00-hero.jpg",
       "wing": "North: Undergrove",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -2108,7 +2145,9 @@
       "weaponDps": null,
       "weaponSpeed": null,
       "armor": 0,
-      "keyStats": [],
+      "keyStats": [
+        "+15 Nature Res"
+      ],
       "equipEffects": [
         "Equip: Increases damage done to Elementals by magical spells and effects by up to 35.",
         "Use: Increases your effective stealth detection level by 4 for 10 sec. (5 Min Cooldown)"
@@ -2483,9 +2522,11 @@
     {
       "id": 278425,
       "name": "Patient Terror Pauldrons",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_shoulder_22.jpg",
       "bossId": "old-gloomlurker",
       "bossOrder": 2,
       "bossName": "Old Gloomlurker",
+      "bossImage": "/hyjal/assets/fight/old-gloomlurker/00-hero.jpg",
       "wing": "North: Undergrove",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -2515,9 +2556,11 @@
     {
       "id": 278420,
       "name": "Robe of Unseen Whispers",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_chest_cloth_39.jpg",
       "bossId": "old-gloomlurker",
       "bossOrder": 2,
       "bossName": "Old Gloomlurker",
+      "bossImage": "/hyjal/assets/fight/old-gloomlurker/00-hero.jpg",
       "wing": "North: Undergrove",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -2566,9 +2609,11 @@
     {
       "id": 278418,
       "name": "Suffocating Gauntlets",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_gauntlets_29.jpg",
       "bossId": "old-gloomlurker",
       "bossOrder": 2,
       "bossName": "Old Gloomlurker",
+      "bossImage": "/hyjal/assets/fight/old-gloomlurker/00-hero.jpg",
       "wing": "North: Undergrove",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -2618,9 +2663,11 @@
     {
       "id": 278504,
       "name": "Gharalis' Nightmare",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/spell_shadow_evileye.jpg",
       "bossId": "gharalis",
       "bossOrder": 3,
       "bossName": "Gharalis the Abyssal",
+      "bossImage": "/hyjal/assets/fight/gharalis/00-hero.jpg",
       "wing": "North: Undergrove",
       "badge": "ilvl 75 CHASE",
       "quality": "EPIC",
@@ -3007,9 +3054,11 @@
     {
       "id": 280206,
       "name": "Abysswalker Greathammer",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_mace_2h_raidbarrowc60_d_01.jpg",
       "bossId": "gharalis",
       "bossOrder": 3,
       "bossName": "Gharalis the Abyssal",
+      "bossImage": "/hyjal/assets/fight/gharalis/00-hero.jpg",
       "wing": "North: Undergrove",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -3304,9 +3353,11 @@
     {
       "id": 278431,
       "name": "Pauldrons of the Hollow God",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_shoulder_14.jpg",
       "bossId": "gharalis",
       "bossOrder": 3,
       "bossName": "Gharalis the Abyssal",
+      "bossImage": "/hyjal/assets/fight/gharalis/00-hero.jpg",
       "wing": "North: Undergrove",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -3394,9 +3445,11 @@
     {
       "id": 278428,
       "name": "Cincture of Possession",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_belt_cloth_raidmagehyjalc60_d_01.jpg",
       "bossId": "gharalis",
       "bossOrder": 3,
       "bossName": "Gharalis the Abyssal",
+      "bossImage": "/hyjal/assets/fight/gharalis/00-hero.jpg",
       "wing": "North: Undergrove",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -3540,9 +3593,11 @@
     {
       "id": 278545,
       "name": "Dawnbloom Bracers",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_bracer_03.jpg",
       "bossId": "gharalis",
       "bossOrder": 3,
       "bossName": "Gharalis the Abyssal",
+      "bossImage": "/hyjal/assets/fight/gharalis/00-hero.jpg",
       "wing": "North: Undergrove",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -3627,9 +3682,11 @@
     {
       "id": 278228,
       "name": "Halberd of Regret",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_polearm_2h_raidhyjalc60_d_01.jpg",
       "bossId": "gharalis",
       "bossOrder": 3,
       "bossName": "Gharalis the Abyssal",
+      "bossImage": "/hyjal/assets/fight/gharalis/00-hero.jpg",
       "wing": "North: Undergrove",
       "badge": "ilvl 75 CHASE",
       "quality": "EPIC",
@@ -3645,6 +3702,7 @@
         "+16 Str",
         "+10 Agi",
         "+11 Def",
+        "+12 Shadow Res",
         "61.46 DPS"
       ],
       "equipEffects": [
@@ -3678,9 +3736,11 @@
     {
       "id": 278432,
       "name": "Helm of the Empty Vessel",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_helmet_13.jpg",
       "bossId": "gharalis",
       "bossOrder": 3,
       "bossName": "Gharalis the Abyssal",
+      "bossImage": "/hyjal/assets/fight/gharalis/00-hero.jpg",
       "wing": "North: Undergrove",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -3769,9 +3829,11 @@
     {
       "id": 278439,
       "name": "Monolith Sabatons",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_boots_plate_09.jpg",
       "bossId": "gharalis",
       "bossOrder": 3,
       "bossName": "Gharalis the Abyssal",
+      "bossImage": "/hyjal/assets/fight/gharalis/00-hero.jpg",
       "wing": "North: Undergrove",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -3787,6 +3849,7 @@
         "+17 Str",
         "+1% Hit",
         "+10 Def",
+        "+10 Shadow Res",
         "507 Armor"
       ],
       "equipEffects": [
@@ -3821,9 +3884,11 @@
     {
       "id": 278442,
       "name": "Sunken Spaulders",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_shoulder_01.jpg",
       "bossId": "gharalis",
       "bossOrder": 3,
       "bossName": "Gharalis the Abyssal",
+      "bossImage": "/hyjal/assets/fight/gharalis/00-hero.jpg",
       "wing": "North: Undergrove",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -3892,9 +3957,11 @@
     {
       "id": 279030,
       "name": "Corrupted Pauldrons of the Harbinger",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_shoulder_22.jpg",
       "bossId": "kathris",
       "bossOrder": 4,
       "bossName": "Kathris the Haunted",
+      "bossImage": "/hyjal/assets/fight/kathris/00-hero.jpg",
       "wing": "North: Undergrove",
       "badge": "TIER 1 SHOULDERS",
       "quality": "EPIC",
@@ -4015,9 +4082,11 @@
     {
       "id": 279029,
       "name": "Corrupted Pauldrons of the Sentinel",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_shoulder_22.jpg",
       "bossId": "kathris",
       "bossOrder": 4,
       "bossName": "Kathris the Haunted",
+      "bossImage": "/hyjal/assets/fight/kathris/00-hero.jpg",
       "wing": "North: Undergrove",
       "badge": "TIER 1 SHOULDERS",
       "quality": "EPIC",
@@ -4138,9 +4207,11 @@
     {
       "id": 279028,
       "name": "Corrupted Pauldrons of the Warden",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_shoulder_22.jpg",
       "bossId": "kathris",
       "bossOrder": 4,
       "bossName": "Kathris the Haunted",
+      "bossImage": "/hyjal/assets/fight/kathris/00-hero.jpg",
       "wing": "North: Undergrove",
       "badge": "TIER 1 SHOULDERS",
       "quality": "EPIC",
@@ -4337,9 +4408,11 @@
     {
       "id": 278450,
       "name": "Phantomspeaker Mask",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_helmet_56.jpg",
       "bossId": "kathris",
       "bossOrder": 4,
       "bossName": "Kathris the Haunted",
+      "bossImage": "/hyjal/assets/fight/kathris/00-hero.jpg",
       "wing": "North: Undergrove",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -4371,9 +4444,11 @@
     {
       "id": 278449,
       "name": "Tunic of the Restless",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_chest_leather_03.jpg",
       "bossId": "kathris",
       "bossOrder": 4,
       "bossName": "Kathris the Haunted",
+      "bossImage": "/hyjal/assets/fight/kathris/00-hero.jpg",
       "wing": "North: Undergrove",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -4388,6 +4463,7 @@
         "+20 Stam",
         "+31 Agi",
         "+1.3% Hit",
+        "+10 Shadow Res",
         "210 Armor"
       ],
       "equipEffects": [
@@ -4536,9 +4612,11 @@
     {
       "id": 278229,
       "name": "Soulrip Staff",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_staff_2h_raidhyjalc60_d_01.jpg",
       "bossId": "kathris",
       "bossOrder": 4,
       "bossName": "Kathris the Haunted",
+      "bossImage": "/hyjal/assets/fight/kathris/00-hero.jpg",
       "wing": "North: Undergrove",
       "badge": "ilvl 75 CHASE",
       "quality": "EPIC",
@@ -4874,9 +4952,11 @@
     {
       "id": 278445,
       "name": "Vambraces of Bound Spirit",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_bracer_19.jpg",
       "bossId": "kathris",
       "bossOrder": 4,
       "bossName": "Kathris the Haunted",
+      "bossImage": "/hyjal/assets/fight/kathris/00-hero.jpg",
       "wing": "North: Undergrove",
       "badge": "ilvl 75 CHASE",
       "quality": "EPIC",
@@ -4926,9 +5006,11 @@
     {
       "id": 278453,
       "name": "Whisperchain Amulet",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_necklace_04.jpg",
       "bossId": "kathris",
       "bossOrder": 4,
       "bossName": "Kathris the Haunted",
+      "bossImage": "/hyjal/assets/fight/kathris/00-hero.jpg",
       "wing": "North: Undergrove",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -4942,6 +5024,7 @@
       "keyStats": [
         "+13 Stam",
         "+1% Crit",
+        "+13 Shadow Res",
         "+23 Heal / +8 SP"
       ],
       "equipEffects": [
@@ -5014,9 +5097,11 @@
     {
       "id": 278217,
       "name": "Wyr'raendor, the Rotcleaver",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_axe_2h_raidhyjalc60_d_01.jpg",
       "bossId": "ancient-of-decay",
       "bossOrder": 5,
       "bossName": "Ancient of Decay",
+      "bossImage": "/hyjal/assets/fight/ancient-of-decay/00-hero.jpg",
       "wing": "East: Labyrinth",
       "badge": "ilvl 75 CHASE",
       "quality": "EPIC",
@@ -5159,9 +5244,11 @@
     {
       "id": 278251,
       "name": "Blightbark Hauberk",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_chest_chain_04.jpg",
       "bossId": "ancient-of-decay",
       "bossOrder": 5,
       "bossName": "Ancient of Decay",
+      "bossImage": "/hyjal/assets/fight/ancient-of-decay/00-hero.jpg",
       "wing": "East: Labyrinth",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -5251,9 +5338,11 @@
     {
       "id": 279486,
       "name": "Dynastic Breastplate",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_chest_plate13.jpg",
       "bossId": "ancient-of-decay",
       "bossOrder": 5,
       "bossName": "Ancient of Decay",
+      "bossImage": "/hyjal/assets/fight/ancient-of-decay/00-hero.jpg",
       "wing": "East: Labyrinth",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -5341,9 +5430,11 @@
     {
       "id": 278253,
       "name": "Fallen Grove Sabatons",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_boots_plate_05.jpg",
       "bossId": "ancient-of-decay",
       "bossOrder": 5,
       "bossName": "Ancient of Decay",
+      "bossImage": "/hyjal/assets/fight/ancient-of-decay/00-hero.jpg",
       "wing": "East: Labyrinth",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -5373,9 +5464,11 @@
     {
       "id": 279485,
       "name": "Gloves of Unbound Thought",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_gauntlets_70.jpg",
       "bossId": "ancient-of-decay",
       "bossOrder": 5,
       "bossName": "Ancient of Decay",
+      "bossImage": "/hyjal/assets/fight/ancient-of-decay/00-hero.jpg",
       "wing": "East: Labyrinth",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -5539,9 +5632,11 @@
     {
       "id": 278239,
       "name": "Grips of Fading Life",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_gauntlets_28.jpg",
       "bossId": "ancient-of-decay",
       "bossOrder": 5,
       "bossName": "Ancient of Decay",
+      "bossImage": "/hyjal/assets/fight/ancient-of-decay/00-hero.jpg",
       "wing": "East: Labyrinth",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -5628,9 +5723,11 @@
     {
       "id": 278247,
       "name": "Hood of Twisted Renewal",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_helmet_06.jpg",
       "bossId": "ancient-of-decay",
       "bossOrder": 5,
       "bossName": "Ancient of Decay",
+      "bossImage": "/hyjal/assets/fight/ancient-of-decay/00-hero.jpg",
       "wing": "East: Labyrinth",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -5680,9 +5777,11 @@
     {
       "id": 278248,
       "name": "Leggings of Forgotten Duty",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_pants_09.jpg",
       "bossId": "ancient-of-decay",
       "bossOrder": 5,
       "bossName": "Ancient of Decay",
+      "bossImage": "/hyjal/assets/fight/ancient-of-decay/00-hero.jpg",
       "wing": "East: Labyrinth",
       "badge": "ilvl 75 CHASE",
       "quality": "EPIC",
@@ -5732,9 +5831,11 @@
     {
       "id": 278237,
       "name": "Mask of Festering Madness",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_misc_bandana_01.jpg",
       "bossId": "ancient-of-decay",
       "bossOrder": 5,
       "bossName": "Ancient of Decay",
+      "bossImage": "/hyjal/assets/fight/ancient-of-decay/00-hero.jpg",
       "wing": "East: Labyrinth",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -5750,6 +5851,7 @@
         "+27 Agi",
         "+22 AP",
         "+1.2% Hit",
+        "+5 Shadow Res",
         "160 Armor"
       ],
       "equipEffects": [
@@ -5899,9 +6001,11 @@
     {
       "id": 278271,
       "name": "Seed of Unreason",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_necklace_01.jpg",
       "bossId": "ancient-of-decay",
       "bossOrder": 5,
       "bossName": "Ancient of Decay",
+      "bossImage": "/hyjal/assets/fight/ancient-of-decay/00-hero.jpg",
       "wing": "East: Labyrinth",
       "badge": "ilvl 75 CHASE",
       "quality": "EPIC",
@@ -6291,9 +6395,11 @@
     {
       "id": 279484,
       "name": "Shawl of the Seventh Vision",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_helmet_38.jpg",
       "bossId": "ancient-of-decay",
       "bossOrder": 5,
       "bossName": "Ancient of Decay",
+      "bossImage": "/hyjal/assets/fight/ancient-of-decay/00-hero.jpg",
       "wing": "East: Labyrinth",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -6437,9 +6543,11 @@
     {
       "id": 278260,
       "name": "Wraithfang Knives",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_throwingknife_04.jpg",
       "bossId": "time-lost-battalion",
       "bossOrder": 6,
       "bossName": "Time-Lost Battalion",
+      "bossImage": "/hyjal/assets/fight/time-lost-battalion/00-hero.jpg",
       "wing": "East: Labyrinth",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -6565,9 +6673,11 @@
     {
       "id": 279489,
       "name": "Starcaller Cord",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_belt_15.jpg",
       "bossId": "time-lost-battalion",
       "bossOrder": 6,
       "bossName": "Time-Lost Battalion",
+      "bossImage": "/hyjal/assets/fight/time-lost-battalion/00-hero.jpg",
       "wing": "East: Labyrinth",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -6654,9 +6764,11 @@
     {
       "id": 278264,
       "name": "Vaelorian's Clutches",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_gauntlets_22.jpg",
       "bossId": "time-lost-battalion",
       "bossOrder": 6,
       "bossName": "Time-Lost Battalion",
+      "bossImage": "/hyjal/assets/fight/time-lost-battalion/00-hero.jpg",
       "wing": "East: Labyrinth",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -6671,6 +6783,7 @@
         "+11 Stam",
         "+10 Str",
         "+17 Agi",
+        "+10 Fire Res",
         "128 Armor"
       ],
       "equipEffects": [
@@ -6819,9 +6932,11 @@
     {
       "id": 278269,
       "name": "Basaltus' Seal",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_ring_37.jpg",
       "bossId": "time-lost-battalion",
       "bossOrder": 6,
       "bossName": "Time-Lost Battalion",
+      "bossImage": "/hyjal/assets/fight/time-lost-battalion/00-hero.jpg",
       "wing": "East: Labyrinth",
       "badge": "ilvl 75 CHASE",
       "quality": "EPIC",
@@ -6887,9 +7002,11 @@
     {
       "id": 278256,
       "name": "Belt of Endless Marches",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_belt_mail_raidhunterhyjalc60_d_01.jpg",
       "bossId": "time-lost-battalion",
       "bossOrder": 6,
       "bossName": "Time-Lost Battalion",
+      "bossImage": "/hyjal/assets/fight/time-lost-battalion/00-hero.jpg",
       "wing": "East: Labyrinth",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -6974,9 +7091,11 @@
     {
       "id": 278267,
       "name": "Legguards of the Last Stand",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_pants_plate_15.jpg",
       "bossId": "time-lost-battalion",
       "bossOrder": 6,
       "bossName": "Time-Lost Battalion",
+      "bossImage": "/hyjal/assets/fight/time-lost-battalion/00-hero.jpg",
       "wing": "East: Labyrinth",
       "badge": "ilvl 75 CHASE",
       "quality": "EPIC",
@@ -7028,9 +7147,11 @@
     {
       "id": 278520,
       "name": "Moonscribe Trousers",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_pants_cloth_12.jpg",
       "bossId": "time-lost-battalion",
       "bossOrder": 6,
       "bossName": "Time-Lost Battalion",
+      "bossImage": "/hyjal/assets/fight/time-lost-battalion/00-hero.jpg",
       "wing": "East: Labyrinth",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -7175,9 +7296,11 @@
     {
       "id": 278526,
       "name": "Pauldrons of Zin-Azshari",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_shoulder_21.jpg",
       "bossId": "time-lost-battalion",
       "bossOrder": 6,
       "bossName": "Time-Lost Battalion",
+      "bossImage": "/hyjal/assets/fight/time-lost-battalion/00-hero.jpg",
       "wing": "East: Labyrinth",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -7266,9 +7389,11 @@
     {
       "id": 278259,
       "name": "Phantom Commander Cloak",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_cape_leather_raidroguehyjalc60_d_01.jpg",
       "bossId": "time-lost-battalion",
       "bossOrder": 6,
       "bossName": "Time-Lost Battalion",
+      "bossImage": "/hyjal/assets/fight/time-lost-battalion/00-hero.jpg",
       "wing": "East: Labyrinth",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -7658,9 +7783,11 @@
     {
       "id": 278218,
       "name": "Rumination",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_sword_1h_raidhyjalc60_d_01.jpg",
       "bossId": "time-lost-battalion",
       "bossOrder": 6,
       "bossName": "Time-Lost Battalion",
+      "bossImage": "/hyjal/assets/fight/time-lost-battalion/00-hero.jpg",
       "wing": "East: Labyrinth",
       "badge": "ilvl 75 CHASE",
       "quality": "EPIC",
@@ -7878,9 +8005,11 @@
     {
       "id": 278272,
       "name": "Belt of Restorative Gales",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_belt_cloth_raidpriesthyjalc60_d_01.jpg",
       "bossId": "sylvestris",
       "bossOrder": 7,
       "bossName": "Sylvestris Dusksong",
+      "bossImage": "/hyjal/assets/fight/sylvestris/00-hero.jpg",
       "wing": "East: Labyrinth",
       "badge": "ilvl 75 CHASE",
       "quality": "EPIC",
@@ -7928,9 +8057,11 @@
     {
       "id": 278275,
       "name": "Cuirass of the Broken Oath",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_chest_chain_05.jpg",
       "bossId": "sylvestris",
       "bossOrder": 7,
       "bossName": "Sylvestris Dusksong",
+      "bossImage": "/hyjal/assets/fight/sylvestris/00-hero.jpg",
       "wing": "East: Labyrinth",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -8017,9 +8148,11 @@
     {
       "id": 278294,
       "name": "Dusksong Dungarees",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_pants_08.jpg",
       "bossId": "sylvestris",
       "bossOrder": 7,
       "bossName": "Sylvestris Dusksong",
+      "bossImage": "/hyjal/assets/fight/sylvestris/00-hero.jpg",
       "wing": "East: Labyrinth",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -8035,6 +8168,7 @@
         "+26 Agi",
         "+0.9% Crit",
         "+1.1% Exp",
+        "+17 Shadow Res",
         "173 Armor"
       ],
       "equipEffects": [
@@ -8183,9 +8317,11 @@
     {
       "id": 278219,
       "name": "Featherstorm Longbow",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_bow_1h_raidhyjalc60_d_01.jpg",
       "bossId": "sylvestris",
       "bossOrder": 7,
       "bossName": "Sylvestris Dusksong",
+      "bossImage": "/hyjal/assets/fight/sylvestris/00-hero.jpg",
       "wing": "East: Labyrinth",
       "badge": "ilvl 75 CHASE",
       "quality": "EPIC",
@@ -8306,9 +8442,11 @@
     {
       "id": 278278,
       "name": "Libram of the Wild Sky",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_misc_book_02.jpg",
       "bossId": "sylvestris",
       "bossOrder": 7,
       "bossName": "Sylvestris Dusksong",
+      "bossImage": "/hyjal/assets/fight/sylvestris/00-hero.jpg",
       "wing": "East: Labyrinth",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -8693,9 +8831,11 @@
     {
       "id": 278546,
       "name": "Shockseed Amulet",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_necklace_16.jpg",
       "bossId": "sylvestris",
       "bossOrder": 7,
       "bossName": "Sylvestris Dusksong",
+      "bossImage": "/hyjal/assets/fight/sylvestris/00-hero.jpg",
       "wing": "East: Labyrinth",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -9085,9 +9225,11 @@
     {
       "id": 278220,
       "name": "Stormwraith's Talon",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_hand_1h_raidbarrowc60_d_01.jpg",
       "bossId": "sylvestris",
       "bossOrder": 7,
       "bossName": "Sylvestris Dusksong",
+      "bossImage": "/hyjal/assets/fight/sylvestris/00-hero.jpg",
       "wing": "East: Labyrinth",
       "badge": "ilvl 75 CHASE",
       "quality": "EPIC",
@@ -9346,9 +9488,11 @@
     {
       "id": 278280,
       "name": "Tempestwing Circlet",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_helmet_32.jpg",
       "bossId": "sylvestris",
       "bossOrder": 7,
       "bossName": "Sylvestris Dusksong",
+      "bossImage": "/hyjal/assets/fight/sylvestris/00-hero.jpg",
       "wing": "East: Labyrinth",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -9494,9 +9638,11 @@
     {
       "id": 278221,
       "name": "Eventide Blade",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_sword_1h_raidhyjalc60_d_01.jpg",
       "bossId": "anara",
       "bossOrder": 8,
       "bossName": "Anara Chillwind",
+      "bossImage": "/hyjal/assets/fight/anara/00-hero.jpg",
       "wing": "South: Peaks",
       "badge": "ilvl 75 CHASE",
       "quality": "EPIC",
@@ -9716,9 +9862,11 @@
     {
       "id": 278302,
       "name": "Crown of the Crescent Hunt",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_helmet_04.jpg",
       "bossId": "anara",
       "bossOrder": 8,
       "bossName": "Anara Chillwind",
+      "bossImage": "/hyjal/assets/fight/anara/00-hero.jpg",
       "wing": "South: Peaks",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -9805,9 +9953,11 @@
     {
       "id": 278310,
       "name": "Gauntlets of Lunar Resolve",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_gauntlets_30.jpg",
       "bossId": "anara",
       "bossOrder": 8,
       "bossName": "Anara Chillwind",
+      "bossImage": "/hyjal/assets/fight/anara/00-hero.jpg",
       "wing": "South: Peaks",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -9836,9 +9986,11 @@
     {
       "id": 278524,
       "name": "Moon Guard Warhelm",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_helmet_43.jpg",
       "bossId": "anara",
       "bossOrder": 8,
       "bossName": "Anara Chillwind",
+      "bossImage": "/hyjal/assets/fight/anara/00-hero.jpg",
       "wing": "South: Peaks",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -9926,9 +10078,11 @@
     {
       "id": 278304,
       "name": "Prism of Duality",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/ability_druid_eclipse.jpg",
       "bossId": "anara",
       "bossOrder": 8,
       "bossName": "Anara Chillwind",
+      "bossImage": "/hyjal/assets/fight/anara/00-hero.jpg",
       "wing": "South: Peaks",
       "badge": "ilvl 75 CHASE",
       "quality": "EPIC",
@@ -10316,9 +10470,11 @@
     {
       "id": 278311,
       "name": "Ring of Last Light",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_ring_34.jpg",
       "bossId": "anara",
       "bossOrder": 8,
       "bossName": "Anara Chillwind",
+      "bossImage": "/hyjal/assets/fight/anara/00-hero.jpg",
       "wing": "South: Peaks",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -10709,9 +10865,11 @@
     {
       "id": 278299,
       "name": "Robe of Veiled Stars",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_shirt_17.jpg",
       "bossId": "anara",
       "bossOrder": 8,
       "bossName": "Anara Chillwind",
+      "bossImage": "/hyjal/assets/fight/anara/00-hero.jpg",
       "wing": "South: Peaks",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -10760,9 +10918,11 @@
     {
       "id": 278309,
       "name": "Starfall Leggings",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_pants_leather_01.jpg",
       "bossId": "anara",
       "bossOrder": 8,
       "bossName": "Anara Chillwind",
+      "bossImage": "/hyjal/assets/fight/anara/00-hero.jpg",
       "wing": "South: Peaks",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -10777,6 +10937,7 @@
         "+15 Stam",
         "+12 Int",
         "+22 Spi",
+        "+18 Arcane Res",
         "364 Armor",
         "+40 Heal / +13 SP"
       ],
@@ -10791,9 +10952,11 @@
     {
       "id": 278305,
       "name": "Wand of Pale Light",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_wand_1h_raidhyjalc60_d_01.jpg",
       "bossId": "anara",
       "bossOrder": 8,
       "bossName": "Anara Chillwind",
+      "bossImage": "/hyjal/assets/fight/anara/00-hero.jpg",
       "wing": "South: Peaks",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -10840,9 +11003,11 @@
     {
       "id": 278313,
       "name": "Cowl of Winter's Grace",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_helmet_21.jpg",
       "bossId": "elder-minderel",
       "bossOrder": 9,
       "bossName": "Elder Minderel",
+      "bossImage": "/hyjal/assets/fight/elder-minderel/00-hero.jpg",
       "wing": "South: Peaks",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -10857,6 +11022,7 @@
         "+23 Stam",
         "+21 Int",
         "+1% Crit",
+        "+10 Frost Res",
         "167 Armor",
         "+35 Heal / +12 SP"
       ],
@@ -10911,9 +11077,11 @@
     {
       "id": 278542,
       "name": "Dreamsap Wristguards",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_bracer_09.jpg",
       "bossId": "elder-minderel",
       "bossOrder": 9,
       "bossName": "Elder Minderel",
+      "bossImage": "/hyjal/assets/fight/elder-minderel/00-hero.jpg",
       "wing": "South: Peaks",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -11078,9 +11246,11 @@
     {
       "id": 278319,
       "name": "Leggings of the White Summit",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_pants_10.jpg",
       "bossId": "elder-minderel",
       "bossOrder": 9,
       "bossName": "Elder Minderel",
+      "bossImage": "/hyjal/assets/fight/elder-minderel/00-hero.jpg",
       "wing": "South: Peaks",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -11096,6 +11266,7 @@
         "+22 Str",
         "+1.3% Hit",
         "+1% Crit",
+        "+10 Frost Res",
         "179 Armor"
       ],
       "equipEffects": [
@@ -11244,9 +11415,11 @@
     {
       "id": 278541,
       "name": "Vest of Unshackled Beasts",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_chest_cloth_01.jpg",
       "bossId": "elder-minderel",
       "bossOrder": 9,
       "bossName": "Elder Minderel",
+      "bossImage": "/hyjal/assets/fight/elder-minderel/00-hero.jpg",
       "wing": "South: Peaks",
       "badge": "ilvl 75 CHASE",
       "quality": "EPIC",
@@ -11391,9 +11564,11 @@
     {
       "id": 278320,
       "name": "Waistband of Ala'ro",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_belt_31.jpg",
       "bossId": "elder-minderel",
       "bossOrder": 9,
       "bossName": "Elder Minderel",
+      "bossImage": "/hyjal/assets/fight/elder-minderel/00-hero.jpg",
       "wing": "South: Peaks",
       "badge": "ilvl 75 CHASE",
       "quality": "EPIC",
@@ -11481,9 +11656,11 @@
     {
       "id": 278480,
       "name": "Foreststalker Treads",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_boots_cloth_02.jpg",
       "bossId": "elder-minderel",
       "bossOrder": 9,
       "bossName": "Elder Minderel",
+      "bossImage": "/hyjal/assets/fight/elder-minderel/00-hero.jpg",
       "wing": "South: Peaks",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -11646,9 +11823,11 @@
     {
       "id": 278312,
       "name": "Frozen Shoulderpads",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_shoulder_25.jpg",
       "bossId": "elder-minderel",
       "bossOrder": 9,
       "bossName": "Elder Minderel",
+      "bossImage": "/hyjal/assets/fight/elder-minderel/00-hero.jpg",
       "wing": "South: Peaks",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -11662,6 +11841,7 @@
       "keyStats": [
         "+17 Stam",
         "+22 Int",
+        "+15 Frost Res",
         "75 Armor"
       ],
       "equipEffects": [
@@ -11790,9 +11970,11 @@
     {
       "id": 278318,
       "name": "Headdress of Enduring Faith",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_helmet_23.jpg",
       "bossId": "elder-minderel",
       "bossOrder": 9,
       "bossName": "Elder Minderel",
+      "bossImage": "/hyjal/assets/fight/elder-minderel/00-hero.jpg",
       "wing": "South: Peaks",
       "badge": "ilvl 75 CHASE",
       "quality": "EPIC",
@@ -11841,9 +12023,11 @@
     {
       "id": 278317,
       "name": "Shroud of Vitality",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_cape_leather_raiddruidhyjalc60_d_01.jpg",
       "bossId": "elder-minderel",
       "bossOrder": 9,
       "bossName": "Elder Minderel",
+      "bossImage": "/hyjal/assets/fight/elder-minderel/00-hero.jpg",
       "wing": "South: Peaks",
       "badge": "ilvl 65 EPIC",
       "quality": "EPIC",
@@ -11930,9 +12114,11 @@
     {
       "id": 16665,
       "name": "Tome of Tranquilizing Shot",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_misc_book_11.jpg",
       "bossId": "tracker-stillwind",
       "bossOrder": 10,
       "bossName": "Tracker Stillwind",
+      "bossImage": "/hyjal/assets/fight/tracker-stillwind/00-hero.jpg",
       "wing": "South: Peaks",
       "badge": "ilvl 75 CHASE",
       "quality": "UNCOMMON",
@@ -11957,9 +12143,11 @@
     {
       "id": 278443,
       "name": "Leggings of Ancient Council",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_pants_mail_06.jpg",
       "bossId": "council-of-thorns",
       "bossOrder": 11,
       "bossName": "Council of Thorns",
+      "bossImage": "/hyjal/assets/fight/council-of-thorns/00-hero.jpg",
       "wing": "Finale",
       "badge": "ilvl 75 CHASE",
       "quality": "EPIC",
@@ -12047,9 +12235,11 @@
     {
       "id": 278456,
       "name": "Rootbinder's Boots",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_boots_cloth_04.jpg",
       "bossId": "council-of-thorns",
       "bossOrder": 11,
       "bossName": "Council of Thorns",
+      "bossImage": "/hyjal/assets/fight/council-of-thorns/00-hero.jpg",
       "wing": "Finale",
       "badge": "ilvl 75 CHASE",
       "quality": "EPIC",
@@ -12117,9 +12307,11 @@
     {
       "id": 278394,
       "name": "Drake Root Pauldrons",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_shoulder_15.jpg",
       "bossId": "nythus",
       "bossOrder": 12,
       "bossName": "Nythus the Dreambound",
+      "bossImage": "/hyjal/assets/fight/nythus/00-hero.jpg",
       "wing": "Finale",
       "badge": "ilvl 75 CHASE",
       "quality": "EPIC",
@@ -12205,9 +12397,11 @@
     {
       "id": 278405,
       "name": "Despair's End",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/spell_nature_crystalball.jpg",
       "bossId": "nythus",
       "bossOrder": 12,
       "bossName": "Nythus the Dreambound",
+      "bossImage": "/hyjal/assets/fight/nythus/00-hero.jpg",
       "wing": "Finale",
       "badge": "ilvl 75 CHASE",
       "quality": "EPIC",
@@ -12292,9 +12486,11 @@
     {
       "id": 278429,
       "name": "Dreambound Husk",
+      "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_chest_leather_06.jpg",
       "bossId": "nythus",
       "bossOrder": 12,
       "bossName": "Nythus the Dreambound",
+      "bossImage": "/hyjal/assets/fight/nythus/00-hero.jpg",
       "wing": "Finale",
       "badge": "ilvl 75 CHASE",
       "quality": "EPIC",

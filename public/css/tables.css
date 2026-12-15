@@ -265,7 +265,11 @@ th[aria-sort="descending"] .sort-btn::after { content: "▼"; opacity: 1; }
   box-shadow: var(--shadow-card);
 }
 
-.catalog-section { margin-bottom: 24px; }
+.catalog-section {
+  margin-bottom: 24px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
 .section-head { margin-bottom: 10px; }
 
 .tier-pill {

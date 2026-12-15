@@ -105,9 +105,40 @@ const KEY_STAT_SPECS = [
   ['parryPct', (v) => `+${v}% Parry`],
   ['expertisePct', (v) => `+${v}% Exp`],
   ['mp5', (v) => `+${v} MP5`],
+  ['fireRes', (v) => `+${v} Fire Res`],
+  ['natureRes', (v) => `+${v} Nature Res`],
+  ['shadowRes', (v) => `+${v} Shadow Res`],
+  ['frostRes', (v) => `+${v} Frost Res`],
+  ['arcaneRes', (v) => `+${v} Arcane Res`],
   ['weaponDps', (v) => `${v} DPS`],
   ['armor', (v) => `${v} Armor`],
 ];
+
+const HYJAL_DATA_DIR = path.join(ROOT_DIR, 'hyjal-src', 'src', 'data');
+const HYJAL_PUBLIC_DIR = path.join(ROOT_DIR, 'public', 'hyjal');
+
+function normalizeWowIconUrl(icon) {
+  if (!icon || typeof icon !== 'string') {
+    return 'https://wow.zamimg.com/images/wow/icons/large/inv_misc_questionmark.jpg';
+  }
+  const trimmed = icon.trim();
+  if (trimmed.startsWith('https://') || trimmed.startsWith('http://')) return trimmed;
+  return `https://wow.zamimg.com/images/wow/icons/large/${trimmed.replace(/\.jpg$/i, '')}.jpg`;
+}
+
+async function resolveBossImages(prepBosses) {
+  const map = new Map();
+  for (const b of prepBosses) {
+    const srcPath = path.join(HYJAL_DATA_DIR, `${b.id}.js`);
+    const src = await fs.readFile(srcPath, 'utf8');
+    const match = src.match(/image:\s*['"]([^'"]+)['"]/);
+    if (!match) throw new Error(`Missing boss portrait image in ${srcPath}`);
+    const relAsset = match[1].replace(/^\/+/, '');
+    await fs.access(path.join(HYJAL_PUBLIC_DIR, relAsset));
+    map.set(b.id, `/hyjal/${relAsset}`);
+  }
+  return map;
+}
 
 function extractDropKeyStats(drop) {
   const s = normalizeItemStats(drop);
@@ -123,7 +154,7 @@ function extractDropKeyStats(drop) {
   return pills;
 }
 
-function buildLootPayload(hyjalLoot, hyjalPrep, enrichedPlayers) {
+function buildLootPayload(hyjalLoot, hyjalPrep, enrichedPlayers, bossImageMap) {
   const prepBosses = hyjalPrep.bosses || [];
   const bossOrderMap = new Map(prepBosses.map((b) => [b.id, b.order]));
   const bosses = prepBosses.map((b) => ({
@@ -131,6 +162,7 @@ function buildLootPayload(hyjalLoot, hyjalPrep, enrichedPlayers) {
     order: b.order,
     name: b.name,
     wing: b.wing,
+    bossImage: bossImageMap.get(b.id) || null,
   }));
 
   const drops = (hyjalLoot.items || []).map((item) => {
@@ -138,9 +170,11 @@ function buildLootPayload(hyjalLoot, hyjalPrep, enrichedPlayers) {
     return {
       id: item.id,
       name: item.name,
+      icon: normalizeWowIconUrl(item.icon),
       bossId: item.bossId,
       bossOrder: bossOrderMap.get(item.bossId) ?? 99,
       bossName: item.bossName,
+      bossImage: bossImageMap.get(item.bossId) || null,
       wing: item.wing,
       badge: item.badge,
       quality: item.quality,
@@ -220,7 +254,8 @@ async function main() {
   }
 
   audit.summary.impact = computeRaidImpact(audit.players);
-  const lootData = buildLootPayload(hyjalLoot, hyjalPrep, enrichedPlayers);
+  const bossImageMap = await resolveBossImages(hyjalPrep.bosses || []);
+  const lootData = buildLootPayload(hyjalLoot, hyjalPrep, enrichedPlayers, bossImageMap);
 
   await atomicWriteJson(PUBLIC_AUDIT_PATH, audit);
   await atomicWriteJson(PUBLIC_LOOT_PATH, lootData);

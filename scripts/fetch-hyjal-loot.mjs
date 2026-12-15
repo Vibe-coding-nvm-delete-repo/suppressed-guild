@@ -326,6 +326,7 @@ function parseTooltipItem(tooltipJson, meta) {
     badge: meta.badge,
     quality: QUALITY_NAMES[qualityCode] || meta.fallbackQuality || null,
     ilvl: ilvlM ? Number(ilvlM[1]) : null,
+    icon: tooltipJson?.icon || meta.icon || null,
     slot,
     itemSubclass,
     weaponDps: dpsM ? Number(dpsM[1]) : null,

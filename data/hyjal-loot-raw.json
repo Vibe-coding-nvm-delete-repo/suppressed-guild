@@ -120,7 +120,8 @@
         "Equip: Improves your chance to get a critical strike by 1.0%.",
         "Equip: Increases damage done by Nature spells and effects by up to 19."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278496"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278496",
+      "icon": "inv_gauntlets_30"
     },
     {
       "id": 278202,
@@ -160,7 +161,8 @@
       "equipEffects": [
         "Chance on hit: Dispels a magic effect on the current foe."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278202"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278202",
+      "icon": "inv_polearm_2h_emeralddreamoutdoor_d_01"
     },
     {
       "id": 278208,
@@ -201,7 +203,8 @@
         "Equip: Increased Defense +10.",
         "Use: Increases healing received by up to 252 for 20 sec. (6 Min Cooldown)"
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278208"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278208",
+      "icon": "spell_lifegivingseed"
     },
     {
       "id": 278209,
@@ -243,7 +246,8 @@
         "Equip: Increases damage and healing done by magical spells and effects by up to 98.",
         "Equip: Increases damage done to Demons by magical spells and effects by up to 26."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278209"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278209",
+      "icon": "inv_hand_1h_raidhyjalc60_d_01"
     },
     {
       "id": 278207,
@@ -283,7 +287,8 @@
       "equipEffects": [
         "Equip: Increased Defense +11."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278207"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278207",
+      "icon": "inv_chest_plate11"
     },
     {
       "id": 278215,
@@ -324,7 +329,8 @@
         "Equip: Improves your chance to get a critical strike by 1.0%.",
         "Equip: +28 Attack Power."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278215"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278215",
+      "icon": "inv_misc_cape_01"
     },
     {
       "id": 278204,
@@ -366,7 +372,8 @@
         "Equip: Improves your chance to hit by 1.5%.",
         "Equip: Increases damage and healing done by magical spells and effects by up to 16."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278204"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278204",
+      "icon": "inv_belt_22"
     },
     {
       "id": 278503,
@@ -406,7 +413,8 @@
       "equipEffects": [
         "Equip: Increases your effective stealth level by 2."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278503"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278503",
+      "icon": "inv_boots_cloth_15"
     },
     {
       "id": 278418,
@@ -447,7 +455,8 @@
         "Equip: Increased Defense +7.",
         "Equip: Increases your chance to Block attacks with a shield by 2.0%."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278418"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278418",
+      "icon": "inv_gauntlets_29"
     },
     {
       "id": 278419,
@@ -488,7 +497,8 @@
         "Equip: Increases damage done to Elementals by magical spells and effects by up to 35.",
         "Use: Increases your effective stealth detection level by 4 for 10 sec. (5 Min Cooldown)"
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278419"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278419",
+      "icon": "inv_elemental_primal_life"
     },
     {
       "id": 278227,
@@ -528,7 +538,8 @@
       "equipEffects": [
         "Equip: +42 Attack Power against Elementals."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278227"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278227",
+      "icon": "inv_axe_1h_raidhyjalc60_d_01"
     },
     {
       "id": 278424,
@@ -569,7 +580,8 @@
         "Equip: Improves your chance to hit by 1.0%.",
         "Equip: Increases damage and healing done by magical spells and effects by up to 14."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278424"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278424",
+      "icon": "inv_belt_27"
     },
     {
       "id": 278420,
@@ -609,7 +621,8 @@
       "equipEffects": [
         "Equip: Increases healing done by up to 51 and damage done by up to 17 for all magical spells and effects."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278420"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278420",
+      "icon": "inv_chest_cloth_39"
     },
     {
       "id": 278425,
@@ -650,7 +663,8 @@
         "Equip: Improves your chance to get a critical strike by 1.0%.",
         "Equip: Increases healing done by up to 24 and damage done by up to 8 for all magical spells and effects."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278425"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278425",
+      "icon": "inv_shoulder_22"
     },
     {
       "id": 278426,
@@ -690,7 +704,8 @@
       "equipEffects": [
         "Equip: Improves your chance to hit by 1.5%."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278426"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278426",
+      "icon": "inv_jewelry_ring_08"
     },
     {
       "id": 278504,
@@ -732,7 +747,8 @@
         "Equip: Increases damage done to Undead by magical spells and effects by up to 30.",
         "Equip: Reduces the hit chance of Charm effects against you by 10%."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278504"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278504",
+      "icon": "spell_shadow_evileye"
     },
     {
       "id": 278228,
@@ -772,7 +788,8 @@
       "equipEffects": [
         "Equip: Increased Defense +11."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278228"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278228",
+      "icon": "inv_polearm_2h_raidhyjalc60_d_01"
     },
     {
       "id": 280206,
@@ -813,7 +830,8 @@
         "Equip: +36 Attack Power against Undead.",
         "Chance on hit: Deal 151 to 185 Holy damage to the target. Deals 3 times as much damage to Undead and Demons."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=280206"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=280206",
+      "icon": "inv_mace_2h_raidbarrowc60_d_01"
     },
     {
       "id": 278432,
@@ -854,7 +872,8 @@
         "Equip: Reduces chance to be Dodged or Parried by 1.2%.",
         "Equip: Increases damage and healing done by magical spells and effects by up to 14."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278432"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278432",
+      "icon": "inv_helmet_13"
     },
     {
       "id": 278431,
@@ -895,7 +914,8 @@
         "Equip: Improves your chance to hit by 1.5%.",
         "Equip: Increases damage and healing done by magical spells and effects by up to 18."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278431"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278431",
+      "icon": "inv_shoulder_14"
     },
     {
       "id": 278439,
@@ -936,7 +956,8 @@
         "Equip: Increased Defense +10.",
         "Equip: Improves your chance to hit by 1.0%."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278439"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278439",
+      "icon": "inv_boots_plate_09"
     },
     {
       "id": 278442,
@@ -977,7 +998,8 @@
         "Equip: Improves your chance to get a critical strike by 1.0%.",
         "Equip: Increases healing done by up to 23 and damage done by up to 8 for all magical spells and effects."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278442"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278442",
+      "icon": "inv_shoulder_01"
     },
     {
       "id": 278428,
@@ -1018,7 +1040,8 @@
         "Equip: Increases damage and healing done by magical spells and effects by up to 15.",
         "Equip: Your spells pierce 5 Magical Resistance."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278428"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278428",
+      "icon": "inv_belt_cloth_raidmagehyjalc60_d_01"
     },
     {
       "id": 278545,
@@ -1058,7 +1081,8 @@
       "equipEffects": [
         "Equip: Increases healing done by up to 18 and damage done by up to 6 for all magical spells and effects. This effect is doubled during the Day."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278545"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278545",
+      "icon": "inv_bracer_03"
     },
     {
       "id": 279030,
@@ -1100,7 +1124,8 @@
       "frostRes": 0,
       "arcaneRes": 0,
       "equipEffects": [],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=279030"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=279030",
+      "icon": "inv_shoulder_22"
     },
     {
       "id": 279029,
@@ -1142,7 +1167,8 @@
       "frostRes": 0,
       "arcaneRes": 0,
       "equipEffects": [],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=279029"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=279029",
+      "icon": "inv_shoulder_22"
     },
     {
       "id": 279028,
@@ -1184,7 +1210,8 @@
       "frostRes": 0,
       "arcaneRes": 0,
       "equipEffects": [],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=279028"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=279028",
+      "icon": "inv_shoulder_22"
     },
     {
       "id": 278229,
@@ -1226,7 +1253,8 @@
         "Equip: Increases damage and healing done by magical spells and effects by up to 94.",
         "Equip: Chance on harmful spell cast to deal 82 to 114 Shadow damage to the target and drain 98 Mana. Deals 3 times as much damage to Undead. (1s cooldown)"
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278229"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278229",
+      "icon": "inv_staff_2h_raidhyjalc60_d_01"
     },
     {
       "id": 278445,
@@ -1267,7 +1295,8 @@
         "Equip: Increased Defense +4.",
         "Equip: Increases your chance to Parry an attack by 0.8%."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278445"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278445",
+      "icon": "inv_bracer_19"
     },
     {
       "id": 278450,
@@ -1309,7 +1338,8 @@
         "Equip: Increases healing done by up to 35 and damage done by up to 12 for all magical spells and effects.",
         "Equip: Increases healing done by up to 18 and damage done by up to 6 for all magical spells and effects while in Haunted areas."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278450"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278450",
+      "icon": "inv_helmet_56"
     },
     {
       "id": 278449,
@@ -1350,7 +1380,8 @@
         "Equip: Improves your chance to hit by 1.3%.",
         "Equip: +39 Attack Power against Undead."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278449"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278449",
+      "icon": "inv_chest_leather_03"
     },
     {
       "id": 278453,
@@ -1391,7 +1422,8 @@
         "Equip: Improves your chance to get a critical strike by 1.0%.",
         "Equip: Increases healing done by up to 23 and damage done by up to 8 for all magical spells and effects."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278453"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278453",
+      "icon": "inv_jewelry_necklace_04"
     },
     {
       "id": 278271,
@@ -1432,7 +1464,8 @@
         "Equip: Improves your chance to get a critical strike by 1.0%.",
         "Equip: +36 Attack Power."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278271"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278271",
+      "icon": "inv_jewelry_necklace_01"
     },
     {
       "id": 278248,
@@ -1473,7 +1506,8 @@
         "Equip: Increased Defense +14.",
         "Equip: Reduces chance to be Dodged or Parried by 0.5%."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278248"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278248",
+      "icon": "inv_pants_09"
     },
     {
       "id": 278217,
@@ -1514,7 +1548,8 @@
         "Equip: +30 Attack Power against Elementals.",
         "Chance on hit: Deal 105 to 147 Nature damage to the target and their nearest ally. Deals 3 times as much damage to Plants and Undead."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278217"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278217",
+      "icon": "inv_axe_2h_raidhyjalc60_d_01"
     },
     {
       "id": 278251,
@@ -1556,7 +1591,8 @@
         "Equip: Increases damage and healing done by magical spells and effects by up to 27.",
         "Equip: Increases damage done to Elementals by magical spells and effects by up to 16."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278251"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278251",
+      "icon": "inv_chest_chain_04"
     },
     {
       "id": 279486,
@@ -1597,7 +1633,8 @@
         "Equip: Improves your chance to hit by 1.3%.",
         "Equip: Improves your chance to get a critical strike by 1.5%."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=279486"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=279486",
+      "icon": "inv_chest_plate13"
     },
     {
       "id": 278237,
@@ -1639,7 +1676,8 @@
         "Equip: +22 Attack Power.",
         "Equip: Reduces the duration of all Disease effects applied to you by 15%."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278237"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278237",
+      "icon": "inv_misc_bandana_01"
     },
     {
       "id": 278247,
@@ -1680,7 +1718,8 @@
         "Equip: Improves your chance to get a critical strike by 2.0%.",
         "Equip: Increases healing done by up to 29 and damage done by up to 10 for all magical spells and effects."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278247"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278247",
+      "icon": "inv_helmet_06"
     },
     {
       "id": 278253,
@@ -1721,7 +1760,8 @@
         "Equip: Increases healing done by up to 29 and damage done by up to 10 for all magical spells and effects.",
         "Equip: Restores 10 Mana per 5 sec in Wasteland areas."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278253"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278253",
+      "icon": "inv_boots_plate_05"
     },
     {
       "id": 279485,
@@ -1762,7 +1802,8 @@
         "Equip: Improves your chance to get a critical strike by 1.0%.",
         "Equip: Increases damage and healing done by magical spells and effects by up to 18."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=279485"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=279485",
+      "icon": "inv_gauntlets_70"
     },
     {
       "id": 278239,
@@ -1803,7 +1844,8 @@
         "Restores +9 health per 5 sec.",
         "Equip: Improves your chance to get a critical strike by 1.5%."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278239"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278239",
+      "icon": "inv_gauntlets_28"
     },
     {
       "id": 279484,
@@ -1844,7 +1886,8 @@
         "Equip: Improves your chance to hit by 1.0%.",
         "Equip: Increases damage done by Shadow spells and effects by up to 37."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=279484"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=279484",
+      "icon": "inv_helmet_38"
     },
     {
       "id": 278218,
@@ -1885,7 +1928,8 @@
         "Equip: +23 Attack Power.",
         "Equip: Misses with Rumination have a 50% chance to strike again. (Proc chance: 50%, 6s cooldown)"
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278218"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278218",
+      "icon": "inv_sword_1h_raidhyjalc60_d_01"
     },
     {
       "id": 278269,
@@ -1925,7 +1969,8 @@
       "equipEffects": [
         "Equip: Increased Defense +6."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278269"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278269",
+      "icon": "inv_jewelry_ring_37"
     },
     {
       "id": 278267,
@@ -1967,7 +2012,8 @@
         "Equip: Increases your chance to Block attacks with a shield by 1.0%.",
         "Equip: Increases damage and healing done by magical spells and effects by up to 24."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278267"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278267",
+      "icon": "inv_pants_plate_15"
     },
     {
       "id": 278264,
@@ -2008,7 +2054,8 @@
         "Equip: +33 Attack Power against Demons.",
         "Equip: Improves your chance to hit with Off Hand attacks by 2.0%."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278264"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278264",
+      "icon": "inv_gauntlets_22"
     },
     {
       "id": 278526,
@@ -2049,7 +2096,8 @@
         "Equip: Reduces chance to be Dodged or Parried by 1.0%.",
         "Equip: Increases damage and healing done by magical spells and effects by up to 18."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278526"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278526",
+      "icon": "inv_shoulder_21"
     },
     {
       "id": 278259,
@@ -2090,7 +2138,8 @@
         "Equip: +10 Attack Power.",
         "Equip: Reduces the hit chance of Fear effects against you by 5%."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278259"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278259",
+      "icon": "inv_cape_leather_raidroguehyjalc60_d_01"
     },
     {
       "id": 278256,
@@ -2128,7 +2177,8 @@
       "frostRes": 0,
       "arcaneRes": 0,
       "equipEffects": [],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278256"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278256",
+      "icon": "inv_belt_mail_raidhunterhyjalc60_d_01"
     },
     {
       "id": 278520,
@@ -2169,7 +2219,8 @@
         "Equip: Improves your chance to hit by 1.0%.",
         "Equip: Increases damage and healing done by magical spells and effects by up to 25."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278520"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278520",
+      "icon": "inv_pants_cloth_12"
     },
     {
       "id": 279489,
@@ -2210,7 +2261,8 @@
         "Equip: Increases damage and healing done by magical spells and effects by up to 25.",
         "Equip: Your spells pierce 3 Magical Resistance."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=279489"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=279489",
+      "icon": "inv_belt_15"
     },
     {
       "id": 278260,
@@ -2252,7 +2304,8 @@
         "Equip: +10 Attack Power.",
         "Equip: +9 Attack Power against Undead."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278260"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278260",
+      "icon": "inv_throwingknife_04"
     },
     {
       "id": 278219,
@@ -2292,7 +2345,8 @@
       "equipEffects": [
         "Chance on hit: Strike your ranged target with a Storm Shot for 90 to 134 Nature damage."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278219"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278219",
+      "icon": "inv_bow_1h_raidhyjalc60_d_01"
     },
     {
       "id": 278220,
@@ -2333,7 +2387,8 @@
         "Equip: Improves your chance to get a critical strike by 0.5%.",
         "Equip: Reduces chance to be Dodged or Parried by 1.0%."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278220"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278220",
+      "icon": "inv_hand_1h_raidbarrowc60_d_01"
     },
     {
       "id": 278272,
@@ -2373,7 +2428,8 @@
       "equipEffects": [
         "Equip: Increases healing done by up to 57 and damage done by up to 19 for all magical spells and effects."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278272"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278272",
+      "icon": "inv_belt_cloth_raidpriesthyjalc60_d_01"
     },
     {
       "id": 278275,
@@ -2413,7 +2469,8 @@
       "equipEffects": [
         "Equip: Improves your chance to get a critical strike by 1.4%."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278275"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278275",
+      "icon": "inv_chest_chain_05"
     },
     {
       "id": 278294,
@@ -2454,7 +2511,8 @@
         "Equip: Improves your chance to get a critical strike by 0.9%.",
         "Equip: Reduces chance to be Dodged or Parried by 1.1%."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278294"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278294",
+      "icon": "inv_pants_08"
     },
     {
       "id": 278280,
@@ -2495,7 +2553,8 @@
         "Equip: Improves your chance to get a critical strike by 1.4%.",
         "Equip: Increases damage and healing done by magical spells and effects by up to 19."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278280"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278280",
+      "icon": "inv_helmet_32"
     },
     {
       "id": 278546,
@@ -2536,7 +2595,8 @@
         "Equip: Improves your chance to get a critical strike by 1.0%.",
         "Equip: Your spells pierce 3 Magical Resistance."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278546"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278546",
+      "icon": "inv_jewelry_necklace_16"
     },
     {
       "id": 278278,
@@ -2576,7 +2636,8 @@
       "equipEffects": [
         "Equip: Judgement casts against Beasts reduce the remaining cooldown on Holy Strike by 1.0 sec."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278278"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278278",
+      "icon": "inv_misc_book_02"
     },
     {
       "id": 278221,
@@ -2618,7 +2679,8 @@
         "Equip: Increases damage and healing done by magical spells and effects by up to 98.",
         "Equip: Increases damage done to Undead by magical spells and effects by up to 26."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278221"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278221",
+      "icon": "inv_sword_1h_raidhyjalc60_d_01"
     },
     {
       "id": 278304,
@@ -2659,7 +2721,8 @@
         "Equip: Improves your chance to hit by 1.2%.",
         "Equip: Chance on harmful spellcast to deal 123 to 185 Nature or Arcane damage. Deals 3 times as much damage to Elves. (100ms cooldown)"
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278304"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278304",
+      "icon": "ability_druid_eclipse"
     },
     {
       "id": 278524,
@@ -2701,7 +2764,8 @@
         "Equip: +58 Attack Power.",
         "Equip: +63 Attack Power against Demons."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278524"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278524",
+      "icon": "inv_helmet_43"
     },
     {
       "id": 278302,
@@ -2741,7 +2805,8 @@
       "equipEffects": [
         "Equip: Improves your chance to hit by 1.3%."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278302"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278302",
+      "icon": "inv_helmet_04"
     },
     {
       "id": 278310,
@@ -2781,7 +2846,8 @@
       "equipEffects": [
         "Equip: Increases healing done by up to 35 and damage done by up to 12 for all magical spells and effects."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278310"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278310",
+      "icon": "inv_gauntlets_30"
     },
     {
       "id": 278299,
@@ -2822,7 +2888,8 @@
         "Equip: Increases healing done by up to 37 and damage done by up to 12 for all magical spells and effects.",
         "Equip: Decreases all threat generated by 4%."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278299"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278299",
+      "icon": "inv_shirt_17"
     },
     {
       "id": 278309,
@@ -2862,7 +2929,8 @@
       "equipEffects": [
         "Equip: Increases healing done by up to 40 and damage done by up to 13 for all magical spells and effects."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278309"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278309",
+      "icon": "inv_pants_leather_01"
     },
     {
       "id": 278311,
@@ -2903,7 +2971,8 @@
         "Equip: Improves your chance to hit by 0.8%.",
         "Equip: Improves your chance to get a critical strike by 1.0%."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278311"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278311",
+      "icon": "inv_jewelry_ring_34"
     },
     {
       "id": 278305,
@@ -2943,7 +3012,8 @@
       "equipEffects": [
         "Equip: Increases healing done by up to 23 and damage done by up to 8 for all magical spells and effects."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278305"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278305",
+      "icon": "inv_wand_1h_raidhyjalc60_d_01"
     },
     {
       "id": 278318,
@@ -2983,7 +3053,8 @@
       "equipEffects": [
         "Equip: Increases healing done by up to 30 and damage done by up to 10 for all magical spells and effects."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278318"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278318",
+      "icon": "inv_helmet_23"
     },
     {
       "id": 278541,
@@ -3025,7 +3096,8 @@
         "Equip: Your spells pierce 5 Magical Resistance.",
         "Equip: Increases damage done to Humanoids by magical spells and effects by up to 21."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278541"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278541",
+      "icon": "inv_chest_cloth_01"
     },
     {
       "id": 278320,
@@ -3066,7 +3138,8 @@
         "Equip: Improves your chance to hit by 1.0%.",
         "Equip: Increases damage and healing done by magical spells and effects by up to 20."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278320"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278320",
+      "icon": "inv_belt_31"
     },
     {
       "id": 278313,
@@ -3107,7 +3180,8 @@
         "Equip: Improves your chance to get a critical strike by 1.0%.",
         "Equip: Increases healing done by up to 35 and damage done by up to 12 for all magical spells and effects."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278313"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278313",
+      "icon": "inv_helmet_21"
     },
     {
       "id": 278542,
@@ -3148,7 +3222,8 @@
         "Equip: Improves your chance to hit by 1.0%.",
         "Equip: Increases damage and healing done by magical spells and effects by up to 12."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278542"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278542",
+      "icon": "inv_bracer_09"
     },
     {
       "id": 278480,
@@ -3189,7 +3264,8 @@
         "Equip: Improves your chance to get a critical strike by 1.0%.",
         "Equip: Increases your effective stealth level by 1 in Forest and Grassland areas."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278480"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278480",
+      "icon": "inv_boots_cloth_02"
     },
     {
       "id": 278312,
@@ -3229,7 +3305,8 @@
       "equipEffects": [
         "Equip: Increases damage done by Frost spells and effects by up to 26."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278312"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278312",
+      "icon": "inv_shoulder_25"
     },
     {
       "id": 278319,
@@ -3270,7 +3347,8 @@
         "Equip: Improves your chance to hit by 1.3%.",
         "Equip: Improves your chance to get a critical strike by 1.0%."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278319"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278319",
+      "icon": "inv_pants_10"
     },
     {
       "id": 278317,
@@ -3310,7 +3388,8 @@
       "equipEffects": [
         "Equip: Increases healing done by up to 35 and damage done by up to 12 for all magical spells and effects."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278317"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278317",
+      "icon": "inv_cape_leather_raiddruidhyjalc60_d_01"
     },
     {
       "id": 16665,
@@ -3352,7 +3431,8 @@
       "equipEffects": [
         "Use: Teaches Tranquilizing Shot."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=16665"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=16665",
+      "icon": "inv_misc_book_11"
     },
     {
       "id": 278443,
@@ -3393,7 +3473,8 @@
         "Equip: Improves your chance to get a critical strike by 1.5%.",
         "Equip: Increases damage and healing done by magical spells and effects by up to 30."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278443"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278443",
+      "icon": "inv_pants_mail_06"
     },
     {
       "id": 278456,
@@ -3434,7 +3515,8 @@
         "Equip: Increases healing done by up to 24 and damage done by up to 8 for all magical spells and effects.",
         "Use: Call upon nature's protection for 10 sec. The first enemy to strike you with a melee attack becomes Rooted for 10 sec. (6 Min Cooldown)"
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278456"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278456",
+      "icon": "inv_boots_cloth_04"
     },
     {
       "id": 278429,
@@ -3474,7 +3556,8 @@
       "equipEffects": [
         "Equip: Increased Defense +11."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278429"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278429",
+      "icon": "inv_chest_leather_06"
     },
     {
       "id": 278394,
@@ -3514,7 +3597,8 @@
       "equipEffects": [
         "Equip: +39 Attack Power against Dragonkin."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278394"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278394",
+      "icon": "inv_shoulder_15"
     },
     {
       "id": 278405,
@@ -3554,7 +3638,8 @@
       "equipEffects": [
         "Equip: Increases healing done by up to 33 and damage done by up to 11 for all magical spells and effects."
       ],
-      "wowheadUrl": "https://www.wowhead.com/forever/item=278405"
+      "wowheadUrl": "https://www.wowhead.com/forever/item=278405",
+      "icon": "spell_nature_crystalball"
     }
   ]
 }

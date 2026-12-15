@@ -23,7 +23,15 @@ const state = {
   impactSortDir: 'desc',
   expandedImpactPlayers: new Set(),
   impactFilters: { search: '', role: 'ALL' },
-  lootFilters: { search: '', boss: 'ALL', slot: 'ALL', subclass: 'ALL', player: 'ALL' },
+  lootFilters: {
+    search: '',
+    bosses: new Set(),
+    slots: new Set(),
+    types: new Set(),
+    player: 'ALL',
+    bisOnly: false,
+    upgradesOnly: false,
+  },
   showLootWeights: false,
   expandedLootDrops: new Set(),
   filters: {
@@ -49,7 +57,7 @@ async function loadJson(url, fallbackElId = null) {
 async function init() {
   const [audit, loot, news] = await Promise.all([
     loadJson('/data/audit.json', 'audit-data-inline'),
-    loadJson('/data/loot.json').catch(() => null),
+    loadJson('/data/loot.json', 'loot-data-inline').catch(() => null),
     loadJson('/data/news.json', 'news-data-inline').catch(() => null),
   ]);
   state.audit = audit;

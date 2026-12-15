@@ -176,7 +176,25 @@ function isPlainLeftClick(e) {
   return e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
 }
 
+function triggerRouteLink(routeLink, navigateTo) {
+  navigateTo(routeLink.getAttribute('data-route'), { push: true });
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
 export function wireRoutingEvents(navigateTo) {
+  let lastPointerRoute = null;
+  let lastPointerAt = 0;
+
+  document.addEventListener('pointerdown', (e) => {
+    if (!isPlainLeftClick(e)) return;
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    const routeLink = e.target.closest('a[data-route]');
+    if (!routeLink) return;
+    lastPointerRoute = routeLink.getAttribute('data-route');
+    lastPointerAt = performance.now();
+    triggerRouteLink(routeLink, navigateTo);
+  });
+
   document.addEventListener('click', (e) => {
     if (e.target.closest('.dismiss-banner-btn')) {
       const banner = document.getElementById('routeFallbackBanner');
@@ -187,8 +205,10 @@ export function wireRoutingEvents(navigateTo) {
     if (routeLink && isPlainLeftClick(e)) {
       e.preventDefault();
       e.stopPropagation();
-      navigateTo(routeLink.getAttribute('data-route'), { push: true });
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      const route = routeLink.getAttribute('data-route');
+      const recentlyHandled = lastPointerRoute === route && performance.now() - lastPointerAt < 650;
+      lastPointerRoute = null;
+      if (!recentlyHandled) triggerRouteLink(routeLink, navigateTo);
     }
   });
 

@@ -135,7 +135,7 @@ async function runSuite(browser, label, serverOpts, saveShots) {
   try {
     const home = await verifyHomeView(page, baseUrl, saveShots ? SHOTS.home : null);
     const dash = await verifyDashboardTabs(page, baseUrl, saveShots);
-    await verifyLootAndProfile(page, baseUrl, saveShots ? { loot: SHOTS.loot, profile: SHOTS.profile } : {});
+    const loot = await verifyLootAndProfile(page, baseUrl, saveShots ? { loot: SHOTS.loot, profile: SHOTS.profile } : {});
     const raids = await verifyRaidsHub(page, baseUrl, saveShots ? SHOTS.raids : null);
     const hyjal = await verifyHyjalGuide(page, baseUrl, saveShots ? SHOTS.raidsHyjal : null);
 
@@ -157,7 +157,7 @@ async function runSuite(browser, label, serverOpts, saveShots) {
     assert.equal(monitors.consoleErrors.length, 0, `[${label}] Console errors: ${monitors.consoleErrors.join('; ')}`);
     assert.equal(monitors.pageErrors.length, 0, `[${label}] Page errors: ${monitors.pageErrors.join('; ')}`);
 
-    return { home, dash, raids, hyjal };
+    return { home, dash, loot, raids, hyjal };
   } finally {
     await context.close();
     await new Promise((resolve) => server.close(resolve));
@@ -179,8 +179,9 @@ async function main() {
     );
 
     console.log(
-      `UI VERIFICATION PASS (public + dist): home (${distRes.home.newsItems} news items), 19 roster/impact/matrix, 85 loot drops, ` +
-        `raids (${pubRes.raids.bossCards} bosses), hyjal (${distRes.hyjal.boss1Images} imgs, Boss 2 Old Gloomlurker), ` +
+      `UI VERIFICATION PASS (public + dist): home (${distRes.home.newsItems} news items), 19 roster/impact/matrix, ` +
+        `85 loot drops (filter avg ${distRes.loot.filterBench.avgMs}ms across ${distRes.loot.filterBench.toggles} toggles, ` +
+        `${distRes.loot.imgAudit.total} icons 0 broken), raids (${pubRes.raids.bossCards} bosses), hyjal (${distRes.hyjal.boss1Images} imgs, Boss 2 Old Gloomlurker), ` +
         `overflows 0px (desktop ${distRes.hyjal.desktopOverflow.scrollWidth}/${distRes.hyjal.desktopOverflow.innerWidth}px, ` +
         `mobile ${distRes.hyjal.mobileOverflow.scrollWidth}/${distRes.hyjal.mobileOverflow.innerWidth}px), 0 errors.`
     );

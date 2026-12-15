@@ -80,12 +80,75 @@ export async function assertUniversalHeaderAndFooter(page, expectedActiveTabId, 
   return info;
 }
 
+export async function assertChromeMetrics(page, { label, maxHeader, maxTopChrome = 0 }) {
+  const m = await page.evaluate(() => {
+    const tabs = [...document.querySelectorAll('.sg-shell-nav .tab-btn')];
+    const heightOf = (sel) => {
+      const el = document.querySelector(sel);
+      return el ? Math.round(el.getBoundingClientRect().height) : 0;
+    };
+    const nav = document.querySelector('.sg-nav-inline');
+    return {
+      headerHeight: heightOf('.sg-shell-header'),
+      topChrome: heightOf('.sg-top-utility') + heightOf('.sg-shell-header') + heightOf('.sg-breadcrumb-bar'),
+      tops: tabs.map((el) => Math.round(el.getBoundingClientRect().top)),
+      navScrollWidth: nav ? nav.scrollWidth : 0,
+      navClientWidth: nav ? nav.clientWidth : 0,
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+    };
+  });
+  assert.ok(m.headerHeight <= maxHeader, `${label}: header ${m.headerHeight}px > ${maxHeader}px`);
+  if (maxTopChrome > 0) {
+    assert.ok(m.topChrome <= maxTopChrome, `${label}: top chrome ${m.topChrome}px > ${maxTopChrome}px`);
+  }
+  assert.equal(m.tops.length, 7, `${label}: expected 7 nav tabs, got ${m.tops.length}`);
+  const spread = Math.max(...m.tops) - Math.min(...m.tops);
+  assert.ok(spread <= 2, `${label}: nav tabs not on one row (tops ${m.tops.join(',')})`);
+  assert.ok(m.navScrollWidth <= m.navClientWidth + 2, `${label}: nav tabs clipped (${m.navScrollWidth} > ${m.navClientWidth})`);
+  assert.ok(m.scrollWidth <= m.innerWidth + 2, `${label}: overflow ${m.scrollWidth} > ${m.innerWidth}`);
+  return m;
+}
+
+export async function assertNavVisible(page, label) {
+  const m = await page.evaluate(() => {
+    const tabs = [...document.querySelectorAll('.sg-shell-nav .tab-btn')];
+    const header = document.querySelector('.sg-shell-header');
+    return {
+      headerHeight: header ? Math.round(header.getBoundingClientRect().height) : 0,
+      tabCount: tabs.length,
+      minTabWidth: tabs.length ? Math.min(...tabs.map((el) => el.getBoundingClientRect().width)) : 0,
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+    };
+  });
+  assert.ok(m.headerHeight > 0, `${label}: header not visible`);
+  assert.equal(m.tabCount, 7, `${label}: expected 7 nav tabs, got ${m.tabCount}`);
+  assert.ok(m.minTabWidth > 0, `${label}: a nav tab is clipped (min width ${m.minTabWidth})`);
+  assert.ok(m.scrollWidth <= m.innerWidth + 2, `${label}: overflow ${m.scrollWidth} > ${m.innerWidth}`);
+  return m;
+}
+
+export async function assertPrintHidesChrome(page, selectors) {
+  await page.emulateMedia({ media: 'print' });
+  try {
+    const displays = await page.evaluate((sels) => sels.map((sel) => {
+      const el = document.querySelector(sel);
+      return el ? getComputedStyle(el).display : 'missing';
+    }), selectors);
+    selectors.forEach((sel, i) => assert.equal(displays[i], 'none', `print: ${sel} display=${displays[i]}`));
+  } finally {
+    await page.emulateMedia({ media: 'screen' });
+  }
+}
+
 export async function verifyHomeView(page, baseUrl, shotPath) {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(baseUrl, { waitUntil: 'networkidle' });
   await page.waitForSelector('#panel-home:not([hidden]) .home-hero-card');
   const shell = await assertUniversalHeaderAndFooter(page, 'tab-home', /Suppressed Guild\s*\/\s*Home/i);
-  assert.ok(shell.headerHeight <= 68, `Expected compact single-row desktop header <= 68px, got ${shell.headerHeight}px`);
+  assert.ok(shell.headerHeight <= 52, `Expected compact single-row desktop header <= 52px, got ${shell.headerHeight}px`);
+  await assertChromeMetrics(page, { label: 'home 1440', maxHeader: 52, maxTopChrome: 104 });
 
   const homeCounts = await page.evaluate(() => ({
     navIcons: document.querySelectorAll('.sg-shell-nav .tab-btn svg').length,
@@ -132,8 +195,13 @@ export async function verifyHomeView(page, baseUrl, shotPath) {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForTimeout(150);
   const mobileAudit = await auditLightThemeAndBorders(page, 'rgb(248, 250, 252)');
+  await assertNavVisible(page, 'home 390');
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.waitForTimeout(150);
+  const narrow = await assertChromeMetrics(page, { label: 'home 1024', maxHeader: 52 });
+  await assertPrintHidesChrome(page, ['.sg-top-utility', '.sg-shell-header', '.sg-breadcrumb-bar']);
   await page.setViewportSize({ width: 1440, height: 900 });
-  return { ...homeCounts, deskAudit, mobileAudit };
+  return { ...homeCounts, deskAudit, mobileAudit, narrow };
 }
 
 export async function verifyRaidsHub(page, baseUrl, shotPath) {
@@ -175,12 +243,15 @@ export async function verifyHyjalGuide(page, baseUrl, shotPath) {
     'tab-raids',
     /Suppressed Guild\s*\/\s*Raids\s*\/\s*Hyjal Summit/i
   );
-  assert.ok(shell.headerHeight <= 68, `Expected compact Hyjal header <= 68px, got ${shell.headerHeight}px`);
+  assert.ok(shell.headerHeight <= 52, `Expected compact Hyjal header <= 52px, got ${shell.headerHeight}px`);
+  await assertChromeMetrics(page, { label: 'hyjal 1440', maxHeader: 52, maxTopChrome: 104 });
   const hyjalWidths = await page.evaluate(() => ({
     rootMaxW: getComputedStyle(document.querySelector('.infographic-root')).maxWidth,
     navMaxW: getComputedStyle(document.querySelector('.boss-nav')).maxWidth,
     navIcons: document.querySelectorAll('.sg-shell-nav .tab-btn svg').length,
+    mastheadTop: Math.round(document.querySelector('.masthead')?.getBoundingClientRect().top || 0),
   }));
+  assert.ok(hyjalWidths.mastheadTop > 0 && hyjalWidths.mastheadTop <= 230, `Expected Hyjal masthead top <= 230px, got ${hyjalWidths.mastheadTop}px`);
   assert.equal(hyjalWidths.rootMaxW, '1200px', `Expected 1200px Hyjal root max-width, got ${hyjalWidths.rootMaxW}`);
   assert.equal(hyjalWidths.navMaxW, '1152px', `Expected 1152px Hyjal boss-nav max-width, got ${hyjalWidths.navMaxW}`);
   assert.equal(hyjalWidths.navIcons, 7, `Expected 7 nav icons on Hyjal page, got ${hyjalWidths.navIcons}`);
@@ -203,6 +274,11 @@ export async function verifyHyjalGuide(page, baseUrl, shotPath) {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForTimeout(150);
   const mobileAudit = await auditLightThemeAndBorders(page, 'rgb(244, 241, 234)');
+  await assertNavVisible(page, 'hyjal 390');
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.waitForTimeout(150);
+  await assertChromeMetrics(page, { label: 'hyjal 1024', maxHeader: 52 });
+  await assertPrintHidesChrome(page, ['.sg-top-utility', '.sg-shell-header', '.sg-breadcrumb-bar', '.boss-nav']);
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.click('#sgBreadcrumb a[href="/raids"]');
@@ -211,19 +287,80 @@ export async function verifyHyjalGuide(page, baseUrl, shotPath) {
   return { boss1Images: boss1Images.total, desktopOverflow: desktopAudit, mobileOverflow: mobileAudit };
 }
 
+async function verifyLootImagesAndTooltip(page) {
+  const imgAudit = await page.evaluate(async () => {
+    const imgs = [...document.querySelectorAll('#panel-loot img')].filter((img) => !img.closest('[hidden]'));
+    for (const img of imgs) img.loading = 'eager';
+    await Promise.all(
+      imgs.map((img) =>
+        img.complete
+          ? Promise.resolve()
+          : new Promise((res) => {
+              img.addEventListener('load', res, { once: true });
+              img.addEventListener('error', res, { once: true });
+            })
+      )
+    );
+    const broken = imgs
+      .filter((img) => !img.complete || img.naturalWidth <= 0)
+      .map((img) => img.getAttribute('src'));
+    return { total: imgs.length, broken };
+  });
+  assert.ok(imgAudit.total >= 200, `Expected >=200 loot/portrait/slot icons, got ${imgAudit.total}`);
+  assert.equal(imgAudit.broken.length, 0, `Broken loot images: ${imgAudit.broken.join(', ')}`);
+
+  await page.hover('#panel-loot .loot-card:not([hidden]) .loot-item-icon');
+  await page.waitForSelector('#loot-tooltip:not([hidden])');
+  const tipText = await page.$eval('#loot-tooltip', (el) => el.innerText.trim());
+  assert.match(tipText, /Item Level\s+\d+/i);
+  assert.match(tipText, /Drops from #/i);
+  await page.mouse.move(0, 0);
+  return imgAudit;
+}
+
+async function benchmarkLootCheckboxFilters(page) {
+  const res = await page.evaluate(() => {
+    const checks = [
+      ...document.querySelectorAll('#panel-loot .loot-pill-check'),
+      document.getElementById('lootBisOnly'),
+      document.getElementById('lootUpgradesOnly'),
+    ].filter(Boolean);
+    const samples = checks.slice(0, 10);
+    const times = [];
+    for (const cb of samples) {
+      const t0 = performance.now();
+      cb.click();
+      times.push(performance.now() - t0);
+    }
+    const resetBtn = document.getElementById('resetLootFiltersBtn');
+    if (resetBtn) resetBtn.click();
+    const avgMs = times.reduce((a, b) => a + b, 0) / times.length;
+    return { toggles: times.length, avgMs: Math.round(avgMs * 1000) / 1000 };
+  });
+  assert.equal(res.toggles, 10);
+  assert.ok(res.avgMs < 10, `Expected checkbox filter avg < 10ms, got ${res.avgMs}ms`);
+  return res;
+}
+
 export async function verifyLootAndProfile(page, baseUrl, shots = {}) {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${baseUrl}/loot`, { waitUntil: 'networkidle' });
   await page.waitForSelector('#panel-loot:not([hidden]) .loot-card');
   await assertUniversalHeaderAndFooter(page, 'tab-loot', /Suppressed Guild\s*\/\s*Loot Council/i);
-  assert.equal(await page.$$eval('#panel-loot .loot-card', (els) => els.length), 85);
+  assert.equal(await page.$$eval('#panel-loot .loot-card:not([hidden])', (els) => els.length), 85);
 
   await page.click('#toggleWeightsBtn');
   assert.equal(await page.$eval('#weightsFormulaPanel', (el) => el.hidden), false);
-  await page.selectOption('#lootBossFilter', 'bandalar');
-  assert.equal(await page.$$eval('#panel-loot .loot-card', (els) => els.length), 7);
+
+  await page.click('input.loot-pill-check[data-filter-group="boss"][value="bandalar"]');
+  assert.equal(await page.$$eval('#panel-loot .loot-card:not([hidden])', (els) => els.length), 7);
+  await page.click('input.loot-pill-check[data-filter-group="boss"][value="old-gloomlurker"]');
+  assert.ok((await page.$$eval('#panel-loot .loot-card:not([hidden])', (els) => els.length)) > 7);
   await page.click('#resetLootFiltersBtn');
-  assert.equal(await page.$$eval('#panel-loot .loot-card', (els) => els.length), 85);
+  assert.equal(await page.$$eval('#panel-loot .loot-card:not([hidden])', (els) => els.length), 85);
+
+  const filterBench = await benchmarkLootCheckboxFilters(page);
+  const imgAudit = await verifyLootImagesAndTooltip(page);
   await auditLightThemeAndBorders(page, 'rgb(248, 250, 252)');
   if (shots.loot) await page.screenshot({ path: shots.loot, clip: { x: 0, y: 0, width: 1440, height: 2200 } });
 
@@ -239,4 +376,5 @@ export async function verifyLootAndProfile(page, baseUrl, shots = {}) {
   assert.match(breadcrumb, /Suppressed Guild\s*\/\s*Roster\s*\/\s*Mana Check/i);
   await auditLightThemeAndBorders(page, 'rgb(248, 250, 252)');
   if (shots.profile) await page.screenshot({ path: shots.profile, fullPage: true });
+  return { filterBench, imgAudit };
 }

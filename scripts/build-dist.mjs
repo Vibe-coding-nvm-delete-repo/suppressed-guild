@@ -146,7 +146,7 @@ function buildHeadersContent() {
   ].join('\n');
 }
 
-function buildDistIndexHtml(indexHtml, minCss, safeInlineAudit, safeInlineNews, buildVer) {
+function buildDistIndexHtml(indexHtml, minCss, safeInlineAudit, safeInlineLoot, safeInlineNews, buildVer) {
   const cssBlockPattern = /(?:\s*<link\s+rel="stylesheet"\s+href="\/css\/[^"]+\.css"\s*\/?>)+/i;
   if (!cssBlockPattern.test(indexHtml)) {
     throw new Error('Could not find <link rel="stylesheet" href="/css/*.css" /> tags in public/index.html');
@@ -159,7 +159,7 @@ function buildDistIndexHtml(indexHtml, minCss, safeInlineAudit, safeInlineNews, 
     .replace(cssBlockPattern, `\n  <style>${minCss}</style>`)
     .replace(
       appScriptPattern,
-      `<script id="audit-data-inline" type="application/json">${safeInlineAudit}</script>\n  <script id="news-data-inline" type="application/json">${safeInlineNews}</script>\n  <script type="module" src="/app.js?v=${buildVer}"></script>`
+      `<script id="audit-data-inline" type="application/json">${safeInlineAudit}</script>\n  <script id="loot-data-inline" type="application/json">${safeInlineLoot}</script>\n  <script id="news-data-inline" type="application/json">${safeInlineNews}</script>\n  <script type="module" src="/app.js?v=${buildVer}"></script>`
     );
 }
 
@@ -205,6 +205,7 @@ async function buildDist() {
     indexHtml,
     minCss,
     escapeInlineJson(minAuditJson),
+    escapeInlineJson(minLootJson),
     escapeInlineJson(minNewsJson),
     buildVer
   );
