@@ -188,19 +188,27 @@ test('audits all 19 live players: 17 scored OK, 2 VERIFY, specific invariants & 
     assert.match(p.armoryUrl, /^https:\/\/armorywowforever\.com\/c\/forever\/us\/pvp\//);
   }
 
-  // Real /c/forever/ URL on scored players too
+  // Real /c/forever/ URL and ISO freshness timestamps on scored players
   for (const p of verified) {
     assert.match(p.armoryUrl, /^https:\/\/armorywowforever\.com\/c\/forever\//);
     assert.ok(p.missingScore >= 0 && p.missingScore <= 100);
+    assert.match(p.lastLogin, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
+    assert.match(p.armoryFetchedAt, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
   }
 
   // Zero-enchant players score 100
-  for (const name of ['Budds Lightyear', 'Cytokine Stormz', 'Thickee Mouse']) {
+  for (const name of ['Budds Lightyear', 'Thickee Mouse', 'Whiteboi Dru']) {
     const p = audit.players.find((x) => x.name === name);
     assert.ok(p, `Missing ${name}`);
     assert.equal(p.missingScore, 100, `${name} should score 100`);
     assert.equal(p.equippedValidQty, 0);
   }
+
+  // Refreshed live Dec 15 pull: Cytokine Stormz now has 6 valid enchants (score 32)
+  const cytokine = audit.players.find((x) => x.name === 'Cytokine Stormz');
+  assert.ok(cytokine, 'Missing Cytokine Stormz');
+  assert.equal(cytokine.missingScore, 32);
+  assert.equal(cytokine.equippedValidQty, 6);
 
   // Non-combat & wrong-role assertions on live players
   const mekree = audit.players.find((x) => x.name === 'Mekree Theking');
@@ -229,9 +237,9 @@ test('audits all 19 live players: 17 scored OK, 2 VERIFY, specific invariants & 
   assert.equal(aoe.role, ROLES.TANK);
   assert.ok(aoe.badges.some((b) => b.code === 'DUAL_ROLE'));
 
-  // Grouped shopping list collapses repeated armor kits (e.g. Frendzy Zone / Jug / Cytokine)
-  const cytokine = audit.players.find((x) => x.name === 'Cytokine Stormz');
-  assert.ok(cytokine.shoppingList.some((item) => item.count >= 2), 'Expected collapsed multi-slot shopping list entry');
+  // Grouped shopping list collapses repeated armor kits / enchants
+  const budds = audit.players.find((x) => x.name === 'Budds Lightyear');
+  assert.ok(budds.shoppingList.some((item) => item.count >= 2), 'Expected collapsed multi-slot shopping list entry');
 });
 
 test('back slot weight is 4 for melee/tank/hunter and 3 for caster/healer', () => {

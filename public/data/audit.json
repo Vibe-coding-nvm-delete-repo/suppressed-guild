@@ -1,785 +1,20 @@
 {
-  "generatedAt": "2026-12-15T13:50:01.139Z",
-  "fetchedAt": "2026-12-15T13:35:14.473Z",
+  "generatedAt": "2026-12-15T16:04:56.858Z",
+  "fetchedAt": "2026-12-15T16:03:27.885Z",
   "source": "https://armorywowforever.com",
   "summary": {
     "totalPlayers": 19,
     "verifiedCount": 17,
     "unverifiedCount": 2,
-    "avgMissingScore": 63.8,
-    "totalMissingEnchants": 91,
+    "avgMissingScore": 59.8,
+    "totalMissingEnchants": 85,
     "totalUpgradeableEnchants": 7,
-    "totalEquippedValid": 45,
+    "totalEquippedValid": 51,
     "totalApplicableSlots": 143,
-    "coveragePct": 31.5,
-    "playersAt100": 4
+    "coveragePct": 35.7,
+    "playersAt100": 3
   },
   "players": [
-    {
-      "name": "Cytokine Stormz",
-      "className": "Warrior",
-      "classColor": "#c69b6d",
-      "level": 60,
-      "guild": "Suppressed",
-      "region": "us",
-      "server": "pvp",
-      "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Cytokine-Stormz",
-      "status": "OK",
-      "role": "TANK",
-      "roleLabel": "Tank",
-      "specLabel": "Protection (0/18/33)",
-      "isEnhancementShaman": false,
-      "logRoles": [
-        "Tank"
-      ],
-      "logAvg": 41,
-      "bandalar": 33,
-      "oldGloor": 49,
-      "tankAvg": null,
-      "averageIlvl": 59,
-      "gearscore": 743,
-      "badges": [],
-      "missingScore": 100,
-      "missingQty": 9,
-      "upgradeQty": 0,
-      "equippedValidQty": 0,
-      "weightedMissingPoints": 50,
-      "totalApplicableWeight": 50,
-      "weaponGroup": "MH_SHIELD",
-      "slots": [
-        {
-          "slot": "NECK",
-          "slotLabel": "Neck",
-          "applicable": true,
-          "weight": 5,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 5,
-          "itemName": "Verek's Collar",
-          "itemIlvl": 56,
-          "itemQuality": "RARE",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "neck-def-5",
-            "name": "Defense +5",
-            "slot": "NECK",
-            "roles": [
-              "TANK"
-            ],
-            "effect": "+5 Defense",
-            "source": "Merchant's Favor (120 Favor)",
-            "tier": "TIER_1_BUDGET",
-            "patterns": [
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        },
-        {
-          "slot": "BACK",
-          "slotLabel": "Back",
-          "applicable": true,
-          "weight": 4,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 4,
-          "itemName": "Stoneskin Gargoyle Cape",
-          "itemIlvl": 62,
-          "itemQuality": "RARE",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "back-armor-70",
-            "name": "Armor +70 (Superior Defense)",
-            "slot": "BACK",
-            "roles": [
-              "TANK",
-              "HEALER",
-              "MELEE",
-              "CASTER",
-              "HUNTER"
-            ],
-            "effect": "+60 to +70 Armor",
-            "source": "Enchanting 265-285 (Illusion Dust)",
-            "tier": "TIER_1_BUDGET",
-            "patterns": [
-              {},
-              {},
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        },
-        {
-          "slot": "CHEST",
-          "slotLabel": "Chest",
-          "applicable": true,
-          "weight": 7,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 7,
-          "itemName": "Burnished Pridescales",
-          "itemIlvl": 61,
-          "itemQuality": "RARE",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "kit-rugged-stam-5",
-            "name": "Rugged Armor Kit (Stamina +5, Armor +40)",
-            "slot": "LEGS",
-            "slots": [
-              "CHEST",
-              "LEGS",
-              "HANDS",
-              "FEET"
-            ],
-            "roles": [
-              "TANK",
-              "MELEE",
-              "HUNTER"
-            ],
-            "effect": "+5 Stamina and +40 Armor",
-            "source": "Leatherworking 250 (Rugged Leather)",
-            "tier": "TIER_1_BUDGET",
-            "patterns": [
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        },
-        {
-          "slot": "WRIST",
-          "slotLabel": "Wrist",
-          "applicable": true,
-          "weight": 5,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 5,
-          "itemName": "Gargantuan Wristguards",
-          "itemIlvl": 63,
-          "itemQuality": "RARE",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "wrist-def-7",
-            "name": "Defense +7 / Stamina +7",
-            "slot": "WRIST",
-            "roles": [
-              "TANK",
-              "MELEE"
-            ],
-            "effect": "+7 Defense or +7/+9 Stamina",
-            "source": "Enchanting 245-270 (Illusion Dust)",
-            "tier": "TIER_1_BUDGET",
-            "patterns": [
-              {},
-              {},
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        },
-        {
-          "slot": "HANDS",
-          "slotLabel": "Hands",
-          "applicable": true,
-          "weight": 6,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 6,
-          "itemName": "Boneclenched Gauntlets",
-          "itemIlvl": 62,
-          "itemQuality": "RARE",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "kit-rugged-stam-5",
-            "name": "Rugged Armor Kit (Stamina +5, Armor +40)",
-            "slot": "LEGS",
-            "slots": [
-              "CHEST",
-              "LEGS",
-              "HANDS",
-              "FEET"
-            ],
-            "roles": [
-              "TANK",
-              "MELEE",
-              "HUNTER"
-            ],
-            "effect": "+5 Stamina and +40 Armor",
-            "source": "Leatherworking 250 (Rugged Leather)",
-            "tier": "TIER_1_BUDGET",
-            "patterns": [
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        },
-        {
-          "slot": "LEGS",
-          "slotLabel": "Legs",
-          "applicable": true,
-          "weight": 7,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 7,
-          "itemName": "Expeditionary Legplates",
-          "itemIlvl": 62,
-          "itemQuality": "RARE",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "kit-rugged-stam-5",
-            "name": "Rugged Armor Kit (Stamina +5, Armor +40)",
-            "slot": "LEGS",
-            "slots": [
-              "CHEST",
-              "LEGS",
-              "HANDS",
-              "FEET"
-            ],
-            "roles": [
-              "TANK",
-              "MELEE",
-              "HUNTER"
-            ],
-            "effect": "+5 Stamina and +40 Armor",
-            "source": "Leatherworking 250 (Rugged Leather)",
-            "tier": "TIER_1_BUDGET",
-            "patterns": [
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        },
-        {
-          "slot": "FEET",
-          "slotLabel": "Feet",
-          "applicable": true,
-          "weight": 6,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 6,
-          "itemName": "Boots of Valor",
-          "itemIlvl": 59,
-          "itemQuality": "RARE",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "kit-rugged-stam-5",
-            "name": "Rugged Armor Kit (Stamina +5, Armor +40)",
-            "slot": "LEGS",
-            "slots": [
-              "CHEST",
-              "LEGS",
-              "HANDS",
-              "FEET"
-            ],
-            "roles": [
-              "TANK",
-              "MELEE",
-              "HUNTER"
-            ],
-            "effect": "+5 Stamina and +40 Armor",
-            "source": "Leatherworking 250 (Rugged Leather)",
-            "tier": "TIER_1_BUDGET",
-            "patterns": [
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        },
-        {
-          "slot": "MAIN_HAND",
-          "slotLabel": "Main Hand",
-          "applicable": true,
-          "weight": 6,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 6,
-          "itemName": "Scaleguard Scimitar",
-          "itemIlvl": 63,
-          "itemQuality": "RARE",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "mh-fiery",
-            "name": "Fiery Weapon",
-            "slot": "MAIN_HAND",
-            "slots": [
-              "MAIN_HAND",
-              "OFF_HAND"
-            ],
-            "roles": [
-              "MELEE",
-              "TANK"
-            ],
-            "effect": "40 Fire Damage Proc",
-            "source": "Enchanting 265 (Small Radiant Shard + Essence of Fire)",
-            "tier": "TIER_1_BUDGET",
-            "patterns": [
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        },
-        {
-          "slot": "OFF_HAND",
-          "slotLabel": "Off Hand",
-          "applicable": true,
-          "weight": 4,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 4,
-          "itemName": "Crest of Retribution",
-          "itemIlvl": 60,
-          "itemQuality": "RARE",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "oh-shield-stam-7",
-            "name": "Greater Stamina (+7 Stamina)",
-            "slot": "OFF_HAND",
-            "roles": [
-              "TANK"
-            ],
-            "effect": "+7 Stamina on Shield",
-            "source": "Enchanting 265 (Dream Dust)",
-            "tier": "TIER_1_BUDGET",
-            "patterns": [
-              {},
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        },
-        {
-          "slot": "RANGED",
-          "slotLabel": "Ranged",
-          "applicable": false,
-          "weight": 0,
-          "verdict": "N/A",
-          "penaltyRate": 0,
-          "penaltyPoints": 0,
-          "itemName": "Gutcutter Hatchet",
-          "itemIlvl": 48,
-          "itemQuality": "RARE",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": null,
-          "reason": "Excluded from weapon group"
-        }
-      ],
-      "missingImpactful": [
-        {
-          "slot": "NECK",
-          "slotLabel": "Neck",
-          "applicable": true,
-          "weight": 5,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 5,
-          "itemName": "Verek's Collar",
-          "itemIlvl": 56,
-          "itemQuality": "RARE",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "neck-def-5",
-            "name": "Defense +5",
-            "slot": "NECK",
-            "roles": [
-              "TANK"
-            ],
-            "effect": "+5 Defense",
-            "source": "Merchant's Favor (120 Favor)",
-            "tier": "TIER_1_BUDGET",
-            "patterns": [
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        },
-        {
-          "slot": "BACK",
-          "slotLabel": "Back",
-          "applicable": true,
-          "weight": 4,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 4,
-          "itemName": "Stoneskin Gargoyle Cape",
-          "itemIlvl": 62,
-          "itemQuality": "RARE",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "back-armor-70",
-            "name": "Armor +70 (Superior Defense)",
-            "slot": "BACK",
-            "roles": [
-              "TANK",
-              "HEALER",
-              "MELEE",
-              "CASTER",
-              "HUNTER"
-            ],
-            "effect": "+60 to +70 Armor",
-            "source": "Enchanting 265-285 (Illusion Dust)",
-            "tier": "TIER_1_BUDGET",
-            "patterns": [
-              {},
-              {},
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        },
-        {
-          "slot": "CHEST",
-          "slotLabel": "Chest",
-          "applicable": true,
-          "weight": 7,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 7,
-          "itemName": "Burnished Pridescales",
-          "itemIlvl": 61,
-          "itemQuality": "RARE",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "kit-rugged-stam-5",
-            "name": "Rugged Armor Kit (Stamina +5, Armor +40)",
-            "slot": "LEGS",
-            "slots": [
-              "CHEST",
-              "LEGS",
-              "HANDS",
-              "FEET"
-            ],
-            "roles": [
-              "TANK",
-              "MELEE",
-              "HUNTER"
-            ],
-            "effect": "+5 Stamina and +40 Armor",
-            "source": "Leatherworking 250 (Rugged Leather)",
-            "tier": "TIER_1_BUDGET",
-            "patterns": [
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        },
-        {
-          "slot": "WRIST",
-          "slotLabel": "Wrist",
-          "applicable": true,
-          "weight": 5,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 5,
-          "itemName": "Gargantuan Wristguards",
-          "itemIlvl": 63,
-          "itemQuality": "RARE",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "wrist-def-7",
-            "name": "Defense +7 / Stamina +7",
-            "slot": "WRIST",
-            "roles": [
-              "TANK",
-              "MELEE"
-            ],
-            "effect": "+7 Defense or +7/+9 Stamina",
-            "source": "Enchanting 245-270 (Illusion Dust)",
-            "tier": "TIER_1_BUDGET",
-            "patterns": [
-              {},
-              {},
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        },
-        {
-          "slot": "HANDS",
-          "slotLabel": "Hands",
-          "applicable": true,
-          "weight": 6,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 6,
-          "itemName": "Boneclenched Gauntlets",
-          "itemIlvl": 62,
-          "itemQuality": "RARE",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "kit-rugged-stam-5",
-            "name": "Rugged Armor Kit (Stamina +5, Armor +40)",
-            "slot": "LEGS",
-            "slots": [
-              "CHEST",
-              "LEGS",
-              "HANDS",
-              "FEET"
-            ],
-            "roles": [
-              "TANK",
-              "MELEE",
-              "HUNTER"
-            ],
-            "effect": "+5 Stamina and +40 Armor",
-            "source": "Leatherworking 250 (Rugged Leather)",
-            "tier": "TIER_1_BUDGET",
-            "patterns": [
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        },
-        {
-          "slot": "LEGS",
-          "slotLabel": "Legs",
-          "applicable": true,
-          "weight": 7,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 7,
-          "itemName": "Expeditionary Legplates",
-          "itemIlvl": 62,
-          "itemQuality": "RARE",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "kit-rugged-stam-5",
-            "name": "Rugged Armor Kit (Stamina +5, Armor +40)",
-            "slot": "LEGS",
-            "slots": [
-              "CHEST",
-              "LEGS",
-              "HANDS",
-              "FEET"
-            ],
-            "roles": [
-              "TANK",
-              "MELEE",
-              "HUNTER"
-            ],
-            "effect": "+5 Stamina and +40 Armor",
-            "source": "Leatherworking 250 (Rugged Leather)",
-            "tier": "TIER_1_BUDGET",
-            "patterns": [
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        },
-        {
-          "slot": "FEET",
-          "slotLabel": "Feet",
-          "applicable": true,
-          "weight": 6,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 6,
-          "itemName": "Boots of Valor",
-          "itemIlvl": 59,
-          "itemQuality": "RARE",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "kit-rugged-stam-5",
-            "name": "Rugged Armor Kit (Stamina +5, Armor +40)",
-            "slot": "LEGS",
-            "slots": [
-              "CHEST",
-              "LEGS",
-              "HANDS",
-              "FEET"
-            ],
-            "roles": [
-              "TANK",
-              "MELEE",
-              "HUNTER"
-            ],
-            "effect": "+5 Stamina and +40 Armor",
-            "source": "Leatherworking 250 (Rugged Leather)",
-            "tier": "TIER_1_BUDGET",
-            "patterns": [
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        },
-        {
-          "slot": "MAIN_HAND",
-          "slotLabel": "Main Hand",
-          "applicable": true,
-          "weight": 6,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 6,
-          "itemName": "Scaleguard Scimitar",
-          "itemIlvl": 63,
-          "itemQuality": "RARE",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "mh-fiery",
-            "name": "Fiery Weapon",
-            "slot": "MAIN_HAND",
-            "slots": [
-              "MAIN_HAND",
-              "OFF_HAND"
-            ],
-            "roles": [
-              "MELEE",
-              "TANK"
-            ],
-            "effect": "40 Fire Damage Proc",
-            "source": "Enchanting 265 (Small Radiant Shard + Essence of Fire)",
-            "tier": "TIER_1_BUDGET",
-            "patterns": [
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        },
-        {
-          "slot": "OFF_HAND",
-          "slotLabel": "Off Hand",
-          "applicable": true,
-          "weight": 4,
-          "verdict": "MISSING",
-          "penaltyRate": 1,
-          "penaltyPoints": 4,
-          "itemName": "Crest of Retribution",
-          "itemIlvl": 60,
-          "itemQuality": "RARE",
-          "currentEnchant": null,
-          "currentEnchantId": null,
-          "socketBonus": null,
-          "recommendedEnchant": {
-            "id": "oh-shield-stam-7",
-            "name": "Greater Stamina (+7 Stamina)",
-            "slot": "OFF_HAND",
-            "roles": [
-              "TANK"
-            ],
-            "effect": "+7 Stamina on Shield",
-            "source": "Enchanting 265 (Dream Dust)",
-            "tier": "TIER_1_BUDGET",
-            "patterns": [
-              {},
-              {}
-            ]
-          },
-          "reason": "No enchant equipped on slot"
-        }
-      ],
-      "upgradeableSlots": [],
-      "shoppingList": [
-        {
-          "id": "neck-def-5",
-          "enchantName": "Defense +5",
-          "tier": "TIER_1_BUDGET",
-          "source": "Merchant's Favor (120 Favor)",
-          "effect": "+5 Defense",
-          "count": 1,
-          "slots": [
-            "NECK"
-          ],
-          "label": "Defense +5"
-        },
-        {
-          "id": "back-armor-70",
-          "enchantName": "Armor +70 (Superior Defense)",
-          "tier": "TIER_1_BUDGET",
-          "source": "Enchanting 265-285 (Illusion Dust)",
-          "effect": "+60 to +70 Armor",
-          "count": 1,
-          "slots": [
-            "BACK"
-          ],
-          "label": "Armor +70 (Superior Defense)"
-        },
-        {
-          "id": "kit-rugged-stam-5",
-          "enchantName": "Rugged Armor Kit (Stamina +5, Armor +40)",
-          "tier": "TIER_1_BUDGET",
-          "source": "Leatherworking 250 (Rugged Leather)",
-          "effect": "+5 Stamina and +40 Armor",
-          "count": 4,
-          "slots": [
-            "CHEST",
-            "HANDS",
-            "LEGS",
-            "FEET"
-          ],
-          "label": "4x Rugged Armor Kit (Stamina +5, Armor +40)"
-        },
-        {
-          "id": "wrist-def-7",
-          "enchantName": "Defense +7 / Stamina +7",
-          "tier": "TIER_1_BUDGET",
-          "source": "Enchanting 245-270 (Illusion Dust)",
-          "effect": "+7 Defense or +7/+9 Stamina",
-          "count": 1,
-          "slots": [
-            "WRIST"
-          ],
-          "label": "Defense +7 / Stamina +7"
-        },
-        {
-          "id": "mh-fiery",
-          "enchantName": "Fiery Weapon",
-          "tier": "TIER_1_BUDGET",
-          "source": "Enchanting 265 (Small Radiant Shard + Essence of Fire)",
-          "effect": "40 Fire Damage Proc",
-          "count": 1,
-          "slots": [
-            "MAIN_HAND"
-          ],
-          "label": "Fiery Weapon"
-        },
-        {
-          "id": "oh-shield-stam-7",
-          "enchantName": "Greater Stamina (+7 Stamina)",
-          "tier": "TIER_1_BUDGET",
-          "source": "Enchanting 265 (Dream Dust)",
-          "effect": "+7 Stamina on Shield",
-          "count": 1,
-          "slots": [
-            "OFF_HAND"
-          ],
-          "label": "Greater Stamina (+7 Stamina)"
-        }
-      ]
-    },
     {
       "name": "Whiteboi Dru",
       "className": "Druid",
@@ -789,6 +24,8 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Whiteboi-Dru",
+      "lastLogin": "2026-11-27T23:16:00.000Z",
+      "armoryFetchedAt": "2026-11-28T02:28:48.784Z",
       "status": "OK",
       "role": "MELEE",
       "roleLabel": "Melee DPS",
@@ -1496,6 +733,8 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Budds-Lightyear",
+      "lastLogin": "2026-12-06T03:01:14.000Z",
+      "armoryFetchedAt": "2026-12-06T07:53:08.958Z",
       "status": "OK",
       "role": "CASTER",
       "roleLabel": "Caster DPS",
@@ -2197,6 +1436,8 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Thickee-Mouse",
+      "lastLogin": "2026-11-28T06:09:49.000Z",
+      "armoryFetchedAt": "2026-12-05T08:03:19.422Z",
       "status": "OK",
       "role": "HEALER",
       "roleLabel": "Healer",
@@ -2901,6 +2142,8 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/F%C3%A4ll%C3%ABn-L%C3%AB%C3%A4f",
+      "lastLogin": "2026-12-01T06:04:33.000Z",
+      "armoryFetchedAt": "2026-12-02T13:00:18.257Z",
       "status": "OK",
       "role": "MELEE",
       "roleLabel": "Melee DPS",
@@ -3609,6 +2852,8 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Carlos-Mendez",
+      "lastLogin": "2026-11-12T02:15:15.000Z",
+      "armoryFetchedAt": "2026-11-12T09:14:54.120Z",
       "status": "OK",
       "role": "HUNTER",
       "roleLabel": "Hunter",
@@ -4372,6 +3617,8 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Mekree-Theking",
+      "lastLogin": "2026-12-02T03:16:56.000Z",
+      "armoryFetchedAt": "2026-12-02T18:49:28.217Z",
       "status": "OK",
       "role": "MELEE",
       "roleLabel": "Melee DPS",
@@ -5067,6 +4314,8 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Jug-Oathbrew",
+      "lastLogin": "2026-11-17T12:50:25.000Z",
+      "armoryFetchedAt": "2026-11-17T13:39:09.538Z",
       "status": "OK",
       "role": "MELEE",
       "roleLabel": "Melee DPS",
@@ -5775,6 +5024,8 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Zero-Focus",
+      "lastLogin": "2026-11-25T03:10:50.000Z",
+      "armoryFetchedAt": "2026-11-26T01:37:15.348Z",
       "status": "OK",
       "role": "MELEE",
       "roleLabel": "Melee DPS",
@@ -6352,6 +5603,8 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Cornbob-Porkbun",
+      "lastLogin": "2026-12-11T13:53:05.000Z",
+      "armoryFetchedAt": "2026-12-12T01:36:16.688Z",
       "status": "OK",
       "role": "HEALER",
       "roleLabel": "Healer",
@@ -6869,6 +6122,8 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Frendzy-Zone",
+      "lastLogin": "2026-12-06T05:24:02.000Z",
+      "armoryFetchedAt": "2026-12-06T10:13:10.163Z",
       "status": "OK",
       "role": "MELEE",
       "roleLabel": "Melee DPS",
@@ -7386,6 +6641,8 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Brother-Grippy",
+      "lastLogin": "2026-12-02T05:12:04.000Z",
+      "armoryFetchedAt": "2026-12-02T11:34:32.625Z",
       "status": "OK",
       "role": "MELEE",
       "roleLabel": "Melee DPS",
@@ -7783,6 +7040,8 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Cloud-Bane",
+      "lastLogin": "2026-12-10T14:54:13.000Z",
+      "armoryFetchedAt": "2026-12-10T15:39:37.806Z",
       "status": "OK",
       "role": "CASTER",
       "roleLabel": "Caster DPS",
@@ -8236,6 +7495,410 @@
       ]
     },
     {
+      "name": "Cytokine Stormz",
+      "className": "Warrior",
+      "classColor": "#c69b6d",
+      "level": 60,
+      "guild": "Suppressed",
+      "region": "us",
+      "server": "pvp",
+      "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Cytokine-Stormz",
+      "lastLogin": "2026-12-15T11:38:00.000Z",
+      "armoryFetchedAt": "2026-12-15T16:03:01.542Z",
+      "status": "OK",
+      "role": "TANK",
+      "roleLabel": "Tank",
+      "specLabel": "Protection (2/17/32)",
+      "isEnhancementShaman": false,
+      "logRoles": [
+        "Tank"
+      ],
+      "logAvg": 41,
+      "bandalar": 33,
+      "oldGloor": 49,
+      "tankAvg": null,
+      "averageIlvl": 60,
+      "gearscore": 763,
+      "badges": [],
+      "missingScore": 32,
+      "missingQty": 3,
+      "upgradeQty": 0,
+      "equippedValidQty": 6,
+      "weightedMissingPoints": 16,
+      "totalApplicableWeight": 50,
+      "weaponGroup": "MH_SHIELD",
+      "slots": [
+        {
+          "slot": "NECK",
+          "slotLabel": "Neck",
+          "applicable": true,
+          "weight": 5,
+          "verdict": "MISSING",
+          "penaltyRate": 1,
+          "penaltyPoints": 5,
+          "itemName": "Horn of Ve'han",
+          "itemIlvl": 61,
+          "itemQuality": "RARE",
+          "currentEnchant": null,
+          "currentEnchantId": null,
+          "socketBonus": null,
+          "recommendedEnchant": {
+            "id": "neck-def-5",
+            "name": "Defense +5",
+            "slot": "NECK",
+            "roles": [
+              "TANK"
+            ],
+            "effect": "+5 Defense",
+            "source": "Merchant's Favor (120 Favor)",
+            "tier": "TIER_1_BUDGET",
+            "patterns": [
+              {}
+            ]
+          },
+          "reason": "No enchant equipped on slot"
+        },
+        {
+          "slot": "BACK",
+          "slotLabel": "Back",
+          "applicable": true,
+          "weight": 4,
+          "verdict": "MISSING",
+          "penaltyRate": 1,
+          "penaltyPoints": 4,
+          "itemName": "Stalwart Cloak",
+          "itemIlvl": 65,
+          "itemQuality": "RARE",
+          "currentEnchant": null,
+          "currentEnchantId": null,
+          "socketBonus": null,
+          "recommendedEnchant": {
+            "id": "back-armor-70",
+            "name": "Armor +70 (Superior Defense)",
+            "slot": "BACK",
+            "roles": [
+              "TANK",
+              "HEALER",
+              "MELEE",
+              "CASTER",
+              "HUNTER"
+            ],
+            "effect": "+60 to +70 Armor",
+            "source": "Enchanting 265-285 (Illusion Dust)",
+            "tier": "TIER_1_BUDGET",
+            "patterns": [
+              {},
+              {},
+              {}
+            ]
+          },
+          "reason": "No enchant equipped on slot"
+        },
+        {
+          "slot": "CHEST",
+          "slotLabel": "Chest",
+          "applicable": true,
+          "weight": 7,
+          "verdict": "OK",
+          "penaltyRate": 0,
+          "penaltyPoints": 0,
+          "itemName": "Burnished Pridescales",
+          "itemIlvl": 61,
+          "itemQuality": "RARE",
+          "currentEnchant": "+10 Stamina",
+          "currentEnchantId": 1892,
+          "socketBonus": null,
+          "recommendedEnchant": null,
+          "reason": "Combat enchant equipped"
+        },
+        {
+          "slot": "WRIST",
+          "slotLabel": "Wrist",
+          "applicable": true,
+          "weight": 5,
+          "verdict": "OK",
+          "penaltyRate": 0,
+          "penaltyPoints": 0,
+          "itemName": "Gargantuan Wristguards",
+          "itemIlvl": 63,
+          "itemQuality": "RARE",
+          "currentEnchant": "Stamina +7",
+          "currentEnchantId": 929,
+          "socketBonus": null,
+          "recommendedEnchant": null,
+          "reason": "Valid Tier 1 Budget enchant"
+        },
+        {
+          "slot": "HANDS",
+          "slotLabel": "Hands",
+          "applicable": true,
+          "weight": 6,
+          "verdict": "OK",
+          "penaltyRate": 0,
+          "penaltyPoints": 0,
+          "itemName": "Gauntlets of Valor",
+          "itemIlvl": 59,
+          "itemQuality": "RARE",
+          "currentEnchant": "Strength +7",
+          "currentEnchantId": 927,
+          "socketBonus": null,
+          "recommendedEnchant": null,
+          "reason": "Valid Tier 2 Mid-Budget enchant"
+        },
+        {
+          "slot": "LEGS",
+          "slotLabel": "Legs",
+          "applicable": true,
+          "weight": 7,
+          "verdict": "MISSING",
+          "penaltyRate": 1,
+          "penaltyPoints": 7,
+          "itemName": "Handcrafted Mastersmith Leggings",
+          "itemIlvl": 60,
+          "itemQuality": "RARE",
+          "currentEnchant": null,
+          "currentEnchantId": null,
+          "socketBonus": null,
+          "recommendedEnchant": {
+            "id": "kit-rugged-stam-5",
+            "name": "Rugged Armor Kit (Stamina +5, Armor +40)",
+            "slot": "LEGS",
+            "slots": [
+              "CHEST",
+              "LEGS",
+              "HANDS",
+              "FEET"
+            ],
+            "roles": [
+              "TANK",
+              "MELEE",
+              "HUNTER"
+            ],
+            "effect": "+5 Stamina and +40 Armor",
+            "source": "Leatherworking 250 (Rugged Leather)",
+            "tier": "TIER_1_BUDGET",
+            "patterns": [
+              {}
+            ]
+          },
+          "reason": "No enchant equipped on slot"
+        },
+        {
+          "slot": "FEET",
+          "slotLabel": "Feet",
+          "applicable": true,
+          "weight": 6,
+          "verdict": "OK",
+          "penaltyRate": 0,
+          "penaltyPoints": 0,
+          "itemName": "Boots of Valor",
+          "itemIlvl": 59,
+          "itemQuality": "RARE",
+          "currentEnchant": "Stamina +7",
+          "currentEnchantId": 929,
+          "socketBonus": null,
+          "recommendedEnchant": null,
+          "reason": "Valid Tier 1 Budget enchant"
+        },
+        {
+          "slot": "MAIN_HAND",
+          "slotLabel": "Main Hand",
+          "applicable": true,
+          "weight": 6,
+          "verdict": "OK",
+          "penaltyRate": 0,
+          "penaltyPoints": 0,
+          "itemName": "Cinderedge Crescent",
+          "itemIlvl": 63,
+          "itemQuality": "RARE",
+          "currentEnchant": "Crusader",
+          "currentEnchantId": 1900,
+          "socketBonus": null,
+          "recommendedEnchant": null,
+          "reason": "BiS/Raid-tier enchant (Crusader)"
+        },
+        {
+          "slot": "OFF_HAND",
+          "slotLabel": "Off Hand",
+          "applicable": true,
+          "weight": 4,
+          "verdict": "OK",
+          "penaltyRate": 0,
+          "penaltyPoints": 0,
+          "itemName": "Draconian Deflector",
+          "itemIlvl": 63,
+          "itemQuality": "RARE",
+          "currentEnchant": "Stamina +9",
+          "currentEnchantId": 1886,
+          "socketBonus": null,
+          "recommendedEnchant": null,
+          "reason": "Combat enchant equipped"
+        },
+        {
+          "slot": "RANGED",
+          "slotLabel": "Ranged",
+          "applicable": false,
+          "weight": 0,
+          "verdict": "N/A",
+          "penaltyRate": 0,
+          "penaltyPoints": 0,
+          "itemName": "Crystalstring Hornbow",
+          "itemIlvl": 65,
+          "itemQuality": "EPIC",
+          "currentEnchant": null,
+          "currentEnchantId": null,
+          "socketBonus": null,
+          "recommendedEnchant": null,
+          "reason": "Excluded from weapon group"
+        }
+      ],
+      "missingImpactful": [
+        {
+          "slot": "NECK",
+          "slotLabel": "Neck",
+          "applicable": true,
+          "weight": 5,
+          "verdict": "MISSING",
+          "penaltyRate": 1,
+          "penaltyPoints": 5,
+          "itemName": "Horn of Ve'han",
+          "itemIlvl": 61,
+          "itemQuality": "RARE",
+          "currentEnchant": null,
+          "currentEnchantId": null,
+          "socketBonus": null,
+          "recommendedEnchant": {
+            "id": "neck-def-5",
+            "name": "Defense +5",
+            "slot": "NECK",
+            "roles": [
+              "TANK"
+            ],
+            "effect": "+5 Defense",
+            "source": "Merchant's Favor (120 Favor)",
+            "tier": "TIER_1_BUDGET",
+            "patterns": [
+              {}
+            ]
+          },
+          "reason": "No enchant equipped on slot"
+        },
+        {
+          "slot": "BACK",
+          "slotLabel": "Back",
+          "applicable": true,
+          "weight": 4,
+          "verdict": "MISSING",
+          "penaltyRate": 1,
+          "penaltyPoints": 4,
+          "itemName": "Stalwart Cloak",
+          "itemIlvl": 65,
+          "itemQuality": "RARE",
+          "currentEnchant": null,
+          "currentEnchantId": null,
+          "socketBonus": null,
+          "recommendedEnchant": {
+            "id": "back-armor-70",
+            "name": "Armor +70 (Superior Defense)",
+            "slot": "BACK",
+            "roles": [
+              "TANK",
+              "HEALER",
+              "MELEE",
+              "CASTER",
+              "HUNTER"
+            ],
+            "effect": "+60 to +70 Armor",
+            "source": "Enchanting 265-285 (Illusion Dust)",
+            "tier": "TIER_1_BUDGET",
+            "patterns": [
+              {},
+              {},
+              {}
+            ]
+          },
+          "reason": "No enchant equipped on slot"
+        },
+        {
+          "slot": "LEGS",
+          "slotLabel": "Legs",
+          "applicable": true,
+          "weight": 7,
+          "verdict": "MISSING",
+          "penaltyRate": 1,
+          "penaltyPoints": 7,
+          "itemName": "Handcrafted Mastersmith Leggings",
+          "itemIlvl": 60,
+          "itemQuality": "RARE",
+          "currentEnchant": null,
+          "currentEnchantId": null,
+          "socketBonus": null,
+          "recommendedEnchant": {
+            "id": "kit-rugged-stam-5",
+            "name": "Rugged Armor Kit (Stamina +5, Armor +40)",
+            "slot": "LEGS",
+            "slots": [
+              "CHEST",
+              "LEGS",
+              "HANDS",
+              "FEET"
+            ],
+            "roles": [
+              "TANK",
+              "MELEE",
+              "HUNTER"
+            ],
+            "effect": "+5 Stamina and +40 Armor",
+            "source": "Leatherworking 250 (Rugged Leather)",
+            "tier": "TIER_1_BUDGET",
+            "patterns": [
+              {}
+            ]
+          },
+          "reason": "No enchant equipped on slot"
+        }
+      ],
+      "upgradeableSlots": [],
+      "shoppingList": [
+        {
+          "id": "neck-def-5",
+          "enchantName": "Defense +5",
+          "tier": "TIER_1_BUDGET",
+          "source": "Merchant's Favor (120 Favor)",
+          "effect": "+5 Defense",
+          "count": 1,
+          "slots": [
+            "NECK"
+          ],
+          "label": "Defense +5"
+        },
+        {
+          "id": "back-armor-70",
+          "enchantName": "Armor +70 (Superior Defense)",
+          "tier": "TIER_1_BUDGET",
+          "source": "Enchanting 265-285 (Illusion Dust)",
+          "effect": "+60 to +70 Armor",
+          "count": 1,
+          "slots": [
+            "BACK"
+          ],
+          "label": "Armor +70 (Superior Defense)"
+        },
+        {
+          "id": "kit-rugged-stam-5",
+          "enchantName": "Rugged Armor Kit (Stamina +5, Armor +40)",
+          "tier": "TIER_1_BUDGET",
+          "source": "Leatherworking 250 (Rugged Leather)",
+          "effect": "+5 Stamina and +40 Armor",
+          "count": 1,
+          "slots": [
+            "LEGS"
+          ],
+          "label": "Rugged Armor Kit (Stamina +5, Armor +40)"
+        }
+      ]
+    },
+    {
       "name": "Mana Check",
       "className": "Mage",
       "classColor": "#3fc7eb",
@@ -8244,6 +7907,8 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Mana-Check",
+      "lastLogin": "2026-12-11T04:06:23.000Z",
+      "armoryFetchedAt": "2026-12-11T21:00:22.957Z",
       "status": "OK",
       "role": "CASTER",
       "roleLabel": "Caster DPS",
@@ -8638,6 +8303,8 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Tatertot-Surprise",
+      "lastLogin": "2026-12-15T11:48:48.000Z",
+      "armoryFetchedAt": "2026-12-15T13:28:54.305Z",
       "status": "OK",
       "role": "CASTER",
       "roleLabel": "Caster DPS",
@@ -9092,6 +8759,8 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Aoe-Ceo",
+      "lastLogin": "2026-12-10T14:04:29.000Z",
+      "armoryFetchedAt": "2026-12-10T17:18:31.841Z",
       "status": "OK",
       "role": "TANK",
       "roleLabel": "Tank",
@@ -9363,6 +9032,8 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Lodie-Thunderbeard",
+      "lastLogin": "2026-12-10T15:06:02.000Z",
+      "armoryFetchedAt": "2026-12-10T15:43:55.627Z",
       "status": "OK",
       "role": "MELEE",
       "roleLabel": "Melee DPS",
@@ -9643,6 +9314,8 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Gerthy-Bahkshawts",
+      "lastLogin": null,
+      "armoryFetchedAt": null,
       "status": "VERIFY",
       "role": "MELEE",
       "roleLabel": "Melee DPS",
@@ -9684,6 +9357,8 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Tiny-Smoke",
+      "lastLogin": null,
+      "armoryFetchedAt": null,
       "status": "VERIFY",
       "role": "CASTER",
       "roleLabel": "Caster DPS",
@@ -9937,7 +9612,7 @@
         "source": "Leatherworking 250 (Rugged Leather)",
         "tier": "TIER_1_BUDGET",
         "equippedCount": 3,
-        "neededCount": 4
+        "neededCount": 1
       },
       {
         "id": "wrist-str-7",
@@ -9964,8 +9639,8 @@
         "effect": "+7 Defense or +7/+9 Stamina",
         "source": "Enchanting 245-270 (Illusion Dust)",
         "tier": "TIER_1_BUDGET",
-        "equippedCount": 1,
-        "neededCount": 1
+        "equippedCount": 2,
+        "neededCount": 0
       },
       {
         "id": "wrist-agi-5",
@@ -10049,7 +9724,7 @@
         "effect": "+7 to +10 Strength",
         "source": "Enchanting 225+ / WoW Forever Gloves",
         "tier": "TIER_2_MID",
-        "equippedCount": 1,
+        "equippedCount": 2,
         "neededCount": 0
       },
       {
@@ -10125,7 +9800,7 @@
         "effect": "+7 Stamina",
         "source": "Enchanting 260 (Dream Dust)",
         "tier": "TIER_1_BUDGET",
-        "equippedCount": 0,
+        "equippedCount": 1,
         "neededCount": 0
       },
       {
@@ -10140,7 +9815,7 @@
         "source": "Enchanting 265 (Small Radiant Shard + Essence of Fire)",
         "tier": "TIER_1_BUDGET",
         "equippedCount": 2,
-        "neededCount": 6
+        "neededCount": 5
       },
       {
         "id": "mh-striking-5",
@@ -10210,7 +9885,7 @@
         "source": "Enchanting 265 (Dream Dust)",
         "tier": "TIER_1_BUDGET",
         "equippedCount": 0,
-        "neededCount": 1
+        "neededCount": 0
       },
       {
         "id": "oh-caster-wisdom",
@@ -10265,7 +9940,7 @@
         "effect": "+100 Strength & Heal on Hit Proc",
         "source": "Enchanting 300 (Righteous Orbs + Large Brilliant Shards)",
         "reason": "Expensive BiS (Righteous Orbs); Fiery Weapon or +5/+9 Damage is the affordable target.",
-        "equippedCount": 3
+        "equippedCount": 4
       },
       {
         "id": "excl-sp-30",
@@ -10368,6 +10043,39 @@
     ],
     "seenEnchants": [
       {
+        "name": "Crusader",
+        "count": 4,
+        "players": [
+          "Zero Focus",
+          "Frendzy Zone",
+          "Cytokine Stormz",
+          "Lodie Thunderbeard"
+        ],
+        "slots": [
+          "MAIN_HAND"
+        ],
+        "verdicts": [
+          "OK"
+        ]
+      },
+      {
+        "name": "Strength +7",
+        "count": 4,
+        "players": [
+          "Zero Focus",
+          "Brother Grippy",
+          "Cytokine Stormz",
+          "Lodie Thunderbeard"
+        ],
+        "slots": [
+          "WRIST",
+          "HANDS"
+        ],
+        "verdicts": [
+          "OK"
+        ]
+      },
+      {
         "name": "Armor +60",
         "count": 3,
         "players": [
@@ -10377,21 +10085,6 @@
         ],
         "slots": [
           "BACK"
-        ],
-        "verdicts": [
-          "OK"
-        ]
-      },
-      {
-        "name": "Crusader",
-        "count": 3,
-        "players": [
-          "Zero Focus",
-          "Frendzy Zone",
-          "Lodie Thunderbeard"
-        ],
-        "slots": [
-          "MAIN_HAND"
         ],
         "verdicts": [
           "OK"
@@ -10476,18 +10169,19 @@
         ]
       },
       {
-        "name": "Strength +7",
+        "name": "Stamina +7",
         "count": 3,
         "players": [
-          "Zero Focus",
-          "Brother Grippy",
-          "Lodie Thunderbeard"
+          "Cytokine Stormz",
+          "Tatertot Surprise"
         ],
         "slots": [
-          "WRIST"
+          "WRIST",
+          "FEET"
         ],
         "verdicts": [
-          "OK"
+          "OK",
+          "UPGRADEABLE"
         ]
       },
       {
@@ -10602,6 +10296,19 @@
         ],
         "verdicts": [
           "WRONG_ROLE",
+          "OK"
+        ]
+      },
+      {
+        "name": "+10 Stamina",
+        "count": 1,
+        "players": [
+          "Cytokine Stormz"
+        ],
+        "slots": [
+          "CHEST"
+        ],
+        "verdicts": [
           "OK"
         ]
       },
@@ -10775,19 +10482,6 @@
         ]
       },
       {
-        "name": "Stamina +7",
-        "count": 1,
-        "players": [
-          "Tatertot Surprise"
-        ],
-        "slots": [
-          "WRIST"
-        ],
-        "verdicts": [
-          "UPGRADEABLE"
-        ]
-      },
-      {
         "name": "Stamina +8",
         "count": 1,
         "players": [
@@ -10795,6 +10489,19 @@
         ],
         "slots": [
           "CHEST"
+        ],
+        "verdicts": [
+          "OK"
+        ]
+      },
+      {
+        "name": "Stamina +9",
+        "count": 1,
+        "players": [
+          "Cytokine Stormz"
+        ],
+        "slots": [
+          "OFF_HAND"
         ],
         "verdicts": [
           "OK"

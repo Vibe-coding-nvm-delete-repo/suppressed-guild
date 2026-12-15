@@ -44,6 +44,12 @@ export function normalizeArmoryUrl(url, { region = 'us', server = 'pvp', name = 
   return `https://armorywowforever.com/c/forever/${region || 'us'}/${server || 'pvp'}/${slug}`;
 }
 
+function toIsoOrNull(val) {
+  if (val === null || val === undefined || val === '') return null;
+  const d = new Date(val);
+  return Number.isNaN(d.getTime()) ? null : d.toISOString();
+}
+
 export function getActiveTalentInfo(talents) {
   if (!Array.isArray(talents) || talents.length === 0) {
     return { primaryTree: null, pointsStr: null, label: 'Unknown' };
@@ -242,6 +248,8 @@ export function scorePlayer(player) {
       region: 'us',
       server: 'pvp',
       armoryUrl: null,
+      lastLogin: null,
+      armoryFetchedAt: null,
       status: 'VERIFY',
       role: ROLES.MELEE,
       roleLabel: 'Unknown',
@@ -277,6 +285,8 @@ export function scorePlayer(player) {
   const level = player.armory?.level ?? player.level ?? 60;
   const logRoles = Array.isArray(player.logRoles) ? player.logRoles : [];
 
+  const lastLogin = toIsoOrNull(player.lastLogin ?? player.armory?.lastLogin);
+  const armoryFetchedAt = toIsoOrNull(player.armoryFetchedAt ?? player.armory?.fetchedAt);
   const roleInfo = detectPlayerRole(player);
   const badges = [];
 
@@ -313,6 +323,8 @@ export function scorePlayer(player) {
       region,
       server,
       armoryUrl,
+      lastLogin,
+      armoryFetchedAt,
       status: 'VERIFY',
       role: roleInfo.role,
       roleLabel: roleInfo.roleLabel,
@@ -450,6 +462,8 @@ export function scorePlayer(player) {
     region,
     server,
     armoryUrl,
+    lastLogin,
+    armoryFetchedAt,
     status: 'OK',
     role: roleInfo.role,
     roleLabel: roleInfo.roleLabel,

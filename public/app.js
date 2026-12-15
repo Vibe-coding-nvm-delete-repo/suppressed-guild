@@ -66,6 +66,17 @@ function formatDate(iso) {
   });
 }
 
+function formatShortDate(iso) {
+  if (!iso) return null;
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return null;
+  return d.toLocaleDateString(undefined, {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
+}
+
 function getScoreBarColor(score) {
   if (score === null || score === undefined) return '#64748b';
   if (score >= 75) return '#f87171';
@@ -130,7 +141,7 @@ async function copyText(text, btn) {
 
 function renderKpis() {
   const s = state.audit.summary;
-  document.getElementById('snapshotMeta').textContent = `Live Armory Snapshot: ${formatDate(state.audit.fetchedAt)}`;
+  document.getElementById('snapshotMeta').textContent = `Live Battle.net Sync: ${formatDate(state.audit.fetchedAt)}`;
   document.getElementById('kpiAvgScore').textContent = `${s.avgMissingScore.toFixed(1)}`;
   document.getElementById('kpiAvgSub').textContent = `Out of 100 (${s.verifiedCount} verified raiders)`;
   document.getElementById('kpiMissingTotal').textContent = `${s.totalMissingEnchants}`;
@@ -351,6 +362,8 @@ function renderRosterTable() {
           : '<span class="verdict-badge verdict-ok">All Covered</span>';
     }
 
+    const lastLoginLabel = formatShortDate(p.lastLogin);
+
     rowsHtml.push(`
       <tr class="player-row ${isExpanded ? 'expanded' : ''}" data-player="${escapeHtml(p.name)}" tabindex="0" aria-expanded="${isExpanded}">
         <td class="col-rank">${idx + 1}</td>
@@ -359,7 +372,7 @@ function renderRosterTable() {
             <span class="player-name" style="color:${escapeHtml(safeHexColor(p.classColor))}">${escapeHtml(p.name)}</span>
             <a class="armory-link" href="${escapeHtml(safeArmoryUrl(p.armoryUrl))}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Armory</a>
           </div>
-          <div class="player-sub">${escapeHtml(p.className)} &middot; ${escapeHtml(p.guild || 'No Guild')}</div>
+          <div class="player-sub">${escapeHtml(p.className)} &middot; ${escapeHtml(p.guild || 'No Guild')}${lastLoginLabel ? ` &middot; Last Login: ${escapeHtml(lastLoginLabel)}` : ''}</div>
           ${renderBadges(p)}
         </td>
         <td>

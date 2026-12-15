@@ -46,7 +46,7 @@ const EXTRA_POTENTIAL_SLOTS = ['OFF_HAND', 'RANGED'];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function fetchJson(url, retries = 5) {
+async function fetchJson(url, retries = 1) {
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
       const res = await fetch(url, {
@@ -55,18 +55,20 @@ async function fetchJson(url, retries = 5) {
           Accept: 'application/json',
         },
       });
-      if (res.status === 404) return { ok: false, status: 404, data: null };
       if (res.status === 429) {
         const retryAfter = Number(res.headers.get('retry-after'));
         const waitMs = Number.isFinite(retryAfter) && retryAfter > 0
           ? retryAfter * 1000
-          : 10000 * (attempt + 1);
+          : 2000 * (attempt + 1);
         console.warn(`  [429] rate-limited on ${url}, waiting ${waitMs}ms (attempt ${attempt + 1}/${retries + 1})`);
         if (attempt === retries) {
           return { ok: false, status: 429, error: 'HTTP 429 Too Many Requests', data: null };
         }
         await sleep(waitMs);
         continue;
+      }
+      if (res.status >= 400 && res.status < 500) {
+        return { ok: false, status: res.status, error: `HTTP ${res.status}`, data: null };
       }
       if (!res.ok) {
         throw new Error(`HTTP ${res.status} for ${url}`);
@@ -77,7 +79,7 @@ async function fetchJson(url, retries = 5) {
       if (attempt === retries) {
         return { ok: false, status: 0, error: err.message, data: null };
       }
-      await sleep(1500 * (attempt + 1));
+      await sleep(1000 * (attempt + 1));
     }
   }
 }
@@ -102,8 +104,8 @@ function pickSuggestCandidate(results, targetName) {
 async function resolvePlayer(player, index) {
   const slug = toSlug(player.name);
 
-  // Fast path: try us/pvp directly first (1 request per player)
-  const primaryApiUrl = `${BASE_URL}/api/character/forever/us/pvp/${slug}`;
+  // Fast path: try us/pvp directly first (1 request per player) with ?refresh=1
+  const primaryApiUrl = `${BASE_URL}/api/character/forever/us/pvp/${slug}?refresh=1`;
   const primaryRes = await fetchJson(primaryApiUrl);
   if (primaryRes.ok && primaryRes.data && primaryRes.data.name) {
     console.log(`[${index + 1}/${ROSTER.length}] ${player.name} -> FOUND (us/pvp)`);
@@ -114,6 +116,8 @@ async function resolvePlayer(player, index) {
       server: primaryRes.data.server || 'pvp',
       armoryUrl: `${BASE_URL}/c/forever/us/pvp/${slug}`,
       apiUrl: primaryApiUrl,
+      armoryFetchedAt: primaryRes.data.fetchedAt ?? null,
+      lastLogin: primaryRes.data.lastLogin ?? null,
       armory: primaryRes.data,
       talents: primaryRes.data.talents ?? null,
     };
@@ -128,13 +132,15 @@ async function resolvePlayer(player, index) {
       server: null,
       armoryUrl: null,
       apiUrl: null,
+      armoryFetchedAt: null,
+      lastLogin: null,
       armory: null,
       talents: null,
     };
   }
 
   // Fallback only on 404: query suggest, then remaining region/server combinations
-  await sleep(2500);
+  await sleep(300);
   const suggestUrl = `${BASE_URL}/api/suggest?kind=character&flavor=forever&q=${encodeURIComponent(player.name)}`;
   const suggestRes = await fetchJson(suggestUrl);
 
@@ -158,8 +164,8 @@ async function resolvePlayer(player, index) {
 
   for (const cand of candidates) {
     if (cand.region === 'us' && cand.server === 'pvp' && cand.slug === slug) continue;
-    await sleep(2500);
-    const apiUrl = `${BASE_URL}/api/character/forever/${cand.region}/${cand.server}/${cand.slug}`;
+    await sleep(300);
+    const apiUrl = `${BASE_URL}/api/character/forever/${cand.region}/${cand.server}/${cand.slug}?refresh=1`;
     const charRes = await fetchJson(apiUrl);
     if (charRes.ok && charRes.data && charRes.data.name) {
       const armoryUrl = `${BASE_URL}/c/forever/${cand.region}/${cand.server}/${cand.slug}`;
@@ -171,6 +177,8 @@ async function resolvePlayer(player, index) {
         server: charRes.data.server || cand.server,
         armoryUrl,
         apiUrl,
+        armoryFetchedAt: charRes.data.fetchedAt ?? null,
+        lastLogin: charRes.data.lastLogin ?? null,
         armory: charRes.data,
         talents: charRes.data.talents ?? null,
       };
@@ -185,6 +193,8 @@ async function resolvePlayer(player, index) {
     server: null,
     armoryUrl: null,
     apiUrl: null,
+    armoryFetchedAt: null,
+    lastLogin: null,
     armory: null,
     talents: null,
   };
@@ -209,7 +219,7 @@ async function runWithConcurrency(items, limit, fn) {
     while (idx < items.length) {
       const current = idx++;
       results[current] = await fn(items[current], current);
-      if (idx < items.length) await sleep(2500);
+      if (idx < items.length) await sleep(300);
     }
   }
   await Promise.all(Array.from({ length: Math.min(limit, items.length) }, () => worker()));
@@ -331,6 +341,21 @@ async function main() {
 
   console.log(`RESOLVED: ${resolvedCount}/${ROSTER.length}`);
   console.log(`NOT_FOUND: ${notFound.length ? notFound.join(', ') : 'None'}`);
+  console.log('');
+  console.log('Name | lastLogin | armoryFetchedAt | Class | Guild | Avg iLvl | Enchants');
+  console.log('-----|-----------|-----------------|-------|-------|----------|---------');
+  for (const p of players) {
+    if (p.status !== 'FOUND') {
+      console.log(`${p.name} | - | - | ${p.className || 'VERIFY'} | ${p.guild || '-'} | - | 0`);
+      continue;
+    }
+    const items = p.armory?.items || [];
+    const enchantedCount = items.filter((it) => Boolean(it?.enchant)).length;
+    console.log(
+      `${p.name} | ${p.lastLogin || '-'} | ${p.armoryFetchedAt || '-'} | ${p.armory?.className || 'Unknown'} | ${p.armory?.guild || 'None'} | ${p.armory?.averageIlvl ?? '-'} | ${enchantedCount}/${items.length}`
+    );
+  }
+  console.log('');
   console.log(`UNIQUE_ENCHANTS (${uniqueEnchants.size}):`);
   for (const e of [...uniqueEnchants].sort()) {
     console.log(`  - ${e}`);

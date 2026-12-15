@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-15T13:35:14.473Z",
+  "fetchedAt": "2026-12-15T16:03:27.885Z",
   "source": "https://armorywowforever.com",
   "totalPlayers": 19,
   "resolvedCount": 17,
@@ -16,7 +16,9 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Tatertot-Surprise",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Tatertot-Surprise",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Tatertot-Surprise?refresh=1",
+      "armoryFetchedAt": 1797341334305,
+      "lastLogin": 1797335328000,
       "armory": {
         "schema": 10,
         "blizzardId": 9930466,
@@ -809,6 +811,7 @@
         },
         "fetchedAt": 1797341334305,
         "fromCache": true,
+        "verify": true,
         "raceRanks": {
           "cls": "mage",
           "region": "us",
@@ -1161,7 +1164,9 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Mekree-Theking",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Mekree-Theking",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Mekree-Theking?refresh=1",
+      "armoryFetchedAt": 1796237368217,
+      "lastLogin": 1796181416000,
       "armory": {
         "schema": 10,
         "blizzardId": 5369720,
@@ -2390,7 +2395,9 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Lodie-Thunderbeard",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Lodie-Thunderbeard",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Lodie-Thunderbeard?refresh=1",
+      "armoryFetchedAt": 1796917435627,
+      "lastLogin": 1796915162000,
       "armory": {
         "schema": 10,
         "blizzardId": 6368352,
@@ -3517,7 +3524,9 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Cloud-Bane",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Cloud-Bane",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Cloud-Bane?refresh=1",
+      "armoryFetchedAt": 1796917177806,
+      "lastLogin": 1796914453000,
       "armory": {
         "schema": 10,
         "blizzardId": 6978336,
@@ -4639,6 +4648,8 @@
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Gerthy-Bahkshawts",
       "apiUrl": null,
+      "armoryFetchedAt": null,
+      "lastLogin": null,
       "armory": null,
       "talents": null,
       "className": "Rogue",
@@ -4659,7 +4670,9 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Zero-Focus",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Zero-Focus",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Zero-Focus?refresh=1",
+      "armoryFetchedAt": 1795657035348,
+      "lastLogin": 1795576250000,
       "armory": {
         "schema": 10,
         "blizzardId": 6537171,
@@ -5375,7 +5388,9 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Frendzy-Zone",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Frendzy-Zone",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Frendzy-Zone?refresh=1",
+      "armoryFetchedAt": 1796551990163,
+      "lastLogin": 1796534642000,
       "armory": {
         "schema": 10,
         "blizzardId": 912148,
@@ -6449,7 +6464,9 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Mana-Check",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Mana-Check",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Mana-Check?refresh=1",
+      "armoryFetchedAt": 1797022822957,
+      "lastLogin": 1796961983000,
       "armory": {
         "schema": 10,
         "blizzardId": 2933498,
@@ -7542,7 +7559,9 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Jug-Oathbrew",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Jug-Oathbrew",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Jug-Oathbrew?refresh=1",
+      "armoryFetchedAt": 1794922749538,
+      "lastLogin": 1794919825000,
       "armory": {
         "schema": 10,
         "blizzardId": 7375639,
@@ -8458,7 +8477,9 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Aoe-Ceo",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Aoe-Ceo",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Aoe-Ceo?refresh=1",
+      "armoryFetchedAt": 1796923111841,
+      "lastLogin": 1796911469000,
       "armory": {
         "schema": 10,
         "blizzardId": 6617121,
@@ -9575,7 +9596,9 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Budds-Lightyear",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Budds-Lightyear",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Budds-Lightyear?refresh=1",
+      "armoryFetchedAt": 1796543588958,
+      "lastLogin": 1796526074000,
       "armory": {
         "schema": 10,
         "blizzardId": 7164119,
@@ -10678,6 +10701,8 @@
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Tiny-Smoke",
       "apiUrl": null,
+      "armoryFetchedAt": null,
+      "lastLogin": null,
       "armory": null,
       "talents": null,
       "className": "Priest",
@@ -10698,7 +10723,9 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Carlos-Mendez",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Carlos-Mendez",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Carlos-Mendez?refresh=1",
+      "armoryFetchedAt": 1794474894120,
+      "lastLogin": 1794449715000,
       "armory": {
         "schema": 10,
         "blizzardId": 6277915,
@@ -11298,7 +11325,9 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Brother-Grippy",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Brother-Grippy",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Brother-Grippy?refresh=1",
+      "armoryFetchedAt": 1796211272625,
+      "lastLogin": 1796188324000,
       "armory": {
         "schema": 10,
         "blizzardId": 7007793,
@@ -12428,7 +12457,9 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/F%C3%A4ll%C3%ABn-L%C3%AB%C3%A4f",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/F%C3%A4ll%C3%ABn-L%C3%AB%C3%A4f",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/F%C3%A4ll%C3%ABn-L%C3%AB%C3%A4f?refresh=1",
+      "armoryFetchedAt": 1796216418257,
+      "lastLogin": 1796105073000,
       "armory": {
         "schema": 10,
         "blizzardId": 7158623,
@@ -13224,7 +13255,9 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Cytokine-Stormz",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Cytokine-Stormz",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Cytokine-Stormz?refresh=1",
+      "armoryFetchedAt": 1797350581542,
+      "lastLogin": 1797334680000,
       "armory": {
         "schema": 10,
         "blizzardId": 5624489,
@@ -13239,13 +13272,13 @@
         "guild": "Suppressed",
         "guildSlug": "suppressed",
         "guildServer": null,
-        "lastLogin": 1796098495000,
+        "lastLogin": 1797334680000,
         "region": "us",
         "server": "pvp",
         "serverName": null,
         "serverType": "pvp",
-        "avatar": "https://render.worldofwarcraft.com/forever-us/character/169/5624489-avatar.jpg",
-        "render": "https://render.worldofwarcraft.com/forever-us/character/169/5624489-main-raw.png",
+        "avatar": "https://render.worldofwarcraft.com/forever-us/character/6922/169/5624489-avatar.jpg",
+        "render": "https://render.worldofwarcraft.com/forever-us/character/6922/169/5624489-main-raw.png",
         "items": [
           {
             "slot": "HEAD",
@@ -13267,11 +13300,11 @@
             "slot": "NECK",
             "slotName": "Neck",
             "inventoryType": "NECK",
-            "id": 11755,
-            "name": "Verek's Collar",
+            "id": 275736,
+            "name": "Horn of Ve'han",
             "quality": "RARE",
-            "ilvl": 56,
-            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_misc_bandage_14.jpg",
+            "ilvl": 61,
+            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_misc_horn_03.jpg",
             "setName": null,
             "setPieces": [],
             "enchant": null,
@@ -13283,13 +13316,17 @@
             "slot": "SHOULDER",
             "slotName": "Shoulders",
             "inventoryType": "SHOULDER",
-            "id": 20517,
-            "name": "Razorsteel Shoulders",
+            "id": 16733,
+            "name": "Spaulders of Valor",
             "quality": "RARE",
-            "ilvl": 52,
-            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_shoulder_16.jpg",
-            "setName": null,
-            "setPieces": [],
+            "ilvl": 60,
+            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_shoulder_30.jpg",
+            "setName": "Battlegear of Valor",
+            "setPieces": [
+              16734,
+              16737,
+              16733
+            ],
             "enchant": null,
             "enchantId": null,
             "gems": [],
@@ -13322,8 +13359,8 @@
             "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_chest_plate07.jpg",
             "setName": null,
             "setPieces": [],
-            "enchant": null,
-            "enchantId": null,
+            "enchant": "+10 Stamina",
+            "enchantId": 1892,
             "gems": [],
             "socketBonus": null
           },
@@ -13347,10 +13384,10 @@
             "slot": "LEGS",
             "slotName": "Legs",
             "inventoryType": "LEGS",
-            "id": 279901,
-            "name": "Expeditionary Legplates",
+            "id": 13498,
+            "name": "Handcrafted Mastersmith Leggings",
             "quality": "RARE",
-            "ilvl": 62,
+            "ilvl": 60,
             "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_pants_04.jpg",
             "setName": null,
             "setPieces": [],
@@ -13370,10 +13407,12 @@
             "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_boots_plate_03.jpg",
             "setName": "Battlegear of Valor",
             "setPieces": [
-              16734
+              16734,
+              16737,
+              16733
             ],
-            "enchant": null,
-            "enchantId": null,
+            "enchant": "Stamina +7",
+            "enchantId": 929,
             "gems": [],
             "socketBonus": null
           },
@@ -13388,8 +13427,8 @@
             "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_bracer_14.jpg",
             "setName": null,
             "setPieces": [],
-            "enchant": null,
-            "enchantId": null,
+            "enchant": "Stamina +7",
+            "enchantId": 929,
             "gems": [],
             "socketBonus": null
           },
@@ -13397,15 +13436,19 @@
             "slot": "HANDS",
             "slotName": "Hands",
             "inventoryType": "HAND",
-            "id": 14525,
-            "name": "Boneclenched Gauntlets",
+            "id": 16737,
+            "name": "Gauntlets of Valor",
             "quality": "RARE",
-            "ilvl": 62,
-            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_gauntlets_29.jpg",
-            "setName": null,
-            "setPieces": [],
-            "enchant": null,
-            "enchantId": null,
+            "ilvl": 59,
+            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_gauntlets_26.jpg",
+            "setName": "Battlegear of Valor",
+            "setPieces": [
+              16734,
+              16737,
+              16733
+            ],
+            "enchant": "Strength +7",
+            "enchantId": 927,
             "gems": [],
             "socketBonus": null
           },
@@ -13445,11 +13488,11 @@
             "slot": "TRINKET_1",
             "slotName": "Trinket 1",
             "inventoryType": "TRINKET",
-            "id": 280060,
-            "name": "Lucky Shovelnose Tuft",
+            "id": 14023,
+            "name": "Barov Peasant Caller",
             "quality": "RARE",
-            "ilvl": 60,
-            "icon": "https://wow.zamimg.com/images/wow/icons/large/ability_hunter_pet_boar.jpg",
+            "ilvl": 62,
+            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_misc_bell_01.jpg",
             "setName": null,
             "setPieces": [],
             "enchant": null,
@@ -13461,11 +13504,11 @@
             "slot": "TRINKET_2",
             "slotName": "Trinket 2",
             "inventoryType": "TRINKET",
-            "id": 13965,
-            "name": "Blackhand's Breadth",
+            "id": 272437,
+            "name": "Adaptive Combat Assistant",
             "quality": "RARE",
-            "ilvl": 63,
-            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_misc_armorkit_09.jpg",
+            "ilvl": 65,
+            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_engineering_90_lightningbox.jpg",
             "setName": null,
             "setPieces": [],
             "enchant": null,
@@ -13477,11 +13520,11 @@
             "slot": "BACK",
             "slotName": "Back",
             "inventoryType": "CLOAK",
-            "id": 13397,
-            "name": "Stoneskin Gargoyle Cape",
+            "id": 272415,
+            "name": "Stalwart Cloak",
             "quality": "RARE",
-            "ilvl": 62,
-            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_misc_cape_19.jpg",
+            "ilvl": 65,
+            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_misc_cape_16.jpg",
             "setName": null,
             "setPieces": [],
             "enchant": null,
@@ -13493,15 +13536,15 @@
             "slot": "MAIN_HAND",
             "slotName": "Main Hand",
             "inventoryType": "WEAPON",
-            "id": 280022,
-            "name": "Scaleguard Scimitar",
+            "id": 280029,
+            "name": "Cinderedge Crescent",
             "quality": "RARE",
             "ilvl": 63,
-            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_sword_33.jpg",
+            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_axe_09.jpg",
             "setName": null,
             "setPieces": [],
-            "enchant": null,
-            "enchantId": null,
+            "enchant": "Crusader",
+            "enchantId": 1900,
             "gems": [],
             "socketBonus": null
           },
@@ -13509,27 +13552,27 @@
             "slot": "OFF_HAND",
             "slotName": "Off Hand",
             "inventoryType": "SHIELD",
-            "id": 13375,
-            "name": "Crest of Retribution",
+            "id": 12602,
+            "name": "Draconian Deflector",
             "quality": "RARE",
-            "ilvl": 60,
-            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_shield_19.jpg",
+            "ilvl": 63,
+            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_shield_20.jpg",
             "setName": null,
             "setPieces": [],
-            "enchant": null,
-            "enchantId": null,
+            "enchant": "Stamina +9",
+            "enchantId": 1886,
             "gems": [],
             "socketBonus": null
           },
           {
             "slot": "RANGED",
             "slotName": "Ranged",
-            "inventoryType": "THROWN",
-            "id": 274643,
-            "name": "Gutcutter Hatchet",
-            "quality": "RARE",
-            "ilvl": 48,
-            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_throwingaxe_04.jpg",
+            "inventoryType": "RANGED",
+            "id": 278666,
+            "name": "Crystalstring Hornbow",
+            "quality": "EPIC",
+            "ilvl": 65,
+            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_bow_1h_raidbarrowc60_d_01.jpg",
             "setName": null,
             "setPieces": [],
             "enchant": null,
@@ -13557,11 +13600,11 @@
             "slot": "AMMO",
             "slotName": "Ammo",
             "inventoryType": "AMMO",
-            "id": 3030,
-            "name": "Razor Arrow",
-            "quality": "COMMON",
-            "ilvl": 30,
-            "icon": "https://wow.zamimg.com/images/wow/icons/large/inv_ammo_arrow_02.jpg",
+            "id": 12654,
+            "name": "Doomshot",
+            "quality": "RARE",
+            "ilvl": 59,
+            "icon": "https://wow.zamimg.com/images/wow/icons/large/ability_hunter_criticalshot.jpg",
             "setName": null,
             "setPieces": [],
             "enchant": null,
@@ -13570,32 +13613,35 @@
             "socketBonus": null
           }
         ],
-        "averageIlvl": 59,
-        "gearscore": 743,
+        "averageIlvl": 60,
+        "gearscore": 763,
         "stats": {
-          "health": 4399,
+          "health": 6299,
           "power": 100,
           "powerType": "Rage",
-          "strength": 260,
-          "agility": 122,
-          "stamina": 289,
+          "strength": 253,
+          "agility": 126,
+          "stamina": 326,
           "intellect": 30,
-          "spirit": 80,
+          "spirit": 77,
           "spellPower": 0,
+          "schoolPower": null,
           "healing": 0,
-          "spellCrit": 1,
+          "spellCrit": 1.5,
           "spellHaste": 0,
           "spellPenetration": 0,
           "manaRegen": 0,
-          "attackPower": 726,
-          "meleeCrit": 13.1,
+          "attackPower": 714,
+          "rangedAttackPower": 340,
+          "meleeCrit": 12.8,
           "meleeHaste": 0,
-          "rangedCrit": 7.78,
-          "armor": 6042,
-          "defense": 320,
-          "dodge": 8.83,
-          "parry": 5.8,
-          "block": 12
+          "rangedCrit": 1.5,
+          "rangedHaste": 0,
+          "armor": 6202,
+          "defense": 345,
+          "dodge": 9.1,
+          "parry": 8.8,
+          "block": 11.8
         },
         "talents": [
           {
@@ -13604,13 +13650,21 @@
               {
                 "id": 161,
                 "name": "Arms",
-                "points": 0,
-                "talents": []
+                "points": 2,
+                "talents": [
+                  {
+                    "id": 105957,
+                    "spellId": 16462,
+                    "name": "Deflection",
+                    "description": "Increases your Parry chance by 2%.",
+                    "rank": 2
+                  }
+                ]
               },
               {
                 "id": 164,
                 "name": "Fury",
-                "points": 18,
+                "points": 17,
                 "talents": [
                   {
                     "id": 105939,
@@ -13620,10 +13674,10 @@
                     "rank": 5
                   },
                   {
-                    "id": 110857,
-                    "spellId": 1323964,
-                    "name": "Lingering Rage",
-                    "description": "Increases the time before your Rage begins to decay after leaving combat by 10 sec.",
+                    "id": 105937,
+                    "spellId": 12322,
+                    "name": "Unbridled Wrath",
+                    "description": "Gives you a 60% chance to generate 1 additional Rage when you deal melee damage with a weapon.",
                     "rank": 5
                   },
                   {
@@ -13631,13 +13685,6 @@
                     "spellId": 12323,
                     "name": "Piercing Howl",
                     "description": "Causes all enemies within 10 yds to be Dazed, reducing movement speed by 50% for 6 sec.",
-                    "rank": 1
-                  },
-                  {
-                    "id": 105934,
-                    "spellId": 16487,
-                    "name": "Blood Craze",
-                    "description": "Regenerates 1% of your total Health over 6 sec after being the victim of a critical strike or suffering more than 20% of your maximum Health from a single attack.",
                     "rank": 1
                   },
                   {
@@ -13659,7 +13706,7 @@
               {
                 "id": 163,
                 "name": "Protection",
-                "points": 33,
+                "points": 32,
                 "talents": [
                   {
                     "id": 105976,
@@ -13669,17 +13716,17 @@
                     "rank": 5
                   },
                   {
+                    "id": 105975,
+                    "spellId": 12297,
+                    "name": "Anticipation",
+                    "description": "Increases your Defense Skill by 20.",
+                    "rank": 5
+                  },
+                  {
                     "id": 105969,
                     "spellId": 12797,
                     "name": "Improved Revenge",
                     "description": "Increases damage dealt by your Revenge ability by 60%.",
-                    "rank": 3
-                  },
-                  {
-                    "id": 105972,
-                    "spellId": 12287,
-                    "name": "Improved Thunder Clap",
-                    "description": "Reduces the Rage cost of your Thunder Clap ability by 6.",
                     "rank": 3
                   },
                   {
@@ -13701,13 +13748,6 @@
                     "spellId": 12792,
                     "name": "Defiance",
                     "description": "Increases all threat generated in Defensive stance by an additional 20% while a shield is equipped.",
-                    "rank": 3
-                  },
-                  {
-                    "id": 105968,
-                    "spellId": 12308,
-                    "name": "Improved Sunder Armor",
-                    "description": "Reduces the Rage cost of your Sunder Armor ability by 3.",
                     "rank": 3
                   },
                   {
@@ -13965,7 +14005,7 @@
             ],
             [
               3,
-              32052
+              29964
             ],
             [
               4,
@@ -13981,7 +14021,7 @@
             ],
             [
               7,
-              13101
+              24162
             ],
             [
               8,
@@ -13993,19 +14033,19 @@
             ],
             [
               10,
-              22909
+              29962
             ],
             [
               16,
-              746780
+              32371
             ],
             [
               21,
-              28586
+              25036
             ],
             [
               14,
-              23825
+              23419
             ],
             [
               19,
@@ -14013,9 +14053,8 @@
             ]
           ]
         },
-        "fetchedAt": 1796125626628,
+        "fetchedAt": 1797350581542,
         "fromCache": true,
-        "verify": true,
         "raceRanks": {
           "cls": "warrior",
           "region": "us",
@@ -14033,13 +14072,21 @@
             {
               "id": 161,
               "name": "Arms",
-              "points": 0,
-              "talents": []
+              "points": 2,
+              "talents": [
+                {
+                  "id": 105957,
+                  "spellId": 16462,
+                  "name": "Deflection",
+                  "description": "Increases your Parry chance by 2%.",
+                  "rank": 2
+                }
+              ]
             },
             {
               "id": 164,
               "name": "Fury",
-              "points": 18,
+              "points": 17,
               "talents": [
                 {
                   "id": 105939,
@@ -14049,10 +14096,10 @@
                   "rank": 5
                 },
                 {
-                  "id": 110857,
-                  "spellId": 1323964,
-                  "name": "Lingering Rage",
-                  "description": "Increases the time before your Rage begins to decay after leaving combat by 10 sec.",
+                  "id": 105937,
+                  "spellId": 12322,
+                  "name": "Unbridled Wrath",
+                  "description": "Gives you a 60% chance to generate 1 additional Rage when you deal melee damage with a weapon.",
                   "rank": 5
                 },
                 {
@@ -14060,13 +14107,6 @@
                   "spellId": 12323,
                   "name": "Piercing Howl",
                   "description": "Causes all enemies within 10 yds to be Dazed, reducing movement speed by 50% for 6 sec.",
-                  "rank": 1
-                },
-                {
-                  "id": 105934,
-                  "spellId": 16487,
-                  "name": "Blood Craze",
-                  "description": "Regenerates 1% of your total Health over 6 sec after being the victim of a critical strike or suffering more than 20% of your maximum Health from a single attack.",
                   "rank": 1
                 },
                 {
@@ -14088,7 +14128,7 @@
             {
               "id": 163,
               "name": "Protection",
-              "points": 33,
+              "points": 32,
               "talents": [
                 {
                   "id": 105976,
@@ -14098,17 +14138,17 @@
                   "rank": 5
                 },
                 {
+                  "id": 105975,
+                  "spellId": 12297,
+                  "name": "Anticipation",
+                  "description": "Increases your Defense Skill by 20.",
+                  "rank": 5
+                },
+                {
                   "id": 105969,
                   "spellId": 12797,
                   "name": "Improved Revenge",
                   "description": "Increases damage dealt by your Revenge ability by 60%.",
-                  "rank": 3
-                },
-                {
-                  "id": 105972,
-                  "spellId": 12287,
-                  "name": "Improved Thunder Clap",
-                  "description": "Reduces the Rage cost of your Thunder Clap ability by 6.",
                   "rank": 3
                 },
                 {
@@ -14130,13 +14170,6 @@
                   "spellId": 12792,
                   "name": "Defiance",
                   "description": "Increases all threat generated in Defensive stance by an additional 20% while a shield is equipped.",
-                  "rank": 3
-                },
-                {
-                  "id": 105968,
-                  "spellId": 12308,
-                  "name": "Improved Sunder Armor",
-                  "description": "Reduces the Rage cost of your Sunder Armor ability by 3.",
                   "rank": 3
                 },
                 {
@@ -14358,7 +14391,9 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Whiteboi-Dru",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Whiteboi-Dru",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Whiteboi-Dru?refresh=1",
+      "armoryFetchedAt": 1795832928784,
+      "lastLogin": 1795821360000,
       "armory": {
         "schema": 10,
         "blizzardId": 29643924,
@@ -15302,7 +15337,9 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Thickee-Mouse",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Thickee-Mouse",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Thickee-Mouse?refresh=1",
+      "armoryFetchedAt": 1796457799422,
+      "lastLogin": 1795846189000,
       "armory": {
         "schema": 10,
         "blizzardId": 3233968,
@@ -16322,7 +16359,9 @@
       "region": "us",
       "server": "pvp",
       "armoryUrl": "https://armorywowforever.com/c/forever/us/pvp/Cornbob-Porkbun",
-      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Cornbob-Porkbun",
+      "apiUrl": "https://armorywowforever.com/api/character/forever/us/pvp/Cornbob-Porkbun?refresh=1",
+      "armoryFetchedAt": 1797039376688,
+      "lastLogin": 1796997185000,
       "armory": {
         "schema": 10,
         "blizzardId": 6155387,

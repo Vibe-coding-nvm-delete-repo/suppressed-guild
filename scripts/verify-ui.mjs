@@ -70,6 +70,9 @@ async function main() {
     await page.goto(baseUrl, { waitUntil: 'networkidle' });
     await page.waitForSelector('#rosterBody tr.player-row');
 
+    const snapshotMetaText = await page.$eval('#snapshotMeta', (el) => el.innerText);
+    assert.match(snapshotMetaText, /Live Battle\.net Sync:/i);
+
     // 1. Verify all 19 rows (17 OK + 2 VERIFY at bottom)
     const rowInfo = await page.$$eval('#rosterBody tr.player-row', (rows) =>
       rows.map((r) => ({
@@ -132,7 +135,7 @@ async function main() {
     const seenCount = await page.$$eval('#seenCatalogBody tr', (r) => r.length);
     const excludedCount = await page.$$eval('#excludedCatalogBody tr', (r) => r.length);
     assert.ok(affordableCount >= 15, `Expected >=15 affordable catalog rows, got ${affordableCount}`);
-    assert.equal(seenCount, 32, `Expected 32 seen enchants, got ${seenCount}`);
+    assert.equal(seenCount, 34, `Expected 34 seen enchants, got ${seenCount}`);
     assert.ok(excludedCount >= 6, `Expected >=6 excluded enchants, got ${excludedCount}`);
 
     // 6. Mobile viewport check (390x844) on Roster tab

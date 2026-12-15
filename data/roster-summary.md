@@ -1,34 +1,34 @@
 # WoW Forever Raid Roster & Enchants Summary
 
-- **Fetched At**: 2026-12-15T13:35:14.473Z
+- **Fetched At**: 2026-12-15T16:03:27.885Z
 - **Source**: https://armorywowforever.com
 - **Resolved**: 17/19
 - **Not Found**: Gerthy Bahkshawts, Tiny Smoke
-- **Unique Enchants Seen (32)**: +16 Spell Power | Agility +3 | Agility +5 | Agility +7 | All Stats +3 | Armor +60 | Attack Power +10 and Armor +40 | Crusader | Defense +7 | Fiery Weapon | Haste +1% | Healing Spells +16, Damage Spells +6 | Herbalism +5 | Intellect +10 | Intellect +8 | Minor Speed Increase | Mithril Spurs | Recovery | Revelation | Scope (+2 Damage) | Spell Power +5 and Armor +32 | Spell Power +6 and Armor +40 | Spirit +5 | Spirit +9 | Stamina +3 and Armor +24 | Stamina +4 and Armor +32 | Stamina +5 and Armor +40 | Stamina +7 | Stamina +8 | Strength +10 | Strength +5 | Strength +7
+- **Unique Enchants Seen (34)**: +10 Stamina | +16 Spell Power | Agility +3 | Agility +5 | Agility +7 | All Stats +3 | Armor +60 | Attack Power +10 and Armor +40 | Crusader | Defense +7 | Fiery Weapon | Haste +1% | Healing Spells +16, Damage Spells +6 | Herbalism +5 | Intellect +10 | Intellect +8 | Minor Speed Increase | Mithril Spurs | Recovery | Revelation | Scope (+2 Damage) | Spell Power +5 and Armor +32 | Spell Power +6 and Armor +40 | Spirit +5 | Spirit +9 | Stamina +3 and Armor +24 | Stamina +4 and Armor +32 | Stamina +5 and Armor +40 | Stamina +7 | Stamina +8 | Stamina +9 | Strength +10 | Strength +5 | Strength +7
 
 ## Roster Overview
 
 | # | Name | Class | Spec / Talents | Guild | Server | Items | Missing Core Enchants |
 |---|------|-------|----------------|-------|--------|-------|-----------------------|
-| 1 | [Tatertot Surprise](https://armorywowforever.com/character/forever/us/pvp/Tatertot-Surprise) | Mage | Arcane (32/16/3) | Suppressed | us/pvp | 19 | HEAD, SHOULDER, BACK |
-| 2 | [Mekree Theking](https://armorywowforever.com/character/forever/us/pvp/Mekree-Theking) | Rogue | Combat (21/30/0) | Suppressed | us/pvp | 20 | HEAD, SHOULDER, BACK, CHEST, WRIST, LEGS, MAIN_HAND |
-| 3 | [Lodie Thunderbeard](https://armorywowforever.com/character/forever/us/pvp/Lodie-Thunderbeard) | Shaman | Enhancement (9/31/11) | Suppressed | us/pvp | 18 | HEAD, SHOULDER |
-| 4 | [Cloud Bane](https://armorywowforever.com/character/forever/us/pvp/Cloud-Bane) | Warlock | Demonology (2/31/18) | Suppressed | us/pvp | 18 | HEAD, SHOULDER, BACK, LEGS |
+| 1 | [Tatertot Surprise](https://armorywowforever.com/c/forever/us/pvp/Tatertot-Surprise) | Mage | Arcane (32/16/3) | Suppressed | us/pvp | 19 | HEAD, SHOULDER, BACK |
+| 2 | [Mekree Theking](https://armorywowforever.com/c/forever/us/pvp/Mekree-Theking) | Rogue | Combat (21/30/0) | Suppressed | us/pvp | 20 | HEAD, SHOULDER, BACK, CHEST, WRIST, LEGS, MAIN_HAND |
+| 3 | [Lodie Thunderbeard](https://armorywowforever.com/c/forever/us/pvp/Lodie-Thunderbeard) | Shaman | Enhancement (9/31/11) | Suppressed | us/pvp | 18 | HEAD, SHOULDER |
+| 4 | [Cloud Bane](https://armorywowforever.com/c/forever/us/pvp/Cloud-Bane) | Warlock | Demonology (2/31/18) | Suppressed | us/pvp | 18 | HEAD, SHOULDER, BACK, LEGS |
 | 5 | Gerthy Bahkshawts | NOT_FOUND | - | - | - | 0 | - |
-| 6 | [Zero Focus](https://armorywowforever.com/character/forever/us/pvp/Zero-Focus) | Paladin | Retribution (0/9/31) | Suppressed | us/pvp | 17 | HEAD, SHOULDER, BACK, CHEST, HANDS, LEGS, FEET |
-| 7 | [Frendzy Zone](https://armorywowforever.com/character/forever/us/pvp/Frendzy-Zone) | Druid | Feral Combat (9/32/10) | Suppressed | us/pvp | 16 | HEAD, SHOULDER, BACK, CHEST, WRIST, LEGS |
-| 8 | [Mana Check](https://armorywowforever.com/character/forever/us/pvp/Mana-Check) | Mage | Fire (16/32/3) | Suppressed | us/pvp | 18 | HEAD, SHOULDER, LEGS |
-| 9 | [Jug Oathbrew](https://armorywowforever.com/character/forever/us/pvp/Jug-Oathbrew) | Shaman | Enhancement (3/31/2) | Suppressed | us/pvp | 16 | HEAD, SHOULDER, BACK, WRIST, HANDS, MAIN_HAND |
-| 10 | [Aoe Ceo](https://armorywowforever.com/character/forever/us/pvp/Aoe-Ceo) | Druid | Feral Combat (9/32/10) | Suppressed | us/pvp | 18 | HEAD, SHOULDER |
-| 11 | [Budds Lightyear](https://armorywowforever.com/character/forever/us/pvp/Budds-Lightyear) | Mage | Arcane (32/16/3) | Suppressed | us/pvp | 18 | HEAD, SHOULDER, BACK, CHEST, WRIST, HANDS, LEGS, FEET, MAIN_HAND |
+| 6 | [Zero Focus](https://armorywowforever.com/c/forever/us/pvp/Zero-Focus) | Paladin | Retribution (0/9/31) | Suppressed | us/pvp | 17 | HEAD, SHOULDER, BACK, CHEST, HANDS, LEGS, FEET |
+| 7 | [Frendzy Zone](https://armorywowforever.com/c/forever/us/pvp/Frendzy-Zone) | Druid | Feral Combat (9/32/10) | Suppressed | us/pvp | 16 | HEAD, SHOULDER, BACK, CHEST, WRIST, LEGS |
+| 8 | [Mana Check](https://armorywowforever.com/c/forever/us/pvp/Mana-Check) | Mage | Fire (16/32/3) | Suppressed | us/pvp | 18 | HEAD, SHOULDER, LEGS |
+| 9 | [Jug Oathbrew](https://armorywowforever.com/c/forever/us/pvp/Jug-Oathbrew) | Shaman | Enhancement (3/31/2) | Suppressed | us/pvp | 16 | HEAD, SHOULDER, BACK, WRIST, HANDS, MAIN_HAND |
+| 10 | [Aoe Ceo](https://armorywowforever.com/c/forever/us/pvp/Aoe-Ceo) | Druid | Feral Combat (9/32/10) | Suppressed | us/pvp | 18 | HEAD, SHOULDER |
+| 11 | [Budds Lightyear](https://armorywowforever.com/c/forever/us/pvp/Budds-Lightyear) | Mage | Arcane (32/16/3) | Suppressed | us/pvp | 18 | HEAD, SHOULDER, BACK, CHEST, WRIST, HANDS, LEGS, FEET, MAIN_HAND |
 | 12 | Tiny Smoke | NOT_FOUND | - | - | - | 0 | - |
-| 13 | [Carlos Mendez](https://armorywowforever.com/character/forever/us/pvp/Carlos-Mendez) | Hunter | Survival (0/0/27) | Smash Bros | us/pvp | 18 | HEAD, SHOULDER, BACK, CHEST, HANDS, LEGS, FEET, MAIN_HAND |
-| 14 | [Brother Grippy](https://armorywowforever.com/character/forever/us/pvp/Brother-Grippy) | Warrior | Fury (17/34/0) | Suppressed | us/pvp | 20 | HEAD, SHOULDER, CHEST, LEGS |
-| 15 | [Fällën Lëäf](https://armorywowforever.com/character/forever/us/pvp/F%C3%A4ll%C3%ABn-L%C3%AB%C3%A4f) | Druid | Feral Combat (0/46/5) | Suppressed | us/pvp | 18 | HEAD, SHOULDER, BACK, CHEST, WRIST, HANDS, LEGS, MAIN_HAND |
-| 16 | [Cytokine Stormz](https://armorywowforever.com/character/forever/us/pvp/Cytokine-Stormz) | Warrior | Protection (0/18/33) | Suppressed | us/pvp | 20 | HEAD, SHOULDER, BACK, CHEST, WRIST, HANDS, LEGS, FEET, MAIN_HAND |
-| 17 | [Whiteboi Dru](https://armorywowforever.com/character/forever/us/pvp/Whiteboi-Dru) | Druid | Feral Combat (9/32/0) | Suppressed | us/pvp | 17 | HEAD, SHOULDER, BACK, CHEST, WRIST, HANDS, LEGS, MAIN_HAND |
-| 18 | [Thickee Mouse](https://armorywowforever.com/character/forever/us/pvp/Thickee-Mouse) | Priest | Discipline (31/20/0) | Suppressed | us/pvp | 17 | HEAD, SHOULDER, BACK, CHEST, WRIST, HANDS, LEGS, FEET, MAIN_HAND |
-| 19 | [Cornbob Porkbun](https://armorywowforever.com/character/forever/us/pvp/Cornbob-Porkbun) | Druid | Restoration (19/0/32) | Suppressed | us/pvp | 18 | HEAD, SHOULDER, BACK, LEGS, MAIN_HAND |
+| 13 | [Carlos Mendez](https://armorywowforever.com/c/forever/us/pvp/Carlos-Mendez) | Hunter | Survival (0/0/27) | Smash Bros | us/pvp | 18 | HEAD, SHOULDER, BACK, CHEST, HANDS, LEGS, FEET, MAIN_HAND |
+| 14 | [Brother Grippy](https://armorywowforever.com/c/forever/us/pvp/Brother-Grippy) | Warrior | Fury (17/34/0) | Suppressed | us/pvp | 20 | HEAD, SHOULDER, CHEST, LEGS |
+| 15 | [Fällën Lëäf](https://armorywowforever.com/c/forever/us/pvp/F%C3%A4ll%C3%ABn-L%C3%AB%C3%A4f) | Druid | Feral Combat (0/46/5) | Suppressed | us/pvp | 18 | HEAD, SHOULDER, BACK, CHEST, WRIST, HANDS, LEGS, MAIN_HAND |
+| 16 | [Cytokine Stormz](https://armorywowforever.com/c/forever/us/pvp/Cytokine-Stormz) | Warrior | Protection (2/17/32) | Suppressed | us/pvp | 20 | HEAD, SHOULDER, BACK, LEGS |
+| 17 | [Whiteboi Dru](https://armorywowforever.com/c/forever/us/pvp/Whiteboi-Dru) | Druid | Feral Combat (9/32/0) | Suppressed | us/pvp | 17 | HEAD, SHOULDER, BACK, CHEST, WRIST, HANDS, LEGS, MAIN_HAND |
+| 18 | [Thickee Mouse](https://armorywowforever.com/c/forever/us/pvp/Thickee-Mouse) | Priest | Discipline (31/20/0) | Suppressed | us/pvp | 17 | HEAD, SHOULDER, BACK, CHEST, WRIST, HANDS, LEGS, FEET, MAIN_HAND |
+| 19 | [Cornbob Porkbun](https://armorywowforever.com/c/forever/us/pvp/Cornbob-Porkbun) | Druid | Restoration (19/0/32) | Suppressed | us/pvp | 18 | HEAD, SHOULDER, BACK, LEGS, MAIN_HAND |
 
 ## Per-Player Enchant Details
 
@@ -154,13 +154,13 @@
 - **Empty Off-Hand/Ranged Equipped Slots**: RANGED (Idol of Shifting Tides)
 
 ### 16. Cytokine Stormz
-- **Class / Spec**: Warrior — Protection (0/18/33)
+- **Class / Spec**: Warrior — Protection (2/17/32)
 - **Guild**: Suppressed (us/pvp)
-- **Equipped Items**: 20 (Avg iLvl: 59, GS: 743)
+- **Equipped Items**: 20 (Avg iLvl: 60, GS: 763)
 - **Log Roles**: Tank (Avg: 41)
-- **Current Enchants (0)**: None
-- **Empty Core Enchantable Slots**: HEAD, SHOULDER, BACK, CHEST, WRIST, HANDS, LEGS, FEET, MAIN_HAND
-- **Empty Off-Hand/Ranged Equipped Slots**: OFF_HAND (Crest of Retribution), RANGED (Gutcutter Hatchet)
+- **Current Enchants (6)**: CHEST: `+10 Stamina`, FEET: `Stamina +7`, WRIST: `Stamina +7`, HANDS: `Strength +7`, MAIN_HAND: `Crusader`, OFF_HAND: `Stamina +9`
+- **Empty Core Enchantable Slots**: HEAD, SHOULDER, BACK, LEGS
+- **Empty Off-Hand/Ranged Equipped Slots**: RANGED (Crystalstring Hornbow)
 
 ### 17. Whiteboi Dru
 - **Class / Spec**: Druid — Feral Combat (9/32/0)
