@@ -677,10 +677,18 @@ function wireEvents() {
   });
 }
 
-async function init() {
+async function loadData() {
+  const inlineEl = document.getElementById('audit-data-inline');
+  if (inlineEl && inlineEl.textContent.trim()) {
+    return JSON.parse(inlineEl.textContent);
+  }
   const res = await fetch('/data/audit.json');
   if (!res.ok) throw new Error(`Failed to load audit.json: HTTP ${res.status}`);
-  state.audit = await res.json();
+  return res.json();
+}
+
+async function init() {
+  state.audit = await loadData();
   renderKpis();
   renderRosterTable();
   renderMatrix();

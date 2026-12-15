@@ -6,6 +6,7 @@
   "scripts": {
     "test": "node --test",
     "build-audit": "node scripts/build-audit.mjs",
+    "build:dist": "node scripts/build-dist.mjs",
     "serve": "node scripts/serve.mjs",
     "fetch-roster": "node scripts/fetch-roster.mjs"
   }
