@@ -21,7 +21,7 @@
           </div>
         </div>
         <div class="header-actions">
-          <button id="copyAllSummaryBtn" type="button" class="btn btn-gold">
+          <button id="copyAllSummaryBtn" type="button" class="btn btn-primary">
             Copy Raid Summary
           </button>
         </div>
@@ -30,29 +30,24 @@
 
     <section class="kpi-grid" aria-label="Raid Enchant Summary">
       <article class="kpi-card">
-        <div class="kpi-label">Verified Roster Avg Score</div>
-        <div class="kpi-value" id="kpiAvgScore">--</div>
-        <div class="kpi-sub" id="kpiAvgSub">Higher = more affordable enchants missing</div>
+        <div class="kpi-label">Raid Throughput Lost</div>
+        <div class="kpi-value" id="kpiThroughput">--</div>
+        <div class="kpi-sub" id="kpiThroughputSub">Cheap Minimum vs Most Expensive BiS</div>
       </article>
       <article class="kpi-card">
-        <div class="kpi-label">Total Missing Enchants</div>
-        <div class="kpi-value" id="kpiMissingTotal">--</div>
-        <div class="kpi-sub" id="kpiMissingSub">Across verified raiders</div>
+        <div class="kpi-label">Raid Survivability &amp; Mana Lost</div>
+        <div class="kpi-value kpi-value-sm" id="kpiSurvLine1">--</div>
+        <div class="kpi-sub" id="kpiSurvLine2">Cheap Minimum net Armor / HP / Mana / Def</div>
       </article>
       <article class="kpi-card">
-        <div class="kpi-label">Players at 100% Missing</div>
-        <div class="kpi-value" id="kpiAt100">--</div>
-        <div class="kpi-sub">Zero valid combat enchants equipped</div>
+        <div class="kpi-label">Guild Gold Cost</div>
+        <div class="kpi-value" id="kpiGold">--</div>
+        <div class="kpi-sub" id="kpiGoldSub">Cheap Minimum vs BiS estimate</div>
       </article>
       <article class="kpi-card">
-        <div class="kpi-label">Raid Enchant Coverage</div>
+        <div class="kpi-label">Audit Coverage</div>
         <div class="kpi-value" id="kpiCoverage">--</div>
-        <div class="kpi-sub" id="kpiCoverageSub">Valid combat enchants / applicable slots</div>
-      </article>
-      <article class="kpi-card">
-        <div class="kpi-label">Audited Roster</div>
-        <div class="kpi-value" id="kpiRosterCount">--</div>
-        <div class="kpi-sub" id="kpiSnapshotTime">--</div>
+        <div class="kpi-sub" id="kpiCoverageSub">Live snapshots &amp; missing score</div>
       </article>
     </section>
 
@@ -197,28 +192,10 @@
 
       <!-- TAB 2: DPS / HPS & GOLD COST -->
       <section id="panel-impact" class="tab-panel" role="tabpanel" aria-labelledby="tab-impact" hidden>
-        <section class="impact-summary-grid" aria-label="Raid Impact Summary">
-          <article class="kpi-card">
-            <div class="kpi-label">Raid DPS Recoverable</div>
-            <div class="kpi-value impact-value-row" id="impactRaidDps">--</div>
-            <div class="kpi-sub" id="impactRaidDpsSub">--</div>
-          </article>
-          <article class="kpi-card">
-            <div class="kpi-label">Raid HPS Recoverable</div>
-            <div class="kpi-value impact-value-row" id="impactRaidHps">--</div>
-            <div class="kpi-sub" id="impactRaidHpsSub">--</div>
-          </article>
-          <article class="kpi-card">
-            <div class="kpi-label">Guild Gold Cost (Cheap vs BiS)</div>
-            <div class="kpi-value impact-value-row" id="impactGuildGold">--</div>
-            <div class="kpi-sub" id="impactGuildGoldSub">--</div>
-          </article>
-          <article class="kpi-card">
-            <div class="kpi-label">Best Value Insight</div>
-            <div class="kpi-value impact-value-row" id="impactValueInsight">--</div>
-            <div class="kpi-sub" id="impactValueInsightSub">--</div>
-          </article>
-        </section>
+        <div class="impact-context-bar">
+          <div id="impactFightProjections" class="impact-projections">Loading fight projections...</div>
+          <div id="impactMarketNote" class="impact-market-note"></div>
+        </div>
 
         <div class="controls-bar">
           <div class="control-group search-group">
@@ -241,12 +218,11 @@
               <option value="HUNTER">Hunter</option>
             </select>
           </div>
-          <div class="impact-market-note" id="impactMarketNote"></div>
         </div>
 
         <div class="table-meta-bar">
           <span id="impactVisibleCount">Showing 0 of 0 players</span>
-          <span class="hint-text">Click any player row for side-by-side Slot-by-Slot Cheap Minimum vs Most Expensive BiS comparison</span>
+          <span class="hint-text">Click any player row for Slot-by-Slot Cheap Minimum vs Most Expensive BiS comparison (zero OK double-counting)</span>
         </div>
 
         <div class="table-scroll">
@@ -261,22 +237,22 @@
                   <button type="button" class="sort-btn" data-sort="role">Role / Spec</button>
                 </th>
                 <th scope="col" aria-sort="none">
-                  <button type="button" class="sort-btn" data-sort="missingSlots">Missing Slots</button>
+                  <button type="button" class="sort-btn" data-sort="missingSlots">Slots</button>
                 </th>
                 <th scope="col" aria-sort="none">
-                  <button type="button" class="sort-btn" data-sort="cheapImpact">Cheap DPS / HPS (+)</button>
+                  <button type="button" class="sort-btn" data-sort="cheapImpact">Cheap DPS / HPS</button>
                 </th>
                 <th scope="col" aria-sort="descending">
-                  <button type="button" class="sort-btn" data-sort="bisImpact">BiS DPS / HPS (+)</button>
+                  <button type="button" class="sort-btn" data-sort="bisImpact">BiS DPS / HPS</button>
                 </th>
                 <th scope="col" aria-sort="none">
-                  <button type="button" class="sort-btn" data-sort="cheapGold">Cheap Cost (g)</button>
+                  <button type="button" class="sort-btn" data-sort="surv">Survivability / Mana</button>
                 </th>
                 <th scope="col" aria-sort="none">
-                  <button type="button" class="sort-btn" data-sort="bisGold">BiS Cost (g)</button>
+                  <button type="button" class="sort-btn" data-sort="cheapGold">Cheap Cost</button>
                 </th>
                 <th scope="col" aria-sort="none">
-                  <button type="button" class="sort-btn" data-sort="deltaGold">Delta Cost (g)</button>
+                  <button type="button" class="sort-btn" data-sort="bisGold">BiS Cost</button>
                 </th>
                 <th scope="col" aria-sort="none">
                   <button type="button" class="sort-btn" data-sort="valuePer100g">Value (/ 100g)</button>
@@ -313,7 +289,7 @@
         <div id="matrixInspector" class="matrix-inspector" hidden></div>
       </section>
 
-      <!-- TAB 3: ALL ENCHANTS CATALOG -->
+      <!-- TAB 4: ALL ENCHANTS CATALOG -->
       <section id="panel-catalog" class="tab-panel" role="tabpanel" aria-labelledby="tab-catalog" hidden>
         <div class="controls-bar">
           <div class="control-group search-group">

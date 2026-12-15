@@ -24,15 +24,15 @@ const SPEC_MISMATCH_HINTS = {
 };
 
 const CLASS_COLORS = {
-  Warrior: '#c69b6d',
-  Paladin: '#f48cba',
-  Hunter: '#aad372',
-  Rogue: '#fff468',
-  Priest: '#ffffff',
-  Shaman: '#0070dd',
-  Mage: '#3fc7eb',
-  Warlock: '#8788ee',
-  Druid: '#ff7c0a',
+  Warrior: '#7C2D12',
+  Paladin: '#BE185D',
+  Hunter: '#15803D',
+  Rogue: '#A16207',
+  Priest: '#334155',
+  Shaman: '#1D4ED8',
+  Mage: '#0369A1',
+  Warlock: '#6D28D9',
+  Druid: '#C2410C',
 };
 
 export function normalizeArmoryUrl(url, { region = 'us', server = 'pvp', name = '', slug = '' } = {}) {

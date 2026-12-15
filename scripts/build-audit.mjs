@@ -125,6 +125,16 @@ async function main() {
     `Raid Impact: Cheap +${imp.cheap.dpsMid} DPS / +${imp.cheap.hpsMid} eHPS (${imp.cheap.goldMid}g) | ` +
       `BiS +${imp.bis.dpsMid} DPS / +${imp.bis.hpsMid} eHPS (${imp.bis.goldMid}g)`
   );
+  console.log(
+    `Raid Surv/Mana (Cheap): +${imp.cheap.surv.armor} Armor, +${imp.cheap.surv.hp} HP (+${imp.cheap.surv.stamina} Stam), ` +
+      `+${imp.cheap.surv.mana} Mana (+${imp.cheap.surv.intellect} Int), +${imp.cheap.surv.spirit} Spirit, ` +
+      `+${imp.cheap.surv.defense} Def, ${imp.cheap.surv.minorSpeed} Minor Speed`
+  );
+  console.log(
+    `Raid Surv/Mana (BiS): +${imp.bis.surv.armor} Armor, +${imp.bis.surv.hp} HP (+${imp.bis.surv.stamina} Stam), ` +
+      `+${imp.bis.surv.mana} Mana (+${imp.bis.surv.intellect} Int), +${imp.bis.surv.spirit} Spirit, ` +
+      `+${imp.bis.surv.defense} Def, ${imp.bis.surv.minorSpeed} Minor Speed`
+  );
   console.log('Top 5 highest missing scores:');
   for (const p of audit.players.filter((x) => x.status === 'OK').slice(0, 5)) {
     console.log(`  - ${p.name} (${p.className} / ${p.roleLabel}): score ${p.missingScore}, missingQty ${p.missingQty}`);

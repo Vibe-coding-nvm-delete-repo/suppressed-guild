@@ -180,3 +180,92 @@ test('hostile unverified / null player impact and deterministic comparator', () 
   );
   assert.equal(sortedByCheapGoldAsc[0].name, 'Lodie Thunderbeard');
 });
+
+test('raid-wide surv sums equal sum of all 19 players for both cheap and bis', () => {
+  const audit = loadAudit();
+  const imp = audit.summary.impact;
+  const keys = ['stamina', 'hp', 'armor', 'defense', 'intellect', 'mana', 'spirit', 'minorSpeed'];
+
+  for (const tier of ['cheap', 'bis']) {
+    for (const k of keys) {
+      const sum = audit.players.reduce((acc, p) => acc + p.impact[tier].surv[k], 0);
+      assert.equal(imp[tier].surv[k], sum, `Mismatch on summary.impact.${tier}.surv.${k}`);
+    }
+    assert.equal(imp[tier].surv.hp, imp[tier].surv.stamina * 10);
+    assert.equal(imp[tier].surv.mana, imp[tier].surv.intellect * 15);
+  }
+
+  assert.equal(imp.minorSpeedCount, imp.cheap.surv.minorSpeed);
+  assert.equal(imp.minorSpeedCount, 2); // Tiny Smoke & Whiteboi Dru
+});
+
+test('net armor math on upgradeable kits has zero double-counting', () => {
+  const audit = loadAudit();
+
+  // Jug Oathbrew: LEGS has Spell Power +5 and Armor +32 -> +40 - +32 = +8 net Armor
+  const jug = audit.players.find((p) => p.name === 'Jug Oathbrew');
+  const jugLegs = jug.impact.slotBreakdown.find((s) => s.slot === 'LEGS');
+  assert.ok(jugLegs);
+  assert.equal(jugLegs.cheap.surv.armor, 8);
+  assert.equal(jugLegs.bis.surv.armor, 8);
+
+  // Tiny Smoke: CHEST has Spell Power +4 and Armor +24 -> +40 - +24 = +16 net Armor
+  const tiny = audit.players.find((p) => p.name === 'Tiny Smoke');
+  const tinyChest = tiny.impact.slotBreakdown.find((s) => s.slot === 'CHEST');
+  assert.ok(tinyChest);
+  assert.equal(tinyChest.cheap.surv.armor, 16);
+  assert.equal(tinyChest.bis.surv.armor, 16);
+
+  // Lodie Thunderbeard: LEGS has Spell Power +6 and Armor +40 -> +40 - +40 = 0 net Armor (only 1 upgradeable slot, 0 OK double-counting)
+  const lodie = audit.players.find((p) => p.name === 'Lodie Thunderbeard');
+  assert.equal(lodie.impact.missingSlotsCount, 1);
+  assert.equal(lodie.impact.cheap.surv.armor, 0);
+  assert.equal(lodie.impact.bis.surv.armor, 0);
+
+  // Synthetic +32 kit upgradeable check -> +40 - +32 = +8 net Armor
+  const synth = computeSlotImpact(
+    {
+      slot: 'LEGS',
+      slotLabel: 'Legs',
+      applicable: true,
+      verdict: 'UPGRADEABLE',
+      currentEnchant: 'Stamina +4 and Armor +32',
+    },
+    { role: 'MELEE', className: 'Warrior', weaponGroup: '2H' }
+  );
+  assert.equal(synth.cheap.surv.armor, 8);
+  assert.equal(synth.bis.surv.armor, 8);
+});
+
+test('Cytokine Stormz and Aoe Ceo get exact Tank Stamina/HP/Armor/Defense totals', () => {
+  const audit = loadAudit();
+  const cytokine = audit.players.find((p) => p.name === 'Cytokine Stormz');
+  const aoe = audit.players.find((p) => p.name === 'Aoe Ceo');
+
+  assert.deepEqual(cytokine.impact.cheap.surv, {
+    stamina: 5,
+    hp: 50,
+    armor: 110, // +70 Back + +40 Legs
+    defense: 5, // +5 Neck
+    intellect: 0,
+    mana: 0,
+    spirit: 0,
+    minorSpeed: 0,
+  });
+  assert.deepEqual(cytokine.impact.bis.surv, cytokine.impact.cheap.surv);
+
+  assert.deepEqual(aoe.impact.cheap.surv, {
+    stamina: 5,
+    hp: 50,
+    armor: 40, // +40 Legs (Back +60 OK excluded)
+    defense: 5, // +5 Neck
+    intellect: 0,
+    mana: 0,
+    spirit: 0,
+    minorSpeed: 0,
+  });
+  assert.deepEqual(aoe.impact.bis.surv, aoe.impact.cheap.surv);
+
+  // +10 Defense combined across both tanks
+  assert.equal(cytokine.impact.cheap.surv.defense + aoe.impact.cheap.surv.defense, 10);
+});

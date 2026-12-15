@@ -75,6 +75,44 @@ async function main() {
     assert.match(snapshotMetaText, /Live Blizzard API Sync \(via foreverarmoury\.com\)/i);
     assert.match(snapshotMetaText, /19\/19 Live/i);
 
+    // 0. Verify minimal 4-card light mode & zero CSS border/outline >= 3px
+    const kpiCount = await page.$$eval('.kpi-grid .kpi-card', (els) => els.length);
+    assert.equal(kpiCount, 4, `Expected 4 top KPI cards, got ${kpiCount}`);
+    const survCardText = await page.$eval('#kpiSurvLine1', (el) => el.innerText);
+    assert.match(survCardText, /Armor/i);
+    assert.match(survCardText, /HP/i);
+
+    const themeAudit = await page.evaluate(() => {
+      const bodyBg = getComputedStyle(document.body).backgroundColor;
+      const cardBg = getComputedStyle(document.querySelector('.kpi-card')).backgroundColor;
+      const thickElements = [];
+      for (const el of document.querySelectorAll('*')) {
+        const cs = getComputedStyle(el);
+        const sides = [
+          ['borderTopStyle', 'borderTopWidth'],
+          ['borderRightStyle', 'borderRightWidth'],
+          ['borderBottomStyle', 'borderBottomWidth'],
+          ['borderLeftStyle', 'borderLeftWidth'],
+          ['outlineStyle', 'outlineWidth'],
+        ];
+        for (const [styleProp, widthProp] of sides) {
+          if (cs[styleProp] === 'none') continue;
+          const val = parseFloat(cs[widthProp]);
+          if (Number.isFinite(val) && val >= 3) {
+            thickElements.push(`${el.tagName}.${el.className}:${widthProp}=${val}`);
+          }
+        }
+      }
+      return { bodyBg, cardBg, thickElements };
+    });
+    assert.equal(themeAudit.bodyBg, 'rgb(248, 250, 252)', `Expected light body bg #F8FAFC, got ${themeAudit.bodyBg}`);
+    assert.equal(themeAudit.cardBg, 'rgb(255, 255, 255)', `Expected white card bg #FFFFFF, got ${themeAudit.cardBg}`);
+    assert.equal(
+      themeAudit.thickElements.length,
+      0,
+      `Found CSS border/outline >= 3px: ${themeAudit.thickElements.join(', ')}`
+    );
+
     // 1. Verify all 19 rows (19 OK, 0 VERIFY)
     const rowInfo = await page.$$eval('#rosterBody tr.player-row', (rows) =>
       rows.map((r) => ({
@@ -132,6 +170,10 @@ async function main() {
     await page.waitForSelector('#impactBody tr.impact-player-row');
     const impactRows = await page.$$eval('#impactBody tr.impact-player-row', (rows) => rows.length);
     assert.equal(impactRows, 19, `Expected 19 impact rows, got ${impactRows}`);
+    const impactTableText = await page.$eval('#impactTable', (el) => el.innerText);
+    assert.match(impactTableText, /\+5 Def/i);
+    assert.match(impactTableText, /Armor/i);
+    assert.match(impactTableText, /Mana/i);
 
     // Verify sorting on Cheap Cost (ascending -> Lodie Thunderbeard 7g first)
     await page.click('#impactTable button.sort-btn[data-sort="cheapGold"]');

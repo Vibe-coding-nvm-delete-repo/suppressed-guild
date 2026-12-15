@@ -14,6 +14,18 @@ const MATRIX_SLOTS = [
   { key: 'RANGED', label: 'Ranged' },
 ];
 
+const LIGHT_CLASS_COLORS = {
+  Warrior: '#7C2D12',
+  Paladin: '#BE185D',
+  Hunter: '#15803D',
+  Rogue: '#A16207',
+  Priest: '#334155',
+  Shaman: '#1D4ED8',
+  Mage: '#0369A1',
+  Warlock: '#6D28D9',
+  Druid: '#C2410C',
+};
+
 const state = {
   audit: null,
   activeTab: 'roster',
@@ -62,8 +74,12 @@ function safeArmoryUrl(url) {
   return trimmed;
 }
 
-function safeHexColor(color) {
-  return typeof color === 'string' && /^#[0-9a-f]{3,6}$/i.test(color.trim()) ? color.trim() : '#cbd5e1';
+function getPlayerClassColor(player) {
+  if (player?.className && LIGHT_CLASS_COLORS[player.className]) {
+    return LIGHT_CLASS_COLORS[player.className];
+  }
+  const color = player?.classColor;
+  return typeof color === 'string' && /^#[0-9a-f]{3,6}$/i.test(color.trim()) ? color.trim() : '#334155';
 }
 
 function formatDate(iso) {
@@ -90,11 +106,21 @@ function formatShortDate(iso) {
   });
 }
 
+function formatNum(n, decimals = 1) {
+  if (!Number.isFinite(n)) return '0';
+  return Number(n).toFixed(decimals);
+}
+
+function formatInt(n) {
+  if (!Number.isFinite(n)) return '0';
+  return Math.round(n).toLocaleString();
+}
+
 function getScoreBarColor(score) {
-  if (score === null || score === undefined) return '#64748b';
-  if (score >= 75) return '#f87171';
-  if (score >= 40) return '#fbbf24';
-  return '#4ade80';
+  if (score === null || score === undefined) return '#94A3B8';
+  if (score >= 75) return '#DC2626';
+  if (score >= 40) return '#D97706';
+  return '#16A34A';
 }
 
 function verdictClass(verdict) {
@@ -152,20 +178,59 @@ async function copyText(text, btn) {
   }
 }
 
+function formatSurvParts(surv) {
+  if (!surv) return [];
+  const parts = [];
+  if (surv.defense > 0) parts.push(`+${formatInt(surv.defense)} Def`);
+  if (surv.hp > 0) parts.push(`+${formatInt(surv.hp)} HP (${surv.stamina} Stam)`);
+  if (surv.armor > 0) parts.push(`+${formatInt(surv.armor)} Armor`);
+  if (surv.mana > 0) parts.push(`+${formatInt(surv.mana)} Mana (${surv.intellect} Int)`);
+  if (surv.spirit > 0) parts.push(`+${formatInt(surv.spirit)} Spi`);
+  if (surv.minorSpeed > 0) parts.push(surv.minorSpeed > 1 ? `${surv.minorSpeed}x Speed` : '+8% Speed');
+  return parts;
+}
+
+function survEquals(a, b) {
+  if (!a || !b) return false;
+  return (
+    a.stamina === b.stamina &&
+    a.armor === b.armor &&
+    a.defense === b.defense &&
+    a.intellect === b.intellect &&
+    a.spirit === b.spirit &&
+    a.minorSpeed === b.minorSpeed
+  );
+}
+
 function renderKpis() {
   const s = state.audit.summary;
+  const imp = s.impact;
+  const cheapSurv = imp?.cheap?.surv || {};
+
   document.getElementById('snapshotMeta').textContent =
     `Live Blizzard API Sync (via foreverarmoury.com) · ${s.verifiedCount}/${s.totalPlayers} Live · ${formatDate(state.audit.fetchedAt)}`;
-  document.getElementById('kpiAvgScore').textContent = `${s.avgMissingScore.toFixed(1)}`;
-  document.getElementById('kpiAvgSub').textContent = `Out of 100 (${s.verifiedCount} verified raiders)`;
-  document.getElementById('kpiMissingTotal').textContent = `${s.totalMissingEnchants}`;
-  document.getElementById('kpiMissingSub').textContent = `+ ${s.totalUpgradeableEnchants} low-tier upgradeable`;
-  document.getElementById('kpiAt100').textContent = `${s.playersAt100}`;
-  document.getElementById('kpiCoverage').textContent = `${s.coveragePct.toFixed(1)}%`;
-  document.getElementById('kpiCoverageSub').textContent = `${s.totalEquippedValid} / ${s.totalApplicableSlots} applicable slots`;
-  document.getElementById('kpiRosterCount').textContent = `${s.verifiedCount}/${s.totalPlayers}`;
-  document.getElementById('kpiSnapshotTime').textContent =
-    s.unverifiedCount === 0 ? 'All 19/19 live Blizzard API' : `${s.unverifiedCount} VERIFY (403 blocked)`;
+
+  if (imp) {
+    document.getElementById('kpiThroughput').innerHTML =
+      `<span class="impact-dps">+${formatNum(imp.cheap.dpsMid, 1)} DPS</span> / <span class="impact-hps">+${formatNum(imp.cheap.hpsMid, 1)} eHPS</span> <span class="kpi-muted">(Cheap)</span>`;
+    document.getElementById('kpiThroughputSub').textContent =
+      `+${formatNum(imp.bis.dpsMid, 1)} DPS / +${formatNum(imp.bis.hpsMid, 1)} eHPS (Most Expensive BiS)`;
+
+    document.getElementById('kpiSurvLine1').textContent =
+      `+${formatInt(cheapSurv.armor)} Armor · +${formatInt(cheapSurv.hp)} HP (+${formatInt(cheapSurv.stamina)} Stam)`;
+    document.getElementById('kpiSurvLine2').textContent =
+      `+${formatInt(cheapSurv.mana)} Mana (+${formatInt(cheapSurv.intellect)} Int) · +${formatInt(cheapSurv.spirit)} Spi · +${formatInt(cheapSurv.defense)} Def · ${formatInt(cheapSurv.minorSpeed)} Speed`;
+
+    document.getElementById('kpiGold').innerHTML =
+      `<span class="impact-ok">~${formatInt(imp.cheap.goldMid)}g</span> <span class="kpi-muted">Cheap vs</span> ~${formatInt(imp.bis.goldMid)}g <span class="kpi-muted">BiS</span>`;
+    document.getElementById('kpiGoldSub').textContent =
+      `${formatNum(imp.cheapPctOfBisDps, 1)}% DPS at ${formatNum(imp.cheapPctOfBisGold, 1)}% gold (save ~${formatInt(imp.deltaGoldMid)}g)`;
+  }
+
+  document.getElementById('kpiCoverage').innerHTML =
+    `${s.verifiedCount}/${s.totalPlayers} Live <span class="kpi-muted">&middot;</span> ${s.totalMissingEnchants} missing`;
+  document.getElementById('kpiCoverageSub').textContent =
+    `${s.coveragePct.toFixed(1)}% covered · ${s.avgMissingScore.toFixed(1)} avg score (+${s.totalUpgradeableEnchants} upg)`;
 }
 
 function getFilteredPlayers() {
@@ -296,7 +361,7 @@ function renderDetailRow(player) {
           <div class="detail-panel">
             <h3>
               <span>Grouped Shopping List</span>
-              <button type="button" class="btn btn-gold btn-sm copy-reminder-btn" data-player="${escapeHtml(player.name)}">
+              <button type="button" class="btn btn-primary btn-sm copy-reminder-btn" data-player="${escapeHtml(player.name)}">
                 Copy Raid Reminder
               </button>
             </h3>
@@ -384,7 +449,7 @@ function renderRosterTable() {
         <td class="col-rank">${idx + 1}</td>
         <td class="player-cell">
           <div class="player-name-row">
-            <span class="player-name" style="color:${escapeHtml(safeHexColor(p.classColor))}">${escapeHtml(p.name)}</span>
+            <span class="player-name" style="color:${escapeHtml(getPlayerClassColor(p))}">${escapeHtml(p.name)}</span>
             <a class="armory-link" href="${escapeHtml(safeArmoryUrl(p.armoryUrl))}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Armory</a>
           </div>
           <div class="player-sub">${escapeHtml(p.className)} &middot; ${escapeHtml(p.guild || 'No Guild')}${lastLoginLabel ? ` &middot; Last Login: ${escapeHtml(lastLoginLabel)}` : ''}</div>
@@ -455,8 +520,8 @@ function renderMatrix() {
       return `
         <tr>
           <td>
-            <strong style="color:${escapeHtml(safeHexColor(p.classColor))}">${escapeHtml(p.name)}</strong>
-            <div style="font-size:11px;color:var(--text-muted)">${escapeHtml(p.roleLabel)}</div>
+            <strong style="color:${escapeHtml(getPlayerClassColor(p))}">${escapeHtml(p.name)}</strong>
+            <div style="font-size:12px;color:var(--text-muted)">${escapeHtml(p.roleLabel)}</div>
           </td>
           ${cells}
           <td class="num-cell"><strong>${p.missingScore !== null ? p.missingScore.toFixed(1) : 'VERIFY'}</strong></td>
@@ -539,16 +604,6 @@ function renderCatalog() {
     .join('');
 }
 
-function formatNum(n, decimals = 1) {
-  if (!Number.isFinite(n)) return '0';
-  return Number(n).toFixed(decimals);
-}
-
-function formatInt(n) {
-  if (!Number.isFinite(n)) return '0';
-  return Math.round(n).toLocaleString();
-}
-
 function formatThroughputCell(metric, stats) {
   if (metric === 'MITIGATION') {
     return `<span class="badge badge-mitigation" title="Tank stats provide Mitigation / Survivability rather than DPS">0 (Mitigation)</span>`;
@@ -567,29 +622,38 @@ function formatThroughputCell(metric, stats) {
   `;
 }
 
+function formatSurvCell(cheapSurv, bisSurv) {
+  const cheapParts = formatSurvParts(cheapSurv);
+  const bisParts = formatSurvParts(bisSurv);
+  const same = survEquals(cheapSurv, bisSurv);
+
+  if (cheapParts.length === 0 && bisParts.length === 0) {
+    return '<span style="color:var(--text-muted)">&mdash;</span>';
+  }
+
+  const mainLine =
+    cheapParts.length > 0
+      ? `<div class="surv-main">${escapeHtml(cheapParts.join(' · '))}</div>`
+      : '<div class="surv-main" style="color:var(--text-muted)">0 Cheap surv</div>';
+
+  const bisLine =
+    !same && bisParts.length > 0
+      ? `<div class="surv-bis-diff">BiS: ${escapeHtml(bisParts.join(' · '))}</div>`
+      : !same && bisParts.length === 0
+        ? '<div class="surv-bis-diff">BiS: 0 surv</div>'
+        : '';
+
+  return `${mainLine}${bisLine}`;
+}
+
 function renderImpactSummary() {
   const imp = state.audit?.summary?.impact;
   if (!imp) return;
 
-  document.getElementById('impactRaidDps').innerHTML =
-    `<span class="impact-dps">+${formatNum(imp.cheap.dpsMid, 1)}</span> <span class="impact-vs">vs</span> <span class="impact-gold">+${formatNum(imp.bis.dpsMid, 1)} DPS</span>`;
-  document.getElementById('impactRaidDpsSub').textContent =
-    `Bandalar + Old Gloomlurker (${imp.fightDurations.totalLabel}): +${formatInt(imp.projections.totalFightExtraDmgCheap)} Cheap / +${formatInt(imp.projections.totalFightExtraDmgBis)} BiS dmg`;
-
-  document.getElementById('impactRaidHps').innerHTML =
-    `<span class="impact-hps">+${formatNum(imp.cheap.hpsMid, 1)}</span> <span class="impact-vs">vs</span> <span class="impact-gold">+${formatNum(imp.bis.hpsMid, 1)} eHPS</span>`;
-  document.getElementById('impactRaidHpsSub').textContent =
-    `Over ${imp.fightDurations.totalLabel}: +${formatInt(imp.projections.totalFightExtraHealCheap)} Cheap / +${formatInt(imp.projections.totalFightExtraHealBis)} BiS eff. heal`;
-
-  document.getElementById('impactGuildGold').innerHTML =
-    `<span class="impact-ok">~${formatInt(imp.cheap.goldMid)}g</span> <span class="impact-vs">vs</span> <span class="impact-gold">~${formatInt(imp.bis.goldMid)}g</span>`;
-  document.getElementById('impactGuildGoldSub').textContent =
-    `Cheap [${formatInt(imp.cheap.goldLow)}-${formatInt(imp.cheap.goldHigh)}g] · BiS [${formatInt(imp.bis.goldLow)}-${formatInt(imp.bis.goldHigh)}g] · Save ~${formatInt(imp.deltaGoldMid)}g`;
-
-  document.getElementById('impactValueInsight').innerHTML =
-    `<span class="impact-ok">${formatNum(imp.cheapPctOfBisDps, 1)}% DPS</span> <span class="impact-vs">at</span> <span class="impact-gold">${formatNum(imp.cheapPctOfBisGold, 1)}% Gold</span>`;
-  document.getElementById('impactValueInsightSub').textContent =
-    `Cheap Minimum also captures ${formatNum(imp.cheapPctOfBisHps, 1)}% of BiS eHPS across ${imp.totalMissingSlots} missing/upgradeable slots`;
+  document.getElementById('impactFightProjections').innerHTML =
+    `<strong>Fight Projections (Bandalar ${escapeHtml(imp.fightDurations.bandalarLabel)} + Old Gloomlurker ${escapeHtml(imp.fightDurations.oldGloomlurkerLabel)} = ${escapeHtml(imp.fightDurations.totalLabel)}):</strong> ` +
+    `+${formatInt(imp.projections.totalFightExtraDmgCheap)} Cheap / +${formatInt(imp.projections.totalFightExtraDmgBis)} BiS extra dmg &middot; ` +
+    `+${formatInt(imp.projections.totalFightExtraHealCheap)} Cheap / +${formatInt(imp.projections.totalFightExtraHealBis)} BiS extra eHeal`;
 
   document.getElementById('impactMarketNote').textContent = imp.marketNote;
 }
@@ -672,17 +736,17 @@ function renderImpactDetailRow(player) {
         <tr>
           <td>
             <strong>${escapeHtml(s.slotLabel)}</strong>
-            <div style="font-size:11px;color:var(--text-muted)">${escapeHtml(s.verdict)}${s.currentEnchant ? `: ${escapeHtml(s.currentEnchant)}` : ''}</div>
+            <div style="font-size:12px;color:var(--text-muted)">${escapeHtml(s.verdict)}${s.currentEnchant ? `: ${escapeHtml(s.currentEnchant)}` : ''}</div>
           </td>
           <td>
             <strong>${escapeHtml(s.cheap.enchantName)}</strong>${cheapTag}
-            <div style="font-size:11px;color:var(--text-secondary)">${escapeHtml(s.cheap.statGain)}${s.cheap.note ? ` · ${escapeHtml(s.cheap.note)}` : ''}</div>
+            <div style="font-size:12px;color:var(--text-secondary)">${escapeHtml(s.cheap.statGain)}${s.cheap.note ? ` · ${escapeHtml(s.cheap.note)}` : ''}</div>
           </td>
           <td class="num-cell">${cheapGain}</td>
           <td class="num-cell">~${formatNum(s.cheap.goldMid, 0)}g <span style="color:var(--text-muted)">[${formatNum(s.cheap.goldLow, 0)}-${formatNum(s.cheap.goldHigh, 0)}]</span></td>
           <td>
             <strong>${escapeHtml(s.bis.enchantName)}</strong>${bisTag}
-            <div style="font-size:11px;color:var(--text-secondary)">${escapeHtml(s.bis.statGain)}${s.bis.note ? ` · ${escapeHtml(s.bis.note)}` : ''}</div>
+            <div style="font-size:12px;color:var(--text-secondary)">${escapeHtml(s.bis.statGain)}${s.bis.note ? ` · ${escapeHtml(s.bis.note)}` : ''}</div>
           </td>
           <td class="num-cell">${bisGain}</td>
           <td class="num-cell">~${formatNum(s.bis.goldMid, 0)}g <span style="color:var(--text-muted)">[${formatNum(s.bis.goldLow, 0)}-${formatNum(s.bis.goldHigh, 0)}]</span></td>
@@ -690,6 +754,9 @@ function renderImpactDetailRow(player) {
       `;
     })
     .join('');
+
+  const cheapSurvText = formatSurvParts(imp.cheap.surv).join(' · ') || '0';
+  const bisSurvText = formatSurvParts(imp.bis.surv).join(' · ') || '0';
 
   return `
     <tr class="detail-row impact-detail-row">
@@ -716,12 +783,18 @@ function renderImpactDetailRow(player) {
               <tfoot>
                 <tr class="impact-total-foot">
                   <td><strong>Total (${imp.missingSlotsCount} slots)</strong></td>
-                  <td>Cheap Minimum Total</td>
+                  <td>
+                    Cheap Minimum Total
+                    <div style="font-size:12px;color:var(--text-muted)">Surv/Mana: ${escapeHtml(cheapSurvText)}</div>
+                  </td>
                   <td class="num-cell"><strong>${
                     isTank ? '0 (Mitigation)' : `+${formatNum(isHeal ? imp.cheap.hpsMid : imp.cheap.dpsMid, 2)} ${unit}`
                   }</strong></td>
                   <td class="num-cell"><strong>~${formatNum(imp.cheap.goldMid, 1)}g</strong></td>
-                  <td>Most Expensive BiS Total</td>
+                  <td>
+                    Most Expensive BiS Total
+                    <div style="font-size:12px;color:var(--text-muted)">Surv/Mana: ${escapeHtml(bisSurvText)}</div>
+                  </td>
                   <td class="num-cell"><strong>${
                     isTank ? '0 (Mitigation)' : `+${formatNum(isHeal ? imp.bis.hpsMid : imp.bis.dpsMid, 2)} ${unit}`
                   }</strong></td>
@@ -765,7 +838,7 @@ function renderImpactTable() {
         <td class="col-rank">${idx + 1}</td>
         <td class="player-cell">
           <div class="player-name-row">
-            <span class="player-name" style="color:${escapeHtml(safeHexColor(p.classColor))}">${escapeHtml(p.name)}</span>
+            <span class="player-name" style="color:${escapeHtml(getPlayerClassColor(p))}">${escapeHtml(p.name)}</span>
           </div>
           <div class="player-sub">${escapeHtml(p.className)} &middot; ${escapeHtml(imp.specProfileLabel)}</div>
         </td>
@@ -776,17 +849,14 @@ function renderImpactTable() {
         <td><span class="qty-pill ${imp.missingSlotsCount > 0 ? 'qty-warn' : 'qty-ok'}">${imp.missingSlotsCount}</span></td>
         <td class="num-cell">${formatThroughputCell(imp.primaryMetric, imp.cheap)}</td>
         <td class="num-cell">${formatThroughputCell(imp.primaryMetric, imp.bis)}</td>
+        <td class="surv-cell">${formatSurvCell(imp.cheap.surv, imp.bis.surv)}</td>
         <td class="num-cell">
           <div><strong>~${formatNum(imp.cheap.goldMid, 1)}g</strong></div>
           <div class="impact-num-range">[${formatNum(imp.cheap.goldLow, 0)}&ndash;${formatNum(imp.cheap.goldHigh, 0)}g]</div>
         </td>
         <td class="num-cell">
           <div><strong>~${formatNum(imp.bis.goldMid, 1)}g</strong></div>
-          <div class="impact-num-range">[${formatNum(imp.bis.goldLow, 0)}&ndash;${formatNum(imp.bis.goldHigh, 0)}g]</div>
-        </td>
-        <td class="num-cell">
-          <div>+${formatNum(imp.deltaGoldMid, 1)}g</div>
-          <div class="impact-num-range">[+${formatNum(imp.deltaGoldLow, 0)}&ndash;${formatNum(imp.deltaGoldHigh, 0)}g]</div>
+          <div class="impact-num-range">+${formatNum(imp.deltaGoldMid, 1)}g vs Cheap</div>
         </td>
         <td class="num-cell">${valueDisplay}</td>
       </tr>

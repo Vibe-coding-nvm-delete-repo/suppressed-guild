@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T17:03:17.671Z",
+  "generatedAt": "2026-12-15T17:18:23.204Z",
   "fetchedAt": "2026-12-15T16:48:14.101Z",
   "source": "https://foreverarmoury.com",
   "summary": {
@@ -15,6 +15,7 @@
     "playersAt100": 0,
     "impact": {
       "totalMissingSlots": 73,
+      "minorSpeedCount": 2,
       "cheap": {
         "dpsLow": 50.77,
         "dpsMid": 65.1,
@@ -24,7 +25,17 @@
         "hpsHigh": 19,
         "goldLow": 730,
         "goldMid": 913,
-        "goldHigh": 1096
+        "goldHigh": 1096,
+        "surv": {
+          "stamina": 10,
+          "hp": 100,
+          "armor": 1274,
+          "defense": 10,
+          "intellect": 51,
+          "mana": 765,
+          "spirit": 32,
+          "minorSpeed": 2
+        }
       },
       "bis": {
         "dpsLow": 76.08,
@@ -35,7 +46,17 @@
         "hpsHigh": 60.4,
         "goldLow": 1676,
         "goldMid": 2052.5,
-        "goldHigh": 2429
+        "goldHigh": 2429,
+        "surv": {
+          "stamina": 34,
+          "hp": 340,
+          "armor": 994,
+          "defense": 10,
+          "intellect": 46,
+          "mana": 690,
+          "spirit": 49,
+          "minorSpeed": 0
+        }
       },
       "deltaGoldLow": 946,
       "deltaGoldMid": 1139.5,
@@ -68,7 +89,7 @@
     {
       "name": "Tiny Smoke",
       "className": "Priest",
-      "classColor": "#ffffff",
+      "classColor": "#334155",
       "level": 60,
       "guild": "Suppressed",
       "region": "us",
@@ -855,6 +876,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": null
             },
@@ -870,6 +901,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": null
             },
@@ -893,6 +934,16 @@
               "goldLow": 4,
               "goldMid": 5,
               "goldHigh": 6,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 70,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Mitigation only (0 DPS)"
             },
@@ -908,6 +959,16 @@
               "goldLow": 4,
               "goldMid": 5,
               "goldHigh": 6,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 70,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Mitigation only (0 DPS)"
             },
@@ -921,7 +982,7 @@
             "currentEnchant": "Spell Power +4 and Armor +24",
             "cheap": {
               "enchantName": "Mystic Rugged Armor Kit",
-              "statGain": "+2 net SP (+4 -> +6 SP)",
+              "statGain": "+2 net SP, +16 net Armor",
               "dpsLow": 0.36,
               "dpsMid": 0.46,
               "dpsHigh": 0.56,
@@ -931,12 +992,22 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 16,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
-              "note": "Upgrade from +4 SP (+2 net SP)"
+              "note": "Upgrade from +4 SP, +24 Armor (+2 net SP, +16 net Armor)"
             },
             "bis": {
               "enchantName": "Mystic Rugged Armor Kit",
-              "statGain": "+2 net SP (+4 -> +6 SP)",
+              "statGain": "+2 net SP, +16 net Armor",
               "dpsLow": 0.36,
               "dpsMid": 0.46,
               "dpsHigh": 0.56,
@@ -946,8 +1017,18 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 16,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
-              "note": "Upgrade from +4 SP (+2 net SP)"
+              "note": "Upgrade from +4 SP, +24 Armor (+2 net SP, +16 net Armor)"
             },
             "deltaGoldMid": 0
           },
@@ -969,6 +1050,16 @@
               "goldLow": 8,
               "goldMid": 10,
               "goldHigh": 12,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 7,
+                "mana": 105,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -984,6 +1075,16 @@
               "goldLow": 45,
               "goldMid": 55,
               "goldHigh": 65,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -1007,6 +1108,16 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 40,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -1022,6 +1133,16 @@
               "goldLow": 65,
               "goldMid": 80,
               "goldHigh": 95,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -1045,6 +1166,16 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 40,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -1060,6 +1191,16 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 40,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -1083,6 +1224,16 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 1
+              },
               "tag": null,
               "note": "0 raw sheet DPS; raid positioning uptime"
             },
@@ -1098,6 +1249,16 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 40,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Raw SP kit (or Minor Speed for movement)"
             },
@@ -1121,6 +1282,16 @@
               "goldLow": 9,
               "goldMid": 12,
               "goldHigh": 15,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "est. post-nerf",
               "note": "Conservative post-nerf estimate"
             },
@@ -1136,6 +1307,16 @@
               "goldLow": 70,
               "goldMid": 85,
               "goldHigh": 100,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -1159,6 +1340,16 @@
               "goldLow": 30,
               "goldMid": 35,
               "goldHigh": 40,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 6,
+                "mana": 90,
+                "spirit": 5,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Crit + mana sustain"
             },
@@ -1174,6 +1365,16 @@
               "goldLow": 30,
               "goldMid": 35,
               "goldHigh": 40,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 6,
+                "mana": 90,
+                "spirit": 5,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Crit + mana sustain"
             },
@@ -1189,7 +1390,17 @@
           "hpsHigh": 0,
           "goldLow": 90,
           "goldMid": 110,
-          "goldHigh": 130
+          "goldHigh": 130,
+          "surv": {
+            "stamina": 0,
+            "hp": 0,
+            "armor": 166,
+            "defense": 0,
+            "intellect": 13,
+            "mana": 195,
+            "spirit": 5,
+            "minorSpeed": 1
+          }
         },
         "bis": {
           "dpsLow": 15.66,
@@ -1200,7 +1411,17 @@
           "hpsHigh": 0,
           "goldLow": 247,
           "goldMid": 301,
-          "goldHigh": 355
+          "goldHigh": 355,
+          "surv": {
+            "stamina": 0,
+            "hp": 0,
+            "armor": 166,
+            "defense": 0,
+            "intellect": 6,
+            "mana": 90,
+            "spirit": 5,
+            "minorSpeed": 0
+          }
         },
         "deltaGoldLow": 157,
         "deltaGoldMid": 191,
@@ -1220,7 +1441,7 @@
     {
       "name": "Zero Focus",
       "className": "Paladin",
-      "classColor": "#f48cba",
+      "classColor": "#BE185D",
       "level": 60,
       "guild": "Suppressed",
       "region": "us",
@@ -1880,6 +2101,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": null
             },
@@ -1895,6 +2126,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": null
             },
@@ -1918,6 +2159,16 @@
               "goldLow": 4,
               "goldMid": 5,
               "goldHigh": 6,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -1933,6 +2184,16 @@
               "goldLow": 4,
               "goldMid": 5,
               "goldHigh": 6,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -1956,6 +2217,16 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 40,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -1971,6 +2242,16 @@
               "goldLow": 55,
               "goldMid": 65,
               "goldHigh": 75,
+              "surv": {
+                "stamina": 4,
+                "hp": 40,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 4,
+                "mana": 60,
+                "spirit": 4,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -1994,6 +2275,16 @@
               "goldLow": 8,
               "goldMid": 10,
               "goldHigh": 12,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -2009,6 +2300,16 @@
               "goldLow": 28,
               "goldMid": 35,
               "goldHigh": 42,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -2032,6 +2333,16 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 40,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -2047,6 +2358,16 @@
               "goldLow": 35,
               "goldMid": 45,
               "goldHigh": 55,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -2070,6 +2391,16 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 40,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -2085,6 +2416,16 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 40,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -2108,6 +2449,16 @@
               "goldLow": 6,
               "goldMid": 8,
               "goldHigh": 10,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -2123,6 +2474,16 @@
               "goldLow": 20,
               "goldMid": 25,
               "goldHigh": 30,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -2138,7 +2499,17 @@
           "hpsHigh": 0,
           "goldLow": 51,
           "goldMid": 64,
-          "goldHigh": 77
+          "goldHigh": 77,
+          "surv": {
+            "stamina": 0,
+            "hp": 0,
+            "armor": 120,
+            "defense": 0,
+            "intellect": 0,
+            "mana": 0,
+            "spirit": 0,
+            "minorSpeed": 0
+          }
         },
         "bis": {
           "dpsLow": 7.06,
@@ -2149,7 +2520,17 @@
           "hpsHigh": 0,
           "goldLow": 163,
           "goldMid": 202,
-          "goldHigh": 241
+          "goldHigh": 241,
+          "surv": {
+            "stamina": 4,
+            "hp": 40,
+            "armor": 40,
+            "defense": 0,
+            "intellect": 4,
+            "mana": 60,
+            "spirit": 4,
+            "minorSpeed": 0
+          }
         },
         "deltaGoldLow": 112,
         "deltaGoldMid": 138,
@@ -2169,7 +2550,7 @@
     {
       "name": "Gerthy Bahkshawts",
       "className": "Rogue",
-      "classColor": "#fff468",
+      "classColor": "#A16207",
       "level": 60,
       "guild": "Suppressed",
       "region": "us",
@@ -2769,6 +3150,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": null
             },
@@ -2784,6 +3175,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": null
             },
@@ -2807,6 +3208,16 @@
               "goldLow": 4,
               "goldMid": 5,
               "goldHigh": 6,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -2822,6 +3233,16 @@
               "goldLow": 4,
               "goldMid": 5,
               "goldHigh": 6,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -2845,12 +3266,22 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 40,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
             "bis": {
               "enchantName": "Greater Stats (+4 All Stats)",
-              "statGain": "+4 Str, +4 Agi (+4 Stam/Int/Spi)",
+              "statGain": "+4 Str, +4 Agi (+4 Stam/Spi)",
               "dpsLow": 0.92,
               "dpsMid": 1.1,
               "dpsHigh": 1.28,
@@ -2860,6 +3291,16 @@
               "goldLow": 55,
               "goldMid": 65,
               "goldHigh": 75,
+              "surv": {
+                "stamina": 4,
+                "hp": 40,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 4,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -2883,6 +3324,16 @@
               "goldLow": 8,
               "goldMid": 10,
               "goldHigh": 12,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -2898,6 +3349,16 @@
               "goldLow": 28,
               "goldMid": 35,
               "goldHigh": 42,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -2921,6 +3382,16 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 40,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -2936,6 +3407,16 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 40,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -2959,6 +3440,16 @@
               "goldLow": 6,
               "goldMid": 8,
               "goldHigh": 10,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -2974,6 +3465,16 @@
               "goldLow": 20,
               "goldMid": 25,
               "goldHigh": 30,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -2989,7 +3490,17 @@
           "hpsHigh": 0,
           "goldLow": 45,
           "goldMid": 57,
-          "goldHigh": 69
+          "goldHigh": 69,
+          "surv": {
+            "stamina": 0,
+            "hp": 0,
+            "armor": 80,
+            "defense": 0,
+            "intellect": 0,
+            "mana": 0,
+            "spirit": 0,
+            "minorSpeed": 0
+          }
         },
         "bis": {
           "dpsLow": 4.65,
@@ -3000,7 +3511,17 @@
           "hpsHigh": 0,
           "goldLow": 128,
           "goldMid": 157,
-          "goldHigh": 186
+          "goldHigh": 186,
+          "surv": {
+            "stamina": 4,
+            "hp": 40,
+            "armor": 40,
+            "defense": 0,
+            "intellect": 0,
+            "mana": 0,
+            "spirit": 4,
+            "minorSpeed": 0
+          }
         },
         "deltaGoldLow": 83,
         "deltaGoldMid": 100,
@@ -3020,7 +3541,7 @@
     {
       "name": "Cornbob Porkbun",
       "className": "Druid",
-      "classColor": "#ff7c0a",
+      "classColor": "#C2410C",
       "level": 60,
       "guild": "Suppressed",
       "region": "us",
@@ -3561,6 +4082,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": null
             },
@@ -3576,6 +4107,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": null
             },
@@ -3599,6 +4140,16 @@
               "goldLow": 4,
               "goldMid": 5,
               "goldHigh": 6,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 70,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Mitigation only (0 eHPS)"
             },
@@ -3614,6 +4165,16 @@
               "goldLow": 4,
               "goldMid": 5,
               "goldHigh": 6,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 70,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Mitigation only (0 eHPS)"
             },
@@ -3637,6 +4198,16 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 40,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Replaces Herbalism +5"
             },
@@ -3652,6 +4223,16 @@
               "goldLow": 55,
               "goldMid": 65,
               "goldHigh": 75,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Replaces Herbalism +5"
             },
@@ -3675,6 +4256,16 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 40,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -3690,6 +4281,16 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 40,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -3713,6 +4314,16 @@
               "goldLow": 9,
               "goldMid": 12,
               "goldHigh": 15,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "est.",
               "note": "Estimated sustain eHPS"
             },
@@ -3728,6 +4339,16 @@
               "goldLow": 80,
               "goldMid": 95,
               "goldHigh": 110,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -3743,7 +4364,17 @@
           "hpsHigh": 10.4,
           "goldLow": 40,
           "goldMid": 51,
-          "goldHigh": 62
+          "goldHigh": 62,
+          "surv": {
+            "stamina": 0,
+            "hp": 0,
+            "armor": 150,
+            "defense": 0,
+            "intellect": 0,
+            "mana": 0,
+            "spirit": 0,
+            "minorSpeed": 0
+          }
         },
         "bis": {
           "dpsLow": 0,
@@ -3754,7 +4385,17 @@
           "hpsHigh": 30.6,
           "goldLow": 160,
           "goldMid": 192,
-          "goldHigh": 224
+          "goldHigh": 224,
+          "surv": {
+            "stamina": 0,
+            "hp": 0,
+            "armor": 110,
+            "defense": 0,
+            "intellect": 0,
+            "mana": 0,
+            "spirit": 0,
+            "minorSpeed": 0
+          }
         },
         "deltaGoldLow": 120,
         "deltaGoldMid": 141,
@@ -3774,7 +4415,7 @@
     {
       "name": "Jug Oathbrew",
       "className": "Shaman",
-      "classColor": "#0070dd",
+      "classColor": "#1D4ED8",
       "level": 60,
       "guild": "Suppressed",
       "region": "us",
@@ -4322,6 +4963,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": null
             },
@@ -4337,6 +4988,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": null
             },
@@ -4360,6 +5021,16 @@
               "goldLow": 4,
               "goldMid": 5,
               "goldHigh": 6,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -4375,6 +5046,16 @@
               "goldLow": 4,
               "goldMid": 5,
               "goldHigh": 6,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -4398,6 +5079,16 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 40,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -4413,6 +5104,16 @@
               "goldLow": 55,
               "goldMid": 65,
               "goldHigh": 75,
+              "surv": {
+                "stamina": 4,
+                "hp": 40,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 4,
+                "mana": 60,
+                "spirit": 4,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -4426,7 +5127,7 @@
             "currentEnchant": "Spell Power +5 and Armor +32",
             "cheap": {
               "enchantName": "Forceful Rugged Armor Kit",
-              "statGain": "+10 AP (replaces +5 SP)",
+              "statGain": "+10 AP (replaces +5 SP), +8 net Armor",
               "dpsLow": 0.55,
               "dpsMid": 0.7,
               "dpsHigh": 0.85,
@@ -4436,12 +5137,22 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 8,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
-              "note": "Upgrade from +5 SP (net after shock SP)"
+              "note": "Upgrade from +5 SP, +32 Armor (+8 net Armor)"
             },
             "bis": {
               "enchantName": "Forceful Rugged Armor Kit",
-              "statGain": "+10 AP (replaces +5 SP)",
+              "statGain": "+10 AP (replaces +5 SP), +8 net Armor",
               "dpsLow": 0.55,
               "dpsMid": 0.7,
               "dpsHigh": 0.85,
@@ -4451,8 +5162,18 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 8,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
-              "note": "Upgrade from +5 SP (net after shock SP)"
+              "note": "Upgrade from +5 SP, +32 Armor (+8 net Armor)"
             },
             "deltaGoldMid": 0
           },
@@ -4474,6 +5195,16 @@
               "goldLow": 8,
               "goldMid": 10,
               "goldHigh": 12,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -4489,6 +5220,16 @@
               "goldLow": 60,
               "goldMid": 72.5,
               "goldHigh": 85,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -4504,7 +5245,17 @@
           "hpsHigh": 0,
           "goldLow": 39,
           "goldMid": 49,
-          "goldHigh": 59
+          "goldHigh": 59,
+          "surv": {
+            "stamina": 0,
+            "hp": 0,
+            "armor": 48,
+            "defense": 0,
+            "intellect": 0,
+            "mana": 0,
+            "spirit": 0,
+            "minorSpeed": 0
+          }
         },
         "bis": {
           "dpsLow": 16.73,
@@ -4515,7 +5266,17 @@
           "hpsHigh": 0,
           "goldLow": 140,
           "goldMid": 169.5,
-          "goldHigh": 199
+          "goldHigh": 199,
+          "surv": {
+            "stamina": 4,
+            "hp": 40,
+            "armor": 8,
+            "defense": 0,
+            "intellect": 4,
+            "mana": 60,
+            "spirit": 4,
+            "minorSpeed": 0
+          }
         },
         "deltaGoldLow": 101,
         "deltaGoldMid": 120.5,
@@ -4535,7 +5296,7 @@
     {
       "name": "Frendzy Zone",
       "className": "Druid",
-      "classColor": "#ff7c0a",
+      "classColor": "#C2410C",
       "level": 60,
       "guild": "Suppressed",
       "region": "us",
@@ -5076,6 +5837,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": null
             },
@@ -5091,6 +5862,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": null
             },
@@ -5114,6 +5895,16 @@
               "goldLow": 4,
               "goldMid": 5,
               "goldHigh": 6,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -5129,6 +5920,16 @@
               "goldLow": 4,
               "goldMid": 5,
               "goldHigh": 6,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -5152,6 +5953,16 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 40,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -5167,6 +5978,16 @@
               "goldLow": 55,
               "goldMid": 65,
               "goldHigh": 75,
+              "surv": {
+                "stamina": 4,
+                "hp": 40,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 4,
+                "mana": 60,
+                "spirit": 4,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -5190,6 +6011,16 @@
               "goldLow": 8,
               "goldMid": 10,
               "goldHigh": 12,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -5205,6 +6036,16 @@
               "goldLow": 28,
               "goldMid": 35,
               "goldHigh": 42,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -5228,6 +6069,16 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 40,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -5243,6 +6094,16 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 40,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -5258,7 +6119,17 @@
           "hpsHigh": 0,
           "goldLow": 39,
           "goldMid": 49,
-          "goldHigh": 59
+          "goldHigh": 59,
+          "surv": {
+            "stamina": 0,
+            "hp": 0,
+            "armor": 80,
+            "defense": 0,
+            "intellect": 0,
+            "mana": 0,
+            "spirit": 0,
+            "minorSpeed": 0
+          }
         },
         "bis": {
           "dpsLow": 3.88,
@@ -5269,7 +6140,17 @@
           "hpsHigh": 0,
           "goldLow": 108,
           "goldMid": 132,
-          "goldHigh": 156
+          "goldHigh": 156,
+          "surv": {
+            "stamina": 4,
+            "hp": 40,
+            "armor": 40,
+            "defense": 0,
+            "intellect": 4,
+            "mana": 60,
+            "spirit": 4,
+            "minorSpeed": 0
+          }
         },
         "deltaGoldLow": 69,
         "deltaGoldMid": 83,
@@ -5289,7 +6170,7 @@
     {
       "name": "Carlos Mendez",
       "className": "Hunter",
-      "classColor": "#aad372",
+      "classColor": "#15803D",
       "level": 60,
       "guild": "Suppressed",
       "region": "us",
@@ -5832,6 +6713,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": null
             },
@@ -5847,6 +6738,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": null
             },
@@ -5870,6 +6771,16 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 40,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -5885,6 +6796,16 @@
               "goldLow": 55,
               "goldMid": 65,
               "goldHigh": 75,
+              "surv": {
+                "stamina": 4,
+                "hp": 40,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 4,
+                "mana": 60,
+                "spirit": 4,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -5908,6 +6829,16 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 40,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -5923,6 +6854,16 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 40,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -5946,6 +6887,16 @@
               "goldLow": 6,
               "goldMid": 8,
               "goldHigh": 10,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -5961,6 +6912,16 @@
               "goldLow": 20,
               "goldMid": 25,
               "goldHigh": 30,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -5984,6 +6945,16 @@
               "goldLow": 20,
               "goldMid": 25,
               "goldHigh": 30,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -5999,6 +6970,16 @@
               "goldLow": 20,
               "goldMid": 25,
               "goldHigh": 30,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -6014,7 +6995,17 @@
           "hpsHigh": 0,
           "goldLow": 53,
           "goldMid": 67,
-          "goldHigh": 81
+          "goldHigh": 81,
+          "surv": {
+            "stamina": 0,
+            "hp": 0,
+            "armor": 80,
+            "defense": 0,
+            "intellect": 0,
+            "mana": 0,
+            "spirit": 0,
+            "minorSpeed": 0
+          }
         },
         "bis": {
           "dpsLow": 8.14,
@@ -6025,7 +7016,17 @@
           "hpsHigh": 0,
           "goldLow": 116,
           "goldMid": 142,
-          "goldHigh": 168
+          "goldHigh": 168,
+          "surv": {
+            "stamina": 4,
+            "hp": 40,
+            "armor": 40,
+            "defense": 0,
+            "intellect": 4,
+            "mana": 60,
+            "spirit": 4,
+            "minorSpeed": 0
+          }
         },
         "deltaGoldLow": 63,
         "deltaGoldMid": 75,
@@ -6045,7 +7046,7 @@
     {
       "name": "Thickee Mouse",
       "className": "Priest",
-      "classColor": "#ffffff",
+      "classColor": "#334155",
       "level": 60,
       "guild": "Suppressed",
       "region": "us",
@@ -6520,6 +7521,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": null
             },
@@ -6535,6 +7546,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": null
             },
@@ -6558,6 +7579,16 @@
               "goldLow": 4,
               "goldMid": 5,
               "goldHigh": 6,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 70,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Mitigation only (0 eHPS)"
             },
@@ -6573,6 +7604,16 @@
               "goldLow": 4,
               "goldMid": 5,
               "goldHigh": 6,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 70,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Mitigation only (0 eHPS)"
             },
@@ -6596,6 +7637,16 @@
               "goldLow": 8,
               "goldMid": 10,
               "goldHigh": 12,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 7,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Mana regen sustain"
             },
@@ -6611,6 +7662,16 @@
               "goldLow": 35,
               "goldMid": 45,
               "goldHigh": 55,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -6634,6 +7695,16 @@
               "goldLow": 9,
               "goldMid": 12,
               "goldHigh": 15,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "est.",
               "note": "Estimated sustain eHPS"
             },
@@ -6649,6 +7720,16 @@
               "goldLow": 80,
               "goldMid": 95,
               "goldHigh": 110,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -6664,7 +7745,17 @@
           "hpsHigh": 7.6,
           "goldLow": 36,
           "goldMid": 47,
-          "goldHigh": 58
+          "goldHigh": 58,
+          "surv": {
+            "stamina": 0,
+            "hp": 0,
+            "armor": 70,
+            "defense": 0,
+            "intellect": 0,
+            "mana": 0,
+            "spirit": 7,
+            "minorSpeed": 0
+          }
         },
         "bis": {
           "dpsLow": 0,
@@ -6675,7 +7766,17 @@
           "hpsHigh": 27,
           "goldLow": 134,
           "goldMid": 165,
-          "goldHigh": 196
+          "goldHigh": 196,
+          "surv": {
+            "stamina": 0,
+            "hp": 0,
+            "armor": 70,
+            "defense": 0,
+            "intellect": 0,
+            "mana": 0,
+            "spirit": 0,
+            "minorSpeed": 0
+          }
         },
         "deltaGoldLow": 98,
         "deltaGoldMid": 118,
@@ -6695,7 +7796,7 @@
     {
       "name": "Brother Grippy",
       "className": "Warrior",
-      "classColor": "#c69b6d",
+      "classColor": "#7C2D12",
       "level": 60,
       "guild": "Suppressed",
       "region": "us",
@@ -7114,6 +8215,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": null
             },
@@ -7129,6 +8240,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": null
             },
@@ -7152,12 +8273,22 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 40,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
             "bis": {
               "enchantName": "Greater Stats (+4 All Stats)",
-              "statGain": "+4 Str, +4 Agi (+4 Stam/Int/Spi)",
+              "statGain": "+4 Str, +4 Agi (+4 Stam/Spi)",
               "dpsLow": 0.88,
               "dpsMid": 1.12,
               "dpsHigh": 1.36,
@@ -7167,6 +8298,16 @@
               "goldLow": 55,
               "goldMid": 65,
               "goldHigh": 75,
+              "surv": {
+                "stamina": 4,
+                "hp": 40,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 4,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -7190,6 +8331,16 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 40,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -7205,6 +8356,16 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 40,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -7220,7 +8381,17 @@
           "hpsHigh": 0,
           "goldLow": 27,
           "goldMid": 34,
-          "goldHigh": 41
+          "goldHigh": 41,
+          "surv": {
+            "stamina": 0,
+            "hp": 0,
+            "armor": 80,
+            "defense": 0,
+            "intellect": 0,
+            "mana": 0,
+            "spirit": 0,
+            "minorSpeed": 0
+          }
         },
         "bis": {
           "dpsLow": 2.28,
@@ -7231,7 +8402,17 @@
           "hpsHigh": 0,
           "goldLow": 76,
           "goldMid": 92,
-          "goldHigh": 108
+          "goldHigh": 108,
+          "surv": {
+            "stamina": 4,
+            "hp": 40,
+            "armor": 40,
+            "defense": 0,
+            "intellect": 0,
+            "mana": 0,
+            "spirit": 4,
+            "minorSpeed": 0
+          }
         },
         "deltaGoldLow": 49,
         "deltaGoldMid": 58,
@@ -7251,7 +8432,7 @@
     {
       "name": "Fällën Lëäf",
       "className": "Druid",
-      "classColor": "#ff7c0a",
+      "classColor": "#C2410C",
       "level": 60,
       "guild": "Suppressed",
       "region": "us",
@@ -7675,6 +8856,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": null
             },
@@ -7690,6 +8881,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": null
             },
@@ -7713,6 +8914,16 @@
               "goldLow": 8,
               "goldMid": 10,
               "goldHigh": 12,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -7728,6 +8939,16 @@
               "goldLow": 28,
               "goldMid": 35,
               "goldHigh": 42,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -7751,6 +8972,16 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 40,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -7766,6 +8997,16 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 40,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -7781,7 +9022,17 @@
           "hpsHigh": 0,
           "goldLow": 29,
           "goldMid": 37,
-          "goldHigh": 45
+          "goldHigh": 45,
+          "surv": {
+            "stamina": 0,
+            "hp": 0,
+            "armor": 40,
+            "defense": 0,
+            "intellect": 0,
+            "mana": 0,
+            "spirit": 0,
+            "minorSpeed": 0
+          }
         },
         "bis": {
           "dpsLow": 2.28,
@@ -7792,7 +9043,17 @@
           "hpsHigh": 0,
           "goldLow": 49,
           "goldMid": 62,
-          "goldHigh": 75
+          "goldHigh": 75,
+          "surv": {
+            "stamina": 0,
+            "hp": 0,
+            "armor": 40,
+            "defense": 0,
+            "intellect": 0,
+            "mana": 0,
+            "spirit": 0,
+            "minorSpeed": 0
+          }
         },
         "deltaGoldLow": 20,
         "deltaGoldMid": 25,
@@ -7812,7 +9073,7 @@
     {
       "name": "Budds Lightyear",
       "className": "Mage",
-      "classColor": "#3fc7eb",
+      "classColor": "#0369A1",
       "level": 60,
       "guild": "Suppressed",
       "region": "us",
@@ -8291,6 +9552,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": null
             },
@@ -8306,6 +9577,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": null
             },
@@ -8329,6 +9610,16 @@
               "goldLow": 4,
               "goldMid": 5,
               "goldHigh": 6,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 70,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Mitigation only (0 DPS)"
             },
@@ -8344,6 +9635,16 @@
               "goldLow": 4,
               "goldMid": 5,
               "goldHigh": 6,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 70,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Mitigation only (0 DPS)"
             },
@@ -8367,6 +9668,16 @@
               "goldLow": 8,
               "goldMid": 10,
               "goldHigh": 12,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 7,
+                "mana": 105,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -8382,6 +9693,16 @@
               "goldLow": 45,
               "goldMid": 55,
               "goldHigh": 65,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": null
             },
@@ -8405,6 +9726,16 @@
               "goldLow": 30,
               "goldMid": 35,
               "goldHigh": 40,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 6,
+                "mana": 90,
+                "spirit": 5,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Crit + mana sustain"
             },
@@ -8420,6 +9751,16 @@
               "goldLow": 30,
               "goldMid": 35,
               "goldHigh": 40,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 6,
+                "mana": 90,
+                "spirit": 5,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Crit + mana sustain"
             },
@@ -8435,7 +9776,17 @@
           "hpsHigh": 0,
           "goldLow": 57,
           "goldMid": 70,
-          "goldHigh": 83
+          "goldHigh": 83,
+          "surv": {
+            "stamina": 0,
+            "hp": 0,
+            "armor": 70,
+            "defense": 0,
+            "intellect": 13,
+            "mana": 195,
+            "spirit": 5,
+            "minorSpeed": 0
+          }
         },
         "bis": {
           "dpsLow": 5.74,
@@ -8446,7 +9797,17 @@
           "hpsHigh": 0,
           "goldLow": 94,
           "goldMid": 115,
-          "goldHigh": 136
+          "goldHigh": 136,
+          "surv": {
+            "stamina": 0,
+            "hp": 0,
+            "armor": 70,
+            "defense": 0,
+            "intellect": 6,
+            "mana": 90,
+            "spirit": 5,
+            "minorSpeed": 0
+          }
         },
         "deltaGoldLow": 37,
         "deltaGoldMid": 45,
@@ -8466,7 +9827,7 @@
     {
       "name": "Cytokine Stormz",
       "className": "Warrior",
-      "classColor": "#c69b6d",
+      "classColor": "#7C2D12",
       "level": 60,
       "guild": "Suppressed",
       "region": "us",
@@ -8892,6 +10253,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 5,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": "Mitigation / Survivability (0 DPS)"
             },
@@ -8907,6 +10278,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 5,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": "Mitigation / Survivability (0 DPS)"
             },
@@ -8930,6 +10311,16 @@
               "goldLow": 4,
               "goldMid": 5,
               "goldHigh": 6,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 70,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Mitigation / Survivability (0 DPS)"
             },
@@ -8945,6 +10336,16 @@
               "goldLow": 4,
               "goldMid": 5,
               "goldHigh": 6,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 70,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Mitigation / Survivability (0 DPS)"
             },
@@ -8968,6 +10369,16 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 5,
+                "hp": 50,
+                "armor": 40,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Mitigation / Survivability (0 DPS)"
             },
@@ -8983,6 +10394,16 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 5,
+                "hp": 50,
+                "armor": 40,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Mitigation / Survivability (0 DPS)"
             },
@@ -8998,7 +10419,17 @@
           "hpsHigh": 0,
           "goldLow": 25,
           "goldMid": 32,
-          "goldHigh": 39
+          "goldHigh": 39,
+          "surv": {
+            "stamina": 5,
+            "hp": 50,
+            "armor": 110,
+            "defense": 5,
+            "intellect": 0,
+            "mana": 0,
+            "spirit": 0,
+            "minorSpeed": 0
+          }
         },
         "bis": {
           "dpsLow": 0,
@@ -9009,7 +10440,17 @@
           "hpsHigh": 0,
           "goldLow": 25,
           "goldMid": 32,
-          "goldHigh": 39
+          "goldHigh": 39,
+          "surv": {
+            "stamina": 5,
+            "hp": 50,
+            "armor": 110,
+            "defense": 5,
+            "intellect": 0,
+            "mana": 0,
+            "spirit": 0,
+            "minorSpeed": 0
+          }
         },
         "deltaGoldLow": 0,
         "deltaGoldMid": 0,
@@ -9029,7 +10470,7 @@
     {
       "name": "Tatertot Surprise",
       "className": "Mage",
-      "classColor": "#3fc7eb",
+      "classColor": "#0369A1",
       "level": 60,
       "guild": "Suppressed",
       "region": "us",
@@ -9509,6 +10950,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": null
             },
@@ -9524,6 +10975,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": null
             },
@@ -9547,6 +11008,16 @@
               "goldLow": 4,
               "goldMid": 5,
               "goldHigh": 6,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 70,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Mitigation only (0 DPS)"
             },
@@ -9562,6 +11033,16 @@
               "goldLow": 4,
               "goldMid": 5,
               "goldHigh": 6,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 70,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Mitigation only (0 DPS)"
             },
@@ -9585,6 +11066,16 @@
               "goldLow": 8,
               "goldMid": 10,
               "goldHigh": 12,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 7,
+                "mana": 105,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Upgrade from Stamina +7"
             },
@@ -9600,6 +11091,16 @@
               "goldLow": 45,
               "goldMid": 55,
               "goldHigh": 65,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Upgrade from Stamina +7"
             },
@@ -9623,6 +11124,16 @@
               "goldLow": 30,
               "goldMid": 35,
               "goldHigh": 40,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 6,
+                "mana": 90,
+                "spirit": 5,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Crit + mana sustain"
             },
@@ -9638,6 +11149,16 @@
               "goldLow": 30,
               "goldMid": 35,
               "goldHigh": 40,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 6,
+                "mana": 90,
+                "spirit": 5,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Crit + mana sustain"
             },
@@ -9653,7 +11174,17 @@
           "hpsHigh": 0,
           "goldLow": 57,
           "goldMid": 70,
-          "goldHigh": 83
+          "goldHigh": 83,
+          "surv": {
+            "stamina": 0,
+            "hp": 0,
+            "armor": 70,
+            "defense": 0,
+            "intellect": 13,
+            "mana": 195,
+            "spirit": 5,
+            "minorSpeed": 0
+          }
         },
         "bis": {
           "dpsLow": 5.74,
@@ -9664,7 +11195,17 @@
           "hpsHigh": 0,
           "goldLow": 94,
           "goldMid": 115,
-          "goldHigh": 136
+          "goldHigh": 136,
+          "surv": {
+            "stamina": 0,
+            "hp": 0,
+            "armor": 70,
+            "defense": 0,
+            "intellect": 6,
+            "mana": 90,
+            "spirit": 5,
+            "minorSpeed": 0
+          }
         },
         "deltaGoldLow": 37,
         "deltaGoldMid": 45,
@@ -9684,7 +11225,7 @@
     {
       "name": "Aoe Ceo",
       "className": "Druid",
-      "classColor": "#ff7c0a",
+      "classColor": "#C2410C",
       "level": 60,
       "guild": "Suppressed",
       "region": "us",
@@ -10048,6 +11589,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 5,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": "Mitigation / Survivability (0 DPS)"
             },
@@ -10063,6 +11614,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 5,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": "Mitigation / Survivability (0 DPS)"
             },
@@ -10086,6 +11647,16 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 5,
+                "hp": 50,
+                "armor": 40,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Mitigation / Survivability (0 DPS)"
             },
@@ -10101,6 +11672,16 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 5,
+                "hp": 50,
+                "armor": 40,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Mitigation / Survivability (0 DPS)"
             },
@@ -10116,7 +11697,17 @@
           "hpsHigh": 0,
           "goldLow": 21,
           "goldMid": 27,
-          "goldHigh": 33
+          "goldHigh": 33,
+          "surv": {
+            "stamina": 5,
+            "hp": 50,
+            "armor": 40,
+            "defense": 5,
+            "intellect": 0,
+            "mana": 0,
+            "spirit": 0,
+            "minorSpeed": 0
+          }
         },
         "bis": {
           "dpsLow": 0,
@@ -10127,7 +11718,17 @@
           "hpsHigh": 0,
           "goldLow": 21,
           "goldMid": 27,
-          "goldHigh": 33
+          "goldHigh": 33,
+          "surv": {
+            "stamina": 5,
+            "hp": 50,
+            "armor": 40,
+            "defense": 5,
+            "intellect": 0,
+            "mana": 0,
+            "spirit": 0,
+            "minorSpeed": 0
+          }
         },
         "deltaGoldLow": 0,
         "deltaGoldMid": 0,
@@ -10147,7 +11748,7 @@
     {
       "name": "Whiteboi Dru",
       "className": "Druid",
-      "classColor": "#ff7c0a",
+      "classColor": "#C2410C",
       "level": 60,
       "guild": "Suppressed",
       "region": "us",
@@ -10504,6 +12105,16 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 1
+              },
               "tag": null,
               "note": "0 raw sheet eHPS; raid positioning uptime"
             },
@@ -10519,6 +12130,16 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 40,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Throughput kit (or Minor Speed for movement)"
             },
@@ -10542,6 +12163,16 @@
               "goldLow": 30,
               "goldMid": 35,
               "goldHigh": 40,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 6,
+                "mana": 90,
+                "spirit": 5,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Mana sustain (0 raw burst eHPS)"
             },
@@ -10557,6 +12188,16 @@
               "goldLow": 30,
               "goldMid": 35,
               "goldHigh": 40,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 6,
+                "mana": 90,
+                "spirit": 5,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Mana sustain (0 raw burst eHPS)"
             },
@@ -10572,7 +12213,17 @@
           "hpsHigh": 1,
           "goldLow": 36,
           "goldMid": 42,
-          "goldHigh": 48
+          "goldHigh": 48,
+          "surv": {
+            "stamina": 0,
+            "hp": 0,
+            "armor": 0,
+            "defense": 0,
+            "intellect": 6,
+            "mana": 90,
+            "spirit": 5,
+            "minorSpeed": 1
+          }
         },
         "bis": {
           "dpsLow": 0,
@@ -10583,7 +12234,17 @@
           "hpsHigh": 2.8,
           "goldLow": 36,
           "goldMid": 42,
-          "goldHigh": 48
+          "goldHigh": 48,
+          "surv": {
+            "stamina": 0,
+            "hp": 0,
+            "armor": 40,
+            "defense": 0,
+            "intellect": 6,
+            "mana": 90,
+            "spirit": 5,
+            "minorSpeed": 0
+          }
         },
         "deltaGoldLow": 0,
         "deltaGoldMid": 0,
@@ -10603,7 +12264,7 @@
     {
       "name": "Cloud Bane",
       "className": "Warlock",
-      "classColor": "#8788ee",
+      "classColor": "#6D28D9",
       "level": 60,
       "guild": "Suppressed",
       "region": "us",
@@ -10960,6 +12621,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": null
             },
@@ -10975,6 +12646,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": null
             },
@@ -10998,6 +12679,16 @@
               "goldLow": 4,
               "goldMid": 5,
               "goldHigh": 6,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 70,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Mitigation only (0 DPS)"
             },
@@ -11013,6 +12704,16 @@
               "goldLow": 4,
               "goldMid": 5,
               "goldHigh": 6,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 70,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Mitigation only (0 DPS)"
             },
@@ -11028,7 +12729,17 @@
           "hpsHigh": 0,
           "goldLow": 19,
           "goldMid": 25,
-          "goldHigh": 31
+          "goldHigh": 31,
+          "surv": {
+            "stamina": 0,
+            "hp": 0,
+            "armor": 70,
+            "defense": 0,
+            "intellect": 0,
+            "mana": 0,
+            "spirit": 0,
+            "minorSpeed": 0
+          }
         },
         "bis": {
           "dpsLow": 0.9,
@@ -11039,7 +12750,17 @@
           "hpsHigh": 0,
           "goldLow": 19,
           "goldMid": 25,
-          "goldHigh": 31
+          "goldHigh": 31,
+          "surv": {
+            "stamina": 0,
+            "hp": 0,
+            "armor": 70,
+            "defense": 0,
+            "intellect": 0,
+            "mana": 0,
+            "spirit": 0,
+            "minorSpeed": 0
+          }
         },
         "deltaGoldLow": 0,
         "deltaGoldMid": 0,
@@ -11059,7 +12780,7 @@
     {
       "name": "Mana Check",
       "className": "Mage",
-      "classColor": "#3fc7eb",
+      "classColor": "#0369A1",
       "level": 60,
       "guild": "Suppressed",
       "region": "us",
@@ -11408,6 +13129,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": null
             },
@@ -11423,6 +13154,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": null
             },
@@ -11446,6 +13187,16 @@
               "goldLow": 30,
               "goldMid": 35,
               "goldHigh": 40,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 6,
+                "mana": 90,
+                "spirit": 5,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Crit + mana sustain"
             },
@@ -11461,6 +13212,16 @@
               "goldLow": 30,
               "goldMid": 35,
               "goldHigh": 40,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 6,
+                "mana": 90,
+                "spirit": 5,
+                "minorSpeed": 0
+              },
               "tag": null,
               "note": "Crit + mana sustain"
             },
@@ -11476,7 +13237,17 @@
           "hpsHigh": 0,
           "goldLow": 45,
           "goldMid": 55,
-          "goldHigh": 65
+          "goldHigh": 65,
+          "surv": {
+            "stamina": 0,
+            "hp": 0,
+            "armor": 0,
+            "defense": 0,
+            "intellect": 6,
+            "mana": 90,
+            "spirit": 5,
+            "minorSpeed": 0
+          }
         },
         "bis": {
           "dpsLow": 1.74,
@@ -11487,7 +13258,17 @@
           "hpsHigh": 0,
           "goldLow": 45,
           "goldMid": 55,
-          "goldHigh": 65
+          "goldHigh": 65,
+          "surv": {
+            "stamina": 0,
+            "hp": 0,
+            "armor": 0,
+            "defense": 0,
+            "intellect": 6,
+            "mana": 90,
+            "spirit": 5,
+            "minorSpeed": 0
+          }
         },
         "deltaGoldLow": 0,
         "deltaGoldMid": 0,
@@ -11507,7 +13288,7 @@
     {
       "name": "Mekree Theking",
       "className": "Rogue",
-      "classColor": "#fff468",
+      "classColor": "#A16207",
       "level": 60,
       "guild": "Suppressed",
       "region": "us",
@@ -11795,6 +13576,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": null
             },
@@ -11810,6 +13601,16 @@
               "goldLow": 15,
               "goldMid": 20,
               "goldHigh": 25,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": "Merchant's Favor",
               "note": null
             },
@@ -11825,7 +13626,17 @@
           "hpsHigh": 0,
           "goldLow": 15,
           "goldMid": 20,
-          "goldHigh": 25
+          "goldHigh": 25,
+          "surv": {
+            "stamina": 0,
+            "hp": 0,
+            "armor": 0,
+            "defense": 0,
+            "intellect": 0,
+            "mana": 0,
+            "spirit": 0,
+            "minorSpeed": 0
+          }
         },
         "bis": {
           "dpsLow": 0.8,
@@ -11836,7 +13647,17 @@
           "hpsHigh": 0,
           "goldLow": 15,
           "goldMid": 20,
-          "goldHigh": 25
+          "goldHigh": 25,
+          "surv": {
+            "stamina": 0,
+            "hp": 0,
+            "armor": 0,
+            "defense": 0,
+            "intellect": 0,
+            "mana": 0,
+            "spirit": 0,
+            "minorSpeed": 0
+          }
         },
         "deltaGoldLow": 0,
         "deltaGoldMid": 0,
@@ -11856,7 +13677,7 @@
     {
       "name": "Lodie Thunderbeard",
       "className": "Shaman",
-      "classColor": "#0070dd",
+      "classColor": "#1D4ED8",
       "level": 60,
       "guild": "Suppressed",
       "region": "us",
@@ -12148,7 +13969,7 @@
             "currentEnchant": "Spell Power +6 and Armor +40",
             "cheap": {
               "enchantName": "Forceful Rugged Armor Kit",
-              "statGain": "+10 AP (replaces +6 SP)",
+              "statGain": "+10 AP (replaces +6 SP), +0 net Armor",
               "dpsLow": 0.48,
               "dpsMid": 0.63,
               "dpsHigh": 0.78,
@@ -12158,12 +13979,22 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
-              "note": "Upgrade from +6 SP (net after shock SP)"
+              "note": "Upgrade from +6 SP, +40 Armor (+0 net Armor)"
             },
             "bis": {
               "enchantName": "Forceful Rugged Armor Kit",
-              "statGain": "+10 AP (replaces +6 SP)",
+              "statGain": "+10 AP (replaces +6 SP), +0 net Armor",
               "dpsLow": 0.48,
               "dpsMid": 0.63,
               "dpsHigh": 0.78,
@@ -12173,8 +14004,18 @@
               "goldLow": 6,
               "goldMid": 7,
               "goldHigh": 8,
+              "surv": {
+                "stamina": 0,
+                "hp": 0,
+                "armor": 0,
+                "defense": 0,
+                "intellect": 0,
+                "mana": 0,
+                "spirit": 0,
+                "minorSpeed": 0
+              },
               "tag": null,
-              "note": "Upgrade from +6 SP (net after shock SP)"
+              "note": "Upgrade from +6 SP, +40 Armor (+0 net Armor)"
             },
             "deltaGoldMid": 0
           }
@@ -12188,7 +14029,17 @@
           "hpsHigh": 0,
           "goldLow": 6,
           "goldMid": 7,
-          "goldHigh": 8
+          "goldHigh": 8,
+          "surv": {
+            "stamina": 0,
+            "hp": 0,
+            "armor": 0,
+            "defense": 0,
+            "intellect": 0,
+            "mana": 0,
+            "spirit": 0,
+            "minorSpeed": 0
+          }
         },
         "bis": {
           "dpsLow": 0.48,
@@ -12199,7 +14050,17 @@
           "hpsHigh": 0,
           "goldLow": 6,
           "goldMid": 7,
-          "goldHigh": 8
+          "goldHigh": 8,
+          "surv": {
+            "stamina": 0,
+            "hp": 0,
+            "armor": 0,
+            "defense": 0,
+            "intellect": 0,
+            "mana": 0,
+            "spirit": 0,
+            "minorSpeed": 0
+          }
         },
         "deltaGoldLow": 0,
         "deltaGoldMid": 0,

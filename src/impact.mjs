@@ -279,12 +279,62 @@ export function detectSpecProfile(player) {
   };
 }
 
+function emptySurv() {
+  return {
+    stamina: 0,
+    hp: 0,
+    armor: 0,
+    defense: 0,
+    intellect: 0,
+    mana: 0,
+    spirit: 0,
+    minorSpeed: 0,
+  };
+}
+
+function makeSurv({
+  stamina = 0,
+  armor = 0,
+  defense = 0,
+  intellect = 0,
+  spirit = 0,
+  minorSpeed = 0,
+} = {}) {
+  const safeStam = Math.max(0, Math.round(stamina));
+  const safeInt = Math.max(0, Math.round(intellect));
+  return {
+    stamina: safeStam,
+    hp: safeStam * 10,
+    armor: Math.max(0, Math.round(armor)),
+    defense: Math.max(0, Math.round(defense)),
+    intellect: safeInt,
+    mana: safeInt * 15,
+    spirit: Math.max(0, Math.round(spirit)),
+    minorSpeed: Math.max(0, Math.round(minorSpeed)),
+  };
+}
+
+function accumulateSurv(target, src) {
+  if (!src) return;
+  target.stamina += src.stamina || 0;
+  target.hp = target.stamina * 10;
+  target.armor += src.armor || 0;
+  target.defense += src.defense || 0;
+  target.intellect += src.intellect || 0;
+  target.mana = target.intellect * 15;
+  target.spirit += src.spirit || 0;
+  target.minorSpeed += src.minorSpeed || 0;
+}
+
+const NON_MANA_CLASSES = new Set(['Warrior', 'Rogue']);
+
 function makeOption({
   enchantName,
   statGain,
   dps = { low: 0, mid: 0, high: 0 },
   hps = { low: 0, mid: 0, high: 0 },
   gold = [0, 0],
+  surv = {},
   tag = null,
   note = null,
 }) {
@@ -303,6 +353,7 @@ function makeOption({
     goldLow: gLow,
     goldMid: gMid,
     goldHigh: gHigh,
+    surv: makeSurv(surv),
     tag,
     note,
   };
@@ -311,6 +362,12 @@ function makeOption({
 function parseUpgradeExistingSp(currentEnchant) {
   if (!currentEnchant) return 0;
   const match = String(currentEnchant).match(/spell power \+(\d+)/i);
+  return match ? Number(match[1]) : 0;
+}
+
+function parseUpgradeExistingArmor(currentEnchant) {
+  if (!currentEnchant) return 0;
+  const match = String(currentEnchant).match(/armor \+(\d+)/i);
   return match ? Number(match[1]) : 0;
 }
 
@@ -325,6 +382,10 @@ export function computeSlotImpact(slotObj, player, spec = detectSpecProfile(play
 
   const slot = slotObj.slot;
   const currentEnchant = slotObj.currentEnchant || null;
+  const existingArmor = parseUpgradeExistingArmor(currentEnchant);
+  const netKitArmor = Math.max(0, 40 - existingArmor);
+  const netCloakArmor = Math.max(0, 70 - existingArmor);
+  const playerUsesMana = !NON_MANA_CLASSES.has(spec.className);
   let cheap = null;
   let bis = null;
 
@@ -335,40 +396,45 @@ export function computeSlotImpact(slotObj, player, spec = detectSpecProfile(play
         enchantName: 'Defense +5',
         statGain: '+5 Defense',
         gold: [15, 25],
+        surv: { defense: 5 },
         tag: "Merchant's Favor",
         note: 'Mitigation / Survivability (0 DPS)',
       });
       cheap = opt;
-      bis = { ...opt };
+      bis = { ...opt, surv: { ...opt.surv } };
     } else if (slot === 'BACK') {
       const opt = makeOption({
         enchantName: 'Armor +70 (Superior Defense)',
         statGain: '+70 Armor',
         gold: [4, 6],
+        surv: { armor: netCloakArmor },
         note: 'Mitigation / Survivability (0 DPS)',
       });
       cheap = opt;
-      bis = { ...opt };
+      bis = { ...opt, surv: { ...opt.surv } };
     } else if (slot === 'CHEST' || slot === 'LEGS' || slot === 'HANDS' || slot === 'FEET') {
       const opt = makeOption({
         enchantName: 'Rugged Armor Kit',
-        statGain: '+5 Stamina, +40 Armor',
+        statGain: existingArmor > 0 ? `+5 Stamina, +${netKitArmor} net Armor` : '+5 Stamina, +40 Armor',
         gold: [6, 8],
+        surv: { stamina: 5, armor: netKitArmor },
         note: 'Mitigation / Survivability (0 DPS)',
       });
       cheap = opt;
-      bis = { ...opt };
+      bis = { ...opt, surv: { ...opt.surv } };
     } else if (slot === 'WRIST') {
       cheap = makeOption({
         enchantName: 'Stamina +7 / Defense +7',
         statGain: '+7 Stamina or +7 Defense',
         gold: [8, 12],
+        surv: { stamina: 7 },
         note: 'Mitigation / Survivability (0 DPS)',
       });
       bis = makeOption({
         enchantName: 'Superior Stamina (+9 Stam)',
         statGain: '+9 Stamina',
         gold: [20, 30],
+        surv: { stamina: 9 },
         note: 'Mitigation / Survivability (0 DPS)',
       });
     } else if (slot === 'MAIN_HAND') {
@@ -389,10 +455,11 @@ export function computeSlotImpact(slotObj, player, spec = detectSpecProfile(play
         enchantName: 'Greater Stamina (+7 Stam)',
         statGain: '+7 Stamina',
         gold: [8, 12],
+        surv: { stamina: 7 },
         note: 'Mitigation / Survivability (0 DPS)',
       });
       cheap = opt;
-      bis = { ...opt };
+      bis = { ...opt, surv: { ...opt.surv } };
     }
   } else if (spec.isHealer) {
     switch (slot) {
@@ -406,7 +473,7 @@ export function computeSlotImpact(slotObj, player, spec = detectSpecProfile(play
           tag: "Merchant's Favor",
         });
         cheap = opt;
-        bis = { ...opt };
+        bis = { ...opt, surv: { ...opt.surv } };
         break;
       }
       case 'BACK': {
@@ -414,24 +481,27 @@ export function computeSlotImpact(slotObj, player, spec = detectSpecProfile(play
           enchantName: 'Armor +70 (Superior Defense)',
           statGain: '+70 Armor',
           gold: [4, 6],
+          surv: { armor: netCloakArmor },
           note: 'Mitigation only (0 eHPS)',
         });
         cheap = opt;
-        bis = { ...opt };
+        bis = { ...opt, surv: { ...opt.surv } };
         break;
       }
       case 'CHEST': {
         cheap = makeOption({
           enchantName: 'Mystic Rugged Armor Kit',
-          statGain: '+6 Spell/Healing Power, +40 Armor',
+          statGain: existingArmor > 0 ? `+6 SP/Heal, +${netKitArmor} net Armor` : '+6 Spell/Healing Power, +40 Armor',
           hps: scaleRange(spec.heal, 6),
           gold: [6, 8],
+          surv: { armor: netKitArmor },
         });
         bis = makeOption({
           enchantName: 'Major Intellect (+10 Int) / Greater Stats',
           statGain: '+10 Intellect (mana sustain)',
           hps: makeRange(0.4, 1.0),
           gold: [12, 18],
+          surv: { intellect: 10 },
           note: 'Mana sustain on long fights',
         });
         break;
@@ -442,6 +512,7 @@ export function computeSlotImpact(slotObj, player, spec = detectSpecProfile(play
           statGain: '+7 to +9 Spirit (regen)',
           hps: makeRange(spec.spiritWristHps[0], spec.spiritWristHps[1]),
           gold: [8, 12],
+          surv: { spirit: 7 },
           note: 'Mana regen sustain',
         });
         bis = makeOption({
@@ -456,9 +527,10 @@ export function computeSlotImpact(slotObj, player, spec = detectSpecProfile(play
         const prevNote = currentEnchant ? `Replaces ${currentEnchant}` : null;
         cheap = makeOption({
           enchantName: 'Mystic Rugged Armor Kit',
-          statGain: '+6 Healing/Spell Power, +40 Armor',
+          statGain: existingArmor > 0 ? `+6 Heal/SP, +${netKitArmor} net Armor` : '+6 Healing/Spell Power, +40 Armor',
           hps: scaleRange(spec.heal, 6),
           gold: [6, 8],
+          surv: { armor: netKitArmor },
           note: prevNote,
         });
         bis = makeOption({
@@ -473,12 +545,13 @@ export function computeSlotImpact(slotObj, player, spec = detectSpecProfile(play
       case 'LEGS': {
         const opt = makeOption({
           enchantName: 'Mystic Rugged Armor Kit',
-          statGain: '+6 Healing/Spell Power, +40 Armor',
+          statGain: existingArmor > 0 ? `+6 Heal/SP, +${netKitArmor} net Armor` : '+6 Healing/Spell Power, +40 Armor',
           hps: scaleRange(spec.heal, 6),
           gold: [6, 8],
+          surv: { armor: netKitArmor },
         });
         cheap = opt;
-        bis = { ...opt };
+        bis = { ...opt, surv: { ...opt.surv } };
         break;
       }
       case 'FEET': {
@@ -487,13 +560,15 @@ export function computeSlotImpact(slotObj, player, spec = detectSpecProfile(play
           statGain: '+8% Run Speed (uptime)',
           hps: makeRange(0, 0),
           gold: [6, 8],
+          surv: { minorSpeed: 1 },
           note: '0 raw sheet eHPS; raid positioning uptime',
         });
         bis = makeOption({
           enchantName: 'Mystic Rugged Armor Kit',
-          statGain: '+6 Healing/Spell Power, +40 Armor',
+          statGain: existingArmor > 0 ? `+6 Heal/SP, +${netKitArmor} net Armor` : '+6 Healing/Spell Power, +40 Armor',
           hps: scaleRange(spec.heal, 6),
           gold: [6, 8],
+          surv: { armor: netKitArmor },
           note: 'Throughput kit (or Minor Speed for movement)',
         });
         break;
@@ -521,10 +596,11 @@ export function computeSlotImpact(slotObj, player, spec = detectSpecProfile(play
           statGain: '+6 Intellect, +5 Spirit',
           hps: makeRange(spec.wisdomHps[0], spec.wisdomHps[1]),
           gold: [30, 40],
+          surv: { intellect: 6, spirit: 5 },
           note: 'Mana sustain (0 raw burst eHPS)',
         });
         cheap = opt;
-        bis = { ...opt };
+        bis = { ...opt, surv: { ...opt.surv } };
         break;
       }
     }
@@ -539,7 +615,7 @@ export function computeSlotImpact(slotObj, player, spec = detectSpecProfile(play
           tag: "Merchant's Favor",
         });
         cheap = opt;
-        bis = { ...opt };
+        bis = { ...opt, surv: { ...opt.surv } };
         break;
       }
       case 'BACK': {
@@ -547,25 +623,27 @@ export function computeSlotImpact(slotObj, player, spec = detectSpecProfile(play
           enchantName: 'Armor +70 (Superior Defense)',
           statGain: '+70 Armor',
           gold: [4, 6],
+          surv: { armor: netCloakArmor },
           note: 'Mitigation only (0 DPS)',
         });
         cheap = opt;
-        bis = { ...opt };
+        bis = { ...opt, surv: { ...opt.surv } };
         break;
       }
       case 'CHEST': {
         const existingSp = slotObj.verdict === 'UPGRADEABLE' ? parseUpgradeExistingSp(currentEnchant) : 0;
         const netSp = Math.max(0, 6 - existingSp);
-        const note = existingSp > 0 ? `Upgrade from +${existingSp} SP (+${netSp} net SP)` : null;
+        const note = existingSp > 0 ? `Upgrade from +${existingSp} SP, +${existingArmor} Armor (+${netSp} net SP, +${netKitArmor} net Armor)` : null;
         const opt = makeOption({
           enchantName: 'Mystic Rugged Armor Kit',
-          statGain: existingSp > 0 ? `+${netSp} net SP (+4 -> +6 SP)` : '+6 Spell Power, +40 Armor',
+          statGain: existingSp > 0 ? `+${netSp} net SP, +${netKitArmor} net Armor` : '+6 Spell Power, +40 Armor',
           dps: scaleRange(spec.sp, netSp),
           gold: [6, 8],
+          surv: { armor: netKitArmor },
           note,
         });
         cheap = opt;
-        bis = { ...opt };
+        bis = { ...opt, surv: { ...opt.surv } };
         break;
       }
       case 'WRIST': {
@@ -575,6 +653,7 @@ export function computeSlotImpact(slotObj, player, spec = detectSpecProfile(play
           statGain: '+7 Intellect (crit + mana)',
           dps: scaleRange(spec.intPerPoint, 7),
           gold: [8, 12],
+          surv: { intellect: 7 },
           note,
         });
         bis = makeOption({
@@ -589,9 +668,10 @@ export function computeSlotImpact(slotObj, player, spec = detectSpecProfile(play
       case 'HANDS': {
         cheap = makeOption({
           enchantName: 'Mystic Rugged Armor Kit',
-          statGain: '+6 Spell Power, +40 Armor',
+          statGain: existingArmor > 0 ? `+6 SP, +${netKitArmor} net Armor` : '+6 Spell Power, +40 Armor',
           dps: scaleRange(spec.sp, 6),
           gold: [6, 8],
+          surv: { armor: netKitArmor },
         });
         const schoolName =
           spec.key === 'SHADOW_PRIEST'
@@ -610,12 +690,13 @@ export function computeSlotImpact(slotObj, player, spec = detectSpecProfile(play
       case 'LEGS': {
         const opt = makeOption({
           enchantName: 'Mystic Rugged Armor Kit',
-          statGain: '+6 Spell Power, +40 Armor',
+          statGain: existingArmor > 0 ? `+6 SP, +${netKitArmor} net Armor` : '+6 Spell Power, +40 Armor',
           dps: scaleRange(spec.sp, 6),
           gold: [6, 8],
+          surv: { armor: netKitArmor },
         });
         cheap = opt;
-        bis = { ...opt };
+        bis = { ...opt, surv: { ...opt.surv } };
         break;
       }
       case 'FEET': {
@@ -624,13 +705,15 @@ export function computeSlotImpact(slotObj, player, spec = detectSpecProfile(play
           statGain: '+8% Run Speed (uptime)',
           dps: makeRange(0, 0),
           gold: [6, 8],
+          surv: { minorSpeed: 1 },
           note: '0 raw sheet DPS; raid positioning uptime',
         });
         bis = makeOption({
           enchantName: 'Mystic Rugged Armor Kit',
-          statGain: '+6 Spell Power, +40 Armor',
+          statGain: existingArmor > 0 ? `+6 SP, +${netKitArmor} net Armor` : '+6 Spell Power, +40 Armor',
           dps: scaleRange(spec.sp, 6),
           gold: [6, 8],
+          surv: { armor: netKitArmor },
           note: 'Raw SP kit (or Minor Speed for movement)',
         });
         break;
@@ -658,10 +741,11 @@ export function computeSlotImpact(slotObj, player, spec = detectSpecProfile(play
           statGain: '+6 Intellect, +5 Spirit',
           dps: scaleRange(spec.intPerPoint, 6),
           gold: [30, 40],
+          surv: { intellect: 6, spirit: 5 },
           note: 'Crit + mana sustain',
         });
         cheap = opt;
-        bis = { ...opt };
+        bis = { ...opt, surv: { ...opt.surv } };
         break;
       }
     }
@@ -678,7 +762,7 @@ export function computeSlotImpact(slotObj, player, spec = detectSpecProfile(play
             tag: "Merchant's Favor",
           });
           cheap = opt;
-          bis = { ...opt };
+          bis = { ...opt, surv: { ...opt.surv } };
         } else if (spec.key === 'ROGUE_DW') {
           cheap = makeOption({
             enchantName: 'Strength +5',
@@ -703,7 +787,7 @@ export function computeSlotImpact(slotObj, player, spec = detectSpecProfile(play
             tag: "Merchant's Favor",
           });
           cheap = opt;
-          bis = { ...opt };
+          bis = { ...opt, surv: { ...opt.surv } };
         }
         break;
       }
@@ -715,24 +799,30 @@ export function computeSlotImpact(slotObj, player, spec = detectSpecProfile(play
           gold: [4, 6],
         });
         cheap = opt;
-        bis = { ...opt };
+        bis = { ...opt, surv: { ...opt.surv } };
         break;
       }
       case 'CHEST': {
         cheap = makeOption({
           enchantName: 'Forceful Rugged Armor Kit',
-          statGain: '+10 Attack Power, +40 Armor',
+          statGain: existingArmor > 0 ? `+10 AP, +${netKitArmor} net Armor` : '+10 Attack Power, +40 Armor',
           dps: scaleRange(spec.ap, 10),
           gold: [6, 8],
+          surv: { armor: netKitArmor },
         });
         // Greater Stats (+4 All Stats)
         const gsLow = 4 * spec.str[0] + 4 * spec.agi[0];
         const gsHigh = 4 * spec.str[1] + 4 * spec.agi[1];
         bis = makeOption({
           enchantName: 'Greater Stats (+4 All Stats)',
-          statGain: '+4 Str, +4 Agi (+4 Stam/Int/Spi)',
+          statGain: playerUsesMana ? '+4 Str, +4 Agi (+4 Stam/Int/Spi)' : '+4 Str, +4 Agi (+4 Stam/Spi)',
           dps: makeRange(gsLow, gsHigh),
           gold: [55, 75],
+          surv: {
+            stamina: 4,
+            intellect: playerUsesMana ? 4 : 0,
+            spirit: 4,
+          },
         });
         break;
       }
@@ -769,9 +859,10 @@ export function computeSlotImpact(slotObj, player, spec = detectSpecProfile(play
       case 'HANDS': {
         cheap = makeOption({
           enchantName: 'Forceful Rugged Armor Kit',
-          statGain: '+10 Attack Power, +40 Armor',
+          statGain: existingArmor > 0 ? `+10 AP, +${netKitArmor} net Armor` : '+10 Attack Power, +40 Armor',
           dps: scaleRange(spec.ap, 10),
           gold: [6, 8],
+          surv: { armor: netKitArmor },
         });
         if (spec.key === 'HUNTER' || spec.key === 'ROGUE_DW') {
           bis = makeOption({
@@ -794,22 +885,28 @@ export function computeSlotImpact(slotObj, player, spec = detectSpecProfile(play
         const existingSp =
           slotObj.verdict === 'UPGRADEABLE' && spec.enhSp ? parseUpgradeExistingSp(currentEnchant) : 0;
         const offsetLow = existingSp * (spec.enhSp ? midOf(spec.enhSp[0], spec.enhSp[1]) : 0);
-        const offsetHigh = offsetLow;
         const apGain = scaleRange(spec.ap, 10);
         const netDps = makeRange(
-          Math.max(0.1, apGain.low - offsetHigh),
+          Math.max(0.1, apGain.low - offsetLow),
           Math.max(0.2, apGain.high - offsetLow)
         );
-        const note = existingSp > 0 ? `Upgrade from +${existingSp} SP (net after shock SP)` : null;
+        const note =
+          existingSp > 0
+            ? `Upgrade from +${existingSp} SP, +${existingArmor} Armor (+${netKitArmor} net Armor)`
+            : null;
         const opt = makeOption({
           enchantName: 'Forceful Rugged Armor Kit',
-          statGain: existingSp > 0 ? `+10 AP (replaces +${existingSp} SP)` : '+10 Attack Power, +40 Armor',
+          statGain:
+            existingSp > 0
+              ? `+10 AP (replaces +${existingSp} SP), +${netKitArmor} net Armor`
+              : '+10 Attack Power, +40 Armor',
           dps: netDps,
           gold: [6, 8],
+          surv: { armor: netKitArmor },
           note,
         });
         cheap = opt;
-        bis = { ...opt };
+        bis = { ...opt, surv: { ...opt.surv } };
         break;
       }
       case 'FEET': {
@@ -837,7 +934,7 @@ export function computeSlotImpact(slotObj, player, spec = detectSpecProfile(play
             gold: [20, 30],
           });
           cheap = opt;
-          bis = { ...opt };
+          bis = { ...opt, surv: { ...opt.surv } };
         } else {
           cheap = makeOption({
             enchantName: 'Fiery Weapon',
@@ -901,6 +998,7 @@ function emptyTotals() {
     goldLow: 0,
     goldMid: 0,
     goldHigh: 0,
+    surv: emptySurv(),
   };
 }
 
@@ -914,6 +1012,7 @@ function accumulateTotals(totals, option) {
   totals.goldLow = round1(totals.goldLow + option.goldLow);
   totals.goldMid = round1(totals.goldMid + option.goldMid);
   totals.goldHigh = round1(totals.goldHigh + option.goldHigh);
+  accumulateSurv(totals.surv, option.surv);
 }
 
 /**
@@ -1012,6 +1111,7 @@ export function computeRaidImpact(players) {
     cheap.goldLow = round1(cheap.goldLow + p.impact.cheap.goldLow);
     cheap.goldMid = round1(cheap.goldMid + p.impact.cheap.goldMid);
     cheap.goldHigh = round1(cheap.goldHigh + p.impact.cheap.goldHigh);
+    accumulateSurv(cheap.surv, p.impact.cheap.surv);
 
     bis.dpsLow = round2(bis.dpsLow + p.impact.bis.dpsLow);
     bis.dpsMid = round2(bis.dpsMid + p.impact.bis.dpsMid);
@@ -1022,6 +1122,7 @@ export function computeRaidImpact(players) {
     bis.goldLow = round1(bis.goldLow + p.impact.bis.goldLow);
     bis.goldMid = round1(bis.goldMid + p.impact.bis.goldMid);
     bis.goldHigh = round1(bis.goldHigh + p.impact.bis.goldHigh);
+    accumulateSurv(bis.surv, p.impact.bis.surv);
   }
 
   const cheapPctOfBisDps = bis.dpsMid > 0 ? round1((cheap.dpsMid / bis.dpsMid) * 100) : 0;
@@ -1040,6 +1141,7 @@ export function computeRaidImpact(players) {
 
   return {
     totalMissingSlots,
+    minorSpeedCount: cheap.surv.minorSpeed,
     cheap,
     bis,
     deltaGoldLow: round1(Math.max(0, bis.goldLow - cheap.goldLow)),
@@ -1115,6 +1217,12 @@ export function compareImpactPlayers(a, b, sortKey = 'default', sortDir = 'desc'
     case 'valuePer100g':
       cmp = ((ai.valuePer100gCheap || 0) - (bi.valuePer100gCheap || 0)) * dir;
       break;
+    case 'surv': {
+      const survScore = (s) =>
+        (s?.armor || 0) + (s?.hp || 0) + (s?.mana || 0) + (s?.defense || 0) * 20 + (s?.spirit || 0) * 2 + (s?.minorSpeed || 0) * 15;
+      cmp = (survScore(ai.cheap?.surv) - survScore(bi.cheap?.surv)) * dir;
+      break;
+    }
     default:
       cmp = 0;
   }
