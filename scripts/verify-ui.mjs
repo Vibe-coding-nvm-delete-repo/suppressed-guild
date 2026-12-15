@@ -9,6 +9,7 @@ const DESKTOP_SHOT = path.join(ARTIFACT_DIR, 'desktop-1440.png');
 const IMPACT_SHOT = path.join(ARTIFACT_DIR, 'impact-1440.png');
 const MOBILE_SHOT = path.join(ARTIFACT_DIR, 'mobile-390.png');
 const PROFILE_SHOT = path.join(ARTIFACT_DIR, 'profile-mana-check-1440.png');
+const HYJAL_SHOT = path.join(ARTIFACT_DIR, 'hyjal-1440.png');
 
 async function loadPlaywright() {
   const candidates = [
@@ -27,6 +28,62 @@ async function loadPlaywright() {
     }
   }
   throw new Error('Playwright module could not be resolved on this machine');
+}
+
+async function verifyHyjalGuide(page, baseUrl) {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${baseUrl}/roster`, { waitUntil: 'networkidle' });
+  await page.click('#tab-hyjal');
+  await page.waitForSelector('#infographic-root[data-rendered="true"]');
+  await page.waitForLoadState('networkidle');
+  assert.equal(new URL(page.url()).pathname, '/hyjal/');
+
+  const backHref = await page.getAttribute('.print-utility-bar .back-guild-link', 'href');
+  assert.equal(backHref, '/roster');
+
+  const boss1Images = await page.$$eval('#infographic-root img', (imgs) => ({
+    total: imgs.length,
+    broken: imgs.filter((i) => !i.complete || i.naturalWidth <= 0).map((i) => i.getAttribute('src')),
+  }));
+  assert.ok(boss1Images.total > 0, 'Expected images on Hyjal Boss 1');
+  assert.equal(boss1Images.broken.length, 0, `Broken Boss 1 images: ${boss1Images.broken.join(', ')}`);
+
+  const desktopOverflow = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    innerWidth: window.innerWidth,
+  }));
+  assert.ok(
+    desktopOverflow.scrollWidth <= desktopOverflow.innerWidth + 2,
+    `Hyjal desktop overflow: ${desktopOverflow.scrollWidth} > ${desktopOverflow.innerWidth}`
+  );
+  await page.screenshot({ path: HYJAL_SHOT, fullPage: true });
+
+  await page.click('button.boss-nav-btn[data-boss-id="old-gloomlurker"]');
+  await page.waitForSelector('#infographic-root[data-rendered="true"][data-boss-id="old-gloomlurker"]');
+  await page.waitForLoadState('networkidle');
+  const boss2Text = await page.$eval('#infographic-root', (el) => el.innerText);
+  assert.match(boss2Text, /Old Gloomlurker/i);
+  const boss2Broken = await page.$$eval('#infographic-root img', (imgs) =>
+    imgs.filter((i) => !i.complete || i.naturalWidth <= 0).map((i) => i.getAttribute('src'))
+  );
+  assert.equal(boss2Broken.length, 0, `Broken Old Gloomlurker images: ${boss2Broken.join(', ')}`);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(150);
+  const mobileOverflow = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    innerWidth: window.innerWidth,
+  }));
+  assert.ok(
+    mobileOverflow.scrollWidth <= mobileOverflow.innerWidth + 2,
+    `Hyjal mobile overflow: ${mobileOverflow.scrollWidth} > ${mobileOverflow.innerWidth}`
+  );
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.click('.print-utility-bar .back-guild-link');
+  await page.waitForSelector('#panel-roster:not([hidden]) #rosterBody tr.player-row');
+  assert.equal(new URL(page.url()).pathname, '/roster');
+  return { boss1Images: boss1Images.total, desktopOverflow, mobileOverflow };
 }
 
 async function launchBrowser(chromium) {
@@ -357,17 +414,22 @@ async function main() {
     const fallenName = await page.$eval('#panel-profile .profile-player-name', (el) => el.innerText);
     assert.equal(fallenName, 'Fällën Lëäf');
 
+    // 10. Hyjal Summit 20-Man Guide (/hyjal/) tab navigation, Boss 2 switch, images, overflow, & back link
+    const hyjalInfo = await verifyHyjalGuide(page, baseUrl);
+
     assert.equal(consoleErrors.length, 0, `Console errors: ${consoleErrors.join('; ')}`);
     assert.equal(pageErrors.length, 0, `Page errors: ${pageErrors.join('; ')}`);
     assert.equal(failedRequests.length, 0, `Failed requests: ${failedRequests.join('; ')}`);
 
     console.log(
       `UI VERIFICATION PASS: 19 roster rows, 19 impact rows, 19 matrix rows, ${affordableCount}/${seenCount}/${excludedCount} catalog rows, ` +
-        `profile (/mana-check, /fallen-leaf), desktop (${desktopOverflow.scrollWidth}/${desktopOverflow.innerWidth}px), ` +
+        `profile (/mana-check, /fallen-leaf), hyjal (${hyjalInfo.boss1Images} imgs, Boss 2 Old Gloomlurker, back->/roster), ` +
+        `desktop (${desktopOverflow.scrollWidth}/${desktopOverflow.innerWidth}px), ` +
         `impact (${impactOverflow.scrollWidth}/${impactOverflow.innerWidth}px), profile (${profileThemeAudit.scrollWidth}/${profileThemeAudit.innerWidth}px), ` +
+        `hyjal (${hyjalInfo.desktopOverflow.scrollWidth}/${hyjalInfo.desktopOverflow.innerWidth}px, mobile ${hyjalInfo.mobileOverflow.scrollWidth}/${hyjalInfo.mobileOverflow.innerWidth}px), ` +
         `mobile (${mobileOverflow.scrollWidth}/${mobileOverflow.innerWidth}px), 0 console/page/network errors.`
     );
-    console.log(`Screenshots saved:\n  - ${DESKTOP_SHOT}\n  - ${IMPACT_SHOT}\n  - ${MOBILE_SHOT}\n  - ${PROFILE_SHOT}`);
+    console.log(`Screenshots saved:\n  - ${DESKTOP_SHOT}\n  - ${IMPACT_SHOT}\n  - ${MOBILE_SHOT}\n  - ${PROFILE_SHOT}\n  - ${HYJAL_SHOT}`);
   } finally {
     await browser.close();
     await new Promise((resolve) => server.close(resolve));

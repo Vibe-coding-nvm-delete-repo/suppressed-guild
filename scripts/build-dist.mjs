@@ -43,6 +43,21 @@ async function copyDirFiltered(srcDir, destDir, extFilter) {
   return copied;
 }
 
+async function countFilesRecursive(dir) {
+  const entries = await fs.readdir(dir, { withFileTypes: true });
+  let count = 0;
+  for (const entry of entries) {
+    const full = path.join(dir, entry.name);
+    count += entry.isDirectory() ? await countFilesRecursive(full) : 1;
+  }
+  return count;
+}
+
+async function copyDirRecursive(srcDir, destDir) {
+  await fs.cp(srcDir, destDir, { recursive: true });
+  return countFilesRecursive(destDir);
+}
+
 async function buildDist() {
   const [indexHtml, appJs, auditRaw, ...cssParts] = await Promise.all([
     fs.readFile(path.join(ROOT, 'public', 'index.html'), 'utf8'),
@@ -84,15 +99,17 @@ async function buildDist() {
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 `;
 
-  const redirectsContent = `/* /index.html 200
+  const redirectsContent = `/hyjal /hyjal/ 301
+/* /index.html 200
 `;
 
   await fs.rm(DIST_DIR, { recursive: true, force: true });
   await fs.mkdir(path.join(DIST_DIR, 'data'), { recursive: true });
 
-  const [jsFiles, srcFiles] = await Promise.all([
+  const [jsFiles, srcFiles, hyjalFiles] = await Promise.all([
     copyDirFiltered(path.join(ROOT, 'public', 'js'), path.join(DIST_DIR, 'js'), /\.js$/i),
     copyDirFiltered(path.join(ROOT, 'src'), path.join(DIST_DIR, 'src'), /\.mjs$/i),
+    copyDirRecursive(path.join(ROOT, 'public', 'hyjal'), path.join(DIST_DIR, 'hyjal')),
     fs.writeFile(path.join(DIST_DIR, 'index.html'), distHtml, 'utf8'),
     fs.writeFile(path.join(DIST_DIR, 'app.js'), appJs, 'utf8'),
     fs.writeFile(path.join(DIST_DIR, 'data', 'audit.json'), minAuditJson, 'utf8'),
@@ -102,7 +119,7 @@ async function buildDist() {
 
   const htmlBytes = Buffer.byteLength(distHtml, 'utf8');
   console.log(
-    `Built dist/ successfully: index.html=${htmlBytes}B (css=${Buffer.byteLength(minCss, 'utf8')}B, inline audit=${Buffer.byteLength(minAuditJson, 'utf8')}B, js=${jsFiles.length}, src=${srcFiles.length})`
+    `Built dist/ successfully: index.html=${htmlBytes}B (css=${Buffer.byteLength(minCss, 'utf8')}B, inline audit=${Buffer.byteLength(minAuditJson, 'utf8')}B, js=${jsFiles.length}, src=${srcFiles.length}, hyjal=${hyjalFiles})`
   );
 }
 

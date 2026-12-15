@@ -65,7 +65,9 @@ export function switchTab(state, tabName) {
   document.querySelectorAll('.tab-btn').forEach((btn) => {
     const active = btn.dataset.tab === tabName;
     btn.classList.toggle('active', active);
-    btn.setAttribute('aria-selected', String(active));
+    if (btn.getAttribute('role') === 'tab') {
+      btn.setAttribute('aria-selected', String(active));
+    }
   });
   document.querySelectorAll('.tab-panel').forEach((panel) => {
     const active = panel.id === `panel-${tabName}`;
@@ -95,7 +97,9 @@ function syncHistoryUrl(targetUrl, shouldPush, shouldReplace) {
 function activateProfilePanels() {
   document.querySelectorAll('.tab-btn').forEach((btn) => {
     btn.classList.remove('active');
-    btn.setAttribute('aria-selected', 'false');
+    if (btn.getAttribute('role') === 'tab') {
+      btn.setAttribute('aria-selected', 'false');
+    }
   });
   document.querySelectorAll('.tab-panel').forEach((panel) => {
     const isProfile = panel.id === 'panel-profile';

@@ -54,6 +54,25 @@ test('static server serves dashboard assets and blocks path traversal and non-pu
       }
     }
 
+    const redirectRes = await fetch(`${base}/hyjal`, { redirect: 'manual' });
+    assert.ok(redirectRes.status === 301 || redirectRes.status === 302, `Expected 301/302 for /hyjal, got ${redirectRes.status}`);
+    assert.equal(redirectRes.headers.get('location'), '/hyjal/', 'Expected /hyjal to redirect to /hyjal/');
+
+    const hyjalIndexRes = await fetch(`${base}/hyjal/`);
+    assert.equal(hyjalIndexRes.status, 200, 'Expected 200 for /hyjal/');
+    const hyjalHtml = await hyjalIndexRes.text();
+    assert.match(hyjalHtml, /Bandalar, Summit Guardian/, 'Expected Bandalar, Summit Guardian in /hyjal/ HTML');
+
+    for (const hyjalAsset of [
+      { path: '/hyjal/dist/bundle.js', type: /javascript/i },
+      { path: '/hyjal/src/styles.css', type: /text\/css/i },
+      { path: '/hyjal/assets/fight/00-bandalar-hero.jpg', type: /image\/jpeg/i },
+    ]) {
+      const assetRes = await fetch(`${base}${hyjalAsset.path}`);
+      assert.equal(assetRes.status, 200, `Expected 200 for ${hyjalAsset.path}`);
+      assert.match(assetRes.headers.get('content-type') || '', hyjalAsset.type);
+    }
+
     const blockedPaths = [
       '/../package.json',
       '/%2e%2e/package.json',
@@ -61,6 +80,7 @@ test('static server serves dashboard assets and blocks path traversal and non-pu
       '/..%5cpackage.json',
       '/..\\package.json',
       '/src/%2e%2e/package.json',
+      '/hyjal/%2e%2e/package.json',
       '/index.html%00.js',
       '/package.json',
       '/scripts/serve.mjs',

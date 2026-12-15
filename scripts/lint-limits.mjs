@@ -30,12 +30,14 @@ async function collectFiles(dir) {
   const entries = await fs.readdir(dir, { withFileTypes: true });
   const files = [];
   for (const entry of entries) {
+    const fullPath = path.join(dir, entry.name);
+    const relPath = path.relative(ROOT_DIR, fullPath).replace(/\\/g, '/');
     if (entry.isDirectory()) {
-      if (!SKIP_DIRS.has(entry.name)) {
-        files.push(...(await collectFiles(path.join(dir, entry.name))));
+      if (!SKIP_DIRS.has(entry.name) && relPath !== 'public/hyjal') {
+        files.push(...(await collectFiles(fullPath)));
       }
     } else if (entry.isFile() && TARGET_EXTS.has(path.extname(entry.name).toLowerCase())) {
-      files.push(path.join(dir, entry.name));
+      files.push(fullPath);
     }
   }
   return files;

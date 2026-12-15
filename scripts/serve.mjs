@@ -16,6 +16,9 @@ const MIME_TYPES = {
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
   '.ico': 'image/x-icon',
 };
 
@@ -39,52 +42,63 @@ function resolveInsideDir(baseDir, rel) {
   return resolved.startsWith(baseDir + path.sep) ? resolved : null;
 }
 
+function resolvePublicRel(decoded) {
+  if (decoded === '/') return 'index.html';
+  if (decoded === '/hyjal/') return 'hyjal/index.html';
+  return decoded.replace(/^\/+/, '');
+}
+
 function resolveSafePath(rawUrl) {
   const decoded = decodeSafePath(rawUrl);
   if (!decoded) return null;
+  if (decoded === '/hyjal') return { redirectTo: '/hyjal/' };
 
   if (decoded.startsWith('/src/')) {
     const targetPath = resolveInsideDir(SRC_DIR, decoded.slice('/src/'.length));
     return targetPath ? { targetPath, isCleanSpaRoute: false } : null;
   }
 
-  const rel = decoded === '/' ? 'index.html' : decoded.replace(/^\/+/, '');
-  const targetPath = resolveInsideDir(PUBLIC_DIR, rel);
+  const targetPath = resolveInsideDir(PUBLIC_DIR, resolvePublicRel(decoded));
   if (!targetPath) return null;
-  return { targetPath, isCleanSpaRoute: /^\/[^/.]+\/?$/.test(decoded) };
+  const isHyjal = decoded.startsWith('/hyjal/');
+  return { targetPath, isCleanSpaRoute: !isHyjal && /^\/[^/.]+\/?$/.test(decoded) };
+}
+
+async function resolveTargetFile({ targetPath, isCleanSpaRoute }) {
+  let stat = await fs.stat(targetPath).catch(() => null);
+  if (stat?.isFile()) return targetPath;
+  if (!isCleanSpaRoute) return null;
+  const fallback = path.join(PUBLIC_DIR, 'index.html');
+  stat = await fs.stat(fallback).catch(() => null);
+  return stat?.isFile() ? fallback : null;
+}
+
+function sendText(res, status, text) {
+  res.writeHead(status, { 'Content-Type': 'text/plain; charset=utf-8' });
+  res.end(text);
+}
+
+async function handleRequest(req, res) {
+  const resolved = resolveSafePath(req.url || '/');
+  if (!resolved) return sendText(res, 403, 'Forbidden');
+  if (resolved.redirectTo) {
+    res.writeHead(301, { Location: resolved.redirectTo, 'Cache-Control': 'no-cache' });
+    res.end();
+    return;
+  }
+
+  const filePath = await resolveTargetFile(resolved);
+  if (!filePath) return sendText(res, 404, 'Not Found');
+
+  const ext = path.extname(filePath).toLowerCase();
+  const content = await fs.readFile(filePath);
+  res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
+  res.end(content);
 }
 
 export function createServer() {
-  return http.createServer(async (req, res) => {
-    try {
-      const resolved = resolveSafePath(req.url || '/');
-      if (!resolved) {
-        res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
-        res.end('Forbidden');
-        return;
-      }
-
-      let { targetPath, isCleanSpaRoute } = resolved;
-      let stat = await fs.stat(targetPath).catch(() => null);
-      if ((!stat || !stat.isFile()) && isCleanSpaRoute) {
-        targetPath = path.join(PUBLIC_DIR, 'index.html');
-        stat = await fs.stat(targetPath).catch(() => null);
-      }
-
-      if (!stat || !stat.isFile()) {
-        res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-        res.end('Not Found');
-        return;
-      }
-
-      const ext = path.extname(targetPath).toLowerCase();
-      const content = await fs.readFile(targetPath);
-      res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
-      res.end(content);
-    } catch (err) {
-      res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
-      res.end(`Server Error: ${err.message}`);
-    }
+  return http.createServer((req, res) => {
+    handleRequest(req, res).catch((err) => sendText(res, 500, `Server Error: ${err.message}`));
   });
 }
 

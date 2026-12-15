@@ -14,6 +14,7 @@ Interactive raid enchant audit, sim-grounded DPS/HPS & gold cost analyzer, and p
 | `/matrix` | Raid Enchant Matrix (players &times; 10 audited slots) |
 | `/enchants` (or `/catalog`) | All Enchants Catalog (Affordable, Seen, Excluded) |
 | `/<player-name>` | Dedicated Player Profile (e.g. `/mana-check`, `/cytokine-stormz`, `/fallen-leaf`) |
+| `/hyjal/` | Hyjal Summit 20-Man Raid Guide (Light Mode visual guide with boss nav, role cards, annotated fight screenshots, & print sheet; sourced from `wow-forever-raid-infographic`) |
 
 ## Local Development
 
