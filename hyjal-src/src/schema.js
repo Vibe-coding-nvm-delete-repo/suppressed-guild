@@ -234,7 +234,7 @@ export function sanitizeAssetPath(rawPath, fallback = '') {
   if (!clean) return fallback;
   if (/^(javascript|data|vbscript):/i.test(clean)) return fallback;
   if (/^[a-z][a-z0-9+.-]*:/i.test(clean) || clean.startsWith('//')) return fallback;
-  if (clean.includes('..') || !/^assets\/[a-z0-9_./-]+$/i.test(clean)) return fallback;
+  if (clean.includes('..') || !/^(?:\/hyjal\/)?assets\/[a-z0-9_./-]+$/i.test(clean)) return fallback;
   return clean;
 }
 

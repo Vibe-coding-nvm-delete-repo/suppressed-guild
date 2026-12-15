@@ -72,7 +72,7 @@ export function buildBundle() {
       throw new Error(`Missing module in bundle order: ${rel}`);
     }
     const raw = fs.readFileSync(abs, 'utf8');
-    const body = stripModuleSyntax(raw);
+    const body = stripModuleSyntax(raw).replace(/(["'])assets\//g, '$1/hyjal/assets/');
     parts.push(`  // === ${rel} ===`);
     parts.push(body);
     parts.push('');

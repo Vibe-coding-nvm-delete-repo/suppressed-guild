@@ -28,12 +28,14 @@ test('static server serves dashboard assets and blocks path traversal and non-pu
       '/css/profile.css',
       '/css/infographics.css',
       '/css/loot.css',
+      '/css/raids.css',
       '/app.js',
       '/js/dom-helpers.js',
       '/js/router.js',
       '/js/roster-view.js',
       '/js/impact-view.js',
       '/js/loot-view.js',
+      '/js/raids-view.js',
       '/js/profile-view.js',
       '/js/profile-prep-view.js',
       '/js/matrix-catalog-view.js',
@@ -48,6 +50,7 @@ test('static server serves dashboard assets and blocks path traversal and non-pu
       '/loot',
       '/matrix',
       '/enchants',
+      '/raids',
       '/mana-check',
       '/fallen-leaf',
     ]) {
@@ -61,14 +64,20 @@ test('static server serves dashboard assets and blocks path traversal and non-pu
       }
     }
 
-    const redirectRes = await fetch(`${base}/hyjal`, { redirect: 'manual' });
-    assert.ok(redirectRes.status === 301 || redirectRes.status === 302, `Expected 301/302 for /hyjal, got ${redirectRes.status}`);
-    assert.equal(redirectRes.headers.get('location'), '/hyjal/', 'Expected /hyjal to redirect to /hyjal/');
+    for (const legacyPath of ['/hyjal', '/hyjal/']) {
+      const redirectRes = await fetch(`${base}${legacyPath}`, { redirect: 'manual' });
+      assert.equal(redirectRes.status, 301, `Expected 301 for ${legacyPath}, got ${redirectRes.status}`);
+      assert.equal(redirectRes.headers.get('location'), '/raids/hyjal', `Expected ${legacyPath} to redirect to /raids/hyjal`);
+    }
 
-    const hyjalIndexRes = await fetch(`${base}/hyjal/`);
-    assert.equal(hyjalIndexRes.status, 200, 'Expected 200 for /hyjal/');
-    const hyjalHtml = await hyjalIndexRes.text();
-    assert.match(hyjalHtml, /Bandalar, Summit Guardian/, 'Expected Bandalar, Summit Guardian in /hyjal/ HTML');
+    for (const hyjalRoute of ['/raids/hyjal', '/raids/hyjal/']) {
+      const hyjalIndexRes = await fetch(`${base}${hyjalRoute}`);
+      assert.equal(hyjalIndexRes.status, 200, `Expected 200 for ${hyjalRoute}`);
+      const hyjalHtml = await hyjalIndexRes.text();
+      assert.match(hyjalHtml, /Bandalar, Summit Guardian/, `Expected Bandalar, Summit Guardian in ${hyjalRoute} HTML`);
+      assert.match(hyjalHtml, /sg-shell-header/, `Expected Universal Header in ${hyjalRoute} HTML`);
+      assert.match(hyjalHtml, /sg-shell-footer/, `Expected Universal Footer in ${hyjalRoute} HTML`);
+    }
 
     for (const hyjalAsset of [
       { path: '/hyjal/dist/bundle.js', type: /javascript/i },

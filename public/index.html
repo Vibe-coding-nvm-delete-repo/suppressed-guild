@@ -10,10 +10,11 @@
   <link rel="stylesheet" href="/css/profile.css" />
   <link rel="stylesheet" href="/css/infographics.css" />
   <link rel="stylesheet" href="/css/loot.css" />
+  <link rel="stylesheet" href="/css/raids.css" />
 </head>
 <body>
   <div class="app-shell">
-    <header class="top-header">
+    <header class="top-header sg-shell-header">
       <div class="header-main">
         <div class="brand-row">
           <a href="/roster" data-route="/roster" class="brand-link">
@@ -22,7 +23,7 @@
               <h1>Suppressed Guild</h1>
               <p class="subtitle">
                 WoW Forever &middot; US PvP &middot;
-                <span id="snapshotMeta">19/19 Live Blizzard Sync...</span>
+                <span id="snapshotMeta">19/19 Live Blizzard Sync</span>
               </p>
             </div>
           </a>
@@ -60,7 +61,7 @@
       </article>
     </section>
 
-    <nav class="tab-bar" role="tablist" aria-label="Dashboard Views">
+    <nav class="tab-bar sg-shell-nav" role="tablist" aria-label="Dashboard Views">
       <a
         id="tab-roster"
         class="tab-btn active"
@@ -70,9 +71,7 @@
         data-tab="roster"
         data-route="/roster"
         href="/roster"
-      >
-        Raid Roster Table
-      </a>
+      >Raid Roster</a>
       <a
         id="tab-impact"
         class="tab-btn"
@@ -82,9 +81,7 @@
         data-tab="impact"
         data-route="/impact"
         href="/impact"
-      >
-        DPS / HPS &amp; Gold Cost
-      </a>
+      >DPS / HPS &amp; Cost</a>
       <a
         id="tab-loot"
         class="tab-btn"
@@ -94,9 +91,7 @@
         data-tab="loot"
         data-route="/loot"
         href="/loot"
-      >
-        Loot Council
-      </a>
+      >Loot Council</a>
       <a
         id="tab-matrix"
         class="tab-btn"
@@ -106,9 +101,7 @@
         data-tab="matrix"
         data-route="/matrix"
         href="/matrix"
-      >
-        Raid Enchant Matrix
-      </a>
+      >Enchant Matrix</a>
       <a
         id="tab-catalog"
         class="tab-btn"
@@ -118,16 +111,17 @@
         data-tab="catalog"
         data-route="/enchants"
         href="/enchants"
-      >
-        All Enchants Catalog
-      </a>
+      >Enchants Catalog</a>
       <a
-        id="tab-hyjal"
+        id="tab-raids"
         class="tab-btn"
-        href="/hyjal/"
-      >
-        Hyjal Summit Guide
-      </a>
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-raids"
+        data-tab="raids"
+        data-route="/raids"
+        href="/raids"
+      >Raids</a>
     </nav>
 
     <main>
@@ -439,9 +433,29 @@
         </section>
       </section>
 
+      <!-- TAB 6: RAIDS CATEGORY HUB -->
+      <section id="panel-raids" class="tab-panel" role="tabpanel" aria-labelledby="tab-raids" hidden></section>
+
       <!-- DEDICATED PLAYER PROFILE VIEW -->
       <section id="panel-profile" class="tab-panel" aria-label="Player Enchant Profile" hidden></section>
     </main>
+
+    <footer class="sg-shell-footer" aria-label="Site Footer">
+      <div class="sg-footer-inner">
+        <div class="sg-footer-brand">
+          <strong>Suppressed Guild</strong> &middot; WoW Forever (US PvP)
+        </div>
+        <nav class="sg-footer-links" aria-label="Quick Links">
+          <a href="/roster" data-route="/roster">Roster</a>
+          <a href="/impact" data-route="/impact">DPS/HPS &amp; Cost</a>
+          <a href="/loot" data-route="/loot">Loot Council</a>
+          <a href="/raids" data-route="/raids">Raids</a>
+          <a href="/raids/hyjal">Hyjal Summit</a>
+          <a href="https://github.com/Vibe-coding-nvm-delete-repo/suppressed-guild" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+        <div class="sg-footer-note">19/19 Live Blizzard Sync via foreverarmoury.com</div>
+      </div>
+    </footer>
   </div>
 
   <script type="module" src="/app.js"></script>

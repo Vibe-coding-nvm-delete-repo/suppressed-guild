@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +14,7 @@ const CSS_FILES = [
   'profile.css',
   'infographics.css',
   'loot.css',
+  'raids.css',
 ];
 
 function minifyCss(css) {
@@ -31,13 +33,51 @@ function escapeInlineJson(jsonStr) {
   return jsonStr.replace(/<\/script/gi, '<\\/script');
 }
 
-async function copyDirFiltered(srcDir, destDir, extFilter) {
+function stampEsModuleImports(source, buildVer) {
+  return source.replace(
+    /(from\s+['"])((?:\.\.?\/|\/(?:js|src)\/)[^'"?]+\.(?:m?js))(['"])/g,
+    `$1$2?v=${buildVer}$3`
+  );
+}
+
+async function listFilesSorted(dir, baseDir = ROOT) {
+  const entries = await fs.readdir(dir, { withFileTypes: true });
+  const out = [];
+  for (const entry of entries) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      out.push(...(await listFilesSorted(full, baseDir)));
+    } else if (entry.isFile()) {
+      out.push({ full, rel: path.relative(baseDir, full).replace(/\\/g, '/') });
+    }
+  }
+  return out.sort((a, b) => (a.rel < b.rel ? -1 : a.rel > b.rel ? 1 : 0));
+}
+
+async function computeBuildVersion() {
+  const files = [
+    ...(await listFilesSorted(path.join(ROOT, 'public'))),
+    ...(await listFilesSorted(path.join(ROOT, 'src'))),
+  ].sort((a, b) => (a.rel < b.rel ? -1 : a.rel > b.rel ? 1 : 0));
+
+  const hash = crypto.createHash('sha256');
+  for (const file of files) {
+    const buf = await fs.readFile(file.full);
+    hash.update(file.rel);
+    hash.update('\0');
+    hash.update(buf);
+  }
+  return hash.digest('hex').slice(0, 8);
+}
+
+async function copyDirStamped(srcDir, destDir, extFilter, buildVer) {
   await fs.mkdir(destDir, { recursive: true });
   const entries = await fs.readdir(srcDir, { withFileTypes: true });
   const copied = [];
   for (const entry of entries) {
     if (entry.isFile() && extFilter.test(entry.name)) {
-      const content = await fs.readFile(path.join(srcDir, entry.name), 'utf8');
+      const raw = await fs.readFile(path.join(srcDir, entry.name), 'utf8');
+      const content = stampEsModuleImports(raw, buildVer);
       await fs.writeFile(path.join(destDir, entry.name), content, 'utf8');
       copied.push(entry.name);
     }
@@ -55,78 +95,140 @@ async function countFilesRecursive(dir) {
   return count;
 }
 
-async function copyDirRecursive(srcDir, destDir) {
-  await fs.cp(srcDir, destDir, { recursive: true });
+async function copyHyjalStatic(srcDir, destDir) {
+  await fs.cp(srcDir, destDir, {
+    recursive: true,
+    filter: (src) => path.resolve(src) !== path.resolve(srcDir, 'index.html'),
+  });
   return countFilesRecursive(destDir);
+}
+
+function buildHeadersContent() {
+  const noStore = '  Cache-Control: public, max-age=0, must-revalidate';
+  return [
+    '/*',
+    '  X-Content-Type-Options: nosniff',
+    '  Referrer-Policy: strict-origin-when-cross-origin',
+    '/',
+    noStore,
+    '/*.html',
+    noStore,
+    '/raids/*',
+    noStore,
+    '/raids',
+    noStore,
+    '/roster',
+    noStore,
+    '/impact',
+    noStore,
+    '/loot',
+    noStore,
+    '/matrix',
+    noStore,
+    '/enchants',
+    noStore,
+    '/app.js',
+    noStore,
+    '/js/*',
+    noStore,
+    '/src/*',
+    noStore,
+    '/data/*',
+    noStore,
+    '/hyjal/dist/*',
+    noStore,
+    '/hyjal/src/*',
+    noStore,
+    '/hyjal/assets/*',
+    '  Cache-Control: public, max-age=31536000, immutable',
+    '',
+  ].join('\n');
+}
+
+function buildDistIndexHtml(indexHtml, minCss, safeInlineAudit, buildVer) {
+  const cssBlockPattern = /(?:\s*<link\s+rel="stylesheet"\s+href="\/css\/[^"]+\.css"\s*\/?>)+/i;
+  if (!cssBlockPattern.test(indexHtml)) {
+    throw new Error('Could not find <link rel="stylesheet" href="/css/*.css" /> tags in public/index.html');
+  }
+  const appScriptPattern = /<script\s+type="module"\s+src="\/app\.js"><\/script>/i;
+  if (!appScriptPattern.test(indexHtml)) {
+    throw new Error('Could not find <script type="module" src="/app.js"></script> in public/index.html');
+  }
+  return indexHtml
+    .replace(cssBlockPattern, `\n  <style>${minCss}</style>`)
+    .replace(
+      appScriptPattern,
+      `<script id="audit-data-inline" type="application/json">${safeInlineAudit}</script>\n  <script type="module" src="/app.js?v=${buildVer}"></script>`
+    );
+}
+
+function buildDistHyjalHtml(hyjalHtml, minBaseCss, buildVer) {
+  const baseCssPattern = /<link\s+rel="stylesheet"\s+href="\/css\/base\.css"\s*\/?>/i;
+  if (!baseCssPattern.test(hyjalHtml)) {
+    throw new Error('Could not find /css/base.css link in public/raids/hyjal/index.html');
+  }
+  const hyjalCssPattern = /href="\/hyjal\/src\/styles\.css"/i;
+  const hyjalJsPattern = /src="\/hyjal\/dist\/bundle\.js"/i;
+  if (!hyjalCssPattern.test(hyjalHtml) || !hyjalJsPattern.test(hyjalHtml)) {
+    throw new Error('Could not find Hyjal CSS/JS links in public/raids/hyjal/index.html');
+  }
+  return hyjalHtml
+    .replace(baseCssPattern, `<style>${minBaseCss}</style>`)
+    .replace(hyjalCssPattern, `href="/hyjal/src/styles.css?v=${buildVer}"`)
+    .replace(hyjalJsPattern, `src="/hyjal/dist/bundle.js?v=${buildVer}"`);
 }
 
 async function buildDist() {
   buildHyjalBundle();
+  const buildVer = await computeBuildVersion();
 
-  const [indexHtml, appJs, auditRaw, lootRaw, ...cssParts] = await Promise.all([
+  const [indexHtml, hyjalHtml, appJsRaw, auditRaw, lootRaw, ...cssParts] = await Promise.all([
     fs.readFile(path.join(ROOT, 'public', 'index.html'), 'utf8'),
+    fs.readFile(path.join(ROOT, 'public', 'raids', 'hyjal', 'index.html'), 'utf8'),
     fs.readFile(path.join(ROOT, 'public', 'app.js'), 'utf8'),
     fs.readFile(path.join(ROOT, 'public', 'data', 'audit.json'), 'utf8'),
     fs.readFile(path.join(ROOT, 'public', 'data', 'loot.json'), 'utf8'),
     ...CSS_FILES.map((name) => fs.readFile(path.join(ROOT, 'public', 'css', name), 'utf8')),
   ]);
 
+  const minBaseCss = minifyCss(cssParts[0]);
   const minCss = minifyCss(cssParts.join('\n'));
   const minAuditJson = JSON.stringify(JSON.parse(auditRaw));
   const minLootJson = JSON.stringify(JSON.parse(lootRaw));
-  const safeInlineAudit = escapeInlineJson(minAuditJson);
 
-  const cssBlockPattern = /(?:\s*<link\s+rel="stylesheet"\s+href="\/css\/[^"]+\.css"\s*\/?>)+/i;
-  if (!cssBlockPattern.test(indexHtml)) {
-    throw new Error('Could not find <link rel="stylesheet" href="/css/*.css" /> tags in public/index.html');
-  }
+  const distHtml = buildDistIndexHtml(indexHtml, minCss, escapeInlineJson(minAuditJson), buildVer);
+  const distHyjalHtml = buildDistHyjalHtml(hyjalHtml, minBaseCss, buildVer);
+  const distAppJs = stampEsModuleImports(appJsRaw, buildVer);
 
-  const appScriptPattern = /<script\s+type="module"\s+src="\/app\.js"><\/script>/i;
-  if (!appScriptPattern.test(indexHtml)) {
-    throw new Error('Could not find <script type="module" src="/app.js"></script> in public/index.html');
-  }
-
-  const distHtml = indexHtml
-    .replace(cssBlockPattern, `\n  <style>${minCss}</style>`)
-    .replace(
-      appScriptPattern,
-      `<script id="audit-data-inline" type="application/json">${safeInlineAudit}</script>\n  <script type="module" src="/app.js"></script>`
-    );
-
-  const headersContent = `/*
-  Cache-Control: public, max-age=300, stale-while-revalidate=86400
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-/src/*
-  Cache-Control: public, max-age=300, stale-while-revalidate=86400
-/js/*
-  Cache-Control: public, max-age=300, stale-while-revalidate=86400
-/app.js
-  Cache-Control: public, max-age=300, stale-while-revalidate=86400
-`;
-
-  const redirectsContent = `/hyjal /hyjal/ 301
-/* /index.html 200
-`;
+  const redirectsContent = [
+    '/hyjal /raids/hyjal 301',
+    '/hyjal/ /raids/hyjal 301',
+    '/raids/hyjal /raids/hyjal/index.html 200',
+    '/raids/hyjal/ /raids/hyjal/index.html 200',
+    '/* /index.html 200',
+    '',
+  ].join('\n');
 
   await fs.rm(DIST_DIR, { recursive: true, force: true });
   await fs.mkdir(path.join(DIST_DIR, 'data'), { recursive: true });
+  await fs.mkdir(path.join(DIST_DIR, 'raids', 'hyjal'), { recursive: true });
 
   const [jsFiles, srcFiles, hyjalFiles] = await Promise.all([
-    copyDirFiltered(path.join(ROOT, 'public', 'js'), path.join(DIST_DIR, 'js'), /\.js$/i),
-    copyDirFiltered(path.join(ROOT, 'src'), path.join(DIST_DIR, 'src'), /\.mjs$/i),
-    copyDirRecursive(path.join(ROOT, 'public', 'hyjal'), path.join(DIST_DIR, 'hyjal')),
+    copyDirStamped(path.join(ROOT, 'public', 'js'), path.join(DIST_DIR, 'js'), /\.js$/i, buildVer),
+    copyDirStamped(path.join(ROOT, 'src'), path.join(DIST_DIR, 'src'), /\.mjs$/i, buildVer),
+    copyHyjalStatic(path.join(ROOT, 'public', 'hyjal'), path.join(DIST_DIR, 'hyjal')),
     fs.writeFile(path.join(DIST_DIR, 'index.html'), distHtml, 'utf8'),
-    fs.writeFile(path.join(DIST_DIR, 'app.js'), appJs, 'utf8'),
+    fs.writeFile(path.join(DIST_DIR, 'raids', 'hyjal', 'index.html'), distHyjalHtml, 'utf8'),
+    fs.writeFile(path.join(DIST_DIR, 'app.js'), distAppJs, 'utf8'),
     fs.writeFile(path.join(DIST_DIR, 'data', 'audit.json'), minAuditJson, 'utf8'),
     fs.writeFile(path.join(DIST_DIR, 'data', 'loot.json'), minLootJson, 'utf8'),
-    fs.writeFile(path.join(DIST_DIR, '_headers'), headersContent, 'utf8'),
+    fs.writeFile(path.join(DIST_DIR, '_headers'), buildHeadersContent(), 'utf8'),
     fs.writeFile(path.join(DIST_DIR, '_redirects'), redirectsContent, 'utf8'),
   ]);
 
   const htmlBytes = Buffer.byteLength(distHtml, 'utf8');
   console.log(
-    `Built dist/ successfully: index.html=${htmlBytes}B (css=${Buffer.byteLength(minCss, 'utf8')}B, inline audit=${Buffer.byteLength(minAuditJson, 'utf8')}B, js=${jsFiles.length}, src=${srcFiles.length}, hyjal=${hyjalFiles})`
+    `Built dist/ (v=${buildVer}) successfully: index.html=${htmlBytes}B, js=${jsFiles.length}, src=${srcFiles.length}, hyjal=${hyjalFiles}`
   );
 }
 

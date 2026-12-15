@@ -10,6 +10,7 @@ export const TAB_ROUTES = {
   '/matrix': 'matrix',
   '/enchants': 'catalog',
   '/catalog': 'catalog',
+  '/raids': 'raids',
 };
 
 export const TAB_CANONICAL_PATH = {
@@ -18,6 +19,7 @@ export const TAB_CANONICAL_PATH = {
   loot: '/loot',
   matrix: '/matrix',
   catalog: '/enchants',
+  raids: '/raids',
 };
 
 export const TAB_TITLES = {
@@ -26,6 +28,7 @@ export const TAB_TITLES = {
   loot: 'Loot Council — Suppressed Guild',
   matrix: 'Raid Enchant Matrix — Suppressed Guild',
   catalog: 'All Enchants Catalog — Suppressed Guild',
+  raids: 'Raids — Suppressed Guild',
 };
 
 export function findPlayerByRouteSegment(players, segment) {
@@ -131,7 +134,7 @@ export function applyRoute(state, onRenderProfile, pathname, { push = false, rep
   }
 
   state.activePlayerSlug = null;
-  if (raidKpiGrid) raidKpiGrid.hidden = resolved.tab === 'loot';
+  if (raidKpiGrid) raidKpiGrid.hidden = resolved.tab === 'loot' || resolved.tab === 'raids';
   if (profilePanel) profilePanel.hidden = true;
   switchTab(state, resolved.tab);
   document.title = TAB_TITLES[resolved.tab] || TAB_TITLES.roster;

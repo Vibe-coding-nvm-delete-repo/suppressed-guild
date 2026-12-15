@@ -4,6 +4,7 @@ import { renderImpactSummary, renderImpactInfographics, renderImpactTable, wireI
 import { renderLootView, wireLootEvents } from '/js/loot-view.js';
 import { renderProfilePage, wireProfileEvents } from '/js/profile-view.js';
 import { renderMatrix, renderCatalog, wireMatrixCatalogEvents } from '/js/matrix-catalog-view.js';
+import { renderRaidsView } from '/js/raids-view.js';
 
 const state = {
   audit: null,
@@ -57,6 +58,7 @@ async function init() {
   renderLootView(state);
   renderMatrix(state.audit);
   renderCatalog(state);
+  renderRaidsView(state);
 
   const navigateTo = (pathname, opts) =>
     applyRoute(state, (player) => renderProfilePage(state, player), pathname, opts);

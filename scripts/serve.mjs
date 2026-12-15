@@ -5,8 +5,8 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
-const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
-const SRC_DIR = path.join(ROOT_DIR, 'src');
+const DEFAULT_PUBLIC_DIR = path.join(ROOT_DIR, 'public');
+const DEFAULT_SRC_DIR = path.join(ROOT_DIR, 'src');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -44,31 +44,31 @@ function resolveInsideDir(baseDir, rel) {
 
 function resolvePublicRel(decoded) {
   if (decoded === '/') return 'index.html';
-  if (decoded === '/hyjal/') return 'hyjal/index.html';
+  if (decoded === '/raids/hyjal' || decoded === '/raids/hyjal/') return 'raids/hyjal/index.html';
   return decoded.replace(/^\/+/, '');
 }
 
-function resolveSafePath(rawUrl) {
+function resolveSafePath(rawUrl, publicDir, srcDir) {
   const decoded = decodeSafePath(rawUrl);
   if (!decoded) return null;
-  if (decoded === '/hyjal') return { redirectTo: '/hyjal/' };
+  if (decoded === '/hyjal' || decoded === '/hyjal/') return { redirectTo: '/raids/hyjal' };
 
   if (decoded.startsWith('/src/')) {
-    const targetPath = resolveInsideDir(SRC_DIR, decoded.slice('/src/'.length));
+    const targetPath = resolveInsideDir(srcDir, decoded.slice('/src/'.length));
     return targetPath ? { targetPath, isCleanSpaRoute: false } : null;
   }
 
-  const targetPath = resolveInsideDir(PUBLIC_DIR, resolvePublicRel(decoded));
+  const targetPath = resolveInsideDir(publicDir, resolvePublicRel(decoded));
   if (!targetPath) return null;
-  const isHyjal = decoded.startsWith('/hyjal/');
+  const isHyjal = decoded.startsWith('/hyjal/') || decoded.startsWith('/raids/hyjal');
   return { targetPath, isCleanSpaRoute: !isHyjal && /^\/[^/.]+\/?$/.test(decoded) };
 }
 
-async function resolveTargetFile({ targetPath, isCleanSpaRoute }) {
-  let stat = await fs.stat(targetPath).catch(() => null);
-  if (stat?.isFile()) return targetPath;
-  if (!isCleanSpaRoute) return null;
-  const fallback = path.join(PUBLIC_DIR, 'index.html');
+async function resolveTargetFile(resolved, publicDir) {
+  let stat = await fs.stat(resolved.targetPath).catch(() => null);
+  if (stat?.isFile()) return resolved.targetPath;
+  if (!resolved.isCleanSpaRoute) return null;
+  const fallback = path.join(publicDir, 'index.html');
   stat = await fs.stat(fallback).catch(() => null);
   return stat?.isFile() ? fallback : null;
 }
@@ -78,8 +78,8 @@ function sendText(res, status, text) {
   res.end(text);
 }
 
-async function handleRequest(req, res) {
-  const resolved = resolveSafePath(req.url || '/');
+async function handleRequest(req, res, publicDir, srcDir) {
+  const resolved = resolveSafePath(req.url || '/', publicDir, srcDir);
   if (!resolved) return sendText(res, 403, 'Forbidden');
   if (resolved.redirectTo) {
     res.writeHead(301, { Location: resolved.redirectTo, 'Cache-Control': 'no-cache' });
@@ -87,7 +87,7 @@ async function handleRequest(req, res) {
     return;
   }
 
-  const filePath = await resolveTargetFile(resolved);
+  const filePath = await resolveTargetFile(resolved, publicDir);
   if (!filePath) return sendText(res, 404, 'Not Found');
 
   const ext = path.extname(filePath).toLowerCase();
@@ -96,9 +96,9 @@ async function handleRequest(req, res) {
   res.end(content);
 }
 
-export function createServer() {
+export function createServer({ publicDir = DEFAULT_PUBLIC_DIR, srcDir = DEFAULT_SRC_DIR } = {}) {
   return http.createServer((req, res) => {
-    handleRequest(req, res).catch((err) => sendText(res, 500, `Server Error: ${err.message}`));
+    handleRequest(req, res, publicDir, srcDir).catch((err) => sendText(res, 500, `Server Error: ${err.message}`));
   });
 }
 

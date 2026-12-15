@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bandalar, Summit Guardian - Hyjal Summit 20-Man Guide</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e293b'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' text-anchor='middle' fill='%23f8fafc'%3ESG%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/hyjal/src/styles.css" />
+  </head>
+  <body class="sg-hyjal-page">
+    <div class="sg-shell-wrap sg-shell-top">
+      <header class="top-header sg-shell-header">
+        <div class="header-main">
+          <div class="brand-row">
+            <a href="/roster" class="brand-link">
+              <span class="brand-crest" aria-hidden="true">SG</span>
+              <div>
+                <h1>Suppressed Guild</h1>
+                <p class="subtitle">WoW Forever &middot; US PvP &middot; 19/19 Live Blizzard Sync</p>
+              </div>
+            </a>
+          </div>
+          <div class="header-actions">
+            <button type="button" id="btn-print" class="btn btn-primary">Print / Save PDF</button>
+          </div>
+        </div>
+      </header>
+
+      <nav class="tab-bar sg-shell-nav" aria-label="Dashboard Views">
+        <a id="tab-roster" class="tab-btn" href="/roster">Raid Roster</a>
+        <a id="tab-impact" class="tab-btn" href="/impact">DPS / HPS &amp; Cost</a>
+        <a id="tab-loot" class="tab-btn" href="/loot">Loot Council</a>
+        <a id="tab-matrix" class="tab-btn" href="/matrix">Enchant Matrix</a>
+        <a id="tab-catalog" class="tab-btn" href="/enchants">Enchants Catalog</a>
+        <a id="tab-raids" class="tab-btn active" href="/raids" aria-current="page">Raids</a>
+      </nav>
+
+      <div class="sg-breadcrumb-bar">
+        <nav class="sg-breadcrumb" aria-label="Breadcrumb">
+          <a href="/raids">Raids</a>
+          <span class="sg-breadcrumb-sep" aria-hidden="true">/</span>
+          <span>Hyjal Summit (20-Man)</span>
+        </nav>
+        <a href="/loot" class="btn btn-subtle btn-sm">Hyjal Loot Council (85 Drops)</a>
+      </div>
+    </div>
+
+    <nav id="boss-nav-root" class="boss-nav" aria-label="Hyjal Summit Bosses"></nav>
+
+    <main id="infographic-root" class="infographic-root" data-rendered="false"></main>
+
+    <div
+      id="screenshot-lightbox"
+      class="lightbox-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightbox-title"
+      hidden
+    >
+      <div class="lightbox-dialog">
+        <div class="lightbox-header">
+          <h2 id="lightbox-title" class="lightbox-title">Annotated Gameplay Screenshot</h2>
+          <button
+            type="button"
+            id="btn-close-lightbox"
+            class="lightbox-close-btn"
+            aria-label="Close fullscreen view"
+          >
+            Close (Esc)
+          </button>
+        </div>
+        <div id="lightbox-stage" class="lightbox-stage"></div>
+      </div>
+    </div>
+
+    <div class="sg-shell-bottom">
+      <footer class="sg-shell-footer" aria-label="Site Footer">
+        <div class="sg-footer-inner">
+          <div class="sg-footer-brand">
+            <strong>Suppressed Guild</strong> &middot; WoW Forever (US PvP)
+          </div>
+          <nav class="sg-footer-links" aria-label="Quick Links">
+            <a href="/roster">Roster</a>
+            <a href="/impact">DPS/HPS &amp; Cost</a>
+            <a href="/loot">Loot Council</a>
+            <a href="/raids">Raids</a>
+            <a href="/raids/hyjal">Hyjal Summit</a>
+            <a href="https://github.com/Vibe-coding-nvm-delete-repo/suppressed-guild" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </nav>
+          <div class="sg-footer-note">19/19 Live Blizzard Sync via foreverarmoury.com</div>
+        </div>
+      </footer>
+    </div>
+
+    <script defer src="/hyjal/dist/bundle.js"></script>
+  </body>
+</html>

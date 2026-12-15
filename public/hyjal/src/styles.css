@@ -1752,6 +1752,8 @@ body.lightbox-open {
     margin: 10mm;
   }
 
+  .sg-shell-top,
+  .sg-shell-bottom,
   .print-utility-bar,
   .boss-nav,
   .shot-caption-bar,
