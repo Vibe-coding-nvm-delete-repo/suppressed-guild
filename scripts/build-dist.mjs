@@ -12,6 +12,7 @@ const CSS_FILES = [
   'tables.css',
   'profile.css',
   'infographics.css',
+  'loot.css',
 ];
 
 function minifyCss(css) {
@@ -62,15 +63,17 @@ async function copyDirRecursive(srcDir, destDir) {
 async function buildDist() {
   buildHyjalBundle();
 
-  const [indexHtml, appJs, auditRaw, ...cssParts] = await Promise.all([
+  const [indexHtml, appJs, auditRaw, lootRaw, ...cssParts] = await Promise.all([
     fs.readFile(path.join(ROOT, 'public', 'index.html'), 'utf8'),
     fs.readFile(path.join(ROOT, 'public', 'app.js'), 'utf8'),
     fs.readFile(path.join(ROOT, 'public', 'data', 'audit.json'), 'utf8'),
+    fs.readFile(path.join(ROOT, 'public', 'data', 'loot.json'), 'utf8'),
     ...CSS_FILES.map((name) => fs.readFile(path.join(ROOT, 'public', 'css', name), 'utf8')),
   ]);
 
   const minCss = minifyCss(cssParts.join('\n'));
   const minAuditJson = JSON.stringify(JSON.parse(auditRaw));
+  const minLootJson = JSON.stringify(JSON.parse(lootRaw));
   const safeInlineAudit = escapeInlineJson(minAuditJson);
 
   const cssBlockPattern = /(?:\s*<link\s+rel="stylesheet"\s+href="\/css\/[^"]+\.css"\s*\/?>)+/i;
@@ -116,6 +119,7 @@ async function buildDist() {
     fs.writeFile(path.join(DIST_DIR, 'index.html'), distHtml, 'utf8'),
     fs.writeFile(path.join(DIST_DIR, 'app.js'), appJs, 'utf8'),
     fs.writeFile(path.join(DIST_DIR, 'data', 'audit.json'), minAuditJson, 'utf8'),
+    fs.writeFile(path.join(DIST_DIR, 'data', 'loot.json'), minLootJson, 'utf8'),
     fs.writeFile(path.join(DIST_DIR, '_headers'), headersContent, 'utf8'),
     fs.writeFile(path.join(DIST_DIR, '_redirects'), redirectsContent, 'utf8'),
   ]);

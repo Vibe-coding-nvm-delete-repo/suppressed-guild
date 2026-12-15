@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="/css/tables.css" />
   <link rel="stylesheet" href="/css/profile.css" />
   <link rel="stylesheet" href="/css/infographics.css" />
+  <link rel="stylesheet" href="/css/loot.css" />
 </head>
 <body>
   <div class="app-shell">
@@ -83,6 +84,18 @@
         href="/impact"
       >
         DPS / HPS &amp; Gold Cost
+      </a>
+      <a
+        id="tab-loot"
+        class="tab-btn"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-loot"
+        data-tab="loot"
+        data-route="/loot"
+        href="/loot"
+      >
+        Loot Council
       </a>
       <a
         id="tab-matrix"
@@ -286,6 +299,9 @@
           </table>
         </div>
       </section>
+
+      <!-- TAB 2B: LOOT COUNCIL -->
+      <section id="panel-loot" class="tab-panel" role="tabpanel" aria-labelledby="tab-loot" hidden></section>
 
       <!-- TAB 3: RAID ENCHANT MATRIX -->
       <section id="panel-matrix" class="tab-panel" role="tabpanel" aria-labelledby="tab-matrix" hidden>

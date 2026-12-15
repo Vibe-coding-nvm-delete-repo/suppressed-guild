@@ -1,10 +1,10 @@
-# WoW Forever Raid Roster & Enchants Summary
+# Suppressed Guild Raid Roster & Enchants Summary
 
-- **Fetched At**: 2026-12-15T16:48:14.101Z
+- **Fetched At**: 2026-12-15T18:33:12.547Z
 - **Source**: https://foreverarmoury.com
 - **Resolved**: 19/19
 - **Not Found**: None
-- **Unique Enchants Seen (41)**: +10 Stamina | +16 Spell Power | +5 Agility | +5 All Resistances | +6 Intellect and +5 Spirit | +9 Agility | Agility +10 | Agility +3 | Agility +5 | Agility +7 | All Stats +3 | Armor +60 | Attack Power +10 and Armor +40 | Attack Power +8 and Armor +32 | Crusader | Defense +7 | Haste +1% | Healing Spells +11, Damage Spells +4 | Healing Spells +16, Damage Spells +6 | Herbalism +5 | Insight | Intellect +10 | Intellect +5 | Intellect +8 | Minor Speed Increase | Recovery | Revelation | Scope (+7 Damage) | Spell Power +4 and Armor +24 | Spell Power +5 and Armor +32 | Spell Power +6 and Armor +40 | Spirit +5 | Spirit +7 | Stamina +5 | Stamina +5 and Armor +40 | Stamina +7 | Stamina +8 | Stamina +9 | Strength +10 | Strength +5 | Strength +7
+- **Unique Enchants Seen (42)**: +10 Stamina | +16 Spell Power | +5 Agility | +5 All Resistances | +6 Intellect and +5 Spirit | +6 Spell Power | +9 Agility | Agility +10 | Agility +3 | Agility +5 | Agility +7 | All Stats +3 | Armor +60 | Attack Power +10 and Armor +40 | Attack Power +8 and Armor +32 | Crusader | Defense +7 | Haste +1% | Healing Spells +11, Damage Spells +4 | Healing Spells +16, Damage Spells +6 | Herbalism +5 | Insight | Intellect +10 | Intellect +5 | Intellect +8 | Minor Speed Increase | Recovery | Revelation | Scope (+7 Damage) | Spell Power +4 and Armor +24 | Spell Power +5 and Armor +32 | Spell Power +6 and Armor +40 | Spirit +5 | Spirit +7 | Stamina +5 | Stamina +5 and Armor +40 | Stamina +7 | Stamina +8 | Stamina +9 | Strength +10 | Strength +5 | Strength +7
 
 ## Roster Overview
 
@@ -26,7 +26,7 @@
 | 14 | [Brother Grippy](https://foreverarmoury.com/armoury?q=brother-grippy&region=us) | Warrior | Fury (17/34/0) | Suppressed | us/pvp | 20 | HEAD, SHOULDER, CHEST, LEGS |
 | 15 | [Fällën Lëäf](https://foreverarmoury.com/armoury?q=f%C3%A4ll%C3%ABn-l%C3%AB%C3%A4f&region=us) | Druid | Feral Combat (9/33/9) | Suppressed | us/pvp | 18 | HEAD, SHOULDER, WRIST, LEGS |
 | 16 | [Cytokine Stormz](https://foreverarmoury.com/armoury?q=cytokine-stormz&region=us) | Warrior | Protection (2/17/32) | Suppressed | us/pvp | 20 | HEAD, SHOULDER, BACK, LEGS |
-| 17 | [Whiteboi Dru](https://foreverarmoury.com/armoury?q=whiteboi-dru&region=us) | Druid | Restoration (18/0/33) | Suppressed | us/pvp | 18 | HEAD, SHOULDER, FEET |
+| 17 | [Whiteboi Dru](https://foreverarmoury.com/armoury?q=whiteboi-dru&region=us) | Druid | Restoration (18/0/33) | Suppressed | us/pvp | 18 | HEAD, SHOULDER |
 | 18 | [Thickee Mouse](https://foreverarmoury.com/armoury?q=thickee-mouse&region=us) | Priest | Holy (17/34/0) | Suppressed | us/pvp | 16 | HEAD, SHOULDER, BACK, WRIST, MAIN_HAND |
 | 19 | [Cornbob Porkbun](https://foreverarmoury.com/armoury?q=cornbob-porkbun&region=us) | Druid | Restoration (19/0/32) | Suppressed | us/pvp | 18 | HEAD, SHOULDER, BACK, LEGS, MAIN_HAND |
 
@@ -64,7 +64,7 @@
 - **Guild**: Suppressed (us/pvp)
 - **Equipped Items**: 18 (Avg iLvl: 61.4)
 - **Log Roles**: DPS (Avg: 29)
-- **Current Enchants (7)**: CHEST: `Spell Power +6 and Armor +40`, LEGS: `Spell Power +5 and Armor +32`, FEET: `Minor Speed Increase`, WRIST: `+16 Spell Power`, HANDS: `Haste +1%`, MAIN_HAND: `Revelation`, OFF_HAND: `+6 Intellect and +5 Spirit`
+- **Current Enchants (8)**: NECK: `+6 Spell Power`, CHEST: `Spell Power +6 and Armor +40`, LEGS: `Spell Power +5 and Armor +32`, FEET: `Minor Speed Increase`, WRIST: `+16 Spell Power`, HANDS: `Haste +1%`, MAIN_HAND: `Revelation`, OFF_HAND: `+6 Intellect and +5 Spirit`
 - **Empty Core Enchantable Slots**: HEAD, SHOULDER, BACK
 - **Empty Off-Hand/Ranged Equipped Slots**: RANGED (Ritssyn's Wand of Bad Mojo)
 
@@ -133,7 +133,7 @@
 ### 12. Tiny Smoke
 - **Class / Spec**: Priest — Shadow Magic (17/0/34)
 - **Guild**: Suppressed (us/pvp)
-- **Equipped Items**: 19 (Avg iLvl: 60.4)
+- **Equipped Items**: 19 (Avg iLvl: 60.5)
 - **Log Roles**: DPS (Avg: 11)
 - **Current Enchants (1)**: CHEST: `Spell Power +4 and Armor +24`
 - **Empty Core Enchantable Slots**: HEAD, SHOULDER, BACK, WRIST, HANDS, LEGS, FEET, MAIN_HAND
@@ -168,7 +168,7 @@
 ### 16. Cytokine Stormz
 - **Class / Spec**: Warrior — Protection (2/17/32)
 - **Guild**: Suppressed (us/pvp)
-- **Equipped Items**: 20 (Avg iLvl: 60.3)
+- **Equipped Items**: 20 (Avg iLvl: 59.5)
 - **Log Roles**: Tank (Avg: 41)
 - **Current Enchants (6)**: CHEST: `+10 Stamina`, FEET: `Stamina +7`, WRIST: `Stamina +7`, HANDS: `Strength +7`, MAIN_HAND: `Crusader`, OFF_HAND: `Stamina +9`
 - **Empty Core Enchantable Slots**: HEAD, SHOULDER, BACK, LEGS
@@ -179,14 +179,14 @@
 - **Guild**: Suppressed (us/pvp)
 - **Equipped Items**: 18 (Avg iLvl: 59.7)
 - **Log Roles**: Healer (Avg: 84)
-- **Current Enchants (7)**: NECK: `Healing Spells +11, Damage Spells +4`, CHEST: `Spell Power +6 and Armor +40`, LEGS: `Spell Power +5 and Armor +32`, WRIST: `Spirit +7`, HANDS: `Spell Power +6 and Armor +40`, BACK: `+5 All Resistances`, MAIN_HAND: `Insight`
-- **Empty Core Enchantable Slots**: HEAD, SHOULDER, FEET
-- **Empty Off-Hand/Ranged Equipped Slots**: OFF_HAND (Penelope's Rose), RANGED (Idol of Synthesis)
+- **Current Enchants (9)**: NECK: `Healing Spells +11, Damage Spells +4`, CHEST: `Spell Power +6 and Armor +40`, LEGS: `Spell Power +5 and Armor +32`, FEET: `Minor Speed Increase`, WRIST: `Spirit +7`, HANDS: `Spell Power +6 and Armor +40`, BACK: `+5 All Resistances`, MAIN_HAND: `Insight`, OFF_HAND: `+6 Intellect and +5 Spirit`
+- **Empty Core Enchantable Slots**: HEAD, SHOULDER
+- **Empty Off-Hand/Ranged Equipped Slots**: RANGED (Idol of Synthesis)
 
 ### 18. Thickee Mouse
 - **Class / Spec**: Priest — Holy (17/34/0)
 - **Guild**: Suppressed (us/pvp)
-- **Equipped Items**: 16 (Avg iLvl: 61.3)
+- **Equipped Items**: 16 (Avg iLvl: 61.2)
 - **Log Roles**: Healer (Avg: 78)
 - **Current Enchants (4)**: CHEST: `Spell Power +6 and Armor +40`, LEGS: `Spell Power +5 and Armor +32`, FEET: `Spell Power +6 and Armor +40`, HANDS: `Spell Power +6 and Armor +40`
 - **Empty Core Enchantable Slots**: HEAD, SHOULDER, BACK, WRIST, MAIN_HAND

@@ -73,11 +73,11 @@ test('zero double-counting on already-equipped OK slots across live roster', () 
   assert.equal(carlosMh.cheap.dpsLow, 3.6);
   assert.equal(carlosMh.cheap.dpsHigh, 4.8);
 
-  // Whiteboi Dru has Insight OK on MAIN_HAND -> only FEET & OFF_HAND in breakdown
+  // Whiteboi Dru has all 9 slots OK in Dec 15 live snapshot -> 0 slots in breakdown
   const whiteboi = audit.players.find((x) => x.name === 'Whiteboi Dru');
   assert.deepEqual(
     whiteboi.impact.slotBreakdown.map((s) => s.slot).sort(),
-    ['FEET', 'OFF_HAND']
+    []
   );
 
   // Direct OK slot check returns null
@@ -178,7 +178,7 @@ test('hostile unverified / null player impact and deterministic comparator', () 
   const sortedByCheapGoldAsc = [...audit.players].sort((a, b) =>
     compareImpactPlayers(a, b, 'cheapGold', 'asc')
   );
-  assert.equal(sortedByCheapGoldAsc[0].name, 'Lodie Thunderbeard');
+  assert.equal(sortedByCheapGoldAsc[0].name, 'Whiteboi Dru');
 });
 
 test('raid-wide surv sums equal sum of all 19 players for both cheap and bis', () => {
@@ -196,7 +196,7 @@ test('raid-wide surv sums equal sum of all 19 players for both cheap and bis', (
   }
 
   assert.equal(imp.minorSpeedCount, imp.cheap.surv.minorSpeed);
-  assert.equal(imp.minorSpeedCount, 2); // Tiny Smoke & Whiteboi Dru
+  assert.equal(imp.minorSpeedCount, 1); // Tiny Smoke (Whiteboi Dru enchanted Minor Speed on Dec 15)
 });
 
 test('net armor math on upgradeable kits has zero double-counting', () => {

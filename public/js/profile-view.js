@@ -1,4 +1,5 @@
 import { renderCoverageDonutSvg, renderPlayerComparisonSvg } from '/src/infographics.mjs';
+import { renderProfilePrepSections, wireProfilePrepEvents } from './profile-prep-view.js';
 import {
   escapeHtml,
   safeArmoryUrl,
@@ -235,10 +236,12 @@ export function renderProfilePage(state, player) {
         ${renderShoppingListHtml(player.shoppingList, 'All applicable raid enchant slots are covered!')}
       </div>
     </div>
+    ${renderProfilePrepSections(player, slug)}
   `;
 }
 
 export function wireProfileEvents(state) {
+  wireProfilePrepEvents();
   const profilePanel = document.getElementById('panel-profile');
   profilePanel.addEventListener('click', (e) => {
     const copyLinkBtn = e.target.closest('.copy-profile-link-btn');

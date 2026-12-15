@@ -11,6 +11,7 @@ const DESKTOP_SHOT = path.join(ARTIFACT_DIR, 'desktop-1440.png');
 const IMPACT_SHOT = path.join(ARTIFACT_DIR, 'impact-1440.png');
 const MOBILE_SHOT = path.join(ARTIFACT_DIR, 'mobile-390.png');
 const PROFILE_SHOT = path.join(ARTIFACT_DIR, 'profile-mana-check-1440.png');
+const LOOT_SHOT = path.join(ARTIFACT_DIR, 'loot-1440.png');
 const HYJAL_SHOT = path.join(ARTIFACT_DIR, 'hyjal-1440.png');
 
 async function loadPlaywright() {
@@ -140,7 +141,7 @@ async function main() {
     assert.match(snapshotMetaText, /19\/19 Live/i);
 
     // 0. Verify minimal 4-card light mode & zero CSS border/outline >= 3px
-    const kpiCount = await page.$$eval('.kpi-grid .kpi-card', (els) => els.length);
+    const kpiCount = await page.$$eval('#raidKpiGrid .kpi-card', (els) => els.length);
     assert.equal(kpiCount, 4, `Expected 4 top KPI cards, got ${kpiCount}`);
     const survCardText = await page.$eval('#kpiSurvLine1', (el) => el.innerText);
     assert.match(survCardText, /Armor/i);
@@ -150,10 +151,10 @@ async function main() {
     await page.waitForSelector('#rosterVisualOverview svg.viz-donut-svg');
     await page.waitForSelector('#rosterVisualOverview svg.viz-slots-svg');
     const rosterVizText = await page.$eval('#rosterVisualOverview', (el) => el.textContent);
-    assert.match(rosterVizText, /55\.2%/);
-    assert.match(rosterVizText, /90\/163/);
+    assert.match(rosterVizText, /57\.1%/);
+    assert.match(rosterVizText, /93\/163/);
     assert.match(rosterVizText, /Neck/);
-    assert.match(rosterVizText, /17/);
+    assert.match(rosterVizText, /16/);
 
     const themeAudit = await page.evaluate(() => {
       const bodyBg = getComputedStyle(document.body).backgroundColor;
@@ -244,8 +245,8 @@ async function main() {
     await page.waitForSelector('#impactVisualOverview svg.viz-roi-svg');
     await page.waitForSelector('#impactVisualOverview svg.viz-top-players-svg');
     const impactVizText = await page.$eval('#impactVisualOverview', (el) => el.textContent);
-    assert.match(impactVizText, /\+65\.1 DPS/);
-    assert.match(impactVizText, /\+95\.4 DPS/);
+    assert.match(impactVizText, /\+63\.9 DPS/);
+    assert.match(impactVizText, /\+94\.2 DPS/);
     assert.match(impactVizText, /Cornbob Porkbun/);
     const impactRows = await page.$$eval('#impactBody tr.impact-player-row', (rows) => rows.length);
     assert.equal(impactRows, 19, `Expected 19 impact rows, got ${impactRows}`);
@@ -254,7 +255,7 @@ async function main() {
     assert.match(impactTableText, /Armor/i);
     assert.match(impactTableText, /Mana/i);
 
-    // Verify sorting on Cheap Cost (ascending -> Lodie Thunderbeard 7g first)
+    // Verify sorting on Cheap Cost (ascending -> Whiteboi Dru 0g first)
     await page.click('#impactTable button.sort-btn[data-sort="cheapGold"]');
     const cheapGoldSortDesc = await page.getAttribute('#impactTable button.sort-btn[data-sort="cheapGold"] >> xpath=..', 'aria-sort');
     assert.equal(cheapGoldSortDesc, 'descending');
@@ -262,7 +263,7 @@ async function main() {
     const cheapGoldSortAsc = await page.getAttribute('#impactTable button.sort-btn[data-sort="cheapGold"] >> xpath=..', 'aria-sort');
     assert.equal(cheapGoldSortAsc, 'ascending');
     const firstCheapAsc = await page.$eval('#impactBody tr.impact-player-row', (r) => r.dataset.player);
-    assert.equal(firstCheapAsc, 'Lodie Thunderbeard', 'Expected Lodie Thunderbeard (7g) first on ascending cheapGold');
+    assert.equal(firstCheapAsc, 'Whiteboi Dru', 'Expected Whiteboi Dru (0g) first on ascending cheapGold');
 
     // Restore default sort (BiS Impact DESC)
     await page.click('#impactTable button.sort-btn[data-sort="bisImpact"]');
@@ -395,6 +396,39 @@ async function main() {
     );
 
     await page.screenshot({ path: PROFILE_SHOT, fullPage: true });
+
+    // Verify Easy Upgrades + Interactive Consumable Checklist on /mana-check
+    assert.match(profileText, /Easy Pre-Raid Gear Upgrades/i);
+    assert.match(profileText, /Hyjal Summit Pre-Raid Consumable & Resist Checklist/i);
+    assert.match(profileText, /Carrot on a Stick/i);
+    const firstPrepCheck = await page.$('#panel-profile .prep-checkbox');
+    assert.ok(firstPrepCheck, 'Expected interactive prep checkbox on /mana-check');
+    await firstPrepCheck.click();
+    const prepProgressText = await page.$eval('#prepProgressBadge', (el) => el.innerText);
+    assert.match(prepProgressText, /^1 \/ \d+ Ready$/);
+
+    // 9b. Direct cold navigation to /loot (boss filter, player filter, ranked drops, overflow, screenshot)
+    await page.goto(`${baseUrl}/loot`, { waitUntil: 'networkidle' });
+    await page.waitForSelector('#panel-loot:not([hidden]) .loot-card');
+    assert.equal(await page.$$eval('#panel-loot .loot-card', (els) => els.length), 85);
+    await page.click('#toggleWeightsBtn');
+    assert.equal(await page.$eval('#weightsFormulaPanel', (el) => el.hidden), false);
+    await page.selectOption('#lootBossFilter', 'bandalar');
+    assert.equal(await page.$$eval('#panel-loot .loot-card', (els) => els.length), 7);
+    await page.selectOption('#lootPlayerFilter', 'Mana Check');
+    assert.ok((await page.$$eval('#panel-loot .loot-card', (els) => els.length)) >= 1);
+    await page.click('#resetLootFiltersBtn');
+    assert.equal(await page.$$eval('#panel-loot .loot-card', (els) => els.length), 85);
+    const lootDeskOv = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }));
+    assert.ok(lootDeskOv.sw <= lootDeskOv.iw + 2, `Loot desktop overflow: ${lootDeskOv.sw} > ${lootDeskOv.iw}`);
+    await page.screenshot({ path: LOOT_SHOT, clip: { x: 0, y: 0, width: 1440, height: 2200 } });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(150);
+    const lootMobileOv = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }));
+    assert.ok(lootMobileOv.sw <= lootMobileOv.iw + 2, `Loot mobile overflow: ${lootMobileOv.sw} > ${lootMobileOv.iw}`);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`${baseUrl}/mana-check`, { waitUntil: 'networkidle' });
+    await page.waitForSelector('#panel-profile:not([hidden]) .profile-hero-card');
 
     // Mobile check on profile page
     await page.setViewportSize({ width: 390, height: 844 });

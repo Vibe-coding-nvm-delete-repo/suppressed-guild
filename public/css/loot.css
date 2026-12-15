@@ -1,0 +1,213 @@
+/* Loot Council (/loot), Easy Pre-Raid Upgrades & Hyjal Prep Checklist (Light Mode, 0 borders >= 3px) */
+.loot-formula-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.loot-formula-panel[hidden] { display: none; }
+
+.loot-formula-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.loot-weight-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.loot-weight-box h4 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.loot-drops-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.loot-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.loot-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.loot-item-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.loot-item-link {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.loot-item-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.loot-meta-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.loot-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+}
+
+.loot-pill-epic { background: #FAF5FF; color: #6D28D9; border-color: #E9D5FF; }
+.loot-pill-rare { background: var(--info-bg); color: var(--info-text); border-color: var(--info-border); }
+.loot-pill-boss { background: #FFF7ED; color: #9A3412; border-color: #FED7AA; }
+.loot-pill-stat { background: var(--neutral-bg); color: var(--text-primary); border-color: var(--border-subtle); }
+
+.loot-effects-note {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  margin: 4px 0 10px;
+}
+
+.loot-delta-pos { color: var(--ok-text); font-weight: 700; font-variant-numeric: tabular-nums; }
+.loot-delta-neg { color: var(--text-muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.loot-breakdown-pills {
+  display: inline-flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.loot-sub-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.verdict-bis { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
+.verdict-major { background: var(--info-bg); color: var(--info-text); border-color: var(--info-border); }
+.verdict-moderate { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+.verdict-token { background: #FAF5FF; color: #6D28D9; border-color: #E9D5FF; }
+.verdict-sidegrade { background: var(--neutral-bg); color: var(--neutral-text); border-color: var(--border-subtle); }
+
+.loot-card-footer {
+  margin-top: 8px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Profile Prep Sections */
+.profile-prep-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.prep-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.prep-score-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tier-badge-a { background: var(--bad-bg); color: var(--bad-text); border-color: var(--bad-border); }
+.tier-badge-b { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+
+.prep-checklist-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.prep-check-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.prep-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 11px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.prep-check-item input[type="checkbox"] {
+  margin-top: 3px;
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.prep-check-item.checked {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+}
+
+.prep-check-item.checked .prep-check-title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.prep-check-title { font-weight: 700; font-size: 13.5px; color: var(--text-primary); }
+.prep-check-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+.prep-boss-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 5px; }
+
+@media (max-width: 1150px) {
+  .prep-checklist-grid { grid-template-columns: 1fr; }
+}

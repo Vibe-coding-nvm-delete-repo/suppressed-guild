@@ -1,0 +1,544 @@
+{
+  "extractedAt": "2026-12-15T18:38:34.207Z",
+  "totalBosses": 13,
+  "bosses": [
+    {
+      "id": "bandalar",
+      "order": 1,
+      "name": "Bandalar, Summit Guardian",
+      "wing": "Gatekeeper",
+      "subtitle": "Guards the circular Rootspire gate to Undergrove, Labyrinth, and Peaks · Execution & healer-mana check (no hard enrage)",
+      "wipeRule": {
+        "badge": "#1 WIPE RULE",
+        "title": "ENTANGLING ROOTS -> HEAVEN'S WRATH COMBO",
+        "detail": "Healers must {magic:Magic-dispel} {magic:Entangling Roots} immediately so bomb-marked players can sprint >10 yds to the outer rim before {danger:Heaven's Wrath} explodes!"
+      },
+      "pullRules": [
+        "Main Tank pins Bandalar on the North rim facing strictly outward.",
+        "Healers Magic-dispel Entangling Roots FIRST so bomb targets can run out.",
+        "OT stacks all 7 Treants onto Bandalar to cleave while Heaven's Wrath clears center."
+      ],
+      "raidPrep": {
+        "bullets": [
+          "Nature Resistance Totem / Aspect of the Wild",
+          "Magic Dispel priority macros + Lesser Invulnerability Potion (LIP)",
+          "Nature Protection Potions & AoE cleave cooldowns"
+        ],
+        "classTags": [
+          {
+            "cls": "shaman",
+            "text": "Shaman: Nature Resist Totem"
+          },
+          {
+            "cls": "hunter",
+            "text": "Hunter: Aspect of the Wild"
+          },
+          {
+            "cls": "priest",
+            "text": "Priest / Paladin: Magic Dispel"
+          },
+          {
+            "cls": "paladin",
+            "text": "Paladin: BoP"
+          },
+          {
+            "cls": "all",
+            "text": "All: LIP / Nature Prot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "old-gloomlurker",
+      "order": 2,
+      "name": "Old Gloomlurker",
+      "wing": "North: Undergrove",
+      "subtitle": "Guards the misty Undergrove pond · 24-yd visibility check & fast add-burn encounter (Foglurker + Mist-Forgotten Horror)",
+      "wipeRule": {
+        "badge": "#1 WIPE RULE",
+        "title": "HORROR NEAR BOSS = 10% HP/SEC HEAL + RAID DRAIN",
+        "detail": "Every ~40s a {adds:Mist-Forgotten Horror} (75K HP) spawns in the fog channeling {nature:Writhing Agony}. Call its world marker, nuke it in <20s, and drag the boss {danger:30 yds away} if it spawns close or he heals {danger:10%/sec}!"
+      },
+      "pullRules": [
+        "MT pins Gloomlurker back against the left fallen tree; raid stacks inside 24 yds.",
+        "OT holds the 1.2M HP Foglurker off to the side - ZERO DPS on it.",
+        "Spread on world markers to find & nuke 75K Horror in <20s; move boss 30y if close."
+      ],
+      "raidPrep": {
+        "bullets": [
+          "Place 4-6 world markers around the pond BEFORE pull so Horror callers have instant landmarks.",
+          "Nature Resistance Totem / Aspect of the Wild + Nature Protection Potions.",
+          "Enable in-game minimap/world pings so separated players can relocate the main stack in Unnerving Mist."
+        ],
+        "classTags": [
+          {
+            "cls": "shaman",
+            "text": "Shaman: Nature Resist Totem"
+          },
+          {
+            "cls": "hunter",
+            "text": "Hunter: Aspect of the Wild"
+          },
+          {
+            "cls": "warrior",
+            "text": "MT: Left Log Anchor"
+          },
+          {
+            "cls": "all",
+            "text": "All: World Markers + Pings"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gharalis",
+      "order": 3,
+      "name": "Gharalis the Abyssal",
+      "wing": "North: Undergrove",
+      "subtitle": "Undead diemetradon & Kathris possession cycle · Tank-swap bleed check + water-wash cleanse + 40% Phase 2 burn",
+      "wipeRule": {
+        "badge": "#1 WIPE RULE",
+        "title": "MISSED BITE SWAPS & BOILING WATER / KATHRIS RESET",
+        "detail": "Gharalis stacks a lethal 20s {danger:Vicious Bite} bleed forcing a swap every bite. Wash {nature:Reeking Miasma} in the water and jump right back out before it boils. Burn {dispel:Kathris} to {bomb:40%} when he dies (her HP carries over if she re-possesses)!"
+      },
+      "pullRules": [
+        "Kite lethal fish with pet/Blink; place all 3 Pearls at once (~60s timer).",
+        "Swap tanks EVERY Vicious Bite and kite slowly in a circle off Rotting Spit pools.",
+        "Jump in water to wash Reeking Miasma (exit fast!); nuke Kathris to 40% at 0%."
+      ],
+      "raidPrep": {
+        "bullets": [
+          "Assign 1 Hunter or Mage to kite underwater fish + 3 Pearl runners (~60s timer).",
+          "Stay near outer platform edges before pull so Gharalis does not body-aggro mid-summon.",
+          "Bring DPS burst potions for Round 2 (Unstable Possession: +20% damage taken) / Kathris 40%."
+        ],
+        "classTags": [
+          {
+            "cls": "hunter",
+            "text": "Hunter Pet: Fish Kite"
+          },
+          {
+            "cls": "mage",
+            "text": "Mage: Blink Pearl Kite"
+          },
+          {
+            "cls": "druid",
+            "text": "Druid: Aquatic Form"
+          },
+          {
+            "cls": "all",
+            "text": "All: Single-Target Burst"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kathris",
+      "order": 4,
+      "name": "Kathris the Haunted",
+      "wing": "North: Undergrove",
+      "subtitle": "Undergrove Wing Finale (starts at 40% HP) · Hard DPS check with 6s Shriek interrupts & 30%/20%/10% Soul Tether ghosts",
+      "wipeRule": {
+        "badge": "#1 WIPE RULE",
+        "title": "SOUL TETHER GHOSTS REACHING KATHRIS (30% / 20% / 10%)",
+        "detail": "At 30%, 20%, and 10% HP Kathris teleports center and spawns {adds:5 / 8 / 10 Undead Ghosts} from marked wall puddles. If ANY ghost reaches her, {shadow:Malady} stacks raid-wide and wipes the raid - stun, slow, and {paladin:Holy Wrath} them fast!"
+      },
+      "pullRules": [
+        "Interrupt EVERY Shriek (missed kick = 6s raid silence) and decurse fast.",
+        "Swap tanks on Shrouding Bolt; keep Tremor Totem / Fear Ward up.",
+        "At 30% / 20% / 10%, melee exit center; marks drop puddles at wall, CC ghosts, drift clockwise."
+      ],
+      "raidPrep": {
+        "bullets": [
+          "Assign a strict 3-person Shriek kick order + backup before pull.",
+          "Shadow Protection + Tremor Totem / Fear Ward in every group.",
+          "Agree on the first wall corner for 30% Soul Tether puddles and clockwise rotation."
+        ],
+        "classTags": [
+          {
+            "cls": "rogue",
+            "text": "Rogue / Warrior / Shaman: Kick Order"
+          },
+          {
+            "cls": "paladin",
+            "text": "Paladin: Holy Wrath + Shadow Aura"
+          },
+          {
+            "cls": "mage",
+            "text": "Mage / Druid: Decurse + Slows"
+          },
+          {
+            "cls": "priest",
+            "text": "Priest: Shadow Prot + Fear Ward"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ancient-of-decay",
+      "order": 5,
+      "name": "Ancient of Decay",
+      "wing": "East: Labyrinth",
+      "subtitle": "Giant corrupted tree guardian · Floor-space enrage check requiring Star-marker disease drops & clockwise 90-deg rotations",
+      "wipeRule": {
+        "badge": "#1 WIPE RULE",
+        "title": "PUTREFACTION MUSHROOMS & MISPLACED MYCOSIS PATCHES",
+        "detail": "Floor space is the soft enrage. {bomb:Putrefaction} (5s cast) spawns lethal mushrooms under where players started casting - run out immediately and rotate {timing:clockwise}. Never dispel {disease:Mycosis} inside the stack; walk to the {dispel:Star marker} left first!"
+      },
+      "pullRules": [
+        "Clear ALL room trash first; tank faces boss INTO wall and swaps at 2 Rotting Breath stacks.",
+        "Raid stacks tight behind boss; Mycosis walks to Star left BEFORE cleanse (no Druids!).",
+        "Move IMMEDIATELY on 5s Putrefaction cast and rotate clockwise 90 deg into clean floor."
+      ],
+      "raidPrep": {
+        "bullets": [
+          "Clear EVERY trash pack in the room before pulling so the full perimeter is available.",
+          "Place a Star marker on the left wall for Mycosis dispels and assign Cleanser order.",
+          "Nature Resistance Totem / Aspect of the Wild + Nature Protection Potions."
+        ],
+        "classTags": [
+          {
+            "cls": "priest",
+            "text": "Priest / Paladin / Shaman: Disease Order"
+          },
+          {
+            "cls": "shaman",
+            "text": "Shaman: Nature Resist Totem"
+          },
+          {
+            "cls": "hunter",
+            "text": "Hunter: Aspect of the Wild"
+          },
+          {
+            "cls": "all",
+            "text": "All: Clear Trash + Star Marker"
+          }
+        ]
+      }
+    },
+    {
+      "id": "time-lost-battalion",
+      "order": 6,
+      "name": "Time-Lost Battalion",
+      "wing": "East: Labyrinth",
+      "subtitle": "Three-commander 2-round relay (Vaelorian -> Basaltus -> Astraea) · Cleave 3-troop waves & snap-taunt returning bosses",
+      "wipeRule": {
+        "badge": "#1 WIPE RULE",
+        "title": "UNTAUNTED ROUND 2 RETURNS, BOULDER TOSS & CENTER BLOOMS",
+        "detail": "In Round 2, returning bosses keep their old threat table and sprint straight at healers unless tanks {danger:taunt instantly}. Face {danger:Basaltus} strictly into the wall (Boulder Toss one-shots) and NEVER dispel {dispel:Arcane Bloom} inside the raid!"
+      },
+      "pullRules": [
+        "OT grabs every 3-troop wave onto active boss to cleave; Poison-cleanse Dryad spears.",
+        "Vaelorian: spread 10-12y & kite clockwise; Basaltus: face wall (1-shot boulder) & top Avalanche.",
+        "Astraea: take Arcane Bloom to empty edge before dispel; break 100K shield & snap-taunt Round 2!"
+      ],
+      "raidPrep": {
+        "bullets": [
+          "Assign Tank 1 (Vaelorian/Astraea), Tank 2 (Basaltus + 3-Troop pickups), and Round 2 snap-taunt calls.",
+          "Confirm Magic, Curse, and Poison dispellers; never dispel Arcane Bloom in raid.",
+          "Save major DPS cooldowns & potions for Round 2 returns and Prismatic Aegis (100K absorb)."
+        ],
+        "classTags": [
+          {
+            "cls": "priest",
+            "text": "Priest / Paladin: Magic & Poison"
+          },
+          {
+            "cls": "mage",
+            "text": "Mage / Druid: Decurse Mountain"
+          },
+          {
+            "cls": "warrior",
+            "text": "Tanks: Round 2 Snap-Taunts"
+          },
+          {
+            "cls": "all",
+            "text": "All: 10-12 yd Spread"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sylvestris",
+      "order": 7,
+      "name": "Sylvestris Dusksong",
+      "wing": "East: Labyrinth",
+      "subtitle": "Verdant Labyrinth Finale (shared HP with Stormwraith) · Strict 10-yd spread + 10s Ruination decurses + 99% shield target swaps",
+      "wipeRule": {
+        "badge": "#1 WIPE RULE",
+        "title": "STACKED RICOCHET CHAINS & MISSED RUINATION DECURSES",
+        "detail": "Sylvestris & Stormwraith share ONE health bar. If players stack, {danger:Ricochet} chains up to 20 times through the raid; if {curse:Ruination} is not decursed within 10s, it blasts for {shadow:~10,000 Shadow}! Spread 10+ yds and assign dedicated party decursers."
+      },
+      "pullRules": [
+        "Spread 10+ yds apart ALL fight (Ricochet bounces 20x if stacked; Storm Leap slows 10y).",
+        "Mages / Druids MUST decurse Ruination inside 10s (or it hits for ~10,000 Shadow!).",
+        "OT holds Stormwraith away from ranged; swap targets on 99% Shield (HP is shared!)."
+      ],
+      "raidPrep": {
+        "bullets": [
+          "Assign Mages and Druids to specific raid parties for instant <10s Ruination decurses.",
+          "Nature Resistance Totem / Aspect of the Wild for Stormwraith lightning & Storm Leap.",
+          "Mark wide 10+ yd spread quadrants so Ricochet never chains across the raid."
+        ],
+        "classTags": [
+          {
+            "cls": "mage",
+            "text": "Mage / Druid: Party Decurse"
+          },
+          {
+            "cls": "shaman",
+            "text": "Shaman: Nature Resist Totem"
+          },
+          {
+            "cls": "hunter",
+            "text": "Hunter: Aspect of the Wild"
+          },
+          {
+            "cls": "all",
+            "text": "All: 10+ yd Spread"
+          }
+        ]
+      }
+    },
+    {
+      "id": "anara",
+      "order": 8,
+      "name": "Anara Chillwind",
+      "wing": "South: Peaks",
+      "subtitle": "First boss of the Southern Peaks · Alternating Lunar (Arcane) & Umbral (Shadow) phases in a tight clockwise raid column",
+      "wipeRule": {
+        "badge": "#1 WIPE RULE",
+        "title": "NEVER DISPEL MARKS INSIDE THE RAID COLUMN",
+        "detail": "Dispelling {magic:Lunar Mark} or {shadow:Umbral Mark} drops a lethal {arcane:Collapsing Star} or {shadow:20-yd Singularity void} at your feet. Walk behind the column to the outer edge first!"
+      },
+      "pullRules": [
+        "Anchor Anara on the inner ring; stack the whole raid in one tight column behind her and step clockwise together.",
+        "Run Lunar Mark (edges) & Umbral Mark (far edge, spread!) out BEFORE healers Magic-dispel them.",
+        "Watch your back for Lunar Cascade (3x knockback) & sprint out immediately on Singularity pull-in."
+      ],
+      "raidPrep": {
+        "bullets": [
+          "Shadow Resistance (Shadow Protection / Shadow Resistance Aura)",
+          "Dedicated tank dispeller assignment for Lunar/Umbral Fire",
+          "Swiftness Potions & Shadow/Arcane Protection Potions for Umbral Mark & Singularity"
+        ],
+        "classTags": [
+          {
+            "cls": "priest",
+            "text": "Priest: Shadow Prot + Dispel"
+          },
+          {
+            "cls": "paladin",
+            "text": "Paladin: Cleanse + SR Aura"
+          },
+          {
+            "cls": "all",
+            "text": "All: Swiftness / Prot Pots"
+          }
+        ]
+      }
+    },
+    {
+      "id": "elder-minderel",
+      "order": 9,
+      "name": "Elder Minderel",
+      "wing": "South: Peaks",
+      "subtitle": "Two-phase add gauntlet & heal check · Heal friendly polar bear Ala'ro to 100% ONLY after both Huntresses die",
+      "wipeRule": {
+        "badge": "#1 WIPE RULE",
+        "title": "NEVER FINISH HEALING ALA'RO WHILE HUNTRESSES LIVE",
+        "detail": "Elder Minderel drops his 99% Thorns shield the instant {adds:Ala'ro} hits 100% HP. Both {danger:Huntresses} buff all adds via Strength of the Moon and must die BEFORE Phase 2 starts!"
+      },
+      "pullRules": [
+        "Hold healing on Ala'ro near 95% until BOTH Huntress Sylandris & Aelandra are dead.",
+        "Run 12 yds out on 50% Lunar Rage; stun-lock & kite Druid of the Claw (never tank!).",
+        "Step off Elder Minderel's Cyclone facing line and dump every Fire spell when he ice-freezes."
+      ],
+      "raidPrep": {
+        "bullets": [
+          "Pre-assign Rogue -> Paladin stun rotation for Druid of the Claw",
+          "Goblin Sapper Charges, Immolation Oil, and Fire-damage swap gear/consumables for ice phase",
+          "Full Poison / Curse dispel coverage and long-fight mana potions"
+        ],
+        "classTags": [
+          {
+            "cls": "rogue",
+            "text": "Rogue: Bear Stun #1 & #2"
+          },
+          {
+            "cls": "paladin",
+            "text": "Paladin: Hammer #3 + Cleanse"
+          },
+          {
+            "cls": "mage",
+            "text": "Mage / Warlock: Fire Spells"
+          },
+          {
+            "cls": "all",
+            "text": "All: Mana Pots & Sappers"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tracker-stillwind",
+      "order": 10,
+      "name": "Tracker Stillwind",
+      "wing": "South: Peaks",
+      "subtitle": "Southern Peaks wing finale (drops Tier 1 Boots) · Stay tight on the boss to survive Howling Wind & Multi-Shot cones",
+      "wipeRule": {
+        "badge": "#1 WIPE RULE",
+        "title": "HUG THE BOSS ON HOWLING WIND - EDGE OR ENTRANCE = INSTANT DEATH",
+        "detail": "{frost:Howling Wind} starts with a light push before a massive knockback. Walk INTO the wind and stand right on {danger:Tracker Stillwind} so neither the cliff edge nor the entrance kills you!"
+      },
+      "pullRules": [
+        "Loose-stack CLOSE to Stillwind; falling off the cliff edge or entrance is instant death.",
+        "Walk INTO Howling Wind immediately & stack on boss before the hard knockback hits.",
+        "Swap tanks every Piercing Armor (-75% armor), sidestep Multi-Shot, & move off Freezing Arrow traps in 3s."
+      ],
+      "raidPrep": {
+        "bullets": [
+          "Stack-close platform discipline and Multi-Shot directional callouts",
+          "Bleed-alert raid frame highlight for Serrated Barb + Fire Protection for Burning Blades",
+          "Hold Tome of Tranquilizing Shot drop for Council of Thorns next!"
+        ],
+        "classTags": [
+          {
+            "cls": "hunter",
+            "text": "Hunter: Grab Tranq Tome"
+          },
+          {
+            "cls": "paladin",
+            "text": "Paladin: BoP Bleeds"
+          },
+          {
+            "cls": "all",
+            "text": "All: Fire Prot / Healthstones"
+          }
+        ]
+      }
+    },
+    {
+      "id": "council-of-thorns",
+      "order": 11,
+      "name": "Council of Thorns",
+      "wing": "Finale",
+      "subtitle": "Four Druids sharing one 2.5M health pool · Cleave Baelin + Mave, kite Baelon by the pillar, and guard Starsong's tank",
+      "wipeRule": {
+        "badge": "#1 WIPE RULE",
+        "title": "KICK EVERY TRANQUILITY + SEPARATE BAELON >40 YDS ON LEFT PILLAR",
+        "detail": "All four Druids share one health pool: any un-kicked {magic:Tranquility} from Mave heals the whole council, and {bomb:Baelon's Hurricane} shreds the raid if he isn't pinned >40 yds away behind the left pillar!"
+      },
+      "pullRules": [
+        "Bring 4-5 Tanks: stack & cleave Feral (Baelin) + Healer (Mave); kick EVERY Tranquility.",
+        "Tank Baelon (Hurricane) solo behind the LEFT pillar; rest of raid stays >40 yds past the line.",
+        "Guard Lady Starsong's tank through Starsurge, swap off Barkskin, & Cure Poison Insect Swarm fast."
+      ],
+      "raidPrep": {
+        "bullets": [
+          "Bring 4-5 Tanks + drop a world marker >40 yds from Baelon's left pillar",
+          "Learn Tome of Tranquilizing Shot (from Tracker Stillwind) for Feral enrages",
+          "Assign melee kick rotation for Tranquility and Cure Poison for Insect Swarm"
+        ],
+        "classTags": [
+          {
+            "cls": "hunter",
+            "text": "Hunter: Tranq Shot Enrage"
+          },
+          {
+            "cls": "rogue",
+            "text": "Melee: Kick Tranquility"
+          },
+          {
+            "cls": "mage",
+            "text": "Mage: Nova / Blizzard Treants"
+          },
+          {
+            "cls": "druid",
+            "text": "Druid / Paladin: Cure Poison"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nythus",
+      "order": 12,
+      "name": "Nythus the Dreambound",
+      "wing": "Finale",
+      "subtitle": "Penultimate Rootspire dragon · Massive healer check (6-7 healers, no hard enrage) with Emerald Lightning & Crushing Brambles",
+      "wipeRule": {
+        "badge": "#1 WIPE RULE",
+        "title": "DON'T BRIDGE EMERALD LIGHTNING + KILL CRUSHING BRAMBLES IN TIME",
+        "detail": "{nature:Emerald Lightning} hits harder every bounce - keep melee in 2-3 player marker pods and ranged 10-12 yds apart. Wait for lightning to land BEFORE running to stun/kill {danger:Crushing Brambles}!"
+      },
+      "pullRules": [
+        "Tanks hold LEFT edge facing away (swap at 2 Breath of Decay); everyone else stays RIGHT.",
+        "Melee form 2 pods of 2-3 on Red/Blue markers; ranged spread 10-12 yds so Emerald Lightning stops.",
+        "Stun & burn Crushing Brambles before the 12.5s cast kills; NEVER cross groups during lightning."
+      ],
+      "raidPrep": {
+        "bullets": [
+          "Stack 6-7 Healers (no hard enrage - extra healers make Dream Phase effortless)",
+          "Place Red & Blue melee markers on the right (2-3 melee each) + Nature Resistance Totem",
+          "Assign late-cast stuns for Crushing Brambles and save DPS cooldowns for the 10s 2x-dmg stun"
+        ],
+        "classTags": [
+          {
+            "cls": "priest",
+            "text": "Healers: Bring 6-7 Total"
+          },
+          {
+            "cls": "shaman",
+            "text": "Shaman: Nature Resist Totem"
+          },
+          {
+            "cls": "rogue",
+            "text": "Melee: Stun Brambles Late"
+          },
+          {
+            "cls": "mage",
+            "text": "DPS: Save CDs for 2x Stun"
+          }
+        ]
+      }
+    },
+    {
+      "id": "the-wild-king",
+      "order": 13,
+      "name": "The Wild King (Valdrus Blackthorne)",
+      "wing": "Finale",
+      "subtitle": "Final boss of Hyjal Summit (drops Tier 1 Chest) · Shapeshift cue fight + 60% Wisps + 45% Wild Form burn race",
+      "wipeRule": {
+        "badge": "#1 WIPE RULE",
+        "title": "CLEAR 60% WISPS BEFORE RAVEN FEAR & STACK TIGHT ON SPIDER COCOONS",
+        "detail": "Fixated {bomb:Wisps} explode for 20-yd raid damage if they reach you - kite them through the boss to cleave BEFORE {shadow:Raven Fear} runs players into them. In Spider form, stack tight behind him so {adds:5 Silken Tomb cocoons} melt to AoE!"
+      },
+      "pullRules": [
+        "Watch his current shapeshift form: Raven = Fear (Tremor!), Lizard = Spread, Spider = Stack Tight!",
+        "Swap tanks every Dire Laceration (-50% healing); kite 60% Wisps through boss to cleave before Raven Fear!",
+        "At 45% Wild Form, MT stands ALONE at max melee (Grounding Chain Lightning) & burn before healers OOM."
+      ],
+      "raidPrep": {
+        "bullets": [
+          "Shamans in melee/tank groups for Tremor Totem (Raven) + Grounding Totem (45% Chain Lightning)",
+          "Goblin Sapper Charges saved for post-60% Spider Silken Tombs when Wisps are active",
+          "Full Poison dispels, mana potions, and cooldowns for the 45% Wild Form OOM race"
+        ],
+        "classTags": [
+          {
+            "cls": "shaman",
+            "text": "Shaman: Tremor + Grounding"
+          },
+          {
+            "cls": "druid",
+            "text": "Druid / Paladin: Cure Poison"
+          },
+          {
+            "cls": "all",
+            "text": "All: Goblin Sappers & Mana Pots"
+          }
+        ]
+      }
+    }
+  ]
+}

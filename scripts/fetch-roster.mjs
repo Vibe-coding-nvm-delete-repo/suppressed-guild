@@ -105,6 +105,32 @@ function extractSummaryMatch(item, bySlot, byId) {
   return null;
 }
 
+function mapStatEntry(s) {
+  return {
+    type: orNull(s?.type?.type),
+    name: orNull(s?.type?.name),
+    value: orNull(s?.value),
+    display: orNull(s?.display?.display_string),
+  };
+}
+
+function extractItemStats(item) {
+  const rawSpeed = item?.weapon?.attack_speed?.value;
+  const stats = Array.isArray(item?.stats) ? item.stats.map(mapStatEntry) : [];
+  const spells = Array.isArray(item?.spells)
+    ? item.spells.map((sp) => ({ description: orNull(sp?.description) }))
+    : [];
+  return {
+    armor: item?.armor?.value ?? 0,
+    itemClass: orNull(item?.item_class?.name),
+    itemSubclass: orNull(item?.item_subclass?.name),
+    weaponDps: orNull(item?.weapon?.dps?.value),
+    weaponSpeed: rawSpeed ? rawSpeed / 1000 : null,
+    stats,
+    spells,
+  };
+}
+
 function normalizeSingleItem(item, bySlot, byId) {
   const summaryMatch = extractSummaryMatch(item, bySlot, byId);
   const { enchant, enchantId, socketBonus } = extractItemEnchants(item);
@@ -120,6 +146,7 @@ function normalizeSingleItem(item, bySlot, byId) {
     enchant,
     enchantId,
     socketBonus,
+    ...extractItemStats(item),
   };
 }
 

@@ -1,11 +1,13 @@
 import { applyRoute, wireRoutingEvents } from '/js/router.js';
 import { renderKpis, renderRosterInfographics, renderRosterTable, wireRosterEvents } from '/js/roster-view.js';
 import { renderImpactSummary, renderImpactInfographics, renderImpactTable, wireImpactEvents } from '/js/impact-view.js';
+import { renderLootView, wireLootEvents } from '/js/loot-view.js';
 import { renderProfilePage, wireProfileEvents } from '/js/profile-view.js';
 import { renderMatrix, renderCatalog, wireMatrixCatalogEvents } from '/js/matrix-catalog-view.js';
 
 const state = {
   audit: null,
+  loot: null,
   activeTab: 'roster',
   activePlayerSlug: null,
   sortKey: 'missingScore',
@@ -14,10 +16,10 @@ const state = {
   impactSortKey: 'bisImpact',
   impactSortDir: 'desc',
   expandedImpactPlayers: new Set(),
-  impactFilters: {
-    search: '',
-    role: 'ALL',
-  },
+  impactFilters: { search: '', role: 'ALL' },
+  lootFilters: { search: '', boss: 'ALL', slot: 'ALL', subclass: 'ALL', player: 'ALL' },
+  showLootWeights: false,
+  expandedLootDrops: new Set(),
   filters: {
     search: '',
     role: 'ALL',
@@ -25,31 +27,34 @@ const state = {
     showUnverified: true,
     showSpecMismatch: true,
   },
-  catalogFilters: {
-    search: '',
-    slot: 'ALL',
-    tier: 'ALL',
-  },
+  catalogFilters: { search: '', slot: 'ALL', tier: 'ALL' },
 };
 
-async function loadData() {
-  const inlineEl = document.getElementById('audit-data-inline');
-  if (inlineEl && inlineEl.textContent.trim()) {
-    return JSON.parse(inlineEl.textContent);
+async function loadJson(url, fallbackElId = null) {
+  if (fallbackElId) {
+    const inlineEl = document.getElementById(fallbackElId);
+    if (inlineEl && inlineEl.textContent.trim()) return JSON.parse(inlineEl.textContent);
   }
-  const res = await fetch('/data/audit.json');
-  if (!res.ok) throw new Error(`Failed to load audit.json: HTTP ${res.status}`);
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Failed to load ${url}: HTTP ${res.status}`);
   return res.json();
 }
 
 async function init() {
-  state.audit = await loadData();
+  const [audit, loot] = await Promise.all([
+    loadJson('/data/audit.json', 'audit-data-inline'),
+    loadJson('/data/loot.json').catch(() => null),
+  ]);
+  state.audit = audit;
+  state.loot = loot;
+
   renderKpis(state.audit);
   renderRosterInfographics(state.audit);
   renderRosterTable(state);
   renderImpactSummary(state.audit);
   renderImpactInfographics(state.audit);
   renderImpactTable(state);
+  renderLootView(state);
   renderMatrix(state.audit);
   renderCatalog(state);
 
@@ -60,6 +65,7 @@ async function init() {
   wireProfileEvents(state);
   wireRosterEvents(state);
   wireImpactEvents(state);
+  wireLootEvents(state);
   wireMatrixCatalogEvents(state);
   navigateTo(window.location.pathname);
 }

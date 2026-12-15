@@ -6,6 +6,7 @@ export const TAB_ROUTES = {
   '/roster': 'roster',
   '/impact': 'impact',
   '/dps-hps': 'impact',
+  '/loot': 'loot',
   '/matrix': 'matrix',
   '/enchants': 'catalog',
   '/catalog': 'catalog',
@@ -14,6 +15,7 @@ export const TAB_ROUTES = {
 export const TAB_CANONICAL_PATH = {
   roster: '/roster',
   impact: '/impact',
+  loot: '/loot',
   matrix: '/matrix',
   catalog: '/enchants',
 };
@@ -21,6 +23,7 @@ export const TAB_CANONICAL_PATH = {
 export const TAB_TITLES = {
   roster: 'Suppressed Guild — WoW Forever Raid Audit',
   impact: 'DPS / HPS & Gold Cost — Suppressed Guild',
+  loot: 'Loot Council — Suppressed Guild',
   matrix: 'Raid Enchant Matrix — Suppressed Guild',
   catalog: 'All Enchants Catalog — Suppressed Guild',
 };
@@ -128,7 +131,7 @@ export function applyRoute(state, onRenderProfile, pathname, { push = false, rep
   }
 
   state.activePlayerSlug = null;
-  if (raidKpiGrid) raidKpiGrid.hidden = false;
+  if (raidKpiGrid) raidKpiGrid.hidden = resolved.tab === 'loot';
   if (profilePanel) profilePanel.hidden = true;
   switchTab(state, resolved.tab);
   document.title = TAB_TITLES[resolved.tab] || TAB_TITLES.roster;

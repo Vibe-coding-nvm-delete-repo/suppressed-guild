@@ -184,8 +184,24 @@ test('socketBonus (e.g. Windfury 4 / Spellstone 3) is NEVER counted as an enchan
   const scoredCloud = scorePlayer(cloud);
   const cloudMh = scoredCloud.slots.find((s) => s.slot === 'MAIN_HAND');
   assert.equal(cloudMh.currentEnchant, 'Revelation');
-  assert.equal(cloudMh.socketBonus, 'Spellstone 3');
+  assert.equal(cloudMh.socketBonus, null);
   assert.equal(cloudMh.verdict, 'OK');
+
+  // Synthetic socketBonus-only item must still score MISSING
+  const syntheticSpellstone = scorePlayer({
+    name: 'Test Warlock',
+    status: 'FOUND',
+    logRoles: ['DPS'],
+    armory: {
+      className: 'Warlock',
+      items: [{ slot: 'MAIN_HAND', inventoryType: 'WEAPON', name: 'Witchblade', enchant: null, socketBonus: 'Spellstone 3' }],
+    },
+    talents: [{ active: true, trees: [{ name: 'Affliction', points: 31 }] }],
+  });
+  const synthMh = syntheticSpellstone.slots.find((s) => s.slot === 'MAIN_HAND');
+  assert.equal(synthMh.currentEnchant, null);
+  assert.equal(synthMh.socketBonus, 'Spellstone 3');
+  assert.equal(synthMh.verdict, 'MISSING');
 });
 
 test('audits all 19 live players: 19 scored OK, 0 VERIFY, Dec 15 2026 live freshness & invariants', () => {
@@ -219,11 +235,11 @@ test('audits all 19 live players: 19 scored OK, 0 VERIFY, Dec 15 2026 live fresh
   assert.equal(tiny.role, ROLES.CASTER);
   assert.equal(tiny.slots.find((s) => s.slot === 'CHEST').verdict, 'UPGRADEABLE');
 
-  // Whiteboi Dru live Restoration spec & 7 enchants (no longer spec-mismatched or 0 enchants)
+  // Whiteboi Dru live Restoration spec & 9/9 enchants (Dec 15 live snapshot)
   const whiteboi = audit.players.find((x) => x.name === 'Whiteboi Dru');
   assert.ok(whiteboi, 'Missing Whiteboi Dru');
   assert.equal(whiteboi.role, ROLES.HEALER);
-  assert.equal(whiteboi.equippedValidQty, 7);
+  assert.equal(whiteboi.equippedValidQty, 9);
   assert.equal(whiteboi.badges.some((b) => b.code === 'SPEC_MISMATCH'), false);
   assert.equal(whiteboi.slots.find((s) => s.slot === 'NECK').verdict, 'OK');
   assert.equal(whiteboi.slots.find((s) => s.slot === 'WRIST').verdict, 'OK');

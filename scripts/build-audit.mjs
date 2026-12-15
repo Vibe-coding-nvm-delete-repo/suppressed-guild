@@ -3,11 +3,16 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { auditRoster, normalizeArmoryUrl } from '../src/scoring.mjs';
 import { computePlayerImpact, computeRaidImpact } from '../src/impact.mjs';
+import { RATING_TO_PCT_DIVISOR, ARCHETYPE_WEIGHTS, normalizeItemStats } from '../src/loot-weights.mjs';
+import { rankDropForRoster, computeEasyUpgrades, buildBossPrepChecklist, inferDisplaySlot } from '../src/loot-scoring.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const RAW_PATH = path.join(ROOT_DIR, 'data', 'roster-raw.json');
+const HYJAL_LOOT_PATH = path.join(ROOT_DIR, 'data', 'hyjal-loot-raw.json');
+const HYJAL_PREP_PATH = path.join(ROOT_DIR, 'data', 'hyjal-prep.json');
 const PUBLIC_AUDIT_PATH = path.join(ROOT_DIR, 'public', 'data', 'audit.json');
+const PUBLIC_LOOT_PATH = path.join(ROOT_DIR, 'public', 'data', 'loot.json');
 const GUILD_API_URL = 'https://armorywowforever.com/api/guild/forever/us/pvp/suppressed';
 
 const VERIFIED_GUILD_FALLBACK = {
@@ -86,7 +91,87 @@ function hydratePlayerMetadata(p, liveGuildMap) {
   if (guildMeta) applyGuildMeta(p, guildMeta);
 }
 
-function logAuditSummary(audit) {
+const KEY_STAT_SPECS = [
+  ['stamina', (v) => `+${v} Stam`],
+  ['intellect', (v) => `+${v} Int`],
+  ['spirit', (v) => `+${v} Spi`],
+  ['strength', (v) => `+${v} Str`],
+  ['agility', (v) => `+${v} Agi`],
+  ['attackPower', (v) => `+${v} AP`],
+  ['hitPct', (v) => `+${v}% Hit`],
+  ['critPct', (v) => `+${v}% Crit`],
+  ['defense', (v) => `+${v} Def`],
+  ['blockPct', (v) => `+${v}% Block`],
+  ['parryPct', (v) => `+${v}% Parry`],
+  ['expertisePct', (v) => `+${v}% Exp`],
+  ['mp5', (v) => `+${v} MP5`],
+  ['weaponDps', (v) => `${v} DPS`],
+  ['armor', (v) => `${v} Armor`],
+];
+
+function extractDropKeyStats(drop) {
+  const s = normalizeItemStats(drop);
+  const pills = [];
+  for (const [key, fmt] of KEY_STAT_SPECS) {
+    if (s[key]) pills.push(fmt(s[key]));
+  }
+  if (s.healingPower && s.healingPower !== s.spellPower) {
+    pills.push(`+${s.healingPower} Heal / +${s.spellPower} SP`);
+  } else if (s.spellPower) {
+    pills.push(`+${s.spellPower} SP/Heal`);
+  }
+  return pills;
+}
+
+function buildLootPayload(hyjalLoot, hyjalPrep, enrichedPlayers) {
+  const prepBosses = hyjalPrep.bosses || [];
+  const bossOrderMap = new Map(prepBosses.map((b) => [b.id, b.order]));
+  const bosses = prepBosses.map((b) => ({
+    id: b.id,
+    order: b.order,
+    name: b.name,
+    wing: b.wing,
+  }));
+
+  const drops = (hyjalLoot.items || []).map((item) => {
+    const ranked = rankDropForRoster(item, enrichedPlayers);
+    return {
+      id: item.id,
+      name: item.name,
+      bossId: item.bossId,
+      bossOrder: bossOrderMap.get(item.bossId) ?? 99,
+      bossName: item.bossName,
+      wing: item.wing,
+      badge: item.badge,
+      quality: item.quality,
+      ilvl: item.ilvl,
+      slot: inferDisplaySlot(item),
+      itemSubclass: item.itemSubclass,
+      classes: item.classes,
+      weaponDps: item.weaponDps,
+      weaponSpeed: item.weaponSpeed,
+      armor: item.armor,
+      keyStats: extractDropKeyStats(item),
+      equipEffects: item.equipEffects || [],
+      manualToken: ranked.manualToken,
+      nonGearBook: ranked.nonGearBook,
+      note: ranked.note || null,
+      rankings: ranked.rankings,
+    };
+  });
+
+  drops.sort((a, b) => a.bossOrder - b.bossOrder || (b.ilvl || 0) - (a.ilvl || 0) || a.name.localeCompare(b.name));
+
+  return {
+    generatedAt: new Date().toISOString(),
+    ratingDivisor: RATING_TO_PCT_DIVISOR,
+    weightsLegend: ARCHETYPE_WEIGHTS,
+    bosses,
+    drops,
+  };
+}
+
+function logAuditSummary(audit, lootData) {
   const imp = audit.summary.impact;
   console.log(
     `Built audit: ${audit.summary.verifiedCount}/${audit.summary.totalPlayers} verified, ` +
@@ -97,34 +182,49 @@ function logAuditSummary(audit) {
       `BiS +${imp.bis.dpsMid} DPS / +${imp.bis.hpsMid} eHPS (${imp.bis.goldMid}g)`
   );
   console.log(
-    `Raid Surv/Mana (Cheap): +${imp.cheap.surv.armor} Armor, +${imp.cheap.surv.hp} HP (+${imp.cheap.surv.stamina} Stam), ` +
-      `+${imp.cheap.surv.mana} Mana (+${imp.cheap.surv.intellect} Int), +${imp.cheap.surv.spirit} Spirit, +${imp.cheap.surv.defense} Def, ${imp.cheap.surv.minorSpeed} Minor Speed`
+    `Built loot.json: ${lootData.drops.length} drops across ${lootData.bosses.length} bosses (divisor=${lootData.ratingDivisor})`
   );
-  console.log(
-    `Raid Surv/Mana (BiS): +${imp.bis.surv.armor} Armor, +${imp.bis.surv.hp} HP (+${imp.bis.surv.stamina} Stam), ` +
-      `+${imp.bis.surv.mana} Mana (+${imp.bis.surv.intellect} Int), +${imp.bis.surv.spirit} Spirit, +${imp.bis.surv.defense} Def, ${imp.bis.surv.minorSpeed} Minor Speed`
-  );
-  console.log('Top 5 highest missing scores:');
-  for (const p of audit.players.filter((x) => x.status === 'OK').slice(0, 5)) {
-    console.log(`  - ${p.name} (${p.className} / ${p.roleLabel}): score ${p.missingScore}, missingQty ${p.missingQty}`);
-  }
 }
 
 async function main() {
-  const raw = JSON.parse(await fs.readFile(RAW_PATH, 'utf8'));
+  const [rawText, hyjalLootText, hyjalPrepText] = await Promise.all([
+    fs.readFile(RAW_PATH, 'utf8'),
+    fs.readFile(HYJAL_LOOT_PATH, 'utf8'),
+    fs.readFile(HYJAL_PREP_PATH, 'utf8'),
+  ]);
+
+  const raw = JSON.parse(rawText);
+  const hyjalLoot = JSON.parse(hyjalLootText);
+  const hyjalPrep = JSON.parse(hyjalPrepText);
+
   const players = raw.players || [];
   const liveGuildMap = players.some((p) => p.status !== 'FOUND') ? await fetchSuppressedGuildMap() : null;
   for (const p of players) hydratePlayerMetadata(p, liveGuildMap);
-
   await atomicWriteJson(RAW_PATH, raw);
 
   const audit = auditRoster(raw);
+  const rawByName = new Map(players.map((p) => [p.name, p]));
+  const enrichedPlayers = [];
+
   for (const player of audit.players) {
     if (!player.impact) player.impact = computePlayerImpact(player);
+    const rawItems = rawByName.get(player.name)?.armory?.items || [];
+    const enriched = { ...player, rawItems };
+    enrichedPlayers.push(enriched);
+
+    const easy = computeEasyUpgrades(enriched);
+    player.gearPointsTotal = easy.gearPointsTotal;
+    player.medianSlotPts = easy.medianSlotPts;
+    player.easyUpgrades = easy.easyUpgrades;
+    player.raidPrepChecklist = buildBossPrepChecklist(player, hyjalPrep);
   }
+
   audit.summary.impact = computeRaidImpact(audit.players);
+  const lootData = buildLootPayload(hyjalLoot, hyjalPrep, enrichedPlayers);
+
   await atomicWriteJson(PUBLIC_AUDIT_PATH, audit);
-  logAuditSummary(audit);
+  await atomicWriteJson(PUBLIC_LOOT_PATH, lootData);
+  logAuditSummary(audit, lootData);
 }
 
 main().catch((err) => {

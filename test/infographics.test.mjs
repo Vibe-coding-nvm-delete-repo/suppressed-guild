@@ -40,8 +40,8 @@ test('renderCoverageDonutSvg renders raid and per-player coverage accurately', a
     size: 120,
   });
   assertValidSvg(raidDonut, 'raidDonut');
-  assert.match(raidDonut, /55\.2%/);
-  assert.match(raidDonut, /90\/163/);
+  assert.match(raidDonut, /57\.1%/);
+  assert.match(raidDonut, /93\/163/);
   assert.match(raidDonut, /#16A34A/);
   assert.match(raidDonut, /#DC2626/);
   assert.match(raidDonut, /#D97706/);
@@ -71,9 +71,9 @@ test('renderMissingBySlotSvg sorts slots descending with exact missing + upgrade
   assertValidSvg(svg, 'missingBySlot');
 
   assert.match(svg, />Neck</);
-  assert.match(svg, />17</);
+  assert.match(svg, />16</);
   assert.match(svg, />Legs</);
-  assert.match(svg, />12/);
+  assert.match(svg, />11/);
   assert.match(svg, />Back</);
   assert.match(svg, />11</);
 
@@ -93,15 +93,15 @@ test('renderCheapVsBisRoiSvg renders raid DPS, eHPS, and gold savings', async ()
   const svg = renderCheapVsBisRoiSvg(audit.summary.impact);
   assertValidSvg(svg, 'cheapVsBisRoi');
 
-  assert.match(svg, /\+65\.1 DPS/);
-  assert.match(svg, /\+95\.4 DPS/);
-  assert.match(svg, /68\.2% captured/);
-  assert.match(svg, /\+13\.9 eHPS/);
-  assert.match(svg, /\+45\.3 eHPS/);
-  assert.match(svg, /30\.8% captured/);
-  assert.match(svg, /~913g/);
-  assert.match(svg, /~2,053g/);
-  assert.match(svg, /44\.5% of BiS/);
+  assert.match(svg, /\+63\.9 DPS/);
+  assert.match(svg, /\+94\.2 DPS/);
+  assert.match(svg, /67\.8% captured/);
+  assert.match(svg, /\+13\.2 eHPS/);
+  assert.match(svg, /\+43\.2 eHPS/);
+  assert.match(svg, /30\.6% captured/);
+  assert.match(svg, /~851g/);
+  assert.match(svg, /~1,991g/);
+  assert.match(svg, /42\.8% of BiS/);
   assert.match(svg, /Save ~1,140g/);
 
   const emptySvg = renderCheapVsBisRoiSvg(null);
