@@ -45,11 +45,90 @@
   flex-wrap: wrap;
 }
 
+/* Hero Progression Tracker */
+.raids-progress-wrap {
+  margin-top: 16px;
+  padding: 14px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.raids-kpi-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.raids-kpi-step {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  min-width: 0;
+}
+
+.raids-kpi-step.is-cleared { background: var(--ok-bg); border-color: var(--ok-border); }
+.raids-kpi-step.is-next { background: var(--accent-bg); border-color: var(--accent-border); }
+.raids-kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+.raids-kpi-step.is-cleared .raids-kpi-label { color: var(--ok-text); }
+.raids-kpi-step.is-next .raids-kpi-label { color: var(--accent); }
+.raids-kpi-val { margin-top: 2px; font-size: 15px; font-weight: 700; color: var(--text-primary); }
+.raids-kpi-sub { margin-top: 2px; font-size: 12px; color: var(--text-secondary); }
+.raids-kpi-arrow { font-size: 16px; font-weight: 700; color: var(--text-muted); text-align: center; }
+
+.raids-seg-bar {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.raids-seg-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  min-width: 0;
+  border-radius: var(--radius-sm);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.raids-seg-item:hover { transform: translateY(-1px); opacity: 0.92; }
+.seg-cleared { background: #16A34A; border-color: var(--ok-text); color: #FFFFFF; }
+.seg-next { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+.seg-projected { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
+.seg-soon { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+.seg-upcoming { background: var(--neutral-bg); border-color: var(--border-subtle); color: var(--neutral-text); }
+
+.raids-seg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.raids-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.raids-legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  border: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
 .raids-meta-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
-  margin-top: 16px;
+  margin-top: 14px;
 }
 
 .raids-meta-box {
@@ -70,6 +149,110 @@
 .raids-meta-value { margin-top: 4px; font-size: 15px; font-weight: 700; color: var(--text-primary); }
 .raids-meta-sub { margin-top: 3px; font-size: 12.5px; color: var(--text-secondary); }
 
+/* Wing-by-Wing Progression Card */
+.raids-wing-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.raids-wing-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 13px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  min-width: 0;
+}
+
+.raids-wing-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.raids-wing-name { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+
+.raids-wing-ratio {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid var(--border-subtle);
+  background: var(--neutral-bg);
+  color: var(--neutral-text);
+}
+
+.raids-wing-ratio.is-cleared { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
+.raids-wing-ratio.is-next { background: var(--accent-bg); color: var(--accent); border-color: var(--accent-border); }
+.raids-wing-ratio.is-soon { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+
+.raids-wing-window { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+
+.raids-wing-meter {
+  display: flex;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--neutral-bg);
+  overflow: hidden;
+}
+
+.raids-wing-meter-ok { background: #16A34A; height: 100%; }
+.raids-wing-meter-proj { background: var(--accent); height: 100%; }
+
+.raids-wing-bosses { display: flex; flex-direction: column; gap: 4px; margin-top: 2px; }
+
+.raids-wing-boss {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+
+.raids-wing-boss:hover { background: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-primary); }
+.raids-wing-boss.is-cleared { color: var(--ok-text); }
+.raids-wing-boss.is-next { color: var(--accent); font-weight: 600; }
+.raids-wing-boss-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.raids-wing-mark { font-weight: 700; }
+
+.raids-wing-boss-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.raids-wing-boss-tag.is-cleared { background: var(--ok-bg); color: var(--ok-text); }
+.raids-wing-boss-tag.is-next { background: var(--accent-bg); color: var(--accent); }
+.raids-wing-boss-tag.is-proj { background: var(--accent-bg); color: var(--accent); }
+
+.raids-wing-callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-md);
+}
+
+.raids-callout-text { font-size: 13px; color: var(--text-secondary); }
+
+/* Boss Quick-Jump Cards */
 .raids-boss-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -91,10 +274,10 @@
   transition: background-color 0.14s ease, border-color 0.14s ease;
 }
 
-.raids-boss-card:hover {
-  background: var(--bg-surface);
-  border-color: var(--accent);
-}
+.raids-boss-card.is-cleared { background: var(--ok-bg); border-color: var(--ok-border); }
+.raids-boss-card.is-next { background: var(--accent-bg); border-color: var(--accent); }
+.raids-boss-card.is-projected { border-color: var(--accent-border); }
+.raids-boss-card:hover { background: var(--bg-surface); border-color: var(--accent); }
 
 .raids-boss-top {
   display: flex;
@@ -106,12 +289,16 @@
 .raids-boss-order {
   font-size: 11.5px;
   font-weight: 700;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 1px solid var(--accent-border);
+  color: var(--neutral-text);
+  background: var(--neutral-bg);
+  border: 1px solid var(--border-subtle);
   border-radius: 999px;
   padding: 2px 8px;
 }
+
+.raids-boss-order.is-cleared { background: #FFFFFF; color: var(--ok-text); border-color: var(--ok-border); }
+.raids-boss-order.is-next,
+.raids-boss-order.is-projected { background: var(--accent-bg); color: var(--accent); border-color: var(--accent-border); }
 
 .raids-boss-wing { font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
 .raids-boss-name { font-size: 15px; font-weight: 700; color: var(--text-primary); }
@@ -125,15 +312,19 @@
   color: var(--text-secondary);
 }
 
-.raids-kill-pill {
-  padding: 2px 7px;
+.raids-kill-pill,
+.raids-status-pill {
+  padding: 2px 8px;
   border-radius: 999px;
   font-size: 11px;
   font-weight: 700;
-  background: var(--ok-bg);
-  color: var(--ok-text);
-  border: 1px solid var(--ok-border);
+  border: 1px solid var(--border-subtle);
 }
+
+.raids-kill-pill { background: #FFFFFF; color: var(--ok-text); border-color: var(--ok-border); }
+.raids-status-pill.is-next { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+.raids-status-pill.is-projected { background: var(--accent-bg); color: var(--accent); border-color: var(--accent-border); }
+.raids-status-pill.is-soon { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
 
 .raids-boss-cta { font-weight: 700; color: var(--accent); }
 
@@ -148,8 +339,18 @@
 
 @media (max-width: 1150px) {
   .raids-meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .raids-wing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 780px) {
+  .raids-kpi-strip { grid-template-columns: 1fr; }
+  .raids-kpi-arrow { display: none; }
 }
 
 @media (max-width: 640px) {
   .raids-meta-grid { grid-template-columns: 1fr; }
+  .raids-wing-grid { grid-template-columns: 1fr; }
+  .raids-hero-card,
+  .raids-section-card,
+  .raids-placeholder-card { padding: 16px; }
 }

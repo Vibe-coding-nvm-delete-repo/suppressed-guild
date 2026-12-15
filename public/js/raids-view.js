@@ -25,9 +25,39 @@ const FALLBACK_BOSSES = [
 ];
 
 const LOGGED_KILLS = {
-  bandalar: '3:56 Kill',
-  'old-gloomlurker': '6:52 Kill',
+  bandalar: '3:56',
+  'old-gloomlurker': '6:52',
 };
+
+const BOSS_STATUS_BY_ID = {
+  bandalar: 'cleared',
+  'old-gloomlurker': 'cleared',
+  gharalis: 'next',
+  kathris: 'projected',
+  'ancient-of-decay': 'soon',
+  'time-lost-battalion': 'soon',
+  sylvestris: 'soon',
+};
+
+const WING_ROADMAP = [
+  { key: 'Gatekeeper', label: 'Gatekeeper', ratio: '1/1', window: 'Cleared (Wk 1)', pillClass: 'is-cleared', projCount: 0 },
+  { key: 'North: Undergrove', label: 'Undergrove', ratio: '1/3', window: 'Next Reset (Wk 1-2)', pillClass: 'is-next', projCount: 2 },
+  { key: 'East: Labyrinth', label: 'Labyrinth', ratio: '0/3', window: 'Projected Wk 2-3', pillClass: 'is-soon', projCount: 0 },
+  { key: 'South: Peaks', label: 'Peaks', ratio: '0/3', window: 'Projected Wk 3-4', pillClass: 'is-upcoming', projCount: 0 },
+  { key: 'Finale', label: 'Finale', ratio: '0/3', window: 'Projected Wk 4-5', pillClass: 'is-upcoming', projCount: 0 },
+];
+
+const SEGMENT_LEGEND = [
+  { cls: 'seg-cleared', label: 'Cleared (2)' },
+  { cls: 'seg-next', label: 'Next Target (1)' },
+  { cls: 'seg-projected', label: 'Next Reset Goal (1)' },
+  { cls: 'seg-soon', label: 'Projected Wk 2-3 (3)' },
+  { cls: 'seg-upcoming', label: 'Remaining (6)' },
+];
+
+function getBossStatus(bossId) {
+  return BOSS_STATUS_BY_ID[bossId] || 'upcoming';
+}
 
 function countDropsByBoss(drops) {
   const counts = new Map();
@@ -38,25 +68,172 @@ function countDropsByBoss(drops) {
   return counts;
 }
 
-function buildBossCardHtml(boss, dropCounts) {
-  const dropCount = dropCounts.get(boss.id) || 0;
-  const killLabel = LOGGED_KILLS[boss.id] || '';
-  const killBadge = killLabel
-    ? `<span class="raids-kill-pill">${escapeHtml(killLabel)}</span>`
-    : '';
-  const dropsText = dropCount > 0 ? `${dropCount} tracked drops` : 'Boss encounter guide';
+function buildProgressBarHtml(bosses) {
+  const segments = bosses.map((boss) => {
+    const status = getBossStatus(boss.id);
+    const label = `Boss #${boss.order}: ${boss.name}`;
+    return `
+      <a class="raids-seg-item seg-${status}" href="/raids/hyjal?boss=${encodeURIComponent(boss.id)}" title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}">
+        ${escapeHtml(boss.order)}
+      </a>
+    `;
+  }).join('');
+
+  const legend = SEGMENT_LEGEND.map((item) => `
+    <span class="raids-legend-item">
+      <span class="raids-legend-swatch ${item.cls}" aria-hidden="true"></span>
+      <span>${escapeHtml(item.label)}</span>
+    </span>
+  `).join('');
 
   return `
-    <a class="raids-boss-card" href="/raids/hyjal?boss=${encodeURIComponent(boss.id)}">
+    <div class="raids-progress-wrap">
+      <div class="raids-kpi-strip" aria-label="Hyjal Summit progression milestones">
+        <div class="raids-kpi-step is-cleared">
+          <div class="raids-kpi-label">Cleared So Far</div>
+          <div class="raids-kpi-val">2 / 13 (15%)</div>
+          <div class="raids-kpi-sub">Bandalar &amp; Old Gloomlurker</div>
+        </div>
+        <div class="raids-kpi-arrow" aria-hidden="true">&rarr;</div>
+        <div class="raids-kpi-step is-next">
+          <div class="raids-kpi-label">Projected Next Reset</div>
+          <div class="raids-kpi-val">4 / 13 (31%)</div>
+          <div class="raids-kpi-sub">Finish Undergrove (Gharalis &amp; Kathris)</div>
+        </div>
+        <div class="raids-kpi-arrow" aria-hidden="true">&rarr;</div>
+        <div class="raids-kpi-step is-goal">
+          <div class="raids-kpi-label">Full Clear Projection</div>
+          <div class="raids-kpi-val">13 / 13 (100%)</div>
+          <div class="raids-kpi-sub">Est. 4-5 resets at 2-3 new kills/wk</div>
+        </div>
+      </div>
+      <div class="raids-seg-bar" role="navigation" aria-label="13-boss progression bar">${segments}</div>
+      <div class="raids-seg-legend">${legend}</div>
+    </div>
+  `;
+}
+
+function formatWingBossLine(boss) {
+  const status = getBossStatus(boss.id);
+  const killTime = LOGGED_KILLS[boss.id];
+  const shortName = boss.name.split(',')[0].replace(/\s*\(.*?\)/, '');
+  let marker = '&bull;';
+  let rightTag = '';
+
+  if (status === 'cleared') {
+    marker = '&#10003;';
+    rightTag = `<span class="raids-wing-boss-tag is-cleared">${escapeHtml(killTime || 'Cleared')}</span>`;
+  } else if (status === 'next') {
+    marker = '&rarr;';
+    rightTag = '<span class="raids-wing-boss-tag is-next">Next</span>';
+  } else if (status === 'projected') {
+    marker = '&bull;';
+    rightTag = '<span class="raids-wing-boss-tag is-proj">Goal</span>';
+  }
+
+  return `
+    <a class="raids-wing-boss is-${status}" href="/raids/hyjal?boss=${encodeURIComponent(boss.id)}">
+      <span class="raids-wing-boss-name"><span class="raids-wing-mark">${marker}</span> ${escapeHtml(shortName)}</span>
+      ${rightTag}
+    </a>
+  `;
+}
+
+function buildWingCardHtml(wingCfg, bosses) {
+  const wingBosses = bosses.filter((b) => b.wing === wingCfg.key);
+  const total = wingBosses.length || 1;
+  const clearedCount = wingBosses.filter((b) => getBossStatus(b.id) === 'cleared').length;
+  const clearedPct = Math.round((clearedCount / total) * 100);
+  const projPct = Math.round((wingCfg.projCount / total) * 100);
+  const bossListHtml = wingBosses.map(formatWingBossLine).join('');
+
+  return `
+    <div class="raids-wing-card">
+      <div class="raids-wing-head">
+        <span class="raids-wing-name">${escapeHtml(wingCfg.label)}</span>
+        <span class="raids-wing-ratio ${wingCfg.pillClass}">${escapeHtml(wingCfg.ratio)}</span>
+      </div>
+      <div class="raids-wing-window">${escapeHtml(wingCfg.window)}</div>
+      <div class="raids-wing-meter" aria-hidden="true">
+        <div class="raids-wing-meter-ok" style="width:${clearedPct}%"></div>
+        <div class="raids-wing-meter-proj" style="width:${projPct}%"></div>
+      </div>
+      <div class="raids-wing-bosses">${bossListHtml}</div>
+    </div>
+  `;
+}
+
+function buildWingSectionHtml(bosses, audit) {
+  const wingCardsHtml = WING_ROADMAP.map((cfg) => buildWingCardHtml(cfg, bosses)).join('');
+  const summary = audit?.summary || {};
+  const coveragePct = Number(summary.coveragePct ?? 57.1).toFixed(1);
+  const cheapDps = Number(summary.impact?.cheap?.dpsMid ?? 63.9).toFixed(1);
+  const bisDps = Number(summary.impact?.bis?.dpsMid ?? 112.4).toFixed(1);
+
+  return `
+    <section class="raids-section-card" aria-label="Wing-by-Wing Progression and Projected Pace">
+      <div class="section-head">
+        <h2>Wing-by-Wing Progression &amp; Projected Pace</h2>
+        <p class="section-sub">Current 2/13 clear baseline mapped against our 4-5 reset Hyjal Summit progression roadmap.</p>
+      </div>
+      <div class="raids-wing-grid">${wingCardsHtml}</div>
+      <div class="raids-wing-callout">
+        <div class="raids-callout-text">
+          <strong>Raid Enchant Upside:</strong> ${escapeHtml(coveragePct)}% roster coverage &middot;
+          <strong>+${escapeHtml(cheapDps)} DPS</strong> (Cheap) to <strong>+${escapeHtml(bisDps)} DPS</strong> (BiS) available for Undergrove &amp; Labyrinth.
+        </div>
+        <a href="/impact" data-route="/impact" class="btn btn-subtle btn-sm">View DPS &amp; Cost Upside</a>
+      </div>
+    </section>
+  `;
+}
+
+function buildBossCardFoot(boss, status, dropsText) {
+  const killTime = LOGGED_KILLS[boss.id];
+  if (status === 'cleared') {
+    return `
+      <span>${escapeHtml(dropsText)}</span>
+      <span class="raids-kill-pill">${escapeHtml(killTime)} Kill</span>
+    `;
+  }
+  if (status === 'next') {
+    return `
+      <span>${escapeHtml(dropsText)}</span>
+      <span class="raids-status-pill is-next">Next Target</span>
+    `;
+  }
+  if (status === 'projected') {
+    return `
+      <span>${escapeHtml(dropsText)}</span>
+      <span class="raids-status-pill is-projected">Projected Next</span>
+    `;
+  }
+  if (status === 'soon') {
+    return `
+      <span>${escapeHtml(dropsText)}</span>
+      <span class="raids-status-pill is-soon">Wk 2-3</span>
+    `;
+  }
+  return `
+    <span>${escapeHtml(dropsText)}</span>
+    <span class="raids-boss-cta">Guide &rarr;</span>
+  `;
+}
+
+function buildBossCardHtml(boss, dropCounts) {
+  const dropCount = dropCounts.get(boss.id) || 0;
+  const status = getBossStatus(boss.id);
+  const dropsText = dropCount > 0 ? `${dropCount} tracked drops` : 'Boss encounter guide';
+  const orderPrefix = status === 'cleared' ? '&#10003; ' : '';
+
+  return `
+    <a class="raids-boss-card is-${status}" href="/raids/hyjal?boss=${encodeURIComponent(boss.id)}">
       <div class="raids-boss-top">
-        <span class="raids-boss-order">Boss #${escapeHtml(boss.order)}</span>
+        <span class="raids-boss-order is-${status}">${orderPrefix}Boss #${escapeHtml(boss.order)}</span>
         <span class="raids-boss-wing">${escapeHtml(boss.wing)}</span>
       </div>
       <div class="raids-boss-name">${escapeHtml(boss.name)}</div>
-      <div class="raids-boss-foot">
-        <span>${escapeHtml(dropsText)}</span>
-        ${killBadge || '<span class="raids-boss-cta">Guide &rarr;</span>'}
-      </div>
+      <div class="raids-boss-foot">${buildBossCardFoot(boss, status, dropsText)}</div>
     </a>
   `;
 }
@@ -69,6 +246,8 @@ export function renderRaidsView(state) {
   const bosses = loot.bosses?.length ? loot.bosses : FALLBACK_BOSSES;
   const totalDrops = loot.drops?.length || 85;
   const dropCounts = countDropsByBoss(loot.drops);
+  const progressBarHtml = buildProgressBarHtml(bosses);
+  const wingSectionHtml = buildWingSectionHtml(bosses, state.audit);
   const bossCardsHtml = bosses.map((boss) => buildBossCardHtml(boss, dropCounts)).join('');
 
   panel.innerHTML = `
@@ -88,6 +267,8 @@ export function renderRaidsView(state) {
             <a href="/loot" data-route="/loot" class="btn btn-subtle">Open Hyjal Loot Council</a>
           </div>
         </div>
+
+        ${progressBarHtml}
 
         <div class="raids-meta-grid">
           <div class="raids-meta-box">
@@ -112,6 +293,8 @@ export function renderRaidsView(state) {
           </div>
         </div>
       </section>
+
+      ${wingSectionHtml}
 
       <section class="raids-section-card" aria-label="Hyjal Summit Boss Quick Jump">
         <div class="section-head">
