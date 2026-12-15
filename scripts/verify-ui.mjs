@@ -83,6 +83,15 @@ async function main() {
     assert.match(survCardText, /Armor/i);
     assert.match(survCardText, /HP/i);
 
+    // 0b. Verify inline SVG infographics on /roster
+    await page.waitForSelector('#rosterVisualOverview svg.viz-donut-svg');
+    await page.waitForSelector('#rosterVisualOverview svg.viz-slots-svg');
+    const rosterVizText = await page.$eval('#rosterVisualOverview', (el) => el.textContent);
+    assert.match(rosterVizText, /55\.2%/);
+    assert.match(rosterVizText, /90\/163/);
+    assert.match(rosterVizText, /Neck/);
+    assert.match(rosterVizText, /17/);
+
     const themeAudit = await page.evaluate(() => {
       const bodyBg = getComputedStyle(document.body).backgroundColor;
       const cardBg = getComputedStyle(document.querySelector('.kpi-card')).backgroundColor;
@@ -169,6 +178,12 @@ async function main() {
     // 4. Switch to DPS / HPS & Gold Cost tab and verify 19 rows, sorting, expandable comparison, and screenshot
     await page.click('#tab-impact');
     await page.waitForSelector('#impactBody tr.impact-player-row');
+    await page.waitForSelector('#impactVisualOverview svg.viz-roi-svg');
+    await page.waitForSelector('#impactVisualOverview svg.viz-top-players-svg');
+    const impactVizText = await page.$eval('#impactVisualOverview', (el) => el.textContent);
+    assert.match(impactVizText, /\+65\.1 DPS/);
+    assert.match(impactVizText, /\+95\.4 DPS/);
+    assert.match(impactVizText, /Cornbob Porkbun/);
     const impactRows = await page.$$eval('#impactBody tr.impact-player-row', (rows) => rows.length);
     assert.equal(impactRows, 19, `Expected 19 impact rows, got ${impactRows}`);
     const impactTableText = await page.$eval('#impactTable', (el) => el.innerText);
@@ -270,6 +285,15 @@ async function main() {
 
     const profileKpis = await page.$$eval('#panel-profile .profile-kpi-grid .kpi-card', (els) => els.length);
     assert.equal(profileKpis, 4, `Expected 4 profile KPI cards, got ${profileKpis}`);
+
+    await page.waitForSelector('#panel-profile .profile-donut-box svg.viz-donut-svg');
+    await page.waitForSelector('#panel-profile .profile-comparison-card svg.viz-player-comparison-svg');
+    const profileHeroDonutText = await page.$eval('#panel-profile .profile-donut-box', (el) => el.textContent);
+    assert.match(profileHeroDonutText, /7\/9/);
+    assert.match(profileHeroDonutText, /77\.8%/);
+    const profileCompText = await page.$eval('#panel-profile .profile-comparison-card', (el) => el.textContent);
+    assert.match(profileCompText, /\+2\.19 DPS/);
+    assert.match(profileCompText, /~55g/);
 
     const profileSlotRows = await page.$$eval('#panel-profile .profile-slot-table tbody tr', (els) => els.length);
     assert.equal(profileSlotRows, 10, `Expected 10 slot rows on Mana Check profile, got ${profileSlotRows}`);

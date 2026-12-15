@@ -1,5 +1,12 @@
 import { compareAuditedPlayers, playerSlug } from '/src/scoring.mjs';
 import { compareImpactPlayers } from '/src/impact.mjs';
+import {
+  renderCoverageDonutSvg,
+  renderMissingBySlotSvg,
+  renderCheapVsBisRoiSvg,
+  renderTopImpactPlayersSvg,
+  renderPlayerComparisonSvg,
+} from '/src/infographics.mjs';
 
 const TAB_ROUTES = {
   '/': 'roster',
@@ -269,6 +276,53 @@ function renderKpis() {
     `${s.verifiedCount}/${s.totalPlayers} Live <span class="kpi-muted">&middot;</span> ${s.totalMissingEnchants} missing`;
   document.getElementById('kpiCoverageSub').textContent =
     `${s.coveragePct.toFixed(1)}% covered · ${s.avgMissingScore.toFixed(1)} avg score (+${s.totalUpgradeableEnchants} upg)`;
+}
+
+function renderRosterInfographics() {
+  const container = document.getElementById('rosterVisualOverview');
+  if (!container || !state.audit) return;
+
+  const s = state.audit.summary;
+  const players = state.audit.players || [];
+  const totalSlotsNeedingWork = (s.totalMissingEnchants || 0) + (s.totalUpgradeableEnchants || 0);
+
+  container.innerHTML = `
+    <article class="viz-card">
+      <div class="viz-card-head">
+        <div>
+          <h2 class="viz-card-title">Raid Enchant Coverage</h2>
+          <p class="viz-card-sub">${escapeHtml(s.totalEquippedValid)}/${escapeHtml(
+    s.totalApplicableSlots
+  )} slots covered &middot; ${escapeHtml(s.totalMissingEnchants)} missing &middot; ${escapeHtml(
+    s.totalUpgradeableEnchants
+  )} upgradeable</p>
+        </div>
+        <span class="viz-pill">${escapeHtml(s.coveragePct.toFixed(1))}%</span>
+      </div>
+      <div class="viz-body viz-body-donut">
+        ${renderCoverageDonutSvg({
+          covered: s.totalEquippedValid,
+          missing: s.totalMissingEnchants,
+          upgradeable: s.totalUpgradeableEnchants,
+          total: s.totalApplicableSlots,
+          size: 120,
+        })}
+      </div>
+    </article>
+    <article class="viz-card">
+      <div class="viz-card-head">
+        <div>
+          <h2 class="viz-card-title">Biggest Missing Slots Across the Raid</h2>
+          <p class="viz-card-sub">${escapeHtml(totalSlotsNeedingWork)} missing &amp; upgradeable slots across ${escapeHtml(
+    s.verifiedCount
+  )} players</p>
+        </div>
+      </div>
+      <div class="viz-body">
+        ${renderMissingBySlotSvg(players)}
+      </div>
+    </article>
+  `;
 }
 
 function getFilteredPlayers() {
@@ -696,6 +750,41 @@ function renderImpactSummary() {
   document.getElementById('impactMarketNote').textContent = imp.marketNote;
 }
 
+function renderImpactInfographics() {
+  const container = document.getElementById('impactVisualOverview');
+  if (!container || !state.audit) return;
+
+  const imp = state.audit.summary?.impact;
+  const players = state.audit.players || [];
+
+  container.innerHTML = `
+    <article class="viz-card">
+      <div class="viz-card-head">
+        <div>
+          <h2 class="viz-card-title">Cheap Minimum vs. Most Expensive BiS ROI</h2>
+          <p class="viz-card-sub">${escapeHtml(formatNum(imp?.cheapPctOfBisDps || 0, 1))}% DPS &amp; ${escapeHtml(
+    formatNum(imp?.cheapPctOfBisHps || 0, 1)
+  )}% eHPS at ${escapeHtml(formatNum(imp?.cheapPctOfBisGold || 0, 1))}% of BiS gold</p>
+        </div>
+      </div>
+      <div class="viz-body">
+        ${renderCheapVsBisRoiSvg(imp)}
+      </div>
+    </article>
+    <article class="viz-card">
+      <div class="viz-card-head">
+        <div>
+          <h2 class="viz-card-title">Top 6 Raid Impact Priorities</h2>
+          <p class="viz-card-sub">Highest recoverable DPS / eHPS gains (click any row to open profile)</p>
+        </div>
+      </div>
+      <div class="viz-body">
+        ${renderTopImpactPlayersSvg(players)}
+      </div>
+    </article>
+  `;
+}
+
 function updateImpactSortHeaders() {
   const buttons = document.querySelectorAll('#impactTable thead .sort-btn');
   for (const btn of buttons) {
@@ -1076,26 +1165,39 @@ function renderProfilePage(player) {
           ${renderBadges(player)}
         </div>
 
-        <div class="profile-parses-box">
-          <div class="kpi-label">Last 20-Man Hyjal Raid Parses</div>
-          <div class="profile-parses-grid">
-            <div class="parse-stat">
-              <span class="parse-label">Log Avg</span>
-              <span class="parse-value">${player.logAvg !== null && player.logAvg !== undefined ? escapeHtml(player.logAvg) : '&mdash;'}</span>
+        <div class="profile-hero-widgets">
+          <div class="profile-donut-box">
+            <div class="kpi-label">Slot Coverage</div>
+            ${renderCoverageDonutSvg({
+              covered: isVerify ? 0 : player.equippedValidQty,
+              missing: isVerify ? 0 : player.missingQty,
+              upgradeable: isVerify ? 0 : player.upgradeQty,
+              total: isVerify ? 0 : applicableSlots.length,
+              size: 112,
+            })}
+          </div>
+
+          <div class="profile-parses-box">
+            <div class="kpi-label">Last 20-Man Hyjal Raid Parses</div>
+            <div class="profile-parses-grid">
+              <div class="parse-stat">
+                <span class="parse-label">Log Avg</span>
+                <span class="parse-value">${player.logAvg !== null && player.logAvg !== undefined ? escapeHtml(player.logAvg) : '&mdash;'}</span>
+              </div>
+              <div class="parse-stat">
+                <span class="parse-label">Bandalar 3:56</span>
+                <span class="parse-value">${player.bandalar !== null && player.bandalar !== undefined ? escapeHtml(player.bandalar) : '&mdash;'}</span>
+              </div>
+              <div class="parse-stat">
+                <span class="parse-label">Old Gloomlurker 6:52</span>
+                <span class="parse-value">${player.oldGloor !== null && player.oldGloor !== undefined ? escapeHtml(player.oldGloor) : '&mdash;'}</span>
+              </div>
+              ${
+                player.tankAvg !== null && player.tankAvg !== undefined
+                  ? `<div class="parse-stat"><span class="parse-label">Tank Avg</span><span class="parse-value">${escapeHtml(player.tankAvg)}</span></div>`
+                  : ''
+              }
             </div>
-            <div class="parse-stat">
-              <span class="parse-label">Bandalar 3:56</span>
-              <span class="parse-value">${player.bandalar !== null && player.bandalar !== undefined ? escapeHtml(player.bandalar) : '&mdash;'}</span>
-            </div>
-            <div class="parse-stat">
-              <span class="parse-label">Old Gloomlurker 6:52</span>
-              <span class="parse-value">${player.oldGloor !== null && player.oldGloor !== undefined ? escapeHtml(player.oldGloor) : '&mdash;'}</span>
-            </div>
-            ${
-              player.tankAvg !== null && player.tankAvg !== undefined
-                ? `<div class="parse-stat"><span class="parse-label">Tank Avg</span><span class="parse-value">${escapeHtml(player.tankAvg)}</span></div>`
-                : ''
-            }
           </div>
         </div>
       </div>
@@ -1122,6 +1224,18 @@ function renderProfilePage(player) {
         <div class="kpi-value kpi-value-sm">${goldMain}</div>
         <div class="kpi-sub">${goldSub}</div>
       </article>
+    </section>
+
+    <section class="viz-card profile-comparison-card" aria-label="Cheap Minimum vs Most Expensive BiS Comparison">
+      <div class="viz-card-head">
+        <div>
+          <h2 class="viz-card-title">Cheap Minimum vs. Most Expensive BiS</h2>
+          <p class="viz-card-sub">Per-player throughput &amp; gold cost comparison across missing / upgradeable slots</p>
+        </div>
+      </div>
+      <div class="viz-body">
+        ${renderPlayerComparisonSvg(player)}
+      </div>
     </section>
 
     <div class="profile-content-grid">
@@ -1510,8 +1624,10 @@ async function loadData() {
 async function init() {
   state.audit = await loadData();
   renderKpis();
+  renderRosterInfographics();
   renderRosterTable();
   renderImpactSummary();
+  renderImpactInfographics();
   renderImpactTable();
   renderMatrix();
   renderCatalog();
