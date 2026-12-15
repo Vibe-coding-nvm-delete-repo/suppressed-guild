@@ -1,4 +1,13 @@
 import { escapeHtml } from './dom-helpers.js';
+import {
+  buildBossDeepDiveBody,
+  buildStripTileHtml,
+  buildWingStatsLine,
+  formatNum,
+  getBossImage,
+  getShortBossName,
+  getTierClass,
+} from './raids-stats.js';
 
 const HYJAL_WINGS = [
   'Gatekeeper',
@@ -68,15 +77,10 @@ function countDropsByBoss(drops) {
   return counts;
 }
 
-function buildProgressBarHtml(bosses) {
-  const segments = bosses.map((boss) => {
+function buildProgressBarHtml(bosses, statsMap) {
+  const tiles = bosses.map((boss) => {
     const status = getBossStatus(boss.id);
-    const label = `Boss #${boss.order}: ${boss.name}`;
-    return `
-      <a class="raids-seg-item seg-${status}" href="/raids/hyjal?boss=${encodeURIComponent(boss.id)}" title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}">
-        ${escapeHtml(boss.order)}
-      </a>
-    `;
+    return buildStripTileHtml(boss, statsMap[boss.id], status);
   }).join('');
 
   const legend = SEGMENT_LEGEND.map((item) => `
@@ -107,7 +111,7 @@ function buildProgressBarHtml(bosses) {
           <div class="raids-kpi-sub">Est. 4-5 resets at 2-3 new kills/wk</div>
         </div>
       </div>
-      <div class="raids-seg-bar" role="navigation" aria-label="13-boss progression bar">${segments}</div>
+      <div class="raids-strip-grid" role="navigation" aria-label="13-boss progression strip">${tiles}</div>
       <div class="raids-seg-legend">${legend}</div>
     </div>
   `;
@@ -139,13 +143,14 @@ function formatWingBossLine(boss) {
   `;
 }
 
-function buildWingCardHtml(wingCfg, bosses) {
+function buildWingCardHtml(wingCfg, bosses, statsMap) {
   const wingBosses = bosses.filter((b) => b.wing === wingCfg.key);
   const total = wingBosses.length || 1;
   const clearedCount = wingBosses.filter((b) => getBossStatus(b.id) === 'cleared').length;
   const clearedPct = Math.round((clearedCount / total) * 100);
   const projPct = Math.round((wingCfg.projCount / total) * 100);
   const bossListHtml = wingBosses.map(formatWingBossLine).join('');
+  const telemetryHtml = buildWingStatsLine(wingBosses, statsMap);
 
   return `
     <div class="raids-wing-card">
@@ -154,6 +159,7 @@ function buildWingCardHtml(wingCfg, bosses) {
         <span class="raids-wing-ratio ${wingCfg.pillClass}">${escapeHtml(wingCfg.ratio)}</span>
       </div>
       <div class="raids-wing-window">${escapeHtml(wingCfg.window)}</div>
+      ${telemetryHtml}
       <div class="raids-wing-meter" aria-hidden="true">
         <div class="raids-wing-meter-ok" style="width:${clearedPct}%"></div>
         <div class="raids-wing-meter-proj" style="width:${projPct}%"></div>
@@ -163,8 +169,8 @@ function buildWingCardHtml(wingCfg, bosses) {
   `;
 }
 
-function buildWingSectionHtml(bosses, audit) {
-  const wingCardsHtml = WING_ROADMAP.map((cfg) => buildWingCardHtml(cfg, bosses)).join('');
+function buildWingSectionHtml(bosses, audit, statsMap) {
+  const wingCardsHtml = WING_ROADMAP.map((cfg) => buildWingCardHtml(cfg, bosses, statsMap)).join('');
   const summary = audit?.summary || {};
   const coveragePct = Number(summary.coveragePct ?? 57.1).toFixed(1);
   const cheapDps = Number(summary.impact?.cheap?.dpsMid ?? 63.9).toFixed(1);
@@ -220,19 +226,32 @@ function buildBossCardFoot(boss, status, dropsText) {
   `;
 }
 
-function buildBossCardHtml(boss, dropCounts) {
+function buildBossCardHtml(boss, dropCounts, stat, totalGuilds) {
   const dropCount = dropCounts.get(boss.id) || 0;
   const status = getBossStatus(boss.id);
   const dropsText = dropCount > 0 ? `${dropCount} tracked drops` : 'Boss encounter guide';
   const orderPrefix = status === 'cleared' ? '&#10003; ' : '';
+  const imgUrl = getBossImage(boss);
+  const shortName = getShortBossName(boss.name);
+  const rankBadge = stat?.difficultyRank
+    ? `<span class="raids-diff-pill ${getTierClass(stat.difficultyTier)}">#${stat.difficultyRank}/13 ${escapeHtml(stat.difficultyTier)}</span>`
+    : '';
+  const bodyHtml = buildBossDeepDiveBody(stat, totalGuilds);
 
   return `
     <a class="raids-boss-card is-${status}" href="/raids/hyjal?boss=${encodeURIComponent(boss.id)}">
-      <div class="raids-boss-top">
-        <span class="raids-boss-order is-${status}">${orderPrefix}Boss #${escapeHtml(boss.order)}</span>
-        <span class="raids-boss-wing">${escapeHtml(boss.wing)}</span>
+      <div class="raids-boss-card-head">
+        <img class="raids-boss-thumb" src="${escapeHtml(imgUrl)}" loading="lazy" alt="${escapeHtml(shortName)}" />
+        <div class="raids-boss-head-meta">
+          <div class="raids-boss-top">
+            <span class="raids-boss-order is-${status}">${orderPrefix}Boss #${escapeHtml(boss.order)}</span>
+            ${rankBadge}
+          </div>
+          <div class="raids-boss-name">${escapeHtml(boss.name)}</div>
+          <div class="raids-boss-wing">${escapeHtml(boss.wing)}</div>
+        </div>
       </div>
-      <div class="raids-boss-name">${escapeHtml(boss.name)}</div>
+      ${bodyHtml}
       <div class="raids-boss-foot">${buildBossCardFoot(boss, status, dropsText)}</div>
     </a>
   `;
@@ -243,12 +262,15 @@ export function renderRaidsView(state) {
   if (!panel) return;
 
   const loot = state.loot || {};
+  const hyjalStats = state.hyjalStats || {};
+  const statsMap = hyjalStats.bosses || {};
+  const totalGuilds = hyjalStats.totalLoggingGuilds || 2789;
   const bosses = loot.bosses?.length ? loot.bosses : FALLBACK_BOSSES;
   const totalDrops = loot.drops?.length || 85;
   const dropCounts = countDropsByBoss(loot.drops);
-  const progressBarHtml = buildProgressBarHtml(bosses);
-  const wingSectionHtml = buildWingSectionHtml(bosses, state.audit);
-  const bossCardsHtml = bosses.map((boss) => buildBossCardHtml(boss, dropCounts)).join('');
+  const progressBarHtml = buildProgressBarHtml(bosses, statsMap);
+  const wingSectionHtml = buildWingSectionHtml(bosses, state.audit, statsMap);
+  const bossCardsHtml = bosses.map((boss) => buildBossCardHtml(boss, dropCounts, statsMap[boss.id], totalGuilds)).join('');
 
   panel.innerHTML = `
     <div class="raids-stack">
@@ -303,6 +325,9 @@ export function renderRaidsView(state) {
         </div>
         <div class="raids-boss-grid">
           ${bossCardsHtml}
+        </div>
+        <div class="raids-source-note">
+          Post-nerf log telemetry: 11-14 Dec 2026 across ${escapeHtml(formatNum(totalGuilds))} logging guilds &middot; talentsforever.com / WoW Forever Progress
         </div>
       </section>
 

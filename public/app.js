@@ -12,6 +12,7 @@ const state = {
   audit: null,
   loot: null,
   news: null,
+  hyjalStats: null,
   activeTab: 'home',
   activePlayerSlug: null,
   homeNewsFilter: 'ALL',
@@ -55,14 +56,16 @@ async function loadJson(url, fallbackElId = null) {
 }
 
 async function init() {
-  const [audit, loot, news] = await Promise.all([
+  const [audit, loot, news, hyjalStats] = await Promise.all([
     loadJson('/data/audit.json', 'audit-data-inline'),
     loadJson('/data/loot.json', 'loot-data-inline').catch(() => null),
     loadJson('/data/news.json', 'news-data-inline').catch(() => null),
+    loadJson('/data/hyjal-stats.json', 'hyjal-stats-inline').catch(() => null),
   ]);
   state.audit = audit;
   state.loot = loot;
   state.news = news;
+  state.hyjalStats = hyjalStats;
 
   initShellClock(state.news);
   renderHomeView(state);

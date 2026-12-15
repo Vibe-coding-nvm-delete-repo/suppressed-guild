@@ -78,28 +78,40 @@
 .raids-kpi-sub { margin-top: 2px; font-size: 12px; color: var(--text-secondary); }
 .raids-kpi-arrow { font-size: 16px; font-weight: 700; color: var(--text-muted); text-align: center; }
 
-.raids-seg-bar {
-  display: grid;
-  grid-template-columns: repeat(13, minmax(0, 1fr));
-  gap: 4px;
-  margin-top: 12px;
+.raids-strip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 8px; margin-top: 12px; }
+
+.raids-strip-tile {
+  display: flex; flex-direction: column; gap: 6px; padding: 8px;
+  background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); min-width: 0;
 }
 
-.raids-seg-item {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 28px;
-  min-width: 0;
-  border-radius: var(--radius-sm);
-  font-size: 11.5px;
-  font-weight: 700;
-  text-decoration: none;
-  border: 1px solid var(--border-subtle);
-  transition: transform 0.12s ease, opacity 0.12s ease;
+.raids-strip-tile.is-cleared { background: var(--ok-bg); border-color: var(--ok-border); }
+.raids-strip-tile.is-next { background: var(--accent-bg); border-color: var(--accent); }
+.raids-strip-tile.is-projected { border-color: var(--accent-border); }
+.raids-strip-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.raids-strip-num { font-size: 11px; font-weight: 700; color: var(--text-secondary); }
+.raids-strip-num.is-cleared { color: var(--ok-text); }
+.raids-strip-num.is-next, .raids-strip-num.is-projected { color: var(--accent); }
+
+.raids-diff-pill {
+  font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+  border: 1px solid var(--border-subtle); white-space: nowrap;
 }
 
-.raids-seg-item:hover { transform: translateY(-1px); opacity: 0.92; }
+.tier-easy { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
+.tier-moderate { background: var(--accent-bg); color: var(--accent); border-color: var(--accent-border); }
+.tier-hard { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+.tier-very-hard { background: #FFF1F2; color: #BE123C; border-color: #FECDD3; }
+.tier-wall { background: #FEF2F2; color: #991B1B; border-color: #FCA5A5; }
+.tier-unknown { background: var(--neutral-bg); color: var(--neutral-text); }
+
+.raids-strip-photo-link { display: block; border-radius: 6px; overflow: hidden; }
+.raids-strip-photo { display: block; width: 100%; height: 58px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border-subtle); }
+.raids-strip-name { font-size: 12.5px; font-weight: 700; color: var(--text-primary); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.raids-strip-name:hover { color: var(--accent); text-decoration: underline; }
+.raids-strip-stats { display: flex; flex-direction: column; gap: 2px; font-size: 11px; color: var(--text-secondary); }
+.raids-strip-stat strong { color: var(--text-primary); }
+.raids-strip-killer { font-size: 10.5px; color: #991B1B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .seg-cleared { background: #16A34A; border-color: var(--ok-text); color: #FFFFFF; }
 .seg-next { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
 .seg-projected { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
@@ -192,6 +204,7 @@
 .raids-wing-ratio.is-soon { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
 
 .raids-wing-window { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+.raids-wing-telemetry { font-size: 11.5px; color: var(--text-muted); }
 
 .raids-wing-meter {
   display: flex;
@@ -255,7 +268,7 @@
 /* Boss Quick-Jump Cards */
 .raids-boss-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
   gap: 12px;
   margin-top: 14px;
 }
@@ -264,13 +277,14 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   padding: 14px 15px;
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   text-decoration: none;
   color: inherit;
+  min-width: 0;
   transition: background-color 0.14s ease, border-color 0.14s ease;
 }
 
@@ -279,11 +293,35 @@
 .raids-boss-card.is-projected { border-color: var(--accent-border); }
 .raids-boss-card:hover { background: var(--bg-surface); border-color: var(--accent); }
 
+.raids-boss-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.raids-boss-thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  border: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.raids-boss-head-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
 .raids-boss-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
 .raids-boss-order {
@@ -328,6 +366,20 @@
 
 .raids-boss-cta { font-weight: 700; color: var(--accent); }
 
+.raids-log-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.raids-log-cell { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 6px 8px; min-width: 0; }
+.raids-log-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-muted); }
+.raids-log-val { font-size: 13px; font-weight: 700; color: var(--text-primary); margin-top: 1px; }
+.raids-log-sub { font-size: 10.5px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.raids-deaths-box { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 7px 9px; display: flex; flex-direction: column; gap: 3px; }
+.raids-deaths-title { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: #991B1B; }
+.raids-death-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 11.5px; }
+.raids-death-name { font-weight: 600; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.raids-death-meta { font-size: 11px; color: var(--text-secondary); flex-shrink: 0; }
+.raids-nerf-note { font-size: 11.5px; color: var(--text-secondary); background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 6px 8px; line-height: 1.35; }
+.raids-source-note { margin-top: 12px; font-size: 12px; color: var(--text-muted); text-align: right; }
+
 .raids-placeholder-card {
   display: flex;
   align-items: center;
@@ -350,6 +402,9 @@
 @media (max-width: 640px) {
   .raids-meta-grid { grid-template-columns: 1fr; }
   .raids-wing-grid { grid-template-columns: 1fr; }
+  .raids-strip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .raids-boss-grid { grid-template-columns: 1fr; }
+  .raids-log-grid { grid-template-columns: 1fr; }
   .raids-hero-card,
   .raids-section-card,
   .raids-placeholder-card { padding: 16px; }

@@ -146,7 +146,7 @@ function buildHeadersContent() {
   ].join('\n');
 }
 
-function buildDistIndexHtml(indexHtml, minCss, safeInlineAudit, safeInlineLoot, safeInlineNews, buildVer) {
+function buildDistIndexHtml(indexHtml, minCss, safeInlineAudit, safeInlineLoot, safeInlineNews, safeInlineHyjalStats, buildVer) {
   const cssBlockPattern = /(?:\s*<link\s+rel="stylesheet"\s+href="\/css\/[^"]+\.css"\s*\/?>)+/i;
   if (!cssBlockPattern.test(indexHtml)) {
     throw new Error('Could not find <link rel="stylesheet" href="/css/*.css" /> tags in public/index.html');
@@ -159,7 +159,7 @@ function buildDistIndexHtml(indexHtml, minCss, safeInlineAudit, safeInlineLoot, 
     .replace(cssBlockPattern, `\n  <style>${minCss}</style>`)
     .replace(
       appScriptPattern,
-      `<script id="audit-data-inline" type="application/json">${safeInlineAudit}</script>\n  <script id="loot-data-inline" type="application/json">${safeInlineLoot}</script>\n  <script id="news-data-inline" type="application/json">${safeInlineNews}</script>\n  <script type="module" src="/app.js?v=${buildVer}"></script>`
+      `<script id="audit-data-inline" type="application/json">${safeInlineAudit}</script>\n  <script id="loot-data-inline" type="application/json">${safeInlineLoot}</script>\n  <script id="news-data-inline" type="application/json">${safeInlineNews}</script>\n  <script id="hyjal-stats-inline" type="application/json">${safeInlineHyjalStats}</script>\n  <script type="module" src="/app.js?v=${buildVer}"></script>`
     );
 }
 
@@ -185,13 +185,14 @@ async function buildDist() {
   buildHyjalBundle();
   const buildVer = await computeBuildVersion();
 
-  const [indexHtml, hyjalHtml, appJsRaw, auditRaw, lootRaw, newsRaw, ...cssParts] = await Promise.all([
+  const [indexHtml, hyjalHtml, appJsRaw, auditRaw, lootRaw, newsRaw, hyjalStatsRaw, ...cssParts] = await Promise.all([
     fs.readFile(path.join(ROOT, 'public', 'index.html'), 'utf8'),
     fs.readFile(path.join(ROOT, 'public', 'raids', 'hyjal', 'index.html'), 'utf8'),
     fs.readFile(path.join(ROOT, 'public', 'app.js'), 'utf8'),
     fs.readFile(path.join(ROOT, 'public', 'data', 'audit.json'), 'utf8'),
     fs.readFile(path.join(ROOT, 'public', 'data', 'loot.json'), 'utf8'),
     fs.readFile(path.join(ROOT, 'public', 'data', 'news.json'), 'utf8').catch(() => '{"serverStatus":{"realm":"US PvP","region":"US","status":"online","label":"Online"},"wowheadNews":[],"bluePosts":[]}'),
+    fs.readFile(path.join(ROOT, 'public', 'data', 'hyjal-stats.json'), 'utf8').catch(() => '{"bosses":{}}'),
     ...CSS_FILES.map((name) => fs.readFile(path.join(ROOT, 'public', 'css', name), 'utf8')),
   ]);
 
@@ -200,6 +201,7 @@ async function buildDist() {
   const minAuditJson = JSON.stringify(JSON.parse(auditRaw));
   const minLootJson = JSON.stringify(JSON.parse(lootRaw));
   const minNewsJson = JSON.stringify(JSON.parse(newsRaw));
+  const minHyjalStatsJson = JSON.stringify(JSON.parse(hyjalStatsRaw));
 
   const distHtml = buildDistIndexHtml(
     indexHtml,
@@ -207,6 +209,7 @@ async function buildDist() {
     escapeInlineJson(minAuditJson),
     escapeInlineJson(minLootJson),
     escapeInlineJson(minNewsJson),
+    escapeInlineJson(minHyjalStatsJson),
     buildVer
   );
   const distHyjalHtml = buildDistHyjalHtml(hyjalHtml, minBaseCss, buildVer);
@@ -235,6 +238,7 @@ async function buildDist() {
     fs.writeFile(path.join(DIST_DIR, 'data', 'audit.json'), minAuditJson, 'utf8'),
     fs.writeFile(path.join(DIST_DIR, 'data', 'loot.json'), minLootJson, 'utf8'),
     fs.writeFile(path.join(DIST_DIR, 'data', 'news.json'), minNewsJson, 'utf8'),
+    fs.writeFile(path.join(DIST_DIR, 'data', 'hyjal-stats.json'), minHyjalStatsJson, 'utf8'),
     fs.writeFile(path.join(DIST_DIR, '_headers'), buildHeadersContent(), 'utf8'),
     fs.writeFile(path.join(DIST_DIR, '_redirects'), redirectsContent, 'utf8'),
   ]);
