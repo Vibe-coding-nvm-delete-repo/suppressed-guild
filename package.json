@@ -1,10 +1,11 @@
 {
-  "name": "wow-forever-raid-enchants",
+  "name": "suppressed-guild",
   "version": "1.0.0",
-  "description": "WoW Forever Raid Enchant Audit engine and interactive raid-leader dashboard",
+  "description": "Suppressed Guild (WoW Forever) Raid Enchant Audit engine and interactive raid-leader dashboard",
   "type": "module",
   "scripts": {
     "test": "node --test",
+    "lint:limits": "node scripts/lint-limits.mjs",
     "build-audit": "node scripts/build-audit.mjs",
     "build:dist": "node scripts/build-dist.mjs",
     "serve": "node scripts/serve.mjs",

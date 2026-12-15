@@ -19,36 +19,39 @@ const MIME_TYPES = {
   '.ico': 'image/x-icon',
 };
 
-function resolveSafePath(rawUrl) {
+function decodeSafePath(rawUrl) {
   if (!rawUrl || typeof rawUrl !== 'string') return null;
   const rawPath = rawUrl.split('?')[0].split('#')[0];
   if (rawPath.includes('\0') || rawPath.includes('\\')) return null;
-
-  let decoded;
   try {
-    decoded = decodeURIComponent(rawPath);
+    const decoded = decodeURIComponent(rawPath);
+    if (decoded.includes('\0') || decoded.includes('\\')) return null;
+    if (decoded.split('/').some((seg) => seg === '..')) return null;
+    return decoded;
   } catch {
     return null;
   }
+}
 
-  if (decoded.includes('\0') || decoded.includes('\\')) return null;
-  const segments = decoded.split('/');
-  if (segments.some((seg) => seg === '..')) return null;
+function resolveInsideDir(baseDir, rel) {
+  if (!rel || path.isAbsolute(rel)) return null;
+  const resolved = path.resolve(baseDir, rel);
+  return resolved.startsWith(baseDir + path.sep) ? resolved : null;
+}
+
+function resolveSafePath(rawUrl) {
+  const decoded = decodeSafePath(rawUrl);
+  if (!decoded) return null;
 
   if (decoded.startsWith('/src/')) {
-    const rel = decoded.slice('/src/'.length);
-    if (!rel || path.isAbsolute(rel)) return null;
-    const resolved = path.resolve(SRC_DIR, rel);
-    if (!resolved.startsWith(SRC_DIR + path.sep)) return null;
-    return { targetPath: resolved, isCleanSpaRoute: false };
+    const targetPath = resolveInsideDir(SRC_DIR, decoded.slice('/src/'.length));
+    return targetPath ? { targetPath, isCleanSpaRoute: false } : null;
   }
 
   const rel = decoded === '/' ? 'index.html' : decoded.replace(/^\/+/, '');
-  if (!rel || path.isAbsolute(rel)) return null;
-  const resolved = path.resolve(PUBLIC_DIR, rel);
-  if (!resolved.startsWith(PUBLIC_DIR + path.sep)) return null;
-  const isCleanSpaRoute = /^\/[^/.]+\/?$/.test(decoded);
-  return { targetPath: resolved, isCleanSpaRoute };
+  const targetPath = resolveInsideDir(PUBLIC_DIR, rel);
+  if (!targetPath) return null;
+  return { targetPath, isCleanSpaRoute: /^\/[^/.]+\/?$/.test(decoded) };
 }
 
 export function createServer() {
@@ -75,13 +78,8 @@ export function createServer() {
       }
 
       const ext = path.extname(targetPath).toLowerCase();
-      const contentType = MIME_TYPES[ext] || 'application/octet-stream';
       const content = await fs.readFile(targetPath);
-
-      res.writeHead(200, {
-        'Content-Type': contentType,
-        'Cache-Control': 'no-cache',
-      });
+      res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
       res.end(content);
     } catch (err) {
       res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
@@ -96,6 +94,6 @@ if (isMain) {
   const host = '127.0.0.1';
   const server = createServer();
   server.listen(port, host, () => {
-    console.log(`WoW Forever Raid Enchants server running at http://${host}:${port}`);
+    console.log(`Suppressed Guild Raid Audit server running at http://${host}:${port}`);
   });
 }

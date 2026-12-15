@@ -1,0 +1,157 @@
+import { playerSlug } from '/src/scoring.mjs';
+import { escapeHtml, getPlayerSlug } from './dom-helpers.js';
+
+export const TAB_ROUTES = {
+  '/': 'roster',
+  '/roster': 'roster',
+  '/impact': 'impact',
+  '/dps-hps': 'impact',
+  '/matrix': 'matrix',
+  '/enchants': 'catalog',
+  '/catalog': 'catalog',
+};
+
+export const TAB_CANONICAL_PATH = {
+  roster: '/roster',
+  impact: '/impact',
+  matrix: '/matrix',
+  catalog: '/enchants',
+};
+
+export const TAB_TITLES = {
+  roster: 'Suppressed Guild — WoW Forever Raid Audit',
+  impact: 'DPS / HPS & Gold Cost — Suppressed Guild',
+  matrix: 'Raid Enchant Matrix — Suppressed Guild',
+  catalog: 'All Enchants Catalog — Suppressed Guild',
+};
+
+export function findPlayerByRouteSegment(players, segment) {
+  let decoded = segment;
+  try {
+    decoded = decodeURIComponent(segment);
+  } catch {
+    return null;
+  }
+  const normalizedSlug = playerSlug(decoded);
+  const lowerDecoded = decoded.toLowerCase();
+  return (
+    (players || []).find(
+      (p) => getPlayerSlug(p) === normalizedSlug || p.name.toLowerCase() === lowerDecoded
+    ) || null
+  );
+}
+
+export function resolveRoute(players, pathname) {
+  let clean = pathname || '/';
+  if (clean.length > 1 && clean.endsWith('/')) clean = clean.slice(0, -1);
+  const lower = clean.toLowerCase();
+
+  if (TAB_ROUTES[lower]) {
+    return { view: 'tab', tab: TAB_ROUTES[lower], fallbackNotice: null };
+  }
+  if (/^\/[^/]+$/.test(clean)) {
+    const player = findPlayerByRouteSegment(players, clean.slice(1));
+    if (player) return { view: 'profile', player, fallbackNotice: null };
+  }
+  return {
+    view: 'tab',
+    tab: 'roster',
+    fallbackNotice: `Route "${clean}" was not found. Showing Raid Roster Table.`,
+  };
+}
+
+export function switchTab(state, tabName) {
+  state.activeTab = tabName;
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    const active = btn.dataset.tab === tabName;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+  document.querySelectorAll('.tab-panel').forEach((panel) => {
+    const active = panel.id === `panel-${tabName}`;
+    panel.classList.toggle('active', active);
+    panel.hidden = !active;
+  });
+}
+
+function updateFallbackBanner(notice) {
+  const banner = document.getElementById('routeFallbackBanner');
+  if (!banner) return;
+  if (notice) {
+    banner.innerHTML = `<span>${escapeHtml(notice)}</span><button type="button" class="btn btn-subtle btn-sm dismiss-banner-btn">Dismiss</button>`;
+    banner.hidden = false;
+  } else {
+    banner.hidden = true;
+    banner.innerHTML = '';
+  }
+}
+
+function syncHistoryUrl(targetUrl, shouldPush, shouldReplace) {
+  if (window.location.pathname === targetUrl) return;
+  if (shouldPush) window.history.pushState({ route: targetUrl }, '', targetUrl);
+  else if (shouldReplace) window.history.replaceState({ route: targetUrl }, '', targetUrl);
+}
+
+function activateProfilePanels() {
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    btn.classList.remove('active');
+    btn.setAttribute('aria-selected', 'false');
+  });
+  document.querySelectorAll('.tab-panel').forEach((panel) => {
+    const isProfile = panel.id === 'panel-profile';
+    panel.classList.toggle('active', isProfile);
+    panel.hidden = !isProfile;
+  });
+}
+
+export function applyRoute(state, onRenderProfile, pathname, { push = false, replace = false } = {}) {
+  const resolved = resolveRoute(state.audit?.players, pathname);
+  updateFallbackBanner(resolved.fallbackNotice);
+
+  const raidKpiGrid = document.getElementById('raidKpiGrid');
+  const profilePanel = document.getElementById('panel-profile');
+
+  if (resolved.view === 'profile') {
+    const slug = getPlayerSlug(resolved.player);
+    state.activeTab = 'profile';
+    state.activePlayerSlug = slug;
+    if (raidKpiGrid) raidKpiGrid.hidden = true;
+    activateProfilePanels();
+    onRenderProfile(resolved.player);
+    document.title = `${resolved.player.name} — Suppressed Guild Raid Audit`;
+    syncHistoryUrl(`/${slug}`, push, replace);
+    return;
+  }
+
+  state.activePlayerSlug = null;
+  if (raidKpiGrid) raidKpiGrid.hidden = false;
+  if (profilePanel) profilePanel.hidden = true;
+  switchTab(state, resolved.tab);
+  document.title = TAB_TITLES[resolved.tab] || TAB_TITLES.roster;
+  syncHistoryUrl(TAB_CANONICAL_PATH[resolved.tab] || '/roster', push, replace || Boolean(resolved.fallbackNotice));
+}
+
+function isPlainLeftClick(e) {
+  return e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+}
+
+export function wireRoutingEvents(navigateTo) {
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('.dismiss-banner-btn')) {
+      const banner = document.getElementById('routeFallbackBanner');
+      if (banner) banner.hidden = true;
+      return;
+    }
+    const routeLink = e.target.closest('a[data-route]');
+    if (routeLink && isPlainLeftClick(e)) {
+      e.preventDefault();
+      e.stopPropagation();
+      navigateTo(routeLink.getAttribute('data-route'), { push: true });
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  });
+
+  window.addEventListener('popstate', () => {
+    navigateTo(window.location.pathname);
+  });
+}

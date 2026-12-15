@@ -1,10 +1,11 @@
-# WoW Forever Raid Enchant Audit — Suppressed
+# Suppressed Guild — WoW Forever Raid Audit
 
-Interactive raid enchant audit, sim-grounded DPS/HPS & gold cost analyzer, and per-player profile dashboard for **Suppressed** on WoW Forever (`foreverarmoury.com`).
+Interactive raid enchant audit, sim-grounded DPS/HPS & gold cost analyzer, and per-player profile dashboard for **Suppressed Guild** (`suppressed-guild`) on WoW Forever (`foreverarmoury.com`).
 
-## Live Dashboard & Clean URL Routes
+- **Repository:** https://github.com/Vibe-coding-nvm-delete-repo/suppressed-guild
+- **Live URL:** https://suppressed-guild.pages.dev
 
-**Live URL:** https://wow-forever-enchants.pages.dev
+## Clean URL Routes
 
 | Route | View |
 | --- | --- |
@@ -35,9 +36,12 @@ To rebuild `public/data/audit.json` from the existing `data/roster-raw.json` sna
 node scripts/build-audit.mjs
 ```
 
-## Tests & Verification
+## Quality Gates, Tests & Verification
 
 ```bash
+# Mechanical quality gate: < 500 LOC per file, CC <= 12 per function, 0 CSS borders >= 3px
+npm run lint:limits
+
 # Unit & HTTP server tests
 node --test
 
@@ -48,9 +52,9 @@ node scripts/verify-ui.mjs
 ## Build & Deploy (Cloudflare Pages)
 
 ```bash
-# Build production bundle in dist/ (inlined CSS + audit JSON + _headers + _redirects)
+# Build production bundle in dist/ (inlined CSS + JS modules + src modules + audit JSON + _headers + _redirects)
 node scripts/build-dist.mjs
 
 # Deploy to Cloudflare Pages
-npx --yes wrangler pages deploy dist --project-name wow-forever-enchants --branch main
+npx --yes wrangler pages deploy dist --project-name suppressed-guild --branch main
 ```

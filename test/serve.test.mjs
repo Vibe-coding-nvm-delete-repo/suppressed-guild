@@ -23,8 +23,17 @@ test('static server serves dashboard assets and blocks path traversal and non-pu
   try {
     for (const urlPath of [
       '/',
-      '/styles.css',
+      '/css/base.css',
+      '/css/tables.css',
+      '/css/profile.css',
+      '/css/infographics.css',
       '/app.js',
+      '/js/dom-helpers.js',
+      '/js/router.js',
+      '/js/roster-view.js',
+      '/js/impact-view.js',
+      '/js/profile-view.js',
+      '/js/matrix-catalog-view.js',
       '/src/scoring.mjs',
       '/src/catalog.mjs',
       '/data/audit.json',

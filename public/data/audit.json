@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T17:45:40.211Z",
+  "generatedAt": "2026-12-15T17:58:15.934Z",
   "fetchedAt": "2026-12-15T16:48:14.101Z",
   "source": "https://foreverarmoury.com",
   "summary": {
@@ -87,25 +87,25 @@
   },
   "players": [
     {
-      "name": "Tiny Smoke",
-      "slug": "tiny-smoke",
-      "className": "Priest",
-      "classColor": "#334155",
-      "level": 60,
-      "guild": "Suppressed",
       "region": "us",
       "server": "pvp",
+      "className": "Priest",
+      "classColor": "#334155",
+      "guild": "Suppressed",
+      "level": 60,
+      "logRoles": [
+        "DPS"
+      ],
       "armoryUrl": "https://foreverarmoury.com/armoury?q=tiny-smoke&region=us",
       "lastLogin": "2026-12-15T01:06:10.000Z",
       "armoryFetchedAt": "2026-12-15T16:48:13.589Z",
+      "name": "Tiny Smoke",
+      "slug": "tiny-smoke",
       "status": "OK",
       "role": "CASTER",
       "roleLabel": "Caster DPS",
       "specLabel": "Shadow Magic (17/0/34)",
       "isEnhancementShaman": false,
-      "logRoles": [
-        "DPS"
-      ],
       "logAvg": 11,
       "bandalar": 14,
       "oldGloor": 9,
@@ -113,12 +113,12 @@
       "averageIlvl": 60.4,
       "gearscore": null,
       "badges": [],
+      "totalApplicableWeight": 49,
+      "weightedMissingPoints": 44.8,
       "missingScore": 91.4,
       "missingQty": 8,
       "upgradeQty": 1,
       "equippedValidQty": 0,
-      "weightedMissingPoints": 44.8,
-      "totalApplicableWeight": 49,
       "weaponGroup": "MH_CASTER_OH",
       "slots": [
         {
@@ -1099,7 +1099,7 @@
             "currentEnchant": null,
             "cheap": {
               "enchantName": "Mystic Rugged Armor Kit",
-              "statGain": "+6 Spell Power, +40 Armor",
+              "statGain": "+6 SP, +40 Armor",
               "dpsLow": 1.08,
               "dpsMid": 1.38,
               "dpsHigh": 1.68,
@@ -1157,7 +1157,7 @@
             "currentEnchant": null,
             "cheap": {
               "enchantName": "Mystic Rugged Armor Kit",
-              "statGain": "+6 Spell Power, +40 Armor",
+              "statGain": "+6 SP, +40 Armor",
               "dpsLow": 1.08,
               "dpsMid": 1.38,
               "dpsHigh": 1.68,
@@ -1182,7 +1182,7 @@
             },
             "bis": {
               "enchantName": "Mystic Rugged Armor Kit",
-              "statGain": "+6 Spell Power, +40 Armor",
+              "statGain": "+6 SP, +40 Armor",
               "dpsLow": 1.08,
               "dpsMid": 1.38,
               "dpsHigh": 1.68,
@@ -1240,7 +1240,7 @@
             },
             "bis": {
               "enchantName": "Mystic Rugged Armor Kit",
-              "statGain": "+6 Spell Power, +40 Armor",
+              "statGain": "+6 SP, +40 Armor",
               "dpsLow": 1.08,
               "dpsMid": 1.38,
               "dpsHigh": 1.68,
@@ -1440,25 +1440,25 @@
       }
     },
     {
-      "name": "Zero Focus",
-      "slug": "zero-focus",
-      "className": "Paladin",
-      "classColor": "#BE185D",
-      "level": 60,
-      "guild": "Suppressed",
       "region": "us",
       "server": "pvp",
+      "className": "Paladin",
+      "classColor": "#BE185D",
+      "guild": "Suppressed",
+      "level": 60,
+      "logRoles": [
+        "DPS"
+      ],
       "armoryUrl": "https://foreverarmoury.com/armoury?q=zero-focus&region=us",
       "lastLogin": "2026-12-15T07:35:31.000Z",
       "armoryFetchedAt": "2026-12-15T16:48:13.008Z",
+      "name": "Zero Focus",
+      "slug": "zero-focus",
       "status": "OK",
       "role": "MELEE",
       "roleLabel": "Melee DPS",
       "specLabel": "Retribution (12/8/31)",
       "isEnhancementShaman": false,
-      "logRoles": [
-        "DPS"
-      ],
       "logAvg": 23,
       "bandalar": 38,
       "oldGloor": 8,
@@ -1466,12 +1466,12 @@
       "averageIlvl": 59.4,
       "gearscore": null,
       "badges": [],
+      "totalApplicableWeight": 50,
+      "weightedMissingPoints": 40,
       "missingScore": 80,
       "missingQty": 7,
       "upgradeQty": 0,
       "equippedValidQty": 1,
-      "weightedMissingPoints": 40,
-      "totalApplicableWeight": 50,
       "weaponGroup": "2H",
       "slots": [
         {
@@ -2209,7 +2209,7 @@
             "currentEnchant": null,
             "cheap": {
               "enchantName": "Forceful Rugged Armor Kit",
-              "statGain": "+10 Attack Power, +40 Armor",
+              "statGain": "+10 AP, +40 Armor",
               "dpsLow": 0.9,
               "dpsMid": 1.05,
               "dpsHigh": 1.2,
@@ -2325,7 +2325,7 @@
             "currentEnchant": null,
             "cheap": {
               "enchantName": "Forceful Rugged Armor Kit",
-              "statGain": "+10 Attack Power, +40 Armor",
+              "statGain": "+10 AP, +40 Armor",
               "dpsLow": 0.9,
               "dpsMid": 1.05,
               "dpsHigh": 1.2,
@@ -2550,25 +2550,25 @@
       }
     },
     {
-      "name": "Gerthy Bahkshawts",
-      "slug": "gerthy-bahkshawts",
-      "className": "Rogue",
-      "classColor": "#A16207",
-      "level": 60,
-      "guild": "Suppressed",
       "region": "us",
       "server": "pvp",
+      "className": "Rogue",
+      "classColor": "#A16207",
+      "guild": "Suppressed",
+      "level": 60,
+      "logRoles": [
+        "DPS"
+      ],
       "armoryUrl": "https://foreverarmoury.com/armoury?q=gerthy-bahkshawts&region=us",
       "lastLogin": "2026-12-15T12:42:03.000Z",
       "armoryFetchedAt": "2026-12-15T16:48:13.065Z",
+      "name": "Gerthy Bahkshawts",
+      "slug": "gerthy-bahkshawts",
       "status": "OK",
       "role": "MELEE",
       "roleLabel": "Melee DPS",
       "specLabel": "Combat (16/35/0)",
       "isEnhancementShaman": false,
-      "logRoles": [
-        "DPS"
-      ],
       "logAvg": 23,
       "bandalar": 33,
       "oldGloor": 14,
@@ -2576,12 +2576,12 @@
       "averageIlvl": 59.4,
       "gearscore": null,
       "badges": [],
+      "totalApplicableWeight": 50,
+      "weightedMissingPoints": 34,
       "missingScore": 68,
       "missingQty": 6,
       "upgradeQty": 0,
       "equippedValidQty": 3,
-      "weightedMissingPoints": 34,
-      "totalApplicableWeight": 50,
       "weaponGroup": "DW",
       "slots": [
         {
@@ -3259,7 +3259,7 @@
             "currentEnchant": null,
             "cheap": {
               "enchantName": "Forceful Rugged Armor Kit",
-              "statGain": "+10 Attack Power, +40 Armor",
+              "statGain": "+10 AP, +40 Armor",
               "dpsLow": 0.7,
               "dpsMid": 0.85,
               "dpsHigh": 1,
@@ -3542,25 +3542,25 @@
       }
     },
     {
-      "name": "Cornbob Porkbun",
-      "slug": "cornbob-porkbun",
-      "className": "Druid",
-      "classColor": "#C2410C",
-      "level": 60,
-      "guild": "Suppressed",
       "region": "us",
       "server": "pvp",
+      "className": "Druid",
+      "classColor": "#C2410C",
+      "guild": "Suppressed",
+      "level": 60,
+      "logRoles": [
+        "Healer"
+      ],
       "armoryUrl": "https://foreverarmoury.com/armoury?q=cornbob-porkbun&region=us",
       "lastLogin": "2026-12-15T14:25:04.000Z",
       "armoryFetchedAt": "2026-12-15T16:48:14.101Z",
+      "name": "Cornbob Porkbun",
+      "slug": "cornbob-porkbun",
       "status": "OK",
       "role": "HEALER",
       "roleLabel": "Healer",
       "specLabel": "Restoration (19/0/32)",
       "isEnhancementShaman": false,
-      "logRoles": [
-        "Healer"
-      ],
       "logAvg": 50,
       "bandalar": 40,
       "oldGloor": null,
@@ -3568,12 +3568,12 @@
       "averageIlvl": 56.9,
       "gearscore": null,
       "badges": [],
+      "totalApplicableWeight": 49,
+      "weightedMissingPoints": 31,
       "missingScore": 63.3,
       "missingQty": 5,
       "upgradeQty": 0,
       "equippedValidQty": 3,
-      "weightedMissingPoints": 31,
-      "totalApplicableWeight": 49,
       "weaponGroup": "2H",
       "slots": [
         {
@@ -4417,25 +4417,25 @@
       }
     },
     {
-      "name": "Jug Oathbrew",
-      "slug": "jug-oathbrew",
-      "className": "Shaman",
-      "classColor": "#1D4ED8",
-      "level": 60,
-      "guild": "Suppressed",
       "region": "us",
       "server": "pvp",
+      "className": "Shaman",
+      "classColor": "#1D4ED8",
+      "guild": "Suppressed",
+      "level": 60,
+      "logRoles": [
+        "DPS"
+      ],
       "armoryUrl": "https://foreverarmoury.com/armoury?q=jug-oathbrew&region=us",
       "lastLogin": "2026-12-15T16:29:02.000Z",
       "armoryFetchedAt": "2026-12-15T16:48:13.345Z",
+      "name": "Jug Oathbrew",
+      "slug": "jug-oathbrew",
       "status": "OK",
       "role": "MELEE",
       "roleLabel": "Melee DPS",
       "specLabel": "Enhancement (17/34/0)",
       "isEnhancementShaman": true,
-      "logRoles": [
-        "DPS"
-      ],
       "logAvg": 20,
       "bandalar": 32,
       "oldGloor": 8,
@@ -4443,12 +4443,12 @@
       "averageIlvl": 56.9,
       "gearscore": null,
       "badges": [],
+      "totalApplicableWeight": 50,
+      "weightedMissingPoints": 28.8,
       "missingScore": 57.6,
       "missingQty": 4,
       "upgradeQty": 1,
       "equippedValidQty": 3,
-      "weightedMissingPoints": 28.8,
-      "totalApplicableWeight": 50,
       "weaponGroup": "2H",
       "slots": [
         {
@@ -5074,7 +5074,7 @@
             "currentEnchant": null,
             "cheap": {
               "enchantName": "Forceful Rugged Armor Kit",
-              "statGain": "+10 Attack Power, +40 Armor",
+              "statGain": "+10 AP, +40 Armor",
               "dpsLow": 0.9,
               "dpsMid": 1.05,
               "dpsHigh": 1.2,
@@ -5299,25 +5299,25 @@
       }
     },
     {
-      "name": "Frendzy Zone",
-      "slug": "frendzy-zone",
-      "className": "Druid",
-      "classColor": "#C2410C",
-      "level": 60,
-      "guild": "Suppressed",
       "region": "us",
       "server": "pvp",
+      "className": "Druid",
+      "classColor": "#C2410C",
+      "guild": "Suppressed",
+      "level": 60,
+      "logRoles": [
+        "DPS"
+      ],
       "armoryUrl": "https://foreverarmoury.com/armoury?q=frendzy-zone&region=us",
       "lastLogin": "2026-12-15T03:10:49.000Z",
       "armoryFetchedAt": "2026-12-15T16:48:13.092Z",
+      "name": "Frendzy Zone",
+      "slug": "frendzy-zone",
       "status": "OK",
       "role": "MELEE",
       "roleLabel": "Melee DPS",
       "specLabel": "Feral Combat (0/35/16)",
       "isEnhancementShaman": false,
-      "logRoles": [
-        "DPS"
-      ],
       "logAvg": 22,
       "bandalar": 5,
       "oldGloor": 39,
@@ -5325,12 +5325,12 @@
       "averageIlvl": 52.3,
       "gearscore": null,
       "badges": [],
+      "totalApplicableWeight": 50,
+      "weightedMissingPoints": 28,
       "missingScore": 56,
       "missingQty": 5,
       "upgradeQty": 0,
       "equippedValidQty": 3,
-      "weightedMissingPoints": 28,
-      "totalApplicableWeight": 50,
       "weaponGroup": "2H",
       "slots": [
         {
@@ -5949,7 +5949,7 @@
             "currentEnchant": null,
             "cheap": {
               "enchantName": "Forceful Rugged Armor Kit",
-              "statGain": "+10 Attack Power, +40 Armor",
+              "statGain": "+10 AP, +40 Armor",
               "dpsLow": 0.6,
               "dpsMid": 0.75,
               "dpsHigh": 0.9,
@@ -6174,25 +6174,25 @@
       }
     },
     {
-      "name": "Carlos Mendez",
-      "slug": "carlos-mendez",
-      "className": "Hunter",
-      "classColor": "#15803D",
-      "level": 60,
-      "guild": "Suppressed",
       "region": "us",
       "server": "pvp",
+      "className": "Hunter",
+      "classColor": "#15803D",
+      "guild": "Suppressed",
+      "level": 60,
+      "logRoles": [
+        "DPS"
+      ],
       "armoryUrl": "https://foreverarmoury.com/armoury?q=carlos-mendez&region=us",
       "lastLogin": "2026-12-15T04:51:57.000Z",
       "armoryFetchedAt": "2026-12-15T16:48:13.613Z",
+      "name": "Carlos Mendez",
+      "slug": "carlos-mendez",
       "status": "OK",
       "role": "HUNTER",
       "roleLabel": "Hunter",
       "specLabel": "Survival (0/20/31)",
       "isEnhancementShaman": false,
-      "logRoles": [
-        "DPS"
-      ],
       "logAvg": 10,
       "bandalar": 12,
       "oldGloor": 8,
@@ -6200,12 +6200,12 @@
       "averageIlvl": 60.4,
       "gearscore": null,
       "badges": [],
+      "totalApplicableWeight": 50,
+      "weightedMissingPoints": 27,
       "missingScore": 54,
       "missingQty": 5,
       "upgradeQty": 0,
       "equippedValidQty": 4,
-      "weightedMissingPoints": 27,
-      "totalApplicableWeight": 50,
       "weaponGroup": "HUNTER_RANGED",
       "slots": [
         {
@@ -6768,7 +6768,7 @@
             "currentEnchant": null,
             "cheap": {
               "enchantName": "Forceful Rugged Armor Kit",
-              "statGain": "+10 Attack Power, +40 Armor",
+              "statGain": "+10 AP, +40 Armor",
               "dpsLow": 0.7,
               "dpsMid": 0.85,
               "dpsHigh": 1,
@@ -7051,25 +7051,25 @@
       }
     },
     {
-      "name": "Thickee Mouse",
-      "slug": "thickee-mouse",
-      "className": "Priest",
-      "classColor": "#334155",
-      "level": 60,
-      "guild": "Suppressed",
       "region": "us",
       "server": "pvp",
+      "className": "Priest",
+      "classColor": "#334155",
+      "guild": "Suppressed",
+      "level": 60,
+      "logRoles": [
+        "Healer"
+      ],
       "armoryUrl": "https://foreverarmoury.com/armoury?q=thickee-mouse&region=us",
       "lastLogin": "2026-12-15T07:48:06.000Z",
       "armoryFetchedAt": "2026-12-15T16:48:14.056Z",
+      "name": "Thickee Mouse",
+      "slug": "thickee-mouse",
       "status": "OK",
       "role": "HEALER",
       "roleLabel": "Healer",
       "specLabel": "Holy (17/34/0)",
       "isEnhancementShaman": false,
-      "logRoles": [
-        "Healer"
-      ],
       "logAvg": 78,
       "bandalar": 82,
       "oldGloor": 74,
@@ -7077,12 +7077,12 @@
       "averageIlvl": 61.3,
       "gearscore": null,
       "badges": [],
+      "totalApplicableWeight": 49,
+      "weightedMissingPoints": 23,
       "missingScore": 46.9,
       "missingQty": 4,
       "upgradeQty": 0,
       "equippedValidQty": 4,
-      "weightedMissingPoints": 23,
-      "totalApplicableWeight": 49,
       "weaponGroup": "2H",
       "slots": [
         {
@@ -7802,25 +7802,25 @@
       }
     },
     {
-      "name": "Brother Grippy",
-      "slug": "brother-grippy",
-      "className": "Warrior",
-      "classColor": "#7C2D12",
-      "level": 60,
-      "guild": "Suppressed",
       "region": "us",
       "server": "pvp",
+      "className": "Warrior",
+      "classColor": "#7C2D12",
+      "guild": "Suppressed",
+      "level": 60,
+      "logRoles": [
+        "DPS"
+      ],
       "armoryUrl": "https://foreverarmoury.com/armoury?q=brother-grippy&region=us",
       "lastLogin": "2026-12-15T05:33:14.000Z",
       "armoryFetchedAt": "2026-12-15T16:48:13.682Z",
+      "name": "Brother Grippy",
+      "slug": "brother-grippy",
       "status": "OK",
       "role": "MELEE",
       "roleLabel": "Melee DPS",
       "specLabel": "Fury (17/34/0)",
       "isEnhancementShaman": false,
-      "logRoles": [
-        "DPS"
-      ],
       "logAvg": 9,
       "bandalar": 16,
       "oldGloor": 3,
@@ -7828,12 +7828,12 @@
       "averageIlvl": 60.4,
       "gearscore": null,
       "badges": [],
+      "totalApplicableWeight": 50,
+      "weightedMissingPoints": 19,
       "missingScore": 38,
       "missingQty": 3,
       "upgradeQty": 0,
       "equippedValidQty": 6,
-      "weightedMissingPoints": 19,
-      "totalApplicableWeight": 50,
       "weaponGroup": "DW",
       "slots": [
         {
@@ -8272,7 +8272,7 @@
             "currentEnchant": null,
             "cheap": {
               "enchantName": "Forceful Rugged Armor Kit",
-              "statGain": "+10 Attack Power, +40 Armor",
+              "statGain": "+10 AP, +40 Armor",
               "dpsLow": 0.7,
               "dpsMid": 0.85,
               "dpsHigh": 1,
@@ -8439,25 +8439,25 @@
       }
     },
     {
-      "name": "Fällën Lëäf",
-      "slug": "fallen-leaf",
-      "className": "Druid",
-      "classColor": "#C2410C",
-      "level": 60,
-      "guild": "Suppressed",
       "region": "us",
       "server": "pvp",
+      "className": "Druid",
+      "classColor": "#C2410C",
+      "guild": "Suppressed",
+      "level": 60,
+      "logRoles": [
+        "DPS"
+      ],
       "armoryUrl": "https://foreverarmoury.com/armoury?q=f%C3%A4ll%C3%ABn-l%C3%AB%C3%A4f&region=us",
       "lastLogin": "2026-12-15T02:30:12.000Z",
       "armoryFetchedAt": "2026-12-15T16:48:13.830Z",
+      "name": "Fällën Lëäf",
+      "slug": "fallen-leaf",
       "status": "OK",
       "role": "MELEE",
       "roleLabel": "Melee DPS",
       "specLabel": "Feral Combat (9/33/9)",
       "isEnhancementShaman": false,
-      "logRoles": [
-        "DPS"
-      ],
       "logAvg": 4,
       "bandalar": 6,
       "oldGloor": 2,
@@ -8471,12 +8471,12 @@
           "detail": "Balance in raid log, logged out Feral 9/33/9 (no Balance dual-spec active)"
         }
       ],
+      "totalApplicableWeight": 50,
+      "weightedMissingPoints": 17,
       "missingScore": 34,
       "missingQty": 3,
       "upgradeQty": 0,
       "equippedValidQty": 5,
-      "weightedMissingPoints": 17,
-      "totalApplicableWeight": 50,
       "weaponGroup": "2H",
       "slots": [
         {
@@ -9081,25 +9081,25 @@
       }
     },
     {
-      "name": "Budds Lightyear",
-      "slug": "budds-lightyear",
-      "className": "Mage",
-      "classColor": "#0369A1",
-      "level": 60,
-      "guild": "Suppressed",
       "region": "us",
       "server": "pvp",
+      "className": "Mage",
+      "classColor": "#0369A1",
+      "guild": "Suppressed",
+      "level": 60,
+      "logRoles": [
+        "DPS"
+      ],
       "armoryUrl": "https://foreverarmoury.com/armoury?q=budds-lightyear&region=us",
       "lastLogin": "2026-12-15T01:08:38.000Z",
       "armoryFetchedAt": "2026-12-15T16:48:13.474Z",
+      "name": "Budds Lightyear",
+      "slug": "budds-lightyear",
       "status": "OK",
       "role": "CASTER",
       "roleLabel": "Caster DPS",
       "specLabel": "Arcane (32/16/3)",
       "isEnhancementShaman": false,
-      "logRoles": [
-        "DPS"
-      ],
       "logAvg": 11,
       "bandalar": 19,
       "oldGloor": 3,
@@ -9107,12 +9107,12 @@
       "averageIlvl": 57.8,
       "gearscore": null,
       "badges": [],
+      "totalApplicableWeight": 49,
+      "weightedMissingPoints": 16,
       "missingScore": 32.7,
       "missingQty": 4,
       "upgradeQty": 0,
       "equippedValidQty": 5,
-      "weightedMissingPoints": 16,
-      "totalApplicableWeight": 49,
       "weaponGroup": "MH_CASTER_OH",
       "slots": [
         {
@@ -9836,25 +9836,25 @@
       }
     },
     {
-      "name": "Cytokine Stormz",
-      "slug": "cytokine-stormz",
-      "className": "Warrior",
-      "classColor": "#7C2D12",
-      "level": 60,
-      "guild": "Suppressed",
       "region": "us",
       "server": "pvp",
+      "className": "Warrior",
+      "classColor": "#7C2D12",
+      "guild": "Suppressed",
+      "level": 60,
+      "logRoles": [
+        "Tank"
+      ],
       "armoryUrl": "https://foreverarmoury.com/armoury?q=cytokine-stormz&region=us",
       "lastLogin": "2026-12-15T11:38:00.000Z",
       "armoryFetchedAt": "2026-12-15T16:48:13.835Z",
+      "name": "Cytokine Stormz",
+      "slug": "cytokine-stormz",
       "status": "OK",
       "role": "TANK",
       "roleLabel": "Tank",
       "specLabel": "Protection (2/17/32)",
       "isEnhancementShaman": false,
-      "logRoles": [
-        "Tank"
-      ],
       "logAvg": 41,
       "bandalar": 33,
       "oldGloor": 49,
@@ -9862,12 +9862,12 @@
       "averageIlvl": 60.3,
       "gearscore": null,
       "badges": [],
+      "totalApplicableWeight": 50,
+      "weightedMissingPoints": 16,
       "missingScore": 32,
       "missingQty": 3,
       "upgradeQty": 0,
       "equippedValidQty": 6,
-      "weightedMissingPoints": 16,
-      "totalApplicableWeight": 50,
       "weaponGroup": "MH_SHIELD",
       "slots": [
         {
@@ -10480,25 +10480,25 @@
       }
     },
     {
-      "name": "Tatertot Surprise",
-      "slug": "tatertot-surprise",
-      "className": "Mage",
-      "classColor": "#0369A1",
-      "level": 60,
-      "guild": "Suppressed",
       "region": "us",
       "server": "pvp",
+      "className": "Mage",
+      "classColor": "#0369A1",
+      "guild": "Suppressed",
+      "level": 60,
+      "logRoles": [
+        "DPS"
+      ],
       "armoryUrl": "https://foreverarmoury.com/armoury?q=tatertot-surprise&region=us",
       "lastLogin": "2026-12-15T15:53:12.000Z",
       "armoryFetchedAt": "2026-12-15T16:48:12.713Z",
+      "name": "Tatertot Surprise",
+      "slug": "tatertot-surprise",
       "status": "OK",
       "role": "CASTER",
       "roleLabel": "Caster DPS",
       "specLabel": "Arcane (32/16/3)",
       "isEnhancementShaman": false,
-      "logRoles": [
-        "DPS"
-      ],
       "logAvg": 52,
       "bandalar": 85,
       "oldGloor": 20,
@@ -10506,12 +10506,12 @@
       "averageIlvl": 60.2,
       "gearscore": null,
       "badges": [],
+      "totalApplicableWeight": 49,
+      "weightedMissingPoints": 13,
       "missingScore": 26.5,
       "missingQty": 3,
       "upgradeQty": 1,
       "equippedValidQty": 5,
-      "weightedMissingPoints": 13,
-      "totalApplicableWeight": 49,
       "weaponGroup": "MH_CASTER_OH",
       "slots": [
         {
@@ -11236,26 +11236,26 @@
       }
     },
     {
-      "name": "Aoe Ceo",
-      "slug": "aoe-ceo",
-      "className": "Druid",
-      "classColor": "#C2410C",
-      "level": 60,
-      "guild": "Suppressed",
       "region": "us",
       "server": "pvp",
+      "className": "Druid",
+      "classColor": "#C2410C",
+      "guild": "Suppressed",
+      "level": 60,
+      "logRoles": [
+        "DPS",
+        "Tank"
+      ],
       "armoryUrl": "https://foreverarmoury.com/armoury?q=aoe-ceo&region=us",
       "lastLogin": "2026-12-15T16:36:50.000Z",
       "armoryFetchedAt": "2026-12-15T16:48:13.340Z",
+      "name": "Aoe Ceo",
+      "slug": "aoe-ceo",
       "status": "OK",
       "role": "TANK",
       "roleLabel": "Tank",
       "specLabel": "Feral Combat (0/41/10)",
       "isEnhancementShaman": false,
-      "logRoles": [
-        "DPS",
-        "Tank"
-      ],
       "logAvg": 19,
       "bandalar": 19,
       "oldGloor": 9,
@@ -11269,12 +11269,12 @@
           "detail": "Log roles: DPS / Tank (audited as Tank)"
         }
       ],
+      "totalApplicableWeight": 50,
+      "weightedMissingPoints": 12,
       "missingScore": 24,
       "missingQty": 2,
       "upgradeQty": 0,
       "equippedValidQty": 6,
-      "weightedMissingPoints": 12,
-      "totalApplicableWeight": 50,
       "weaponGroup": "2H",
       "slots": [
         {
@@ -11760,25 +11760,25 @@
       }
     },
     {
-      "name": "Whiteboi Dru",
-      "slug": "whiteboi-dru",
-      "className": "Druid",
-      "classColor": "#C2410C",
-      "level": 60,
-      "guild": "Suppressed",
       "region": "us",
       "server": "pvp",
+      "className": "Druid",
+      "classColor": "#C2410C",
+      "guild": "Suppressed",
+      "level": 60,
+      "logRoles": [
+        "Healer"
+      ],
       "armoryUrl": "https://foreverarmoury.com/armoury?q=whiteboi-dru&region=us",
       "lastLogin": "2026-12-15T14:10:23.000Z",
       "armoryFetchedAt": "2026-12-15T16:48:13.891Z",
+      "name": "Whiteboi Dru",
+      "slug": "whiteboi-dru",
       "status": "OK",
       "role": "HEALER",
       "roleLabel": "Healer",
       "specLabel": "Restoration (18/0/33)",
       "isEnhancementShaman": false,
-      "logRoles": [
-        "Healer"
-      ],
       "logAvg": 84,
       "bandalar": 80,
       "oldGloor": 89,
@@ -11786,12 +11786,12 @@
       "averageIlvl": 59.7,
       "gearscore": null,
       "badges": [],
+      "totalApplicableWeight": 49,
+      "weightedMissingPoints": 9,
       "missingScore": 18.4,
       "missingQty": 2,
       "upgradeQty": 0,
       "equippedValidQty": 7,
-      "weightedMissingPoints": 9,
-      "totalApplicableWeight": 49,
       "weaponGroup": "MH_CASTER_OH",
       "slots": [
         {
@@ -12277,25 +12277,25 @@
       }
     },
     {
-      "name": "Cloud Bane",
-      "slug": "cloud-bane",
-      "className": "Warlock",
-      "classColor": "#6D28D9",
-      "level": 60,
-      "guild": "Suppressed",
       "region": "us",
       "server": "pvp",
+      "className": "Warlock",
+      "classColor": "#6D28D9",
+      "guild": "Suppressed",
+      "level": 60,
+      "logRoles": [
+        "DPS"
+      ],
       "armoryUrl": "https://foreverarmoury.com/armoury?q=cloud-bane&region=us",
       "lastLogin": "2026-12-15T16:14:33.000Z",
       "armoryFetchedAt": "2026-12-15T16:48:12.867Z",
+      "name": "Cloud Bane",
+      "slug": "cloud-bane",
       "status": "OK",
       "role": "CASTER",
       "roleLabel": "Caster DPS",
       "specLabel": "Affliction (35/11/5)",
       "isEnhancementShaman": false,
-      "logRoles": [
-        "DPS"
-      ],
       "logAvg": 29,
       "bandalar": 36,
       "oldGloor": 22,
@@ -12303,12 +12303,12 @@
       "averageIlvl": 61.4,
       "gearscore": null,
       "badges": [],
+      "totalApplicableWeight": 49,
+      "weightedMissingPoints": 8,
       "missingScore": 16.3,
       "missingQty": 2,
       "upgradeQty": 0,
       "equippedValidQty": 7,
-      "weightedMissingPoints": 8,
-      "totalApplicableWeight": 49,
       "weaponGroup": "MH_CASTER_OH",
       "slots": [
         {
@@ -12794,25 +12794,25 @@
       }
     },
     {
-      "name": "Mana Check",
-      "slug": "mana-check",
-      "className": "Mage",
-      "classColor": "#0369A1",
-      "level": 60,
-      "guild": "Suppressed",
       "region": "us",
       "server": "pvp",
+      "className": "Mage",
+      "classColor": "#0369A1",
+      "guild": "Suppressed",
+      "level": 60,
+      "logRoles": [
+        "DPS"
+      ],
       "armoryUrl": "https://foreverarmoury.com/armoury?q=mana-check&region=us",
       "lastLogin": "2026-12-15T11:57:12.000Z",
       "armoryFetchedAt": "2026-12-15T16:48:13.251Z",
+      "name": "Mana Check",
+      "slug": "mana-check",
       "status": "OK",
       "role": "CASTER",
       "roleLabel": "Caster DPS",
       "specLabel": "Arcane (32/16/3)",
       "isEnhancementShaman": false,
-      "logRoles": [
-        "DPS"
-      ],
       "logAvg": 21,
       "bandalar": 39,
       "oldGloor": 4,
@@ -12820,12 +12820,12 @@
       "averageIlvl": 60.1,
       "gearscore": null,
       "badges": [],
+      "totalApplicableWeight": 49,
+      "weightedMissingPoints": 8,
       "missingScore": 16.3,
       "missingQty": 2,
       "upgradeQty": 0,
       "equippedValidQty": 7,
-      "weightedMissingPoints": 8,
-      "totalApplicableWeight": 49,
       "weaponGroup": "MH_CASTER_OH",
       "slots": [
         {
@@ -13303,25 +13303,25 @@
       }
     },
     {
-      "name": "Mekree Theking",
-      "slug": "mekree-theking",
-      "className": "Rogue",
-      "classColor": "#A16207",
-      "level": 60,
-      "guild": "Suppressed",
       "region": "us",
       "server": "pvp",
+      "className": "Rogue",
+      "classColor": "#A16207",
+      "guild": "Suppressed",
+      "level": 60,
+      "logRoles": [
+        "DPS"
+      ],
       "armoryUrl": "https://foreverarmoury.com/armoury?q=mekree-theking&region=us",
       "lastLogin": "2026-12-15T05:29:02.000Z",
       "armoryFetchedAt": "2026-12-15T16:48:12.749Z",
+      "name": "Mekree Theking",
+      "slug": "mekree-theking",
       "status": "OK",
       "role": "MELEE",
       "roleLabel": "Melee DPS",
       "specLabel": "Combat (21/30/0)",
       "isEnhancementShaman": false,
-      "logRoles": [
-        "DPS"
-      ],
       "logAvg": 39,
       "bandalar": 52,
       "oldGloor": 26,
@@ -13329,12 +13329,12 @@
       "averageIlvl": 60.6,
       "gearscore": null,
       "badges": [],
+      "totalApplicableWeight": 50,
+      "weightedMissingPoints": 5,
       "missingScore": 10,
       "missingQty": 1,
       "upgradeQty": 0,
       "equippedValidQty": 8,
-      "weightedMissingPoints": 5,
-      "totalApplicableWeight": 50,
       "weaponGroup": "DW",
       "slots": [
         {
@@ -13693,25 +13693,25 @@
       }
     },
     {
-      "name": "Lodie Thunderbeard",
-      "slug": "lodie-thunderbeard",
-      "className": "Shaman",
-      "classColor": "#1D4ED8",
-      "level": 60,
-      "guild": "Suppressed",
       "region": "us",
       "server": "pvp",
+      "className": "Shaman",
+      "classColor": "#1D4ED8",
+      "guild": "Suppressed",
+      "level": 60,
+      "logRoles": [
+        "DPS"
+      ],
       "armoryUrl": "https://foreverarmoury.com/armoury?q=lodie-thunderbeard&region=us",
       "lastLogin": "2026-12-15T06:25:19.000Z",
       "armoryFetchedAt": "2026-12-15T16:48:12.625Z",
+      "name": "Lodie Thunderbeard",
+      "slug": "lodie-thunderbeard",
       "status": "OK",
       "role": "MELEE",
       "roleLabel": "Melee DPS",
       "specLabel": "Enhancement (17/34/0)",
       "isEnhancementShaman": true,
-      "logRoles": [
-        "DPS"
-      ],
       "logAvg": 35,
       "bandalar": 61,
       "oldGloor": 9,
@@ -13719,12 +13719,12 @@
       "averageIlvl": 61.5,
       "gearscore": null,
       "badges": [],
+      "totalApplicableWeight": 50,
+      "weightedMissingPoints": 2.8,
       "missingScore": 5.6,
       "missingQty": 0,
       "upgradeQty": 1,
       "equippedValidQty": 7,
-      "weightedMissingPoints": 2.8,
-      "totalApplicableWeight": 50,
       "weaponGroup": "2H",
       "slots": [
         {
