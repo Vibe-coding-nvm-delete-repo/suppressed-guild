@@ -1,6 +1,6 @@
 import { applyRoute, wireRoutingEvents } from '/js/router.js';
 import { initShellClock } from '/js/shell-clock.js';
-import { renderHomeView } from '/js/home-view.js';
+import { renderHomeView, wireHomeEvents } from '/js/home-view.js';
 import { renderKpis, renderRosterInfographics, renderRosterTable, wireRosterEvents } from '/js/roster-view.js';
 import { renderImpactSummary, renderImpactInfographics, renderImpactTable, wireImpactEvents } from '/js/impact-view.js';
 import { renderLootView, wireLootEvents } from '/js/loot-view.js';
@@ -14,6 +14,8 @@ const state = {
   news: null,
   activeTab: 'home',
   activePlayerSlug: null,
+  homeNewsFilter: 'ALL',
+  homeNewsExpanded: { wowhead: false, blue: false },
   sortKey: 'missingScore',
   sortDir: 'desc',
   expandedPlayers: new Set(),
@@ -71,6 +73,7 @@ async function init() {
     applyRoute(state, (player) => renderProfilePage(state, player), pathname, opts);
 
   wireRoutingEvents(navigateTo);
+  wireHomeEvents(state);
   wireProfileEvents(state);
   wireRosterEvents(state);
   wireImpactEvents(state);

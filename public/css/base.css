@@ -57,7 +57,7 @@ html, body {
 }
 
 .app-shell {
-  max-width: 1440px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 16px 24px 48px;
 }
@@ -93,7 +93,7 @@ html, body {
 }
 
 .sg-top-utility-inner {
-  max-width: 1440px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
   min-height: 28px;
@@ -103,6 +103,8 @@ html, body {
   gap: 8px 16px;
   flex-wrap: wrap;
 }
+.sg-utility-item { display: inline-flex; align-items: center; gap: 5px; }
+.sg-icon { flex-shrink: 0; vertical-align: middle; }
 
 .sg-utility-left,
 .sg-utility-right {
@@ -156,7 +158,7 @@ html, body {
 }
 
 .sg-header-inner {
-  max-width: 1440px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 6px 24px;
   min-height: 52px;
@@ -214,6 +216,7 @@ html, body {
 .tab-btn {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   background: transparent;
   color: #475569;
   border: 1px solid transparent;
@@ -245,7 +248,7 @@ html, body {
 }
 
 .sg-breadcrumb-inner {
-  max-width: 1440px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 4px 24px;
   min-height: 28px;
@@ -321,39 +324,11 @@ html, body {
 .btn-sm { padding: 5px 10px; font-size: 12.5px; }
 
 /* KPI Summary Cards */
-.kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  margin-bottom: 18px;
-}
-
+.kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
 .kpi-grid[hidden] { display: none; }
-
-.kpi-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 15px 18px;
-  box-shadow: var(--shadow-card);
-}
-
-.kpi-label {
-  font-size: 11.5px;
-  color: var(--text-muted);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.kpi-value {
-  margin-top: 6px;
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--text-primary);
-  font-variant-numeric: tabular-nums;
-}
+.kpi-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 15px 18px; box-shadow: var(--shadow-card); }
+.kpi-label { font-size: 11.5px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+.kpi-value { margin-top: 6px; font-size: 19px; font-weight: 700; line-height: 1.3; color: var(--text-primary); font-variant-numeric: tabular-nums; }
 
 .kpi-value-sm { font-size: 16px; font-weight: 700; }
 .kpi-sub { margin-top: 5px; font-size: 13px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
@@ -423,7 +398,7 @@ select { width: auto; }
 
 /* 4. Universal Global Footer */
 .sg-shell-bottom {
-  max-width: 1440px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px 40px;
 }
@@ -470,12 +445,11 @@ select { width: auto; }
 /* Hyjal Static Page Alignment */
 body.sg-hyjal-page .boss-nav {
   width: calc(100% - 48px);
-  max-width: 1392px;
+  max-width: 1152px;
   margin: 12px auto 0;
 }
-
 body.sg-hyjal-page .infographic-root {
-  max-width: 1440px;
+  max-width: 1200px;
   padding: 16px 24px 12px;
 }
 

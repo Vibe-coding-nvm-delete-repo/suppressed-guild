@@ -122,23 +122,57 @@ function buildBlizzardPostLink(rawUrl) {
   return `https://us.forums.blizzard.com/en/wow${url.startsWith('/') ? '' : '/'}${url}`;
 }
 
+const BLUE_TAG_RULES = [
+  { label: 'Forever', weight: 10, re: /\bforever\b/i },
+  { label: 'Hyjal', weight: 8, re: /\bhyjal\b/i },
+  { label: 'Hotfix', weight: 5, re: /\bhotfix(?:es)?\b/i },
+  { label: 'Classic', weight: 3, re: /\bclassic\b/i },
+];
+const RETAIL_PTR_RE = /\b(?:burning crusade|sunwell|midnight|worldcore|ptr)\b/i;
+
+function detectBluePostTags(title, excerpt) {
+  const hay = `${title} ${excerpt}`;
+  const tags = [];
+  let priority = 0;
+  for (const rule of BLUE_TAG_RULES) {
+    if (rule.re.test(hay)) {
+      tags.push(rule.label);
+      priority += rule.weight;
+    }
+  }
+  if (RETAIL_PTR_RE.test(hay) && !/\bforever\b/i.test(hay)) {
+    priority -= 6;
+  }
+  if (tags.length === 0) tags.push('Blizzard');
+  return { tags, priority };
+}
+
+function sortAndSliceBluePosts(posts, maxItems) {
+  return posts
+    .sort((a, b) => (b._priority - a._priority) || (a._idx - b._idx))
+    .slice(0, maxItems)
+    .map(({ _priority, _idx, ...rest }) => rest);
+}
+
 export function parseBlizzardTrackerJson(data, maxItems = 10) {
   const posts = Array.isArray(data?.posts) ? data.posts : [];
-  return posts.slice(0, maxItems).map((post) => {
+  const mapped = posts.slice(0, 60).map((post, idx) => {
     const title = stripHtml(post.topic_title || post.title || 'Blizzard Dev Post', 160);
     const author = stripHtml(post.user?.name || post.name || post.username || 'Blizzard', 60);
     const link = buildBlizzardPostLink(post.url);
     const pubDate = toIsoDate(post.created_at) || post.created_at || '';
     const excerpt = stripHtml(post.excerpt || '', 200);
-    return { title, author, link, pubDate, excerpt };
+    const { tags, priority } = detectBluePostTags(title, excerpt);
+    return { title, author, link, pubDate, tags, excerpt, _priority: priority, _idx: idx };
   });
+  return sortAndSliceBluePosts(mapped, maxItems);
 }
 
 export function parseBlizzardRss(xml, maxItems = 10) {
   const items = [];
   const itemRe = /<item>([\s\S]*?)<\/item>/gi;
   let match;
-  while ((match = itemRe.exec(String(xml ?? ''))) !== null && items.length < maxItems) {
+  while ((match = itemRe.exec(String(xml ?? ''))) !== null) {
     const block = match[1];
     const title = stripHtml(extractXmlTag(block, 'title'), 160);
     const link = decodeEntities(extractXmlTag(block, 'link')).trim();
@@ -146,15 +180,19 @@ export function parseBlizzardRss(xml, maxItems = 10) {
     const pubDateRaw = extractXmlTag(block, 'pubDate');
     const excerpt = stripHtml(extractXmlTag(block, 'description'), 200);
     if (!title || !link) continue;
+    const { tags, priority } = detectBluePostTags(title, excerpt);
     items.push({
       title,
       author,
       link,
       pubDate: toIsoDate(pubDateRaw) || pubDateRaw,
+      tags,
       excerpt,
+      _priority: priority,
+      _idx: items.length,
     });
   }
-  return items;
+  return sortAndSliceBluePosts(items, maxItems);
 }
 
 async function fetchWithTimeout(url, fetchImpl = fetch, accept = '*/*') {

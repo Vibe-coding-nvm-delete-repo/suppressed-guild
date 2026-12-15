@@ -42,9 +42,23 @@ test('parseWowheadRss prioritizes WoW Forever/Classic/Hyjal items first and keep
   assert.deepEqual(parsed[1].tags, ['Classic', 'Blue Post']);
 });
 
-test('parseBlizzardTrackerJson maps top 10 posts with full links and plain excerpts', () => {
+test('parseBlizzardTrackerJson prioritizes Forever/Hyjal/Hotfix/Classic posts above Retail/PTR and tags cleanly', () => {
   const payload = {
     posts: [
+      {
+        topic_title: 'Feedback: Midnight Season 3 Dungeon Testing',
+        username: 'SpeedyRogue',
+        url: '/t/midnight/1',
+        created_at: '2026-12-15T18:18:00.000Z',
+        excerpt: 'New retail dungeon testing.',
+      },
+      {
+        topic_title: 'The Burning Crusade Classic Anniversary - Sunwell PTR',
+        username: 'Kaivax',
+        url: '/t/sunwell-ptr/2',
+        created_at: '2026-12-15T18:05:00.000Z',
+        excerpt: 'PTR testing for Sunwell.',
+      },
       {
         topic_title: 'Classic Hotfixes Dec 15',
         username: 'Kaivax',
@@ -52,14 +66,28 @@ test('parseBlizzardTrackerJson maps top 10 posts with full links and plain excer
         created_at: '2026-12-15T18:00:00.000Z',
         excerpt: 'Greetings! &hellip; <b>Fixed</b> boss reset.',
       },
+      {
+        topic_title: 'WoW: Forever Hotfixes - Hyjal Summit Tuning',
+        username: 'Kaivax',
+        url: '/t/forever-hyjal/4',
+        created_at: '2026-12-15T17:00:00.000Z',
+        excerpt: 'Updates to Hyjal Summit in WoW Forever.',
+      },
     ],
   };
   const posts = parseBlizzardTrackerJson(payload, 10);
-  assert.equal(posts.length, 1);
-  assert.equal(posts[0].title, 'Classic Hotfixes Dec 15');
-  assert.equal(posts[0].author, 'Kaivax');
-  assert.equal(posts[0].link, 'https://us.forums.blizzard.com/en/wow/t/classic-hotfixes/123/1');
-  assert.equal(posts[0].excerpt, 'Greetings! ... Fixed boss reset.');
+  assert.equal(posts.length, 4);
+  assert.equal(posts[0].title, 'WoW: Forever Hotfixes - Hyjal Summit Tuning');
+  assert.deepEqual(posts[0].tags, ['Forever', 'Hyjal', 'Hotfix']);
+  assert.equal(posts[1].title, 'Classic Hotfixes Dec 15');
+  assert.equal(posts[1].author, 'Kaivax');
+  assert.equal(posts[1].link, 'https://us.forums.blizzard.com/en/wow/t/classic-hotfixes/123/1');
+  assert.equal(posts[1].excerpt, 'Greetings! ... Fixed boss reset.');
+  assert.deepEqual(posts[1].tags, ['Hotfix', 'Classic']);
+  assert.equal(posts[2].title, 'The Burning Crusade Classic Anniversary - Sunwell PTR');
+  assert.deepEqual(posts[2].tags, ['Classic']);
+  assert.equal(posts[3].title, 'Feedback: Midnight Season 3 Dungeon Testing');
+  assert.deepEqual(posts[3].tags, ['Blizzard']);
 });
 
 test('parseBlizzardRss parses fallback Classic RSS items', () => {

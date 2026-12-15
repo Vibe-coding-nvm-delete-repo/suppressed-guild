@@ -88,22 +88,46 @@ export async function verifyHomeView(page, baseUrl, shotPath) {
   assert.ok(shell.headerHeight <= 68, `Expected compact single-row desktop header <= 68px, got ${shell.headerHeight}px`);
 
   const homeCounts = await page.evaluate(() => ({
+    navIcons: document.querySelectorAll('.sg-shell-nav .tab-btn svg').length,
+    utilityIcons: document.querySelectorAll('.sg-top-utility .sg-utility-item svg').length,
+    donutSvg: document.querySelectorAll('#panel-home .viz-donut-svg').length,
     jumpCards: document.querySelectorAll('#panel-home .home-jump-card').length,
+    jumpIcons: document.querySelectorAll('#panel-home .home-jump-icon svg').length,
     priorityCards: document.querySelectorAll('#panel-home .home-priority-card').length,
     newsCards: document.querySelectorAll('#panel-home .home-news-card').length,
     newsItems: document.querySelectorAll('#panel-home .home-news-item').length,
+    filterPills: document.querySelectorAll('#panel-home .home-filter-pill').length,
+    headerMaxW: getComputedStyle(document.querySelector('.sg-header-inner')).maxWidth,
+    shellMaxW: getComputedStyle(document.querySelector('.app-shell')).maxWidth,
     homeText: document.querySelector('#panel-home')?.innerText || '',
   }));
+  assert.equal(homeCounts.navIcons, 7, `Expected 7 nav icons, got ${homeCounts.navIcons}`);
+  assert.equal(homeCounts.utilityIcons, 2, `Expected 2 top bar icons, got ${homeCounts.utilityIcons}`);
+  assert.equal(homeCounts.donutSvg, 1, `Expected readiness donut SVG on homepage, got ${homeCounts.donutSvg}`);
   assert.equal(homeCounts.jumpCards, 4, `Expected 4 quick-jump cards, got ${homeCounts.jumpCards}`);
+  assert.equal(homeCounts.jumpIcons, 4, `Expected 4 jump card icons, got ${homeCounts.jumpIcons}`);
   assert.equal(homeCounts.priorityCards, 3, `Expected 3 priority cards, got ${homeCounts.priorityCards}`);
   assert.equal(homeCounts.newsCards, 2, `Expected 2 news cards, got ${homeCounts.newsCards}`);
-  assert.ok(homeCounts.newsItems >= 2, `Expected live news items on homepage, got ${homeCounts.newsItems}`);
+  assert.equal(homeCounts.filterPills, 4, `Expected 4 news filter pills, got ${homeCounts.filterPills}`);
+  assert.ok(homeCounts.newsItems >= 2 && homeCounts.newsItems <= 10, `Expected 5 per column by default, got ${homeCounts.newsItems}`);
+  assert.equal(homeCounts.headerMaxW, '1200px', `Expected 1200px header max-width, got ${homeCounts.headerMaxW}`);
+  assert.equal(homeCounts.shellMaxW, '1200px', `Expected 1200px app-shell max-width, got ${homeCounts.shellMaxW}`);
+  assert.match(homeCounts.homeText, /Suppressed Guild Command Center/i);
   assert.match(homeCounts.homeText, /Wowhead News/i);
   assert.match(homeCounts.homeText, /Blizzard Blue Posts/i);
   assert.match(homeCounts.homeText, /Updated hourly via \$0 GitHub Actions/i);
 
   const deskAudit = await auditLightThemeAndBorders(page, 'rgb(248, 250, 252)');
   if (shotPath) await page.screenshot({ path: shotPath, fullPage: true });
+
+  await page.click('#panel-home .home-news-toggle[data-news-col="wowhead"]');
+  const expandedCount = await page.$$eval('#panel-home .home-news-item', (els) => els.length);
+  assert.ok(expandedCount > homeCounts.newsItems, `Expected Show all to expand news items (${expandedCount} > ${homeCounts.newsItems})`);
+  await page.click('#panel-home .home-filter-pill[data-news-filter="HOTFIX"]');
+  const hotfixCount = await page.$$eval('#panel-home .home-news-item', (els) => els.length);
+  assert.ok(hotfixCount >= 1 && hotfixCount < expandedCount, `Expected Hotfixes filter to narrow items, got ${hotfixCount}`);
+  await page.click('#panel-home .home-filter-pill[data-news-filter="ALL"]');
+  await page.click('#panel-home .home-news-toggle[data-news-col="wowhead"]');
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForTimeout(150);
@@ -152,6 +176,14 @@ export async function verifyHyjalGuide(page, baseUrl, shotPath) {
     /Suppressed Guild\s*\/\s*Raids\s*\/\s*Hyjal Summit/i
   );
   assert.ok(shell.headerHeight <= 68, `Expected compact Hyjal header <= 68px, got ${shell.headerHeight}px`);
+  const hyjalWidths = await page.evaluate(() => ({
+    rootMaxW: getComputedStyle(document.querySelector('.infographic-root')).maxWidth,
+    navMaxW: getComputedStyle(document.querySelector('.boss-nav')).maxWidth,
+    navIcons: document.querySelectorAll('.sg-shell-nav .tab-btn svg').length,
+  }));
+  assert.equal(hyjalWidths.rootMaxW, '1200px', `Expected 1200px Hyjal root max-width, got ${hyjalWidths.rootMaxW}`);
+  assert.equal(hyjalWidths.navMaxW, '1152px', `Expected 1152px Hyjal boss-nav max-width, got ${hyjalWidths.navMaxW}`);
+  assert.equal(hyjalWidths.navIcons, 7, `Expected 7 nav icons on Hyjal page, got ${hyjalWidths.navIcons}`);
 
   const boss1Images = await page.$$eval('#infographic-root img', (imgs) => ({
     total: imgs.length,
