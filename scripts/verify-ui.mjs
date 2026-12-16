@@ -11,6 +11,7 @@ import {
   verifyHyjalGuide,
   verifyLootAndProfile,
   verifyCompView,
+  verifyChangelogAndNotifications,
 } from './verify-ui-checks.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -29,6 +30,9 @@ const SHOTS = {
   raidsHyjal: path.join(ARTIFACT_DIR, 'raids-hyjal-1440.png'),
   compDesktop: path.join(ARTIFACT_DIR, 'comp-desktop.png'),
   compMobile: path.join(ARTIFACT_DIR, 'comp-mobile.png'),
+  changelog: path.join(ARTIFACT_DIR, 'changelog.png'),
+  changelogMobile: path.join(ARTIFACT_DIR, 'changelog-mobile.png'),
+  changelogDark: path.join(ARTIFACT_DIR, 'changelog-dark.png'),
 };
 
 async function loadPlaywright() {
@@ -142,6 +146,7 @@ async function runSuite(browser, label, serverOpts, saveShots) {
     const raids = await verifyRaidsHub(page, baseUrl, saveShots ? SHOTS.raids : null);
     const hyjal = await verifyHyjalGuide(page, baseUrl, saveShots ? SHOTS.raidsHyjal : null);
     const comp = await verifyCompView(page, baseUrl, saveShots ? { desktop: SHOTS.compDesktop, mobile: SHOTS.compMobile } : {});
+    const changelog = await verifyChangelogAndNotifications(page, baseUrl, saveShots ? { desktop: SHOTS.changelog, mobile: SHOTS.changelogMobile, dark: SHOTS.changelogDark } : {});
 
     if (label === 'dist') {
       const versioned = monitors.requestedUrls.filter((u) => /\?v=[a-f0-9]{8}$/.test(u));
@@ -162,7 +167,7 @@ async function runSuite(browser, label, serverOpts, saveShots) {
     assert.equal(monitors.consoleErrors.length, 0, `[${label}] Console errors: ${monitors.consoleErrors.join('; ')}`);
     assert.equal(monitors.pageErrors.length, 0, `[${label}] Page errors: ${monitors.pageErrors.join('; ')}`);
 
-    return { home, dash, loot, raids, hyjal, comp };
+    return { home, dash, loot, raids, hyjal, comp, changelog };
   } finally {
     await context.close();
     await new Promise((resolve) => server.close(resolve));
@@ -189,9 +194,9 @@ async function main() {
         `${distRes.loot.imgAudit.total} icons 0 broken), raids (${pubRes.raids.bossCards} bosses), hyjal (${distRes.hyjal.boss1Images} imgs, Boss 2 Old Gloomlurker), ` +
         `overflows 0px (desktop ${distRes.hyjal.desktopOverflow.scrollWidth}/${distRes.hyjal.desktopOverflow.innerWidth}px, ` +
         `mobile ${distRes.hyjal.mobileOverflow.scrollWidth}/${distRes.hyjal.mobileOverflow.innerWidth}px), 0 errors, ` +
-        `comp (${distRes.comp.buffRows} buff rows, ${distRes.comp.recruitCards} recruit cards).`
+        `comp (${distRes.comp.buffRows} buff rows, ${distRes.comp.recruitCards} recruit cards), changelog (${distRes.changelog.changelogItems} items).`
     );
-    console.log(`Screenshots saved:\n  - ${SHOTS.home}\n  - ${SHOTS.raids}\n  - ${SHOTS.raidsHyjal}\n  - ${SHOTS.loot}\n  - ${SHOTS.compDesktop}\n  - ${SHOTS.compMobile}`);
+    console.log(`Screenshots saved:\n  - ${SHOTS.home}\n  - ${SHOTS.raids}\n  - ${SHOTS.raidsHyjal}\n  - ${SHOTS.loot}\n  - ${SHOTS.compDesktop}\n  - ${SHOTS.compMobile}\n  - ${SHOTS.changelog}\n  - ${SHOTS.changelogMobile}\n  - ${SHOTS.changelogDark}`);
   } finally {
     await browser.close();
   }

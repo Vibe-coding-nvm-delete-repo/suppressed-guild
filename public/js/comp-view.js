@@ -1,4 +1,18 @@
 import { escapeHtml, getPlayerSlug } from './dom-helpers.js';
+import {
+  CLASS_META,
+  classChipHtml,
+  getBuffClass,
+  getBuffIconUrl,
+  getClassIconUrl,
+  getClassSlug,
+  getGuideIconUrl,
+  getRoleIconUrl,
+  getSpecIconUrl,
+  linkifyPlayerNamesHtml,
+  wowIconImg,
+  wowIconUrl,
+} from './wow-visuals.js';
 
 const BADGE_CLASS = {
   COVERED: 'comp-badge-covered',
@@ -34,7 +48,8 @@ const FALLBACK_RECRUITMENT = [
 
 const FALLBACK_GUIDE_SECTIONS = [
   {
-    title: 'Raid Prep & Enchants',
+    id: 'raid-prep-enchants',
+    title: 'Raid Prep, Enchants & Consumables',
     points: [
       'Arrive with your best available enchants, gems and consumables ready before raid time',
       'Bring buff food, potions and bandages so the raid starts smoothly together',
@@ -42,7 +57,8 @@ const FALLBACK_GUIDE_SECTIONS = [
     ],
   },
   {
-    title: 'Spec/Talent & Rotation Readiness',
+    id: 'spec-talent-rotation',
+    title: 'Specs, Talents & Log Reviews',
     points: [
       'Play the talent spec you have practiced and keep your rotation comfortable and consistent',
       'Whisper an officer any time for friendly spec or rotation guidance',
@@ -50,7 +66,8 @@ const FALLBACK_GUIDE_SECTIONS = [
     ],
   },
   {
-    title: 'Mechanics & Team-First Culture',
+    id: 'mechanics-comms-addons',
+    title: 'Mechanics, Voice & Addons',
     points: [
       'Mechanics first, always - a clean mechanic saves the whole raid',
       'Listen for callouts, step out of danger quickly, and help teammates learn the fight',
@@ -58,7 +75,8 @@ const FALLBACK_GUIDE_SECTIONS = [
     ],
   },
   {
-    title: 'Respectful Loot Dispute Guidelines',
+    id: 'loot-dispute-process',
+    title: 'Loot Council & Respectful Dispute Process',
     points: [
       'Whisper an officer after raid and we will talk loot questions through together',
       'Never mid-raid drama: keep focus on the pull and resolve questions calmly after raid',
@@ -66,7 +84,8 @@ const FALLBACK_GUIDE_SECTIONS = [
     ],
   },
   {
-    title: 'Week 1-2 Progression Mindset',
+    id: 'week-1-2-mindset',
+    title: 'Trial Period & Week 1-2 Progression Mindset',
     points: [
       'Weeks 1-2 are for learning mechanics, building synergy, and finding our rhythm',
       'Patience and good humor go a long way while everyone learns the fights',
@@ -105,15 +124,44 @@ function badgeHtml(status) {
   return `<span class="comp-badge ${badgeClass(label)}">${escapeHtml(statusLabel(label))}</span>`;
 }
 
-function providerLinkHtml(name) {
-  const slug = getPlayerSlug({ name });
-  return `<a class="comp-provider-link" href="/${escapeHtml(slug)}" data-route="/${escapeHtml(slug)}">${escapeHtml(name)}</a>`;
+function playerClassMapOf(state) {
+  const map = new Map();
+  for (const player of state?.audit?.players || []) {
+    const className = player?.className || player?.class || '';
+    if (player?.name && className) map.set(String(player.name), String(className));
+  }
+  return map;
 }
 
-function providersHtml(item) {
+function providersHtml(item, playerClassMap = new Map()) {
   const providers = item?.providers || [];
   if (providers.length === 0) return '<span class="comp-none">None yet</span>';
-  return providers.map(providerLinkHtml).join(', ');
+  const buffClass = getBuffClass(item.id || item.name);
+  const chips = providers.map((name) => classChipHtml(name, playerClassMap.get(name) || buffClass || ''));
+  return `<span class="comp-buff-providers">${chips.join(' ')}</span>`;
+}
+
+function classNameOfRecruit(item) {
+  if (item?.className) return String(item.className);
+  const spec = String(item?.spec || '');
+  for (const label of Object.keys(CLASS_META)) {
+    if (spec.includes(label)) return label;
+  }
+  return '';
+}
+
+function classBarHtml(className, entry) {
+  const ideal = numOf(entry, 'ideal');
+  const count = numOf(entry, 'count');
+  const pct = ideal > 0 ? Math.min(100, Math.round((count / ideal) * 100)) : 0;
+  const label = `${escapeHtml(className)} ${count} of ${ideal}`;
+  return `<div class="wow-class-bar-track" role="img" aria-label="${label}"><div class="wow-class-bar-fill" style="width:${pct}%"></div></div>`;
+}
+
+function playerChipsHtml(names, className, playerClassMap = new Map()) {
+  const list = names || [];
+  if (list.length === 0) return '<span class="comp-none">None yet</span>';
+  return list.map((name) => classChipHtml(name, playerClassMap.get(name) || className)).join(' ');
 }
 
 function providerRuleText(item) {
@@ -132,18 +180,26 @@ function filteredBuffs(comp, filter) {
   return items.filter((item) => matchesBuffFilter(item, filter));
 }
 
-function buffRowHtml(item) {
+function buffClassTagHtml(item) {
+  const buffClass = getBuffClass(item.id || item.name);
+  if (!buffClass) return '';
+  return `<span class="wow-class-tag wow-cls-${getClassSlug(buffClass)}">${escapeHtml(buffClass)}</span>`;
+}
+
+function buffRowHtml(item, playerClassMap = new Map()) {
+  const buffClass = getBuffClass(item.id || item.name);
+  const icon = wowIconImg(getBuffIconUrl(item.id || item.name), item.name || item.id || '', 24);
   return `<tr class="comp-buff-row" data-status="${escapeHtml(item.status || 'MISSING')}">
-    <td><strong>${escapeHtml(item.name || item.id || 'Buff')}</strong><div class="comp-cell-sub">${escapeHtml(providerRuleText(item))}</div></td>
+    <td><div class="wow-buff-title wow-cls-${getClassSlug(buffClass || '')}">${icon}<span class="wow-buff-title-text"><strong>${escapeHtml(item.name || item.id || 'Buff')}</strong><span class="comp-cell-sub">${escapeHtml(providerRuleText(item))}</span></span></div>${buffClassTagHtml(item)}</td>
     <td>${escapeHtml(item.category || 'Raid Buff')}</td>
     <td>${escapeHtml(item.priority || 'High')}</td>
     <td>${badgeHtml(item.status)}</td>
-    <td>${providersHtml(item)}</td>
+    <td>${providersHtml(item, playerClassMap)}</td>
   </tr>`;
 }
 
-function buffRowsHtml(comp, filter) {
-  const rows = filteredBuffs(comp, filter).map(buffRowHtml).join('');
+function buffRowsHtml(comp, filter, playerClassMap) {
+  const rows = filteredBuffs(comp, filter).map((item) => buffRowHtml(item, playerClassMap)).join('');
   return rows || '<tr class="comp-buff-row"><td colspan="5">No buffs match this filter yet.</td></tr>';
 }
 
@@ -206,24 +262,27 @@ function priorityNeedsOf(comp) {
 
 function roleCardHtml(pair) {
   const [role, entry] = pair;
+  const icon = wowIconImg(getRoleIconUrl(role), '', 22);
   return `<article class="comp-role-card">
-    <div class="comp-card-head"><h3>${escapeHtml(role)}</h3>${badgeHtml(entry.status)}</div>
+    <div class="comp-card-head"><span class="wow-inline-name">${icon}<h3>${escapeHtml(role)}</h3></span>${badgeHtml(entry.status)}</div>
     <p class="comp-card-meta">${numOf(entry, 'count')} current · ideal ${numOf(entry, 'min')}-${numOf(entry, 'ideal')} for 20-man</p>
     <p class="comp-card-players">${namesHtml(entry.players)}</p>
   </article>`;
 }
 
-function classCardHtml(pair) {
+function classCardHtml(pair, playerClassMap) {
   const [className, entry] = pair;
-  return `<article class="comp-class-card">
-    <div class="comp-card-head"><h3>${escapeHtml(className)}</h3>${badgeHtml(entry.status)}</div>
+  const icon = wowIconImg(getClassIconUrl(className), '', 24);
+  return `<article class="comp-class-card wow-class-card wow-cls-${getClassSlug(className)}">
+    <div class="comp-card-head"><span class="wow-inline-name">${icon}<h3 class="wow-class-title">${escapeHtml(className)}</h3></span>${badgeHtml(entry.status)}</div>
     <p class="comp-card-meta">${numOf(entry, 'count')} current · target ${numOf(entry, 'ideal')}</p>
+    ${classBarHtml(className, entry)}
     <p class="comp-card-note">${escapeHtml(entry.note || '')}</p>
-    <p class="comp-card-players">${namesHtml(entry.players)}</p>
+    <p class="comp-card-players">${playerChipsHtml(entry.players, className, playerClassMap)}</p>
   </article>`;
 }
 
-function idealSectionHtml(comp) {
+function idealSectionHtml(comp, playerClassMap) {
   const coverage = comp?.buffCoverage || {};
   const kpis = [
     kpiCardHtml('Current Roster', `${numOf(comp, 'totalPlayers')} raiders`, 'Suppressed 20-man roster'),
@@ -237,11 +296,11 @@ function idealSectionHtml(comp) {
     <div class="comp-kpi-grid">${kpis}</div>
     <div class="comp-role-grid">${entriesOf(comp?.roleBreakdown).map(roleCardHtml).join('')}</div>
     <h3 class="comp-subhead">Class Distribution</h3>
-    <div class="comp-class-grid">${entriesOf(comp?.classBreakdown).map(classCardHtml).join('')}</div>
+    <div class="comp-class-grid">${entriesOf(comp?.classBreakdown).map((pair) => classCardHtml(pair, playerClassMap)).join('')}</div>
   </section>`;
 }
 
-function buffSectionHtml(comp, filter) {
+function buffSectionHtml(comp, filter, playerClassMap) {
   const coverage = comp?.buffCoverage || {};
   return `<section class="comp-section" aria-label="Raid Buff and Debuff Coverage Matrix">
     <div class="comp-section-head"><div><h2>Raid Buff &amp; Debuff Coverage Matrix</h2>
@@ -249,14 +308,16 @@ function buffSectionHtml(comp, filter) {
     <div class="comp-filter-bar" role="group" aria-label="Filter buff coverage">${filterBarHtml(filter)}</div></div>
     <div class="comp-table-wrap"><table class="comp-table">
       <thead><tr><th scope="col">Buff / Debuff</th><th scope="col">Category</th><th scope="col">Priority</th><th scope="col">Status</th><th scope="col">Providers</th></tr></thead>
-      <tbody>${buffRowsHtml(comp, filter)}</tbody>
+      <tbody>${buffRowsHtml(comp, filter, playerClassMap)}</tbody>
     </table></div>
   </section>`;
 }
 
 function recruitCardHtml(item) {
-  return `<article class="comp-recruit-card">
-    <div class="comp-card-head"><h3>${escapeHtml(item.spec || 'Recruit')}</h3><span class="comp-badge comp-badge-thin">${escapeHtml(item.priority || 'High')}</span></div>
+  const className = classNameOfRecruit(item);
+  const icon = wowIconImg(getSpecIconUrl(item.spec, item.className || className), '', 24);
+  return `<article class="comp-recruit-card wow-class-card wow-cls-${getClassSlug(item.className || className)}">
+    <div class="comp-card-head"><span class="wow-inline-name">${icon}<h3 class="wow-class-title">${escapeHtml(item.spec || 'Recruit')}</h3></span><span class="comp-badge comp-badge-thin">${escapeHtml(item.priority || 'High')}</span></div>
     <p class="comp-card-note">${escapeHtml(item.note || '')}</p>
   </article>`;
 }
@@ -281,9 +342,9 @@ function splitCardHtml(comp) {
     <p class="comp-card-meta">${escapeHtml(readyText)} · ${splitLabelOf(comp)}</p>
     <ul class="comp-split-list">
       <li>Headcount: ${totalRaidersOf(split)} / ${neededRaiders} needed</li>
-      <li>Tanks: ${numOf(split, 'tanks')} / 4 needed (2 per 10-man group)</li>
-      <li>Healers: ${numOf(split, 'healers')} / 4 needed</li>
-      <li>DPS: ${numOf(split, 'dps')} / 12 needed</li>
+      <li><span class="wow-inline-name">${wowIconImg(getRoleIconUrl('Tank'), '', 22)}<span>Tanks: ${numOf(split, 'tanks')} / 4 needed (2 per 10-man group)</span></span></li>
+      <li><span class="wow-inline-name">${wowIconImg(getRoleIconUrl('Healer'), '', 22)}<span>Healers: ${numOf(split, 'healers')} / 4 needed</span></span></li>
+      <li><span class="wow-inline-name">${wowIconImg(getRoleIconUrl('DPS'), '', 22)}<span>DPS: ${numOf(split, 'dps')} / 12 needed</span></span></li>
       <li>Shortfalls: ${escapeHtml(shortfallsOf(split))}</li>
       <li>Bottleneck: ${escapeHtml(split.bottleneck || shortfallsOf(split))}</li>
     </ul>
@@ -316,21 +377,70 @@ function guideSectionsOf(comp) {
   return FALLBACK_GUIDE_SECTIONS;
 }
 
-function guideCardHtml(section) {
-  const points = (section.points || []).map((point) => `<li>${escapeHtml(point)}</li>`).join('');
-  return `<article class="comp-guide-card"><h3>${escapeHtml(section.title || 'Guidelines')}</h3><ul>${points}</ul></article>`;
+function onePagerPlayerMapOf(guidelines, playerClassMap) {
+  const map = new Map(playerClassMap || []);
+  for (const card of guidelines?.contacts || []) {
+    for (const player of card.players || []) {
+      if (player?.name && player?.className && !map.has(String(player.name))) map.set(String(player.name), String(player.className));
+    }
+  }
+  return map;
 }
 
-function guidelinesSectionHtml(comp) {
+function contactPlayerHtml(player, playerClassMap) {
+  const cls = player?.className || playerClassMap?.get(player?.name) || '';
+  const chip = classChipHtml(player?.name || '', cls, { link: true, size: 16 });
+  const note = player?.note ? `<span class="comp-onepager-contact-note">${escapeHtml(player.note)}</span>` : '';
+  return `<div class="comp-onepager-contact-player">${chip}${note}</div>`;
+}
+
+function contactCardHtml(card, playerClassMap) {
+  const players = (card.players || []).map((player) => contactPlayerHtml(player, playerClassMap)).join('');
+  const fallback = card.fallbackText ? `<p class="comp-onepager-contact-fallback">${linkifyPlayerNamesHtml(card.fallbackText, playerClassMap)}</p>` : '';
+  const badge = card.roleBadge ? `<span class="comp-badge comp-badge-thin">${escapeHtml(card.roleBadge)}</span>` : '';
+  const icon = wowIconImg(wowIconUrl(card.icon || ''), '', 22);
+  return `<article class="comp-onepager-contact"><div class="comp-card-head"><span class="wow-inline-name">${icon}<h3>${escapeHtml(card.roleTitle || 'Contact')}</h3></span>${badge}</div>${players}${fallback}</article>`;
+}
+
+function contactsSectionHtml(guidelines, playerClassMap) {
+  const list = guidelines?.contacts;
+  if (!Array.isArray(list) || list.length === 0) return '';
+  const cards = list.map((card) => contactCardHtml(card, playerClassMap)).join('');
+  return `<h3 class="comp-onepager-subhead">Leadership &amp; Role Mentors</h3><div class="comp-onepager-contacts">${cards}</div>`;
+}
+
+function quickLinkHtml(link) {
+  const route = String(link?.route || '/');
+  const icon = wowIconImg(wowIconUrl(link?.icon || ''), '', 20);
+  return `<a class="comp-onepager-quicklink" href="${escapeHtml(route)}" data-route="${escapeHtml(route)}">${icon}<span class="comp-onepager-quicklink-text"><strong>${escapeHtml(link?.label || route)}</strong><span>${escapeHtml(link?.sub || '')}</span></span></a>`;
+}
+
+function quickLinksSectionHtml(guidelines) {
+  const list = guidelines?.quickLinks;
+  if (!Array.isArray(list) || list.length === 0) return '';
+  return `<h3 class="comp-onepager-subhead">Quick-Link Hub</h3><div class="comp-onepager-quicklinks">${list.map(quickLinkHtml).join('')}</div>`;
+}
+
+function guideCardHtml(section, playerClassMap) {
+  const points = (section.points || []).map((point) => `<li>${linkifyPlayerNamesHtml(point, playerClassMap)}</li>`).join('');
+  const summary = section.summary ? `<p class="comp-onepager-summary">${escapeHtml(section.summary)}</p>` : '';
+  const icon = wowIconImg(getGuideIconUrl(section.id || section.title || ''), '', 20);
+  return `<article class="comp-guide-card"><div class="wow-inline-name">${icon}<h3>${escapeHtml(section.title || 'Guidelines')}</h3></div>${summary}<ul>${points}</ul></article>`;
+}
+
+function guidelinesSectionHtml(comp, playerClassMap) {
   const guidelines = comp?.guidelines || {};
-  const title = guidelines.title || 'Guild Guidelines - Hyjal Summit 20-Man Raid';
-  const cards = guideSectionsOf(comp).map(guideCardHtml).join('');
+  const title = guidelines.title || 'Guild Expectations & Loot Guidelines (Recruit 1-Pager)';
+  const mentorMap = onePagerPlayerMapOf(guidelines, playerClassMap);
+  const cards = guideSectionsOf(comp).map((section) => guideCardHtml(section, mentorMap)).join('');
+  const welcome = guidelines.welcome || 'Welcome to Suppressed! We help everyone arrive prepared and progress together.';
   return `<section class="comp-section comp-onepager-section" aria-label="Guild Expectations and Loot Guidelines 1-Pager">
     <div class="comp-onepager">
-      <div class="comp-section-head"><div><h2>Guild Expectations &amp; Loot Guidelines (Recruit 1-Pager)</h2>
-      <p class="comp-sub">${escapeHtml(title)} — ${escapeHtml(guidelines.welcome || 'Welcome aboard! These friendly guidelines help everyone arrive prepared, play as a team, and enjoy steady progress together.')}</p>
-      <p class="comp-sub">Loot questions: whisper an officer after raid — never mid-raid drama. Week 1-2 progression mindset: learn together.</p></div>
+      <div class="comp-section-head"><div><h2>${escapeHtml(title)}</h2>
+      <p class="comp-sub">${escapeHtml(welcome)}</p></div>
       <button type="button" id="compPrintBtn" class="btn btn-primary comp-print-btn">Print / Save 1-Pager</button></div>
+      ${contactsSectionHtml(guidelines, mentorMap)}
+      ${quickLinksSectionHtml(guidelines)}
       <div class="comp-guide-grid">${cards}</div>
     </div>
   </section>`;
@@ -341,11 +451,12 @@ export function renderCompView(state) {
   if (!panel) return;
   const comp = compOf(state);
   const filter = state?.compBuffFilter || 'ALL';
+  const playerClassMap = playerClassMapOf(state);
   panel.innerHTML = `<div class="comp-stack">
-    ${idealSectionHtml(comp)}
-    ${buffSectionHtml(comp, filter)}
+    ${idealSectionHtml(comp, playerClassMap)}
+    ${buffSectionHtml(comp, filter, playerClassMap)}
     ${recruitmentSectionHtml(comp)}
-    ${guidelinesSectionHtml(comp)}
+    ${guidelinesSectionHtml(comp, playerClassMap)}
   </div>`;
 }
 

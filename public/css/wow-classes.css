@@ -1,0 +1,135 @@
+/* WoW Class Coloration & Contextual Icons — shared .wow-* system (light + dark) */
+.wow-cls-warrior { --cls-fg: #7C2D12; --cls-bar: #7C2D12; --cls-bg: rgba(124, 45, 18, 0.07); --cls-border: rgba(124, 45, 18, 0.30); }
+.wow-cls-paladin { --cls-fg: #BE185D; --cls-bar: #BE185D; --cls-bg: rgba(190, 24, 93, 0.07); --cls-border: rgba(190, 24, 93, 0.30); }
+.wow-cls-hunter { --cls-fg: #15803D; --cls-bar: #15803D; --cls-bg: rgba(21, 128, 61, 0.07); --cls-border: rgba(21, 128, 61, 0.30); }
+.wow-cls-rogue { --cls-fg: #A16207; --cls-bar: #A16207; --cls-bg: rgba(161, 98, 7, 0.08); --cls-border: rgba(161, 98, 7, 0.32); }
+.wow-cls-priest { --cls-fg: #334155; --cls-bar: #334155; --cls-bg: rgba(51, 65, 85, 0.07); --cls-border: rgba(51, 65, 85, 0.28); }
+.wow-cls-shaman { --cls-fg: #1D4ED8; --cls-bar: #1D4ED8; --cls-bg: rgba(29, 78, 216, 0.07); --cls-border: rgba(29, 78, 216, 0.28); }
+.wow-cls-mage { --cls-fg: #0369A1; --cls-bar: #0369A1; --cls-bg: rgba(3, 105, 161, 0.07); --cls-border: rgba(3, 105, 161, 0.28); }
+.wow-cls-warlock { --cls-fg: #6D28D9; --cls-bar: #6D28D9; --cls-bg: rgba(109, 40, 217, 0.07); --cls-border: rgba(109, 40, 217, 0.30); }
+.wow-cls-druid { --cls-fg: #C2410C; --cls-bar: #C2410C; --cls-bg: rgba(194, 65, 12, 0.07); --cls-border: rgba(194, 65, 12, 0.30); }
+
+[data-theme="dark"] .wow-cls-warrior { --cls-fg: #C79C6E; --cls-bar: #C79C6E; --cls-bg: rgba(199, 156, 110, 0.12); --cls-border: rgba(199, 156, 110, 0.34); }
+[data-theme="dark"] .wow-cls-paladin { --cls-fg: #F58CBA; --cls-bar: #F58CBA; --cls-bg: rgba(245, 140, 186, 0.12); --cls-border: rgba(245, 140, 186, 0.34); }
+[data-theme="dark"] .wow-cls-hunter { --cls-fg: #ABD473; --cls-bar: #ABD473; --cls-bg: rgba(171, 212, 115, 0.12); --cls-border: rgba(171, 212, 115, 0.34); }
+[data-theme="dark"] .wow-cls-rogue { --cls-fg: #FFF569; --cls-bar: #FFF569; --cls-bg: rgba(255, 245, 105, 0.12); --cls-border: rgba(255, 245, 105, 0.34); }
+[data-theme="dark"] .wow-cls-priest { --cls-fg: #F8FAFC; --cls-bar: #F8FAFC; --cls-bg: rgba(248, 250, 252, 0.12); --cls-border: rgba(248, 250, 252, 0.34); }
+[data-theme="dark"] .wow-cls-shaman { --cls-fg: #3898FF; --cls-bar: #3898FF; --cls-bg: rgba(56, 152, 255, 0.12); --cls-border: rgba(56, 152, 255, 0.34); }
+[data-theme="dark"] .wow-cls-mage { --cls-fg: #69CCF0; --cls-bar: #69CCF0; --cls-bg: rgba(105, 204, 240, 0.12); --cls-border: rgba(105, 204, 240, 0.34); }
+[data-theme="dark"] .wow-cls-warlock { --cls-fg: #B197FC; --cls-bar: #B197FC; --cls-bg: rgba(177, 151, 252, 0.12); --cls-border: rgba(177, 151, 252, 0.34); }
+[data-theme="dark"] .wow-cls-druid { --cls-fg: #FF8C2A; --cls-bar: #FF8C2A; --cls-bg: rgba(255, 140, 42, 0.12); --cls-border: rgba(255, 140, 42, 0.34); }
+
+.wow-icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+  border-radius: 4px;
+  border: 1px solid rgba(15, 23, 42, 0.22);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  object-fit: cover;
+  background: var(--bg-elevated, #F1F5F9);
+}
+
+.wow-class-card {
+  background: var(--cls-bg, var(--bg-elevated));
+  border: 1px solid var(--cls-border, var(--border-subtle));
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.wow-class-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.10);
+}
+.wow-class-title { color: var(--cls-fg, var(--text-primary)); }
+
+.wow-class-bar-track {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.10);
+  overflow: hidden;
+  margin-top: 8px;
+}
+.wow-class-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--cls-bar, var(--accent, #2563EB));
+}
+
+.wow-player-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px 2px 4px;
+  border-radius: 999px;
+  background: var(--cls-bg, var(--bg-elevated));
+  border: 1px solid var(--cls-border, var(--border-subtle));
+  color: var(--cls-fg, var(--text-primary));
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+}
+a.wow-player-chip:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+.wow-role-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px 2px 4px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.wow-class-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 5px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--cls-bg, var(--bg-elevated));
+  border: 1px solid var(--cls-border, var(--border-subtle));
+  color: var(--cls-fg, var(--text-primary));
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.wow-inline-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.wow-buff-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.wow-buff-title-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+[data-theme="dark"] .wow-icon { border-color: rgba(248, 250, 252, 0.22); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
+[data-theme="dark"] .wow-icon { background: var(--bg-elevated, #1E293B); }
+[data-theme="dark"] .wow-class-bar-track { background: rgba(248, 250, 252, 0.14); }
+[data-theme="dark"] .wow-class-card { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); }
+[data-theme="dark"] .wow-class-card:hover { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); }
+[data-theme="dark"] .wow-role-chip {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+[data-theme="dark"] .comp-card-head h3.wow-class-title { color: var(--cls-fg); }

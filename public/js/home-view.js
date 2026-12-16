@@ -1,6 +1,7 @@
 import { compareAuditedPlayers } from '/src/scoring.mjs';
 import { renderCoverageDonutSvg } from '/src/infographics.mjs';
 import { iconSvg } from './icons.js';
+import { renderImprovementsMonitor } from './improvements-view.js';
 import {
   escapeHtml,
   formatNum,
@@ -9,6 +10,7 @@ import {
   getScoreBarColor,
   renderPlayerProfileLink,
 } from './dom-helpers.js';
+import { getClassIconUrl, getClassSlug, wowIconImg } from './wow-visuals.js';
 
 const DEFAULT_STATS = {
   verifiedCount: 19,
@@ -45,6 +47,10 @@ function formatRelativeTime(iso) {
   const diffHr = Math.round(diffMin / 60);
   if (diffHr >= 0 && diffHr < 48) return `${diffHr}h ago`;
   return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+function classSlugClass(className) {
+  return `wow-cls-${getClassSlug(className) || 'unknown'}`;
 }
 
 function getTagClass(tag) {
@@ -195,7 +201,7 @@ function buildPriorityCardsHtml(audit) {
         <article class="home-priority-card">
           <div class="home-priority-head">
             <span class="home-priority-rank">#${idx + 1}</span>
-            ${renderPlayerProfileLink(p)}
+            ${wowIconImg(getClassIconUrl(p.className), '', 16)}${renderPlayerProfileLink(p, classSlugClass(p.className))}
             <span class="home-priority-score">${score.toFixed(1)}/100</span>
           </div>
           <div class="home-score-track" aria-hidden="true">
@@ -339,6 +345,10 @@ export function renderHomeView(state) {
             </a>
           </div>
         </div>
+      </section>
+
+      <section aria-label="Guild Improvements">
+        ${renderImprovementsMonitor(state.changelog, { showChangelogLink: true, compact: false })}
       </section>
 
       <section class="home-jump-grid" aria-label="Guild Quick Jump">

@@ -1,0 +1,900 @@
+{
+  "generatedAt": "2026-12-16T17:05:00.000Z",
+  "report": {
+    "code": "yMAc3Bb1kYK64GNT",
+    "url": "https://forever.warcraftlogs.com/reports/yMAc3Bb1kYK64GNT",
+    "date": "2026-12-15",
+    "raidName": "Hyjal Summit (20-Man)",
+    "uploader": "Cbreezy900",
+    "kills": 6,
+    "wipes": 12,
+    "totalPulls": 18,
+    "bestWall": {
+      "bossId": "kathris",
+      "bossName": "Kathris the Haunted",
+      "wipePct": 3.6,
+      "pullNumber": 6,
+      "fightId": 52,
+      "duration": "4:39",
+      "durationSec": 279,
+      "estRemainingDmg": 73700,
+      "estNeededRaidDps": 264
+    }
+  },
+  "wipeAnalyses": [
+    {
+      "bossId": "kathris",
+      "bossName": "Kathris the Haunted",
+      "wing": "North: Undergrove",
+      "status": "wall",
+      "wipeCount": 6,
+      "killTime": null,
+      "bestWipePct": 3.6,
+      "bestPullId": 52,
+      "bestDuration": "4:39",
+      "pulls": [
+        { "pull": 1, "fightId": 45, "wipePct": 26, "duration": "1:34" },
+        { "pull": 2, "fightId": 46, "wipePct": 17, "duration": "2:58" },
+        { "pull": 3, "fightId": 47, "wipePct": 18, "duration": "3:05" },
+        { "pull": 4, "fightId": 48, "wipePct": 17, "duration": "3:21" },
+        { "pull": 5, "fightId": 49, "wipePct": 8.1, "duration": "4:42" },
+        { "pull": 6, "fightId": 52, "wipePct": 3.6, "duration": "4:39" }
+      ],
+      "verdict": "Malady killed 14+ raiders in 1 second right at 4:22 on Wipe 6 (3.6% HP left) and 4:24 on Wipe 5 (8.1% HP left). Kathris is dead next reset with either cleaner late-phase Malady dispels OR just +264 raid DPS (+19 DPS per DPS player).",
+      "lethalAbilities": [
+        { "name": "Malady", "deaths": 86, "dmg": 808600, "sharePct": 28.71, "note": "31 casts, 634 hits; instant raid wipe at 4:22-4:24 on both best pulls." },
+        { "name": "Haunt", "deaths": 13, "dmg": 678300, "sharePct": 24.08, "note": "30 casts, 1,267 hits; steady raid rot that leaves players low before Malady." },
+        { "name": "Shrouding Bolt", "deaths": 8, "dmg": 333700, "sharePct": 11.85, "note": "34 casts went through (4.2k avg hit). More interrupts cut burst deaths." },
+        { "name": "Tortured Mind", "deaths": 8, "dmg": 219200, "sharePct": 7.78, "note": "19 casts (1.7k avg hit); kills low-HP players during phase overlap." },
+        { "name": "Fractured Soul", "deaths": 1, "dmg": 272900, "sharePct": 9.69, "note": "Killed Brother Chart at 2:28 on Wipe 6 (forced battle rez & 75% uptime)." }
+      ],
+      "firstDeaths": [
+        { "pull": "Wipe 6 (3.6%)", "time": "2:28", "player": "Brother Chart", "ability": "Fractured Soul", "dmg": "8,960", "note": "Died over 48.8s (only 3.3k healing); battle-rezzed." },
+        { "pull": "Wipe 6 (3.6%)", "time": "4:22", "player": "Brother Chart + Jug Oathbrew", "ability": "Malady", "dmg": "6,183 / 6,554", "note": "Zero healing in kill window; triggered 1-second raid collapse." },
+        { "pull": "Wipe 6 (3.6%)", "time": "4:22-4:23", "player": "12 Raid Members", "ability": "Malady", "dmg": "5,000-11,000", "note": "Instant wipe with boss at 3.6% (~73.7k HP remaining)." },
+        { "pull": "Wipe 5 (8.1%)", "time": "4:24", "player": "Brother Chart + Mana Check", "ability": "Malady", "dmg": "5,121 / 4,610", "note": "3 ticks of Malady over 4.0s with almost no healing." },
+        { "pull": "Wipe 5 (8.1%)", "time": "4:25", "player": "Möjo Sodope + Aoe Ceo", "ability": "Aura of Fear / Shrouding Bolt", "dmg": "6,728 / 16,803", "note": "Overlapped burst finished off tank & melee before 6 more Malady deaths." }
+      ],
+      "utilityBreakdown": {
+        "dispels": [
+          { "player": "Whiteboi Dru", "count": 36 },
+          { "player": "Niomia Fairfeather", "count": 28 },
+          { "player": "Brother Chart", "count": 19 },
+          { "player": "Tatertot Surprise", "count": 17 },
+          { "player": "Mana Check", "count": 13 }
+        ],
+        "interrupts": [
+          { "player": "Mekree Theking", "count": 15 },
+          { "player": "Lodie Thunderbeard", "count": 9 },
+          { "player": "Möjo Sodope", "count": 9 },
+          { "player": "Jug Oathbrew", "count": 6 },
+          { "player": "Brother Grippy", "count": 5 },
+          { "player": "Benzodia Zepine", "count": 4 },
+          { "player": "Mana Check", "count": 4 },
+          { "player": "Cytokine Stormz", "count": 3 },
+          { "player": "Brother Chart", "count": 2 }
+        ]
+      },
+      "fixes": [
+        "Beat the 4:22 Malady wall with +264 raid DPS (just +19 DPS per DPS player; fixing Mana Check's 71% uptime or Jug's missing Flame Shocks alone covers it).",
+        "Assign a dedicated dispel priority so all 3 Mages and both Resto Druids clear Malady fast before stacks overlap at 4:20.",
+        "Assign a 3-person interrupt rotation (Mekree, Lodie, Möjo + Jug/Grippy backup) to cut the 34 Shrouding Bolt casts (333.7k raid damage).",
+        "Keep Brother Chart alive through Fractured Soul at 2:28 (no mid-fight death = +120 DPS and saves the battle rez for sub-15% execute)."
+      ]
+    },
+    {
+      "bossId": "ancient-of-decay",
+      "bossName": "Ancient of Decay",
+      "wing": "East: Labyrinth",
+      "status": "cleared",
+      "wipeCount": 2,
+      "killTime": "4:04",
+      "bestWipePct": 37,
+      "bestPullId": 11,
+      "bestDuration": "2:48",
+      "pulls": [
+        { "pull": 1, "fightId": 10, "wipePct": 69, "duration": "1:37" },
+        { "pull": 2, "fightId": 11, "wipePct": 37, "duration": "2:48" }
+      ],
+      "verdict": "Both wipes came from double Spore Explosion hits (6k-9k instant damage) deleting healers and casters, followed by Mycosis rot. Once positioning cleaned up on Pull 3, the raid killed it in 4:04.",
+      "lethalAbilities": [
+        { "name": "Mycosis", "deaths": 9, "dmg": null, "sharePct": null, "note": "Heavy DoT pressure once healers died to spores." },
+        { "name": "Spore Explosion", "deaths": 7, "dmg": null, "sharePct": null, "note": "Double hits (x2) one-shot casters & healers in 0-1s." },
+        { "name": "Rotting Breath", "deaths": 4, "dmg": null, "sharePct": null, "note": "Frontal cone deaths during late wipe collapse." },
+        { "name": "Putrid Strike", "deaths": 3, "dmg": null, "sharePct": null, "note": "Melee burst combined with Mycosis stacks." }
+      ],
+      "firstDeaths": [
+        { "pull": "Wipe 1 (69%)", "time": "0:34", "player": "Niomia Fairfeather + Mana Check", "ability": "Spore Explosion (x2)", "dmg": "6,198 / 7,046", "note": "Instant double-spore overlap 34s into the pull." },
+        { "pull": "Wipe 1 (69%)", "time": "0:35", "player": "Brother Chart", "ability": "Spore Explosion (x2)", "dmg": "8,896", "note": "Third caster/healer lost in 1 second." },
+        { "pull": "Wipe 2 (37%)", "time": "1:28", "player": "Mekree Theking", "ability": "Putrid Strike", "dmg": "9,554", "note": "Putrid Strike + Mycosis x2 burst." },
+        { "pull": "Wipe 2 (37%)", "time": "2:21", "player": "Thickee Mouse + Whiteboi Dru", "ability": "Spore Explosion (x2)", "dmg": "5,872 / 6,655", "note": "Both main healers died to spores 1 second apart." }
+      ],
+      "fixes": [
+        "Spread ranged and healers so no two players ever eat overlapping Spore Explosions (x2 hits are always lethal).",
+        "Call spore spawns 2 seconds early so healers move first before casting."
+      ]
+    },
+    {
+      "bossId": "time-lost-battalion",
+      "bossName": "Time-Lost Battalion",
+      "wing": "East: Labyrinth",
+      "status": "cleared",
+      "wipeCount": 2,
+      "killTime": "6:51",
+      "bestWipePct": 44,
+      "bestPullId": 16,
+      "bestDuration": "3:24",
+      "pulls": [
+        { "pull": 1, "fightId": 16, "wipePct": 44, "duration": "3:24" },
+        { "pull": 2, "fightId": 17, "wipePct": 54, "duration": "5:01" }
+      ],
+      "verdict": "Early loose-add Melee hits at 0:58-1:01 killed cloth/leather DPS, and Boulder Toss (17 deaths) finished off stacked players at 1:10-1:11. Clean add pickup on Pull 3 secured the 6:51 kill.",
+      "lethalAbilities": [
+        { "name": "Boulder Toss", "deaths": 17, "dmg": null, "sharePct": null, "note": "Heavy AoE boulder hits (5.4k-12.3k) on stacked players." },
+        { "name": "Melee", "deaths": 17, "dmg": null, "sharePct": null, "note": "Uncontrolled adds killing ranged DPS at the 1-minute mark." }
+      ],
+      "firstDeaths": [
+        { "pull": "Wipe 1 (44%)", "time": "0:58", "player": "Brother Chart", "ability": "Melee + Chaotic Attack", "dmg": "5,514", "note": "Loose add threat on caster." },
+        { "pull": "Wipe 1 (44%)", "time": "1:00", "player": "Mana Check", "ability": "Melee + Chaotic Attack", "dmg": "5,355", "note": "Second mage killed 2s later by loose add." },
+        { "pull": "Wipe 1 (44%)", "time": "1:10", "player": "Frendzy Zone", "ability": "Boulder Toss", "dmg": "12,371", "note": "Boulder + Chaotic Attack x2." },
+        { "pull": "Wipe 2 (54%)", "time": "1:01", "player": "Carlos Mendez", "ability": "Melee", "dmg": "3,421", "note": "1-shot from loose add." },
+        { "pull": "Wipe 2 (54%)", "time": "1:11", "player": "Brother Grippy + Thickee Mouse", "ability": "Boulder Toss", "dmg": "11,736 / 5,466", "note": "Double boulder overlap killed melee & healer together." }
+      ],
+      "fixes": [
+        "Hold DPS for 2 seconds on add waves so tanks establish threat before Mages/Hunters open up.",
+        "Sidestep Boulder Toss immediately and avoid stacking on melee/healers."
+      ]
+    },
+    {
+      "bossId": "bandalar",
+      "bossName": "Bandalar, Summit Guardian",
+      "wing": "Gatekeeper",
+      "status": "cleared",
+      "wipeCount": 1,
+      "killTime": "3:05",
+      "bestWipePct": 31,
+      "bestPullId": 3,
+      "bestDuration": "2:19",
+      "pulls": [
+        { "pull": 1, "fightId": 3, "wipePct": 31, "duration": "2:19" }
+      ],
+      "verdict": "One single Heaven's Wrath wave at 1:58 hit 10+ raiders simultaneously (2-3 ticks each) for an instant wipe. Clean positioning on Pull 2 dropped Bandalar in 3:05 (51 seconds faster than Dec 10).",
+      "lethalAbilities": [
+        { "name": "Heaven's Wrath", "deaths": 10, "dmg": null, "sharePct": null, "note": "Simultaneous multi-hit lightning at 1:58 wiped half the raid." }
+      ],
+      "firstDeaths": [
+        { "pull": "Wipe 1 (31%)", "time": "1:58", "player": "Frendzy Zone", "ability": "Heaven's Wrath (x3)", "dmg": "8,561", "note": "3 simultaneous hits in 0.0s." },
+        { "pull": "Wipe 1 (31%)", "time": "1:58", "player": "Tatertot Surprise", "ability": "Heaven's Wrath (x2)", "dmg": "4,826", "note": "2 simultaneous hits in 0.0s." },
+        { "pull": "Wipe 1 (31%)", "time": "1:58", "player": "Mekree Theking", "ability": "Heaven's Wrath (x2)", "dmg": "7,534", "note": "Plus Thorns Aura chip damage." }
+      ],
+      "fixes": [
+        "Spread out before Heaven's Wrath and respect the safe zone so nobody eats x2-x3 overlapping ticks."
+      ]
+    },
+    {
+      "bossId": "old-gloomlurker",
+      "bossName": "Old Gloomlurker",
+      "wing": "North: Undergrove",
+      "status": "cleared",
+      "wipeCount": 1,
+      "killTime": "3:27",
+      "bestWipePct": 81,
+      "bestPullId": 34,
+      "bestDuration": "0:57",
+      "pulls": [
+        { "pull": 1, "fightId": 34, "wipePct": 81, "duration": "0:57" }
+      ],
+      "verdict": "Bad pull threat: Whiteboi Dru was 1-shot by Melee at 0:11 and Brother Grippy died at 0:18, so the raid called a fast reset. Pull 2 was a clean 3:27 kill (more than 3 minutes faster than Dec 10's 6:52).",
+      "lethalAbilities": [
+        { "name": "Melee", "deaths": 2, "dmg": null, "sharePct": null, "note": "Early pull threat on healer & melee before tank snap." }
+      ],
+      "firstDeaths": [
+        { "pull": "Wipe 1 (81%)", "time": "0:11", "player": "Whiteboi Dru", "ability": "Melee", "dmg": "5,386", "note": "1-shot on pull; healer agro before tank stabilized." },
+        { "pull": "Wipe 1 (81%)", "time": "0:18", "player": "Brother Grippy", "ability": "Melee (x2) + Gruesome Wail", "dmg": "9,074", "note": "Pulled threat/ate melee cleave 7s later; raid reset." }
+      ],
+      "fixes": [
+        "Hold HoTs and big opener cooldowns for 2-3 seconds until main tank has solid pull threat."
+      ]
+    }
+  ],
+  "fights": [
+    {
+      "key": "kathris-w6",
+      "fightId": 52,
+      "bossId": "kathris",
+      "bossName": "Kathris the Haunted",
+      "shortName": "Kathris (3.6% Wipe)",
+      "isKill": false,
+      "wipePct": 3.6,
+      "duration": "4:39",
+      "durationSec": 279,
+      "players": [
+        { "name": "Mekree Theking", "className": "Rogue", "spec": "Subtlety", "role": "DPS", "dps": 623.1, "totalDmg": 173900, "activePct": 95.26, "parsePct": 46, "casts": 136, "cpm": 29.2 },
+        { "name": "Lodie Thunderbeard", "className": "Shaman", "spec": "Enhancement", "role": "DPS", "dps": 583.4, "totalDmg": 162800, "activePct": 89.42, "parsePct": 64, "casts": 107, "cpm": 23.0 },
+        { "name": "Tatertot Surprise", "className": "Mage", "spec": "Arcane", "role": "DPS", "dps": 541.3, "totalDmg": 151100, "activePct": 92.76, "parsePct": 30, "casts": 178, "cpm": 38.3 },
+        { "name": "Möjo Sodope", "className": "Rogue", "spec": "Subtlety", "role": "DPS", "dps": 532.2, "totalDmg": 148500, "activePct": 96.44, "parsePct": 14, "casts": 128, "cpm": 27.5 },
+        { "name": "Cloud Bane", "className": "Warlock", "spec": "Affliction", "role": "DPS", "dps": 503.7, "totalDmg": 140600, "activePct": 96.10, "parsePct": 11, "casts": 89, "cpm": 19.1 },
+        { "name": "Frendzy Zone", "className": "Druid", "spec": "Feral", "role": "DPS", "dps": 491.5, "totalDmg": 137200, "activePct": 95.68, "parsePct": 38, "casts": 122, "cpm": 26.2 },
+        { "name": "Brother Chart", "className": "Mage", "spec": "Arcane", "role": "DPS", "dps": 466.7, "totalDmg": 130200, "activePct": 75.01, "parsePct": 12, "casts": 170, "cpm": 36.6 },
+        { "name": "Zero Focus", "className": "Paladin", "spec": "Retribution", "role": "DPS", "dps": 442.1, "totalDmg": 123400, "activePct": 80.71, "parsePct": 12, "casts": 132, "cpm": 28.4 },
+        { "name": "Brother Grippy", "className": "Warrior", "spec": "Fury", "role": "DPS", "dps": 420.7, "totalDmg": 117400, "activePct": 96.09, "parsePct": 12, "casts": 142, "cpm": 30.5 },
+        { "name": "Benzodia Zepine", "className": "Shaman", "spec": "Elemental", "role": "DPS", "dps": 411.7, "totalDmg": 114900, "activePct": 80.26, "parsePct": 17, "casts": 110, "cpm": 23.7 },
+        { "name": "Jug Oathbrew", "className": "Shaman", "spec": "Enhancement", "role": "DPS", "dps": 405.3, "totalDmg": 113100, "activePct": 87.64, "parsePct": 11, "casts": 85, "cpm": 18.3 },
+        { "name": "Carlos Mendez", "className": "Hunter", "spec": "Survival", "role": "DPS", "dps": 372.4, "totalDmg": 103900, "activePct": 85.87, "parsePct": 8, "casts": 127, "cpm": 27.3 },
+        { "name": "Tiny Smoke", "className": "Priest", "spec": "Shadow", "role": "DPS", "dps": 360.5, "totalDmg": 100600, "activePct": 96.16, "parsePct": 9, "casts": 102, "cpm": 21.9 },
+        { "name": "Mana Check", "className": "Mage", "spec": "Arcane", "role": "DPS", "dps": 360.0, "totalDmg": 100500, "activePct": 70.96, "parsePct": 7, "casts": 138, "cpm": 29.7 },
+        { "name": "Aoe Ceo", "className": "Druid", "spec": "Guardian", "role": "Tank", "dps": 192.0, "totalDmg": 53600, "activePct": 92.66, "parsePct": 8, "casts": 139, "cpm": 29.9 },
+        { "name": "Cytokine Stormz", "className": "Warrior", "spec": "Protection", "role": "Tank", "dps": 184.8, "totalDmg": 51600, "activePct": 93.94, "parsePct": 24, "casts": 139, "cpm": 29.9 },
+        { "name": "Sagad Dawnstone", "className": "Paladin", "spec": "Holy", "role": "Healer", "dps": 76.1, "totalDmg": 21200, "activePct": 37.78, "parsePct": 75, "casts": 86, "cpm": 18.5 },
+        { "name": "Whiteboi Dru", "className": "Druid", "spec": "Restoration", "role": "Healer", "dps": 56.6, "totalDmg": 15800, "activePct": 46.99, "parsePct": 73, "casts": 96, "cpm": 20.6 },
+        { "name": "Thickee Mouse", "className": "Priest", "spec": "Holy", "role": "Healer", "dps": 28.4, "totalDmg": 7900, "activePct": 20.18, "parsePct": 76, "casts": 115, "cpm": 24.7 },
+        { "name": "Niomia Fairfeather", "className": "Druid", "spec": "Restoration", "role": "Healer", "dps": 13.7, "totalDmg": 3800, "activePct": 12.37, "parsePct": 38, "casts": 98, "cpm": 21.1 }
+      ]
+    },
+    {
+      "key": "bandalar",
+      "fightId": 4,
+      "bossId": "bandalar",
+      "bossName": "Bandalar, Summit Guardian",
+      "shortName": "Bandalar (3:05)",
+      "isKill": true,
+      "wipePct": 0,
+      "duration": "3:05",
+      "durationSec": 185,
+      "players": [
+        { "name": "Lodie Thunderbeard", "className": "Shaman", "spec": "Enhancement", "role": "DPS", "dps": 940.2, "totalDmg": 174000, "activePct": 97.67, "parsePct": 75, "casts": 92, "cpm": 29.8 },
+        { "name": "Mekree Theking", "className": "Rogue", "spec": "Subtlety", "role": "DPS", "dps": 910.7, "totalDmg": 168500, "activePct": 96.85, "parsePct": 72, "casts": 107, "cpm": 34.7 },
+        { "name": "Tatertot Surprise", "className": "Mage", "spec": "Arcane", "role": "DPS", "dps": 879.0, "totalDmg": 162700, "activePct": 96.37, "parsePct": 76, "casts": 110, "cpm": 35.7 },
+        { "name": "Brother Grippy", "className": "Warrior", "spec": "Fury", "role": "DPS", "dps": 818.3, "totalDmg": 151400, "activePct": 98.15, "parsePct": 70, "casts": 127, "cpm": 41.2 },
+        { "name": "Cloud Bane", "className": "Warlock", "spec": "Affliction", "role": "DPS", "dps": 809.8, "totalDmg": 149900, "activePct": 97.79, "parsePct": 72, "casts": 69, "cpm": 22.4 },
+        { "name": "Jug Oathbrew", "className": "Shaman", "spec": "Enhancement", "role": "DPS", "dps": 795.1, "totalDmg": 147200, "activePct": 98.23, "parsePct": 49, "casts": 79, "cpm": 25.6 },
+        { "name": "Zero Focus", "className": "Paladin", "spec": "Retribution", "role": "DPS", "dps": 768.2, "totalDmg": 142200, "activePct": 96.69, "parsePct": 65, "casts": 115, "cpm": 37.3 },
+        { "name": "Möjo Sodope", "className": "Rogue", "spec": "Subtlety", "role": "DPS", "dps": 767.5, "totalDmg": 142000, "activePct": 97.86, "parsePct": 37, "casts": 101, "cpm": 32.7 },
+        { "name": "Frendzy Zone", "className": "Druid", "spec": "Feral", "role": "DPS", "dps": 750.6, "totalDmg": 138900, "activePct": 98.21, "parsePct": 84, "casts": 118, "cpm": 38.3 },
+        { "name": "Benzodia Zepine", "className": "Shaman", "spec": "Elemental", "role": "DPS", "dps": 716.1, "totalDmg": 132500, "activePct": 94.91, "parsePct": 33, "casts": 79, "cpm": 25.6 },
+        { "name": "Mana Check", "className": "Mage", "spec": "Arcane", "role": "DPS", "dps": 680.9, "totalDmg": 126000, "activePct": 82.95, "parsePct": 40, "casts": 90, "cpm": 29.2 },
+        { "name": "Carlos Mendez", "className": "Hunter", "spec": "Survival", "role": "DPS", "dps": 558.3, "totalDmg": 103300, "activePct": 97.23, "parsePct": 13, "casts": 89, "cpm": 28.9 },
+        { "name": "Tiny Smoke", "className": "Priest", "spec": "Shadow", "role": "DPS", "dps": 542.9, "totalDmg": 100500, "activePct": 96.86, "parsePct": 20, "casts": 97, "cpm": 31.4 },
+        { "name": "Brother Chart", "className": "Mage", "spec": "Arcane", "role": "DPS", "dps": 524.2, "totalDmg": 97000, "activePct": 53.28, "parsePct": 16, "casts": 88, "cpm": 28.5 },
+        { "name": "Aoe Ceo", "className": "Druid", "spec": "Guardian", "role": "Tank", "dps": 462.4, "totalDmg": 85600, "activePct": 97.93, "parsePct": 37, "casts": 142, "cpm": 46.0 },
+        { "name": "Cytokine Stormz", "className": "Warrior", "spec": "Protection", "role": "Tank", "dps": 366.3, "totalDmg": 67800, "activePct": 98.42, "parsePct": 57, "casts": 163, "cpm": 52.8 },
+        { "name": "Whiteboi Dru", "className": "Druid", "spec": "Restoration", "role": "Healer", "dps": 19.0, "totalDmg": 3500, "activePct": 16.48, "parsePct": 92, "casts": 79, "cpm": 25.6 },
+        { "name": "Sagad Dawnstone", "className": "Paladin", "spec": "Holy", "role": "Healer", "dps": 9.1, "totalDmg": 1700, "activePct": 59.28, "parsePct": 65, "casts": 68, "cpm": 22.0 },
+        { "name": "Thickee Mouse", "className": "Priest", "spec": "Holy", "role": "Healer", "dps": 6.4, "totalDmg": 1200, "activePct": 12.44, "parsePct": 83, "casts": 84, "cpm": 27.2 },
+        { "name": "Niomia Fairfeather", "className": "Druid", "spec": "Restoration", "role": "Healer", "dps": 0, "totalDmg": 0, "activePct": 0, "parsePct": null, "casts": 65, "cpm": 21.1 }
+      ]
+    },
+    {
+      "key": "ancient-of-decay",
+      "fightId": 12,
+      "bossId": "ancient-of-decay",
+      "bossName": "Ancient of Decay",
+      "shortName": "Ancient (4:04)",
+      "isKill": true,
+      "wipePct": 0,
+      "duration": "4:04",
+      "durationSec": 244,
+      "players": [
+        { "name": "Möjo Sodope", "className": "Rogue", "spec": "Subtlety", "role": "DPS", "dps": 669.8, "totalDmg": 163500, "activePct": 98.05, "parsePct": 65 },
+        { "name": "Brother Chart", "className": "Mage", "spec": "Arcane", "role": "DPS", "dps": 612.4, "totalDmg": 149500, "activePct": 98.18, "parsePct": 90 },
+        { "name": "Mekree Theking", "className": "Rogue", "spec": "Subtlety", "role": "DPS", "dps": 577.7, "totalDmg": 141000, "activePct": 97.96, "parsePct": 40 },
+        { "name": "Frendzy Zone", "className": "Druid", "spec": "Feral", "role": "DPS", "dps": 564.1, "totalDmg": 137700, "activePct": 94.60, "parsePct": 76 },
+        { "name": "Cloud Bane", "className": "Warlock", "spec": "Affliction", "role": "DPS", "dps": 515.6, "totalDmg": 125800, "activePct": 97.61, "parsePct": 49 },
+        { "name": "Lodie Thunderbeard", "className": "Shaman", "spec": "Enhancement", "role": "DPS", "dps": 441.1, "totalDmg": 107700, "activePct": 98.38, "parsePct": 50 },
+        { "name": "Mana Check", "className": "Mage", "spec": "Arcane", "role": "DPS", "dps": 431.3, "totalDmg": 105300, "activePct": 88.52, "parsePct": 47 },
+        { "name": "Zero Focus", "className": "Paladin", "spec": "Retribution", "role": "DPS", "dps": 423.9, "totalDmg": 103500, "activePct": 80.00, "parsePct": 55 },
+        { "name": "Tiny Smoke", "className": "Priest", "spec": "Shadow", "role": "DPS", "dps": 390.8, "totalDmg": 95400, "activePct": 97.74, "parsePct": 28 },
+        { "name": "Jug Oathbrew", "className": "Shaman", "spec": "Enhancement", "role": "DPS", "dps": 353.5, "totalDmg": 86300, "activePct": 97.56, "parsePct": 24 },
+        { "name": "Benzodia Zepine", "className": "Shaman", "spec": "Elemental", "role": "DPS", "dps": 306.3, "totalDmg": 74800, "activePct": 90.68, "parsePct": 21 },
+        { "name": "Tatertot Surprise", "className": "Mage", "spec": "Arcane", "role": "DPS", "dps": 306.1, "totalDmg": 74700, "activePct": 51.58, "parsePct": 18 },
+        { "name": "Aoe Ceo", "className": "Druid", "spec": "Guardian", "role": "Tank", "dps": 273.0, "totalDmg": 66600, "activePct": 99.33, "parsePct": 63 },
+        { "name": "Carlos Mendez", "className": "Hunter", "spec": "Survival", "role": "DPS", "dps": 271.8, "totalDmg": 66300, "activePct": 87.61, "parsePct": 9 },
+        { "name": "Cytokine Stormz", "className": "Warrior", "spec": "Protection", "role": "Tank", "dps": 191.8, "totalDmg": 46800, "activePct": 92.55, "parsePct": 50 },
+        { "name": "Brother Grippy", "className": "Warrior", "spec": "Fury", "role": "DPS", "dps": 136.6, "totalDmg": 33300, "activePct": 34.39, "parsePct": 6 },
+        { "name": "Sagad Dawnstone", "className": "Paladin", "spec": "Holy", "role": "Healer", "dps": 5.6, "totalDmg": 1400, "activePct": 27.03, "parsePct": 82 },
+        { "name": "Whiteboi Dru", "className": "Druid", "spec": "Restoration", "role": "Healer", "dps": 5.4, "totalDmg": 1300, "activePct": 9.84, "parsePct": 81 },
+        { "name": "Thickee Mouse", "className": "Priest", "spec": "Holy", "role": "Healer", "dps": 0.5, "totalDmg": 119, "activePct": 0, "parsePct": 71 }
+      ]
+    },
+    {
+      "key": "time-lost-battalion",
+      "fightId": 18,
+      "bossId": "time-lost-battalion",
+      "bossName": "Time-Lost Battalion",
+      "shortName": "Battalion (6:51)",
+      "isKill": true,
+      "wipePct": 0,
+      "duration": "6:51",
+      "durationSec": 411,
+      "players": [
+        { "name": "Mekree Theking", "className": "Rogue", "spec": "Subtlety", "role": "DPS", "dps": 741.3, "totalDmg": 305200, "activePct": 95.26, "parsePct": 67 },
+        { "name": "Möjo Sodope", "className": "Rogue", "spec": "Subtlety", "role": "DPS", "dps": 658.1, "totalDmg": 270900, "activePct": 97.78, "parsePct": 40 },
+        { "name": "Cloud Bane", "className": "Warlock", "spec": "Affliction", "role": "DPS", "dps": 555.7, "totalDmg": 228800, "activePct": 97.83, "parsePct": 49 },
+        { "name": "Brother Chart", "className": "Mage", "spec": "Arcane", "role": "DPS", "dps": 537.9, "totalDmg": 221400, "activePct": 97.58, "parsePct": 76 },
+        { "name": "Jug Oathbrew", "className": "Shaman", "spec": "Enhancement", "role": "DPS", "dps": 506.7, "totalDmg": 208600, "activePct": 98.31, "parsePct": 42 },
+        { "name": "Lodie Thunderbeard", "className": "Shaman", "spec": "Enhancement", "role": "DPS", "dps": 496.3, "totalDmg": 204300, "activePct": 97.81, "parsePct": 39 },
+        { "name": "Zero Focus", "className": "Paladin", "spec": "Retribution", "role": "DPS", "dps": 460.9, "totalDmg": 189700, "activePct": 97.90, "parsePct": 38 },
+        { "name": "Tatertot Surprise", "className": "Mage", "spec": "Arcane", "role": "DPS", "dps": 450.6, "totalDmg": 185500, "activePct": 86.77, "parsePct": 52 },
+        { "name": "Mana Check", "className": "Mage", "spec": "Arcane", "role": "DPS", "dps": 438.9, "totalDmg": 180700, "activePct": 88.28, "parsePct": 49 },
+        { "name": "Carlos Mendez", "className": "Hunter", "spec": "Survival", "role": "DPS", "dps": 430.9, "totalDmg": 177400, "activePct": 94.52, "parsePct": 26 },
+        { "name": "Tiny Smoke", "className": "Priest", "spec": "Shadow", "role": "DPS", "dps": 423.4, "totalDmg": 174300, "activePct": 97.39, "parsePct": 26 },
+        { "name": "Aoe Ceo", "className": "Druid", "spec": "Guardian", "role": "Tank", "dps": 408.9, "totalDmg": 168300, "activePct": 98.61, "parsePct": 90 },
+        { "name": "Frendzy Zone", "className": "Druid", "spec": "Feral", "role": "DPS", "dps": 377.3, "totalDmg": 155300, "activePct": 68.67, "parsePct": 23 },
+        { "name": "Cytokine Stormz", "className": "Warrior", "spec": "Protection", "role": "Tank", "dps": 251.4, "totalDmg": 103500, "activePct": 96.34, "parsePct": 48 },
+        { "name": "Brother Grippy", "className": "Warrior", "spec": "Fury", "role": "DPS", "dps": 192.9, "totalDmg": 79400, "activePct": 36.43, "parsePct": 8 },
+        { "name": "Benzodia Zepine", "className": "Shaman", "spec": "Elemental", "role": "DPS", "dps": 62.6, "totalDmg": 25800, "activePct": 14.81, "parsePct": 2 },
+        { "name": "Whiteboi Dru", "className": "Druid", "spec": "Restoration", "role": "Healer", "dps": 20.1, "totalDmg": 8300, "activePct": 41.40, "parsePct": 94 },
+        { "name": "Thickee Mouse", "className": "Priest", "spec": "Holy", "role": "Healer", "dps": 14.6, "totalDmg": 6000, "activePct": 27.18, "parsePct": 94 },
+        { "name": "Sagad Dawnstone", "className": "Paladin", "spec": "Holy", "role": "Healer", "dps": 4.7, "totalDmg": 1900, "activePct": 39.24, "parsePct": 61 },
+        { "name": "Niomia Fairfeather", "className": "Druid", "spec": "Restoration", "role": "Healer", "dps": 0.1, "totalDmg": 45, "activePct": 0, "parsePct": 60 }
+      ]
+    },
+    {
+      "key": "sylvestris",
+      "fightId": 28,
+      "bossId": "sylvestris",
+      "bossName": "Sylvestris and Stormwraith",
+      "shortName": "Sylvestris (5:53)",
+      "isKill": true,
+      "wipePct": 0,
+      "duration": "5:53",
+      "durationSec": 353,
+      "players": [
+        { "name": "Mekree Theking", "className": "Rogue", "spec": "Subtlety", "role": "DPS", "dps": 878.5, "totalDmg": 310600, "activePct": 98.93, "parsePct": 71 },
+        { "name": "Möjo Sodope", "className": "Rogue", "spec": "Subtlety", "role": "DPS", "dps": 687.9, "totalDmg": 243300, "activePct": 98.91, "parsePct": 23 },
+        { "name": "Cloud Bane", "className": "Warlock", "spec": "Affliction", "role": "DPS", "dps": 642.0, "totalDmg": 227000, "activePct": 98.31, "parsePct": 44 },
+        { "name": "Frendzy Zone", "className": "Druid", "spec": "Feral", "role": "DPS", "dps": 634.4, "totalDmg": 224300, "activePct": 98.88, "parsePct": 68 },
+        { "name": "Jug Oathbrew", "className": "Shaman", "spec": "Enhancement", "role": "DPS", "dps": 624.9, "totalDmg": 221000, "activePct": 99.20, "parsePct": 53 },
+        { "name": "Brother Chart", "className": "Mage", "spec": "Arcane", "role": "DPS", "dps": 570.3, "totalDmg": 201700, "activePct": 96.38, "parsePct": 84 },
+        { "name": "Zero Focus", "className": "Paladin", "spec": "Retribution", "role": "DPS", "dps": 533.0, "totalDmg": 188500, "activePct": 98.92, "parsePct": 32 },
+        { "name": "Carlos Mendez", "className": "Hunter", "spec": "Survival", "role": "DPS", "dps": 507.8, "totalDmg": 179600, "activePct": 98.96, "parsePct": 27 },
+        { "name": "Aoe Ceo", "className": "Druid", "spec": "Guardian", "role": "Tank", "dps": 483.8, "totalDmg": 171100, "activePct": 99.68, "parsePct": 39 },
+        { "name": "Tiny Smoke", "className": "Priest", "spec": "Shadow", "role": "DPS", "dps": 483.5, "totalDmg": 171000, "activePct": 98.37, "parsePct": 17 },
+        { "name": "Lodie Thunderbeard", "className": "Shaman", "spec": "Enhancement", "role": "DPS", "dps": 470.7, "totalDmg": 166400, "activePct": 70.74, "parsePct": 22 },
+        { "name": "Tatertot Surprise", "className": "Mage", "spec": "Arcane", "role": "DPS", "dps": 402.3, "totalDmg": 142300, "activePct": 72.57, "parsePct": 36 },
+        { "name": "Brother Grippy", "className": "Warrior", "spec": "Fury", "role": "DPS", "dps": 394.4, "totalDmg": 139400, "activePct": 60.32, "parsePct": 15 },
+        { "name": "Cytokine Stormz", "className": "Warrior", "spec": "Protection", "role": "Tank", "dps": 328.9, "totalDmg": 116300, "activePct": 99.52, "parsePct": 50 },
+        { "name": "Mana Check", "className": "Mage", "spec": "Arcane", "role": "DPS", "dps": 327.1, "totalDmg": 115700, "activePct": 89.67, "parsePct": 18 },
+        { "name": "Whiteboi Dru", "className": "Druid", "spec": "Restoration", "role": "Healer", "dps": 11.0, "totalDmg": 3900, "activePct": 25.85, "parsePct": 86 },
+        { "name": "Thickee Mouse", "className": "Priest", "spec": "Holy", "role": "Healer", "dps": 10.1, "totalDmg": 3600, "activePct": 14.30, "parsePct": 87 },
+        { "name": "Sagad Dawnstone", "className": "Paladin", "spec": "Holy", "role": "Healer", "dps": 5.8, "totalDmg": 2000, "activePct": 14.27, "parsePct": 75 },
+        { "name": "Benzodia Zepine", "className": "Shaman", "spec": "Elemental", "role": "Healer", "dps": 4.2, "totalDmg": 1500, "activePct": 22.75, "parsePct": 88 },
+        { "name": "Niomia Fairfeather", "className": "Druid", "spec": "Restoration", "role": "Healer", "dps": 0.6, "totalDmg": 210, "activePct": 3.40, "parsePct": 64 }
+      ]
+    },
+    {
+      "key": "old-gloomlurker",
+      "fightId": 36,
+      "bossId": "old-gloomlurker",
+      "bossName": "Old Gloomlurker",
+      "shortName": "Gloomlurker (3:27)",
+      "isKill": true,
+      "wipePct": 0,
+      "duration": "3:27",
+      "durationSec": 207,
+      "players": [
+        { "name": "Mekree Theking", "className": "Rogue", "spec": "Subtlety", "role": "DPS", "dps": 905.1, "totalDmg": 187900, "activePct": 96.93, "parsePct": 92 },
+        { "name": "Brother Grippy", "className": "Warrior", "spec": "Fury", "role": "DPS", "dps": 790.4, "totalDmg": 164100, "activePct": 96.20, "parsePct": 95 },
+        { "name": "Möjo Sodope", "className": "Rogue", "spec": "Subtlety", "role": "DPS", "dps": 742.0, "totalDmg": 154000, "activePct": 96.98, "parsePct": 69 },
+        { "name": "Lodie Thunderbeard", "className": "Shaman", "spec": "Enhancement", "role": "DPS", "dps": 607.2, "totalDmg": 126100, "activePct": 97.54, "parsePct": 70 },
+        { "name": "Jug Oathbrew", "className": "Shaman", "spec": "Enhancement", "role": "DPS", "dps": 595.5, "totalDmg": 123600, "activePct": 97.23, "parsePct": 67 },
+        { "name": "Frendzy Zone", "className": "Druid", "spec": "Feral", "role": "DPS", "dps": 590.1, "totalDmg": 122500, "activePct": 97.31, "parsePct": 73 },
+        { "name": "Cloud Bane", "className": "Warlock", "spec": "Affliction", "role": "DPS", "dps": 590.0, "totalDmg": 122500, "activePct": 96.90, "parsePct": 70 },
+        { "name": "Carlos Mendez", "className": "Hunter", "spec": "Survival", "role": "DPS", "dps": 576.0, "totalDmg": 119600, "activePct": 96.54, "parsePct": 76 },
+        { "name": "Brother Chart", "className": "Mage", "spec": "Arcane", "role": "DPS", "dps": 550.8, "totalDmg": 114300, "activePct": 96.83, "parsePct": 76 },
+        { "name": "Zero Focus", "className": "Paladin", "spec": "Retribution", "role": "DPS", "dps": 467.1, "totalDmg": 97000, "activePct": 96.94, "parsePct": 34 },
+        { "name": "Tatertot Surprise", "className": "Mage", "spec": "Arcane", "role": "DPS", "dps": 463.4, "totalDmg": 96200, "activePct": 88.38, "parsePct": 50 },
+        { "name": "Aoe Ceo", "className": "Druid", "spec": "Guardian", "role": "Tank", "dps": 458.8, "totalDmg": 95200, "activePct": 98.07, "parsePct": 91 },
+        { "name": "Mana Check", "className": "Mage", "spec": "Arcane", "role": "DPS", "dps": 443.7, "totalDmg": 92100, "activePct": 88.64, "parsePct": 44 },
+        { "name": "Tiny Smoke", "className": "Priest", "spec": "Shadow", "role": "DPS", "dps": 427.3, "totalDmg": 88700, "activePct": 96.59, "parsePct": 22 },
+        { "name": "Cytokine Stormz", "className": "Warrior", "spec": "Protection", "role": "Tank", "dps": 295.9, "totalDmg": 61400, "activePct": 97.68, "parsePct": 62 },
+        { "name": "Whiteboi Dru", "className": "Druid", "spec": "Restoration", "role": "Healer", "dps": 16.3, "totalDmg": 3400, "activePct": 54.41, "parsePct": 93 },
+        { "name": "Benzodia Zepine", "className": "Shaman", "spec": "Elemental", "role": "Healer", "dps": 14.5, "totalDmg": 3000, "activePct": 10.31, "parsePct": 93 },
+        { "name": "Sagad Dawnstone", "className": "Paladin", "spec": "Holy", "role": "Healer", "dps": 14.1, "totalDmg": 2900, "activePct": 29.19, "parsePct": 76 },
+        { "name": "Thickee Mouse", "className": "Priest", "spec": "Holy", "role": "Healer", "dps": 7.8, "totalDmg": 1600, "activePct": 9.11, "parsePct": 89 },
+        { "name": "Niomia Fairfeather", "className": "Druid", "spec": "Restoration", "role": "Healer", "dps": 7.1, "totalDmg": 1500, "activePct": 49.63, "parsePct": 81 }
+      ]
+    },
+    {
+      "key": "gharalis",
+      "fightId": 40,
+      "bossId": "gharalis",
+      "bossName": "Gharalis the Abyssal",
+      "shortName": "Gharalis (3:14)",
+      "isKill": true,
+      "wipePct": 0,
+      "duration": "3:14",
+      "durationSec": 194,
+      "players": [
+        { "name": "Möjo Sodope", "className": "Rogue", "spec": "Subtlety", "role": "DPS", "dps": 674.6, "totalDmg": 131400, "activePct": 98.52, "parsePct": 39 },
+        { "name": "Mekree Theking", "className": "Rogue", "spec": "Subtlety", "role": "DPS", "dps": 674.2, "totalDmg": 131300, "activePct": 96.78, "parsePct": 39 },
+        { "name": "Tatertot Surprise", "className": "Mage", "spec": "Arcane", "role": "DPS", "dps": 619.8, "totalDmg": 120700, "activePct": 97.61, "parsePct": 81 },
+        { "name": "Lodie Thunderbeard", "className": "Shaman", "spec": "Enhancement", "role": "DPS", "dps": 617.2, "totalDmg": 120200, "activePct": 87.70, "parsePct": 71 },
+        { "name": "Brother Grippy", "className": "Warrior", "spec": "Fury", "role": "DPS", "dps": 599.2, "totalDmg": 116700, "activePct": 98.98, "parsePct": 76 },
+        { "name": "Cloud Bane", "className": "Warlock", "spec": "Affliction", "role": "DPS", "dps": 592.8, "totalDmg": 115500, "activePct": 97.83, "parsePct": 45 },
+        { "name": "Zero Focus", "className": "Paladin", "spec": "Retribution", "role": "DPS", "dps": 583.8, "totalDmg": 113700, "activePct": 92.83, "parsePct": 62 },
+        { "name": "Brother Chart", "className": "Mage", "spec": "Arcane", "role": "DPS", "dps": 537.4, "totalDmg": 104600, "activePct": 80.79, "parsePct": 56 },
+        { "name": "Carlos Mendez", "className": "Hunter", "spec": "Survival", "role": "DPS", "dps": 496.0, "totalDmg": 96600, "activePct": 92.59, "parsePct": 42 },
+        { "name": "Frendzy Zone", "className": "Druid", "spec": "Feral", "role": "DPS", "dps": 483.2, "totalDmg": 94100, "activePct": 86.43, "parsePct": 31 },
+        { "name": "Mana Check", "className": "Mage", "spec": "Arcane", "role": "DPS", "dps": 436.2, "totalDmg": 84900, "activePct": 96.71, "parsePct": 27 },
+        { "name": "Tiny Smoke", "className": "Priest", "spec": "Shadow", "role": "DPS", "dps": 423.3, "totalDmg": 82400, "activePct": 96.70, "parsePct": 9 },
+        { "name": "Jug Oathbrew", "className": "Shaman", "spec": "Enhancement", "role": "DPS", "dps": 403.1, "totalDmg": 78500, "activePct": 92.79, "parsePct": 15 },
+        { "name": "Benzodia Zepine", "className": "Shaman", "spec": "Elemental", "role": "DPS", "dps": 385.9, "totalDmg": 75100, "activePct": 86.81, "parsePct": 15 },
+        { "name": "Aoe Ceo", "className": "Druid", "spec": "Guardian", "role": "Tank", "dps": 359.6, "totalDmg": 70000, "activePct": 97.95, "parsePct": 76 },
+        { "name": "Cytokine Stormz", "className": "Warrior", "spec": "Protection", "role": "Tank", "dps": 232.4, "totalDmg": 45300, "activePct": 80.95, "parsePct": 44 },
+        { "name": "Whiteboi Dru", "className": "Druid", "spec": "Restoration", "role": "Healer", "dps": 32.3, "totalDmg": 6300, "activePct": 34.53, "parsePct": 96 },
+        { "name": "Niomia Fairfeather", "className": "Druid", "spec": "Restoration", "role": "Healer", "dps": 5.7, "totalDmg": 1100, "activePct": 15.33, "parsePct": 71 },
+        { "name": "Sagad Dawnstone", "className": "Paladin", "spec": "Holy", "role": "Healer", "dps": 4.5, "totalDmg": 881, "activePct": 23.96, "parsePct": 48 },
+        { "name": "Thickee Mouse", "className": "Priest", "spec": "Holy", "role": "Healer", "dps": 2.8, "totalDmg": 552, "activePct": 1.95, "parsePct": 61 }
+      ]
+    }
+  ],
+  "rotations": [
+    {
+      "name": "Mana Check",
+      "className": "Mage",
+      "spec": "Arcane",
+      "priority": "HIGH",
+      "estGainDps": 160,
+      "kathrisDps": 360.0,
+      "kathrisParse": 7,
+      "kathrisActive": 70.96,
+      "kathrisCpm": 29.7,
+      "bandalarDps": 680.9,
+      "bandalarParse": 40,
+      "bandalarActive": 82.95,
+      "bandalarCpm": 29.2,
+      "topCasts": [
+        { "spell": "Arcane Missiles", "count": 33 },
+        { "spell": "Arcane Blast", "count": 24 },
+        { "spell": "Arcane Explosion", "count": 21 },
+        { "spell": "Fire Blast", "count": 17 },
+        { "spell": "Shoot (Wand)", "count": 10 },
+        { "spell": "Remove Lesser Curse", "count": 9 },
+        { "spell": "Pyroblast", "count": 7 }
+      ],
+      "metaTarget": "Arcane Blast -> Arcane Missiles on Missile Barrage -> Fire Blast on movement; Evocation/Mana Gem instead of wanding.",
+      "leaks": [
+        "Only 33 Arcane Missiles vs Tatertot's 63 (-30 casts) on the exact same spec and fight.",
+        "70.96% active time (-21.8% below Tatertot) plus 10 Wand Shoots and 21 Arcane Explosions.",
+        "Also lowest Arcane Mage uptime on Bandalar (82.95% vs 96.37%)."
+      ],
+      "action": "Cut downtime & wand casts; use Mana Gem/Evocation on CD and funnel GCDs into Arcane Blast -> Arcane Missiles."
+    },
+    {
+      "name": "Jug Oathbrew",
+      "className": "Shaman",
+      "spec": "Enhancement",
+      "priority": "HIGH",
+      "estGainDps": 150,
+      "kathrisDps": 405.3,
+      "kathrisParse": 11,
+      "kathrisActive": 87.64,
+      "kathrisCpm": 18.3,
+      "bandalarDps": 795.1,
+      "bandalarParse": 49,
+      "bandalarActive": 98.23,
+      "bandalarCpm": 25.6,
+      "topCasts": [
+        { "spell": "Stormstrike", "count": 27 },
+        { "spell": "Earth Shock", "count": 20 },
+        { "spell": "Maelstrom Ready!", "count": 11 },
+        { "spell": "Lightning Bolt", "count": 10 },
+        { "spell": "Fire Nova", "count": 7 },
+        { "spell": "Magma Totem", "count": 5 }
+      ],
+      "metaTarget": "Stormstrike on CD -> 5-stack Maelstrom Lightning Bolt -> Flame Shock uptime -> Earth Shock filler + Searing/Magma Totem + Fire Nova.",
+      "leaks": [
+        "178 DPS behind Lodie Thunderbeard (405.3 vs 583.4) playing the exact same 17/34/0 spec.",
+        "Zero Flame Shocks and zero Searing Totems in top casts (Lodie cast 11 Flame Shocks + 3 Searing Totems).",
+        "Lowest DPS CPM in the raid on Kathris (18.3 CPM, 85 total casts vs Lodie's 107)."
+      ],
+      "action": "Keep Flame Shock ticking 100%, drop Searing Totem on single-target, and press shocks/Fire Nova on cooldown."
+    },
+    {
+      "name": "Tiny Smoke",
+      "className": "Priest",
+      "spec": "Shadow",
+      "priority": "HIGH",
+      "estGainDps": 140,
+      "kathrisDps": 360.5,
+      "kathrisParse": 9,
+      "kathrisActive": 96.16,
+      "kathrisCpm": 21.9,
+      "bandalarDps": 542.9,
+      "bandalarParse": 20,
+      "bandalarActive": 96.86,
+      "bandalarCpm": 31.4,
+      "topCasts": [
+        { "spell": "Mind Flay", "count": 40 },
+        { "spell": "Shadow Word: Pain", "count": 17 },
+        { "spell": "Power Word: Shield", "count": 14 },
+        { "spell": "Mind Blast", "count": 13 },
+        { "spell": "Devouring Plague", "count": 8 },
+        { "spell": "Vampiric Embrace", "count": 4 },
+        { "spell": "Shadow Word: Death", "count": 3 }
+      ],
+      "metaTarget": "Keep SW:P + Devouring Plague up -> Mind Blast every 5.5s on CD -> Shadow Word: Death -> Mind Flay filler.",
+      "leaks": [
+        "Only 13 Mind Blasts in 4:39 (with 5/5 Imp. Mind Blast, 30-35 casts are expected -> missing ~18 casts).",
+        "Spent 14 GCDs on Power Word: Shield (more than Mind Blast!) and only 3 Shadow Word: Deaths.",
+        "High uptime (96.2% active) proves the gap is rotation + missing enchants (only 2/19 enchanted)."
+      ],
+      "action": "Cast Mind Blast on cooldown (30+ per fight), cut defensive PW:S spam, and finish cheap enchants."
+    },
+    {
+      "name": "Carlos Mendez",
+      "className": "Hunter",
+      "spec": "Survival",
+      "priority": "HIGH",
+      "estGainDps": 130,
+      "kathrisDps": 372.4,
+      "kathrisParse": 8,
+      "kathrisActive": 85.87,
+      "kathrisCpm": 27.3,
+      "bandalarDps": 558.3,
+      "bandalarParse": 13,
+      "bandalarActive": 97.23,
+      "bandalarCpm": 28.9,
+      "topCasts": [
+        { "spell": "Auto Shot", "count": 51 },
+        { "spell": "Arcane Shot", "count": 31 },
+        { "spell": "Aimed Shot", "count": 10 },
+        { "spell": "Serpent Sting", "count": 10 },
+        { "spell": "Mongoose Bite", "count": 5 },
+        { "spell": "Explosive Trap", "count": 4 },
+        { "spell": "Multi-Shot", "count": 3 }
+      ],
+      "metaTarget": "Hunter's Mark + Explosive Trap -> Aimed Shot on CD -> Multi-Shot on CD -> weave Auto Shots without clipping; avoid Arcane Shot spam.",
+      "leaks": [
+        "31 Arcane Shots vs only 10 Aimed Shots and 3 Multi-Shots in 4:39.",
+        "Only 51 Auto Shots in 279s (~11/min) suggests heavy Auto Shot clipping or movement downtime.",
+        "Missing Deadly Aspects (0/5) in Survival talent tree."
+      ],
+      "action": "Replace Arcane Shot filler with Aimed Shot + Multi-Shot on cooldown, stop clipping Auto Shots, and spec Deadly Aspects 5/5."
+    },
+    {
+      "name": "Brother Grippy",
+      "className": "Warrior",
+      "spec": "Fury",
+      "priority": "HIGH",
+      "estGainDps": 125,
+      "kathrisDps": 420.7,
+      "kathrisParse": 12,
+      "kathrisActive": 96.09,
+      "kathrisCpm": 30.5,
+      "bandalarDps": 818.3,
+      "bandalarParse": 70,
+      "bandalarActive": 98.15,
+      "bandalarCpm": 41.2,
+      "topCasts": [
+        { "spell": "Heroic Strike", "count": 36 },
+        { "spell": "Execute", "count": 25 },
+        { "spell": "Whirlwind", "count": 20 },
+        { "spell": "Bloodthirst", "count": 16 },
+        { "spell": "Reckless Swings", "count": 16 },
+        { "spell": "Berserker Rage", "count": 7 },
+        { "spell": "Cleave", "count": 7 }
+      ],
+      "metaTarget": "Bloodthirst strictly every 6s -> Whirlwind on CD -> Heroic Strike only to dump excess rage -> Execute sub-20% without starving Bloodthirst.",
+      "leaks": [
+        "Only 16 Bloodthirsts in 4:39 (6s CD allows ~36-40 casts -> missing 20+ Bloodthirsts!).",
+        "Cast 36 Heroic Strikes + 25 Executes ahead of Bloodthirst, dropping CPM from 41.2 (Bandalar) to 30.5.",
+        "Early deaths on Ancient of Decay (34% active) and Battalion (36% active) tanked overall night DPS."
+      ],
+      "action": "Press Bloodthirst first on every 6s cooldown (even during Execute if AP is high) and stay alive on AoE bosses."
+    },
+    {
+      "name": "Brother Chart",
+      "className": "Mage",
+      "spec": "Arcane",
+      "priority": "MEDIUM",
+      "estGainDps": 120,
+      "kathrisDps": 466.7,
+      "kathrisParse": 12,
+      "kathrisActive": 75.01,
+      "kathrisCpm": 36.6,
+      "bandalarDps": 524.2,
+      "bandalarParse": 16,
+      "bandalarActive": 53.28,
+      "bandalarCpm": 28.5,
+      "topCasts": [
+        { "spell": "Arcane Missiles", "count": 60 },
+        { "spell": "Arcane Blast", "count": 24 },
+        { "spell": "Fire Blast", "count": 24 },
+        { "spell": "Arcane Explosion", "count": 12 },
+        { "spell": "Remove Lesser Curse", "count": 11 },
+        { "spell": "Pyroblast", "count": 10 },
+        { "spell": "Shoot (Wand)", "count": 8 }
+      ],
+      "metaTarget": "Arcane Blast -> Arcane Missiles on proc -> survive mechanics; great 90% parse on Ancient of Decay proves high ceiling.",
+      "leaks": [
+        "Died at 2:28 to Fractured Soul on Kathris Wipe 6 (75% active) and died mid-fight on Bandalar (53% active).",
+        "8 Wand Shoots after battle rez ate DPS during the burn phase."
+      ],
+      "action": "Use Ice Block / Healthstone / mana pot earlier on Fractured Soul; rotation is already strong (60 Missiles + 11 dispels)."
+    },
+    {
+      "name": "Zero Focus",
+      "className": "Paladin",
+      "spec": "Retribution",
+      "priority": "MEDIUM",
+      "estGainDps": 100,
+      "kathrisDps": 442.1,
+      "kathrisParse": 12,
+      "kathrisActive": 80.71,
+      "kathrisCpm": 28.4,
+      "bandalarDps": 768.2,
+      "bandalarParse": 65,
+      "bandalarActive": 96.69,
+      "bandalarCpm": 37.3,
+      "topCasts": [
+        { "spell": "Judgement", "count": 29 },
+        { "spell": "Holy Strike", "count": 22 },
+        { "spell": "Seal of Command", "count": 18 },
+        { "spell": "Consecration", "count": 14 },
+        { "spell": "Seal of Righteousness", "count": 9 },
+        { "spell": "Hammer of Wrath", "count": 8 },
+        { "spell": "Exorcism", "count": 5 }
+      ],
+      "metaTarget": "Keep Seal of Command active -> Judgement + Holy Strike on CD -> Exorcism on Undead/Demons -> Hammer of Wrath sub-20%.",
+      "leaks": [
+        "80.71% active on Kathris (-16% below Bandalar's 96.69%), dropping CPM from 37.3 to 28.4.",
+        "Mixed 9 Seal of Righteousness casts with Seal of Command and only 22 Holy Strikes / 5 Exorcisms in 4:39."
+      ],
+      "action": "Stay glued to boss during movement, press Holy Strike on every CD, and keep Seal of Command consistent."
+    },
+    {
+      "name": "Cloud Bane",
+      "className": "Warlock",
+      "spec": "Affliction",
+      "priority": "MEDIUM",
+      "estGainDps": 90,
+      "kathrisDps": 503.7,
+      "kathrisParse": 11,
+      "kathrisActive": 96.10,
+      "kathrisCpm": 19.1,
+      "bandalarDps": 809.8,
+      "bandalarParse": 72,
+      "bandalarActive": 97.79,
+      "bandalarCpm": 22.4,
+      "topCasts": [
+        { "spell": "Wrack", "count": 35 },
+        { "spell": "Corruption", "count": 14 },
+        { "spell": "Bane of Agony", "count": 12 },
+        { "spell": "Life Tap", "count": 10 },
+        { "spell": "Siphon Life", "count": 8 },
+        { "spell": "Curse of the Elements", "count": 3 },
+        { "spell": "Hellfire", "count": 3 }
+      ],
+      "metaTarget": "100% Curse of Elements + Corruption + Bane of Agony + Siphon Life -> spam Wrack/Shadow Bolt filler; Life Tap during movement.",
+      "leaks": [
+        "19.1 CPM (77.8% cast active) leaves ~22% of GCDs unused between channels.",
+        "3 Hellfire casts on Kathris risked self-damage during Malady/Haunt rot."
+      ],
+      "action": "Queue next Wrack/DoT with zero gap after channels, Life Tap while moving, and skip Hellfire during heavy raid damage."
+    },
+    {
+      "name": "Frendzy Zone",
+      "className": "Druid",
+      "spec": "Feral",
+      "priority": "MEDIUM",
+      "estGainDps": 85,
+      "kathrisDps": 491.5,
+      "kathrisParse": 38,
+      "kathrisActive": 95.68,
+      "kathrisCpm": 26.2,
+      "bandalarDps": 750.6,
+      "bandalarParse": 84,
+      "bandalarActive": 98.21,
+      "bandalarCpm": 38.3,
+      "topCasts": [
+        { "spell": "Shred", "count": 39 },
+        { "spell": "Rake", "count": 31 },
+        { "spell": "Shifting Power", "count": 19 },
+        { "spell": "Rip", "count": 15 },
+        { "spell": "Faerie Fire", "count": 5 },
+        { "spell": "Claw", "count": 4 },
+        { "spell": "Ferocious Bite", "count": 2 }
+      ],
+      "metaTarget": "Keep Faerie Fire + Rip + Rake ticking without clipping -> Shred filler + powershift -> spec Leader of the Pack (1/1).",
+      "leaks": [
+        "31 Rakes in 4:39 (average 1 Rake every 9s) indicates frequent early Rake clipping instead of higher-damage Shreds.",
+        "Missing Leader of the Pack (0/1) talent — costs both personal crit and +3% crit for his entire melee group."
+      ],
+      "action": "Let Rake finish ticking before re-applying, shift those energy pools into Shred, and respec to grab Leader of the Pack."
+    },
+    {
+      "name": "Benzodia Zepine",
+      "className": "Shaman",
+      "spec": "Elemental",
+      "priority": "MEDIUM",
+      "estGainDps": 85,
+      "kathrisDps": 411.7,
+      "kathrisParse": 17,
+      "kathrisActive": 80.26,
+      "kathrisCpm": 23.7,
+      "bandalarDps": 716.1,
+      "bandalarParse": 33,
+      "bandalarActive": 94.91,
+      "bandalarCpm": 25.6,
+      "topCasts": [
+        { "spell": "Lightning Bolt", "count": 72 },
+        { "spell": "Earth Shock", "count": 15 },
+        { "spell": "Flame Shock", "count": 5 },
+        { "spell": "Magma Totem", "count": 4 },
+        { "spell": "Fire Nova", "count": 3 },
+        { "spell": "Searing Totem", "count": 3 },
+        { "spell": "Chain Lightning", "count": 2 }
+      ],
+      "metaTarget": "Keep Flame Shock + Searing Totem up -> Chain Lightning on CD (especially on adds) -> Lightning Bolt filler -> Earth Shock on movement.",
+      "leaks": [
+        "Only 2 Chain Lightnings and 5 Flame Shocks across 4:39.",
+        "80.26% damage active time on Kathris (-14.6% below Bandalar)."
+      ],
+      "action": "Weave Chain Lightning on cooldown, keep Flame Shock up, and reduce movement downtime."
+    },
+    {
+      "name": "Möjo Sodope",
+      "className": "Rogue",
+      "spec": "Subtlety",
+      "priority": "MEDIUM",
+      "estGainDps": 80,
+      "kathrisDps": 532.2,
+      "kathrisParse": 14,
+      "kathrisActive": 96.44,
+      "kathrisCpm": 27.5,
+      "bandalarDps": 767.5,
+      "bandalarParse": 37,
+      "bandalarActive": 97.86,
+      "bandalarCpm": 32.7,
+      "topCasts": [
+        { "spell": "Hemorrhage", "count": 53 },
+        { "spell": "Shank", "count": 19 },
+        { "spell": "Death Mark", "count": 12 },
+        { "spell": "Garrote", "count": 8 },
+        { "spell": "Rupture", "count": 8 },
+        { "spell": "Ghostly Strike", "count": 7 },
+        { "spell": "Kick", "count": 4 }
+      ],
+      "metaTarget": "Keep Rupture/Garrote rolling -> Death Mark + Shank on CD -> Hemorrhage builder without energy capping.",
+      "leaks": [
+        "91 DPS behind Mekree Theking (532.2 vs 623.1) on the same Subtlety spec.",
+        "14 fewer Hemorrhages (53 vs 67) and 2 fewer Death Marks (12 vs 14) despite 96.4% active time."
+      ],
+      "action": "Avoid energy capping during movement so Hemorrhage and Death Mark cast counts match Mekree's pace."
+    },
+    {
+      "name": "Tatertot Surprise",
+      "className": "Mage",
+      "spec": "Arcane",
+      "priority": "LOW",
+      "estGainDps": 55,
+      "kathrisDps": 541.3,
+      "kathrisParse": 30,
+      "kathrisActive": 92.76,
+      "kathrisCpm": 38.3,
+      "bandalarDps": 879.0,
+      "bandalarParse": 76,
+      "bandalarActive": 96.37,
+      "bandalarCpm": 35.7,
+      "topCasts": [
+        { "spell": "Arcane Missiles", "count": 63 },
+        { "spell": "Arcane Blast", "count": 27 },
+        { "spell": "Fire Blast", "count": 21 },
+        { "spell": "Arcane Explosion", "count": 19 },
+        { "spell": "Missile Barrage", "count": 11 },
+        { "spell": "Arcane Wrath", "count": 11 },
+        { "spell": "Remove Lesser Curse", "count": 8 },
+        { "spell": "Pyroblast", "count": 8 }
+      ],
+      "metaTarget": "Top Mage benchmark in raid (38.3 CPM, 63 Missiles, 8 dispels). Clean up early deaths on Ancient/Sylvestris.",
+      "leaks": [
+        "Solid Kathris & Bandalar execution (76% parse on Bandalar), but early deaths on Ancient of Decay (51.6% active) and Sylvestris (72.6% active) lowered night average."
+      ],
+      "action": "Keep Kathris cast rhythm (38+ CPM) and play safer on Ancient of Decay spores to hold top-3 overall DPS."
+    },
+    {
+      "name": "Lodie Thunderbeard",
+      "className": "Shaman",
+      "spec": "Enhancement",
+      "priority": "LOW",
+      "estGainDps": 45,
+      "kathrisDps": 583.4,
+      "kathrisParse": 64,
+      "kathrisActive": 89.42,
+      "kathrisCpm": 23.0,
+      "bandalarDps": 940.2,
+      "bandalarParse": 75,
+      "bandalarActive": 97.67,
+      "bandalarCpm": 29.8,
+      "topCasts": [
+        { "spell": "Stormstrike", "count": 28 },
+        { "spell": "Earth Shock", "count": 22 },
+        { "spell": "Lightning Bolt", "count": 13 },
+        { "spell": "Maelstrom Ready!", "count": 13 },
+        { "spell": "Flame Shock", "count": 11 },
+        { "spell": "Fire Nova", "count": 9 },
+        { "spell": "Searing Totem", "count": 3 }
+      ],
+      "metaTarget": "#1 Raid DPS on Bandalar (940.2) and #2 on Kathris (583.4, 64% parse) + 9 interrupts.",
+      "leaks": [
+        "89.4% active on Kathris and 70.7% active on Sylvestris left a bit of uptime on the table."
+      ],
+      "action": "Share your Flame Shock + Searing Totem weave with Jug Oathbrew; stay alive on Sylvestris for consistent 70+ parses."
+    },
+    {
+      "name": "Mekree Theking",
+      "className": "Rogue",
+      "spec": "Subtlety",
+      "priority": "LOW",
+      "estGainDps": 35,
+      "kathrisDps": 623.1,
+      "kathrisParse": 46,
+      "kathrisActive": 95.26,
+      "kathrisCpm": 29.2,
+      "bandalarDps": 910.7,
+      "bandalarParse": 72,
+      "bandalarActive": 96.85,
+      "bandalarCpm": 34.7,
+      "topCasts": [
+        { "spell": "Hemorrhage", "count": 67 },
+        { "spell": "Shank", "count": 20 },
+        { "spell": "Death Mark", "count": 14 },
+        { "spell": "Rupture", "count": 9 },
+        { "spell": "Garrote", "count": 7 },
+        { "spell": "Ghostly Strike", "count": 6 },
+        { "spell": "Kick", "count": 4 }
+      ],
+      "metaTarget": "#1 Overall Raid DPS and #1 Interrupts (15 across Kathris wipes) with 95-99% active uptime across all 7 fights.",
+      "leaks": [
+        "Very clean execution (92% parse on Gloomlurker, 72% on Bandalar). Minor cooldown alignment gain on Gharalis (39% parse)."
+      ],
+      "action": "Model benchmark for melee uptime and Kick discipline; sync Death Mark windows with trinkets/buffs."
+    }
+  ],
+  "overallOptimizations": [
+    {
+      "rank": 1,
+      "title": "Beat Kathris Before 4:22 Malady (+264 Raid DPS Needed)",
+      "impact": "Instant 7/13 Clear",
+      "category": "Progression Wall",
+      "detail": "Wipe 6 ended at 3.6% (~73.7k HP) when Malady deleted 14 raiders in 1 second at 4:22. Adding just +19 DPS per DPS player kills Kathris before that final Malady wave even lands."
+    },
+    {
+      "rank": 2,
+      "title": "Close Same-Spec Mirror Gaps (-449 DPS Lost Across 3 Pairs)",
+      "impact": "+400 to +450 Raid DPS",
+      "category": "Rotation Mirrors",
+      "detail": "Same spec, same raid on Kathris: Tatertot (541) vs Mana Check (360) = -181 DPS; Lodie (583) vs Jug (405) = -178 DPS; Mekree (623) vs Möjo (532) = -91 DPS. Copying top cast counts is free DPS."
+    },
+    {
+      "rank": 3,
+      "title": "Press Core Cooldowns on CD (Mind Blast, Bloodthirst, Aimed Shot)",
+      "impact": "+380 to +420 Raid DPS",
+      "category": "Core Rotation",
+      "detail": "On Kathris (4:39): Tiny Smoke cast only 13 Mind Blasts (and 14 PW:Shields), Brother Grippy cast only 16 Bloodthirsts, and Carlos Mendez cast 31 Arcane Shots vs 10 Aimed Shots."
+    },
+    {
+      "rank": 4,
+      "title": "Cut Mid-Fight Deaths on Farm & Progression Bosses",
+      "impact": "+250 to +350 Raid DPS",
+      "category": "Survivability",
+      "detail": "Early deaths tanked active time: Brother Chart (53% Bandalar, 75% Kathris), Brother Grippy (34% Ancient, 36% Battalion), Tatertot (52% Ancient), Frendzy (69% Battalion). Alive DPS = free parses."
+    },
+    {
+      "rank": 5,
+      "title": "Assign 3-Person Shrouding Bolt Kick Rotation + Fast Malady Dispels",
+      "impact": "-333k Raid Damage",
+      "category": "Mechanics",
+      "detail": "34 Shrouding Bolts landed across 6 Kathris wipes (4.2k avg hit, 8 deaths). Mekree (15), Lodie (9), and Möjo (9) led kicks; adding Jug/Grippy backup stops burst deaths."
+    },
+    {
+      "rank": 6,
+      "title": "Finish Missing Enchants & Key Raid Talents",
+      "impact": "+200+ Raid DPS",
+      "category": "Prep & Talents",
+      "detail": "Tiny Smoke (2/19 enchants), Frendzy Zone (missing Leader of the Pack 0/1 = +3% crit for whole melee group), and Carlos Mendez (missing Deadly Aspects 0/5) are guaranteed passive gains."
+    }
+  ]
+}

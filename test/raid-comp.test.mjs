@@ -119,17 +119,94 @@ describe('RECRUITMENT_PRIORITIES', () => {
 });
 
 describe('GUILD_GUIDELINES', () => {
-  it('is a structured 1-pager with the five sections', () => {
+  it('is a structured 1-pager with seven in-depth sections', () => {
+    assert.equal(GUILD_GUIDELINES.title, 'Guild Expectations & Loot Guidelines (Recruit 1-Pager)');
+    assert.ok(GUILD_GUIDELINES.welcome.includes('Suppressed'));
+    assert.ok(GUILD_GUIDELINES.welcome.toLowerCase().includes('zero drama'));
+    assert.equal(GUILD_GUIDELINES.sections.length, 7);
+    assert.deepEqual(
+      GUILD_GUIDELINES.sections.map((s) => s.id),
+      [
+        'raid-prep-enchants',
+        'spec-talent-rotation',
+        'mechanics-comms-addons',
+        'loot-dispute-process',
+        'attendance-team-first',
+        'week-1-2-mindset',
+        'who-to-whisper',
+      ],
+    );
     const titles = GUILD_GUIDELINES.sections.map((s) => s.title).join(' | ');
-    for (const needle of ['Raid Prep', 'Enchants', 'Rotation Readiness', 'Mechanics', 'Team-First', 'Loot Dispute', 'Week 1-2']) {
+    for (const needle of ['Raid Prep', 'Enchants', 'Log Reviews', 'Mechanics', 'Team-First', 'Loot', 'Week 1-2', 'Who to Whisper']) {
       assert.ok(titles.includes(needle), needle);
     }
     for (const section of GUILD_GUIDELINES.sections) {
-      assert.ok(Array.isArray(section.points) && section.points.length > 0, section.title);
+      assert.ok(section.summary && section.summary.length > 10, section.id);
+      assert.ok(section.points.length >= 4 && section.points.length <= 5, `${section.id}: ${section.points.length} points`);
+    }
+    const prep = GUILD_GUIDELINES.sections[0].points.join(' ');
+    for (const needle of ['15 minutes early', '/enchants', 'flask', 'buff food', 'bandages', 'repair gold']) {
+      assert.ok(prep.includes(needle), needle);
+    }
+    const spec = GUILD_GUIDELINES.sections[1].points.join(' ');
+    for (const needle of ['/roster', '/raids/analysis', 'Aoe Ceo']) assert.ok(spec.includes(needle), needle);
+    const mechs = GUILD_GUIDELINES.sections[2].points.join(' ');
+    for (const needle of ['Mechanics always beat parse', 'Kathris Malady', 'Shrouding Bolt']) {
+      assert.ok(mechs.includes(needle), needle);
     }
     const loot = GUILD_GUIDELINES.sections.find((s) => s.title.includes('Loot'));
     assert.ok(loot.points.join(' ').toLowerCase().includes('officer'));
     assert.ok(loot.points.join(' ').toLowerCase().includes('after raid'));
+    assert.ok(loot.points.join(' ').includes('/loot'));
+    const attendance = GUILD_GUIDELINES.sections[4].points.join(' ');
+    for (const needle of ['20-man Hyjal', '10-man Barrow Deeps']) assert.ok(attendance.includes(needle), needle);
+    const trial = GUILD_GUIDELINES.sections[5].points.join(' ');
+    assert.ok(trial.includes('full Raider rank'));
+    const whisper = GUILD_GUIDELINES.sections[6].points.join(' ');
+    for (const name of ['Aoe Ceo', 'Cytokine Stormz', 'Whiteboi Dru', 'Thickee Mouse', 'Mekree Theking', 'Lodie Thunderbeard', 'Tatertot Surprise', 'Cloud Bane']) {
+      assert.ok(whisper.includes(name), name);
+    }
+  });
+
+  it('lists verified leadership and role mentor contacts without inventing a GM toon', () => {
+    assert.equal(GUILD_GUIDELINES.contacts.length, 4);
+    const [gm, officer, melee, casters] = GUILD_GUIDELINES.contacts;
+    assert.equal(gm.roleTitle, 'Guild Master & Recruiting');
+    assert.equal(gm.icon, 'inv_crown_01');
+    assert.ok(gm.fallbackText.includes('GM (Discord: mc757)'), gm.fallbackText);
+    assert.deepEqual(gm.players, []);
+    assert.ok(!GUILD_GUIDELINES.contacts.flatMap((c) => c.players).some((p) => p.name === 'mc757'));
+    assert.equal(officer.roleTitle, 'Officer & Raid Analysis');
+    assert.deepEqual(
+      officer.players.map((p) => [p.name, p.className]),
+      [['Aoe Ceo', 'Druid']],
+    );
+    assert.deepEqual(
+      melee.players.map((p) => [p.name, p.className]),
+      [['Cytokine Stormz', 'Warrior'], ['Mekree Theking', 'Rogue'], ['Lodie Thunderbeard', 'Shaman']],
+    );
+    assert.deepEqual(
+      casters.players.map((p) => [p.name, p.className]),
+      [['Whiteboi Dru', 'Druid'], ['Thickee Mouse', 'Priest'], ['Tatertot Surprise', 'Mage'], ['Cloud Bane', 'Warlock']],
+    );
+    for (const card of GUILD_GUIDELINES.contacts) {
+      assert.ok(card.roleBadge && card.icon && card.fallbackText, card.roleTitle);
+      for (const player of card.players) assert.ok(player.name && player.className && player.note, player.name);
+    }
+  });
+
+  it('lists the five quick-link hub shortcuts', () => {
+    assert.deepEqual(
+      GUILD_GUIDELINES.quickLinks.map((l) => [l.label, l.route, l.icon]),
+      [
+        ['Enchants Floor', '/enchants', 'inv_enchant_formulagood_01'],
+        ['Roster & Talents', '/roster', 'ability_marksmanship'],
+        ['Loot Council', '/loot', 'inv_misc_coin_02'],
+        ['Raid Analysis', '/raids/analysis', 'ability_dualwield'],
+        ['Hyjal Boss Guide', '/raids/hyjal', 'inv_shield_06'],
+      ],
+    );
+    for (const link of GUILD_GUIDELINES.quickLinks) assert.ok(link.sub, link.label);
   });
 });
 

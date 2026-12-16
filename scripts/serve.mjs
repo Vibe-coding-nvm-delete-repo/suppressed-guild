@@ -61,7 +61,7 @@ function resolveSafePath(rawUrl, publicDir, srcDir) {
   const targetPath = resolveInsideDir(publicDir, resolvePublicRel(decoded));
   if (!targetPath) return null;
   const isHyjal = decoded.startsWith('/hyjal/') || decoded.startsWith('/raids/hyjal');
-  return { targetPath, isCleanSpaRoute: !isHyjal && /^\/[^/.]+\/?$/.test(decoded) };
+  return { targetPath, isCleanSpaRoute: !isHyjal && (/^\/[^/.]+\/?$/.test(decoded) || /^\/raids\/analysis\/?$/.test(decoded)) };
 }
 
 async function resolveTargetFile(resolved, publicDir) {

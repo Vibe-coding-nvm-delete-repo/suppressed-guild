@@ -14,6 +14,41 @@ function rawHttpGet(port, rawPath) {
   });
 }
 
+async function fetchRoute(baseUrl, route) {
+  const res = await fetch(`${baseUrl}${route}`);
+  assert.equal(res.status, 200, `Expected 200 for ${route}`);
+  const body = await res.text();
+  assert.ok(body.length > 0, `Expected non-empty body for ${route}`);
+  return { res, body };
+}
+
+async function assertAssetRoute(baseUrl, route) {
+  await fetchRoute(baseUrl, route);
+}
+
+async function assertHtmlRoute(baseUrl, route) {
+  const { res, body } = await fetchRoute(baseUrl, route);
+  assert.match(res.headers.get('content-type') || '', /text\/html/i, `Expected HTML content-type for ${route}`);
+  assert.match(body, /<title>.*<\/title>/i, `Expected SPA index.html for ${route}`);
+  return body;
+}
+
+async function assertNewsRoute(baseUrl, route) {
+  const { body } = await fetchRoute(baseUrl, route);
+  const news = JSON.parse(body);
+  assert.ok(news.serverStatus?.realm === 'US PvP', 'Expected serverStatus.realm in news.json');
+  assert.ok(Array.isArray(news.wowheadNews), 'Expected wowheadNews array in news.json');
+  assert.ok(Array.isArray(news.bluePosts), 'Expected bluePosts array in news.json');
+}
+
+async function assertChangelogRoute(baseUrl, route) {
+  const { res, body } = await fetchRoute(baseUrl, route);
+  const changelog = JSON.parse(body);
+  assert.match(res.headers.get('content-type') || '', /application\/json/i, 'Expected JSON for changelog.json');
+  assert.ok(Array.isArray(changelog.events), 'Expected events array in changelog.json');
+  assert.ok(Array.isArray(changelog.majorEvents), 'Expected majorEvents array in changelog.json');
+}
+
 test('static server serves dashboard assets and blocks path traversal and non-public files', async () => {
   const server = createServer();
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -22,7 +57,6 @@ test('static server serves dashboard assets and blocks path traversal and non-pu
 
   try {
     for (const urlPath of [
-      '/',
       '/css/base.css',
       '/css/tables.css',
       '/css/profile.css',
@@ -48,36 +82,31 @@ test('static server serves dashboard assets and blocks path traversal and non-pu
       '/src/loot-scoring.mjs',
       '/data/audit.json',
       '/data/loot.json',
-      '/data/news.json',
+    ]) {
+      await assertAssetRoute(base, urlPath);
+    }
+
+    for (const urlPath of [
       '/roster',
       '/impact',
       '/loot',
       '/matrix',
       '/enchants',
+      '/changelog',
       '/raids',
       '/mana-check',
       '/fallen-leaf',
     ]) {
-      const res = await fetch(`${base}${urlPath}`);
-      assert.equal(res.status, 200, `Expected 200 for ${urlPath}`);
-      const body = await res.text();
-      assert.ok(body.length > 0, `Expected non-empty body for ${urlPath}`);
-      if (!urlPath.includes('.')) {
-        assert.match(res.headers.get('content-type') || '', /text\/html/i, `Expected HTML content-type for ${urlPath}`);
-        assert.match(body, /<title>.*<\/title>/i, `Expected SPA index.html for ${urlPath}`);
-      }
-      if (urlPath === '/') {
-        assert.match(body, /id="panel-home"/, 'Expected #panel-home on /');
-        assert.match(body, /sg-top-utility/, 'Expected slim top utility bar on /');
-        assert.match(body, /sg-breadcrumb-bar/, 'Expected breadcrumb strip on /');
-      }
-      if (urlPath === '/data/news.json') {
-        const news = JSON.parse(body);
-        assert.ok(news.serverStatus?.realm === 'US PvP', 'Expected serverStatus.realm in news.json');
-        assert.ok(Array.isArray(news.wowheadNews), 'Expected wowheadNews array in news.json');
-        assert.ok(Array.isArray(news.bluePosts), 'Expected bluePosts array in news.json');
-      }
+      await assertHtmlRoute(base, urlPath);
     }
+
+    const homeBody = await assertHtmlRoute(base, '/');
+    assert.match(homeBody, /id="panel-home"/, 'Expected #panel-home on /');
+    assert.match(homeBody, /sg-top-utility/, 'Expected slim top utility bar on /');
+    assert.match(homeBody, /sg-breadcrumb-bar/, 'Expected breadcrumb strip on /');
+
+    await assertNewsRoute(base, '/data/news.json');
+    await assertChangelogRoute(base, '/data/changelog.json');
 
     for (const legacyPath of ['/hyjal', '/hyjal/']) {
       const redirectRes = await fetch(`${base}${legacyPath}`, { redirect: 'manual' });

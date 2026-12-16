@@ -26,7 +26,13 @@ export const TYPE_FILTERS = [
   { key: 'Plate', label: 'Plate', icon: 'inv_chest_plate02' },
   { key: 'Weapon', label: 'Weapon', icon: 'inv_sword_27' },
   { key: 'Jewelry', label: 'Jewelry/Trinket', icon: 'inv_jewelry_ring_23' },
+  { key: 'Other', label: 'Other', icon: 'inv_misc_questionmark' },
 ];
+
+export const BARROW_BOSS_IDS = new Set([
+  'chillhowl', 'elder-tangleclaw', 'khalith-the-dreadspinner', 'well-of-sorrow',
+  'amethrax', 'dellynar-songwood', 'ravus-and-darlissa', 'sonya-darkhallow',
+]);
 
 const BOSS_SHORT_NAMES = {
   bandalar: 'Bandalar',
@@ -42,6 +48,14 @@ const BOSS_SHORT_NAMES = {
   'council-of-thorns': 'Council',
   nythus: 'Nythus',
   'the-wild-king': 'Wild King',
+  chillhowl: 'Chillhowl',
+  'elder-tangleclaw': 'Tangleclaw',
+  'khalith-the-dreadspinner': 'Khalith',
+  'well-of-sorrow': 'Well of Sorrow',
+  amethrax: 'Amethrax',
+  'dellynar-songwood': 'Dellynar',
+  'ravus-and-darlissa': 'Ravus & Darlissa',
+  'sonya-darkhallow': 'Sonya',
 };
 
 const ARMOR_TYPES = new Set(['Cloth', 'Leather', 'Mail', 'Plate']);
@@ -91,6 +105,19 @@ export function getTypeIconUrl(typeKey) {
 
 export function getShortBossName(boss) {
   return BOSS_SHORT_NAMES[boss?.id] || boss?.name || 'Boss';
+}
+
+const MONOGRAM_SKIP = new Set(['the', 'of', 'and']);
+
+export function isBarrowDeepsBoss(boss) {
+  return boss?.raidId === 'barrow-deeps' || BARROW_BOSS_IDS.has(boss?.id);
+}
+
+export function getBossMonogram(boss) {
+  const name = typeof boss === 'string' ? boss : boss?.name || boss?.id || '?';
+  const words = String(name).replace(/\(.*?\)/g, '').split(/[\s,]+/).filter((w) => w && !MONOGRAM_SKIP.has(w.toLowerCase()));
+  const initials = words.slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+  return initials || '?';
 }
 
 export function renderWowIconImg(iconName, alt = '', size = 18, className = 'loot-filter-icon') {

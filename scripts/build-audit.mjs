@@ -4,18 +4,22 @@ import { fileURLToPath } from 'node:url';
 import { auditRoster, normalizeArmoryUrl } from '../src/scoring.mjs';
 import { computePlayerImpact, computeRaidImpact } from '../src/impact.mjs';
 import { RATING_TO_PCT_DIVISOR, ARCHETYPE_WEIGHTS, normalizeItemStats } from '../src/loot-weights.mjs';
-import { rankDropForRoster, computeEasyUpgrades, buildBossPrepChecklist, inferDisplaySlot } from '../src/loot-scoring.mjs';
+import { rankDropForRoster, computeEasyUpgrades, buildBossPrepChecklist, inferDisplaySlot, buildGuildDrops, buildRaidsSummary } from '../src/loot-scoring.mjs';
 import { computeGuildProgression } from '../src/boss-progress.mjs';
 import { auditPlayerTalents } from '../src/talent-audit.mjs';
 import { computeRaidCompAnalysis } from '../src/raid-comp.mjs';
+import { extractAuditSnapshot, appendSnapshot, buildChangelogPayload } from '../src/history.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const RAW_PATH = path.join(ROOT_DIR, 'data', 'roster-raw.json');
 const HYJAL_LOOT_PATH = path.join(ROOT_DIR, 'data', 'hyjal-loot-raw.json');
+const RAID_LOOT_PATH = path.join(ROOT_DIR, 'data', 'raid-loot-raw.json');
 const HYJAL_PREP_PATH = path.join(ROOT_DIR, 'data', 'hyjal-prep.json');
 const PUBLIC_AUDIT_PATH = path.join(ROOT_DIR, 'public', 'data', 'audit.json');
 const PUBLIC_LOOT_PATH = path.join(ROOT_DIR, 'public', 'data', 'loot.json');
+const HISTORY_PATH = path.join(ROOT_DIR, 'data', 'audit-history.json');
+const CHANGELOG_PATH = path.join(ROOT_DIR, 'public', 'data', 'changelog.json');
 const META_BUILDS_PATH = path.join(ROOT_DIR, 'public', 'data', 'meta-builds.json');
 const GUILD_API_URL = 'https://armorywowforever.com/api/guild/forever/us/pvp/suppressed';
 
@@ -63,6 +67,14 @@ async function fetchSuppressedGuildMap() {
   }
 }
 
+async function loadLootRaw() {
+  try {
+    return JSON.parse(await fs.readFile(RAID_LOOT_PATH, 'utf8'));
+  } catch {
+    return JSON.parse(await fs.readFile(HYJAL_LOOT_PATH, 'utf8'));
+  }
+}
+
 async function loadMetaBuilds() {
   try {
     const parsed = JSON.parse(await fs.readFile(META_BUILDS_PATH, 'utf8'));
@@ -77,6 +89,27 @@ async function atomicWriteJson(targetPath, data) {
   const tmpPath = `${targetPath}.tmp-${process.pid}`;
   await fs.writeFile(tmpPath, JSON.stringify(data, null, 2), 'utf8');
   await fs.rename(tmpPath, targetPath);
+}
+
+async function loadHistory() {
+  try {
+    const parsed = JSON.parse(await fs.readFile(HISTORY_PATH, 'utf8'));
+    if (!Array.isArray(parsed)) return [];
+    return parsed;
+  } catch {
+    console.warn('audit-history.json missing or corrupt; starting from empty history');
+    return [];
+  }
+}
+
+async function updateHistoryFiles(audit) {
+  const existing = await loadHistory();
+  const snapshot = extractAuditSnapshot(audit);
+  const history = snapshot === null ? existing : appendSnapshot(existing, snapshot);
+  const payload = buildChangelogPayload(history, audit.generatedAt);
+  await atomicWriteJson(HISTORY_PATH, history);
+  await atomicWriteJson(CHANGELOG_PATH, payload);
+  return { history, payload };
 }
 
 function applyGuildMeta(p, guildMeta) {
@@ -167,54 +200,84 @@ function extractDropKeyStats(drop) {
   return pills;
 }
 
-function buildLootPayload(hyjalLoot, hyjalPrep, enrichedPlayers, bossImageMap) {
-  const prepBosses = hyjalPrep.bosses || [];
-  const bossOrderMap = new Map(prepBosses.map((b) => [b.id, b.order]));
-  const bosses = prepBosses.map((b) => ({
+function lootBossesFor(hyjalLoot, hyjalPrep) {
+  return hyjalLoot.bosses?.length ? hyjalLoot.bosses : hyjalPrep.bosses || [];
+}
+
+function payloadBosses(prepBosses, bossImageMap) {
+  return prepBosses.map((b) => ({
     id: b.id,
     order: b.order,
     name: b.name,
     wing: b.wing,
+    raidId: b.raidId || 'hyjal-summit',
     bossImage: bossImageMap.get(b.id) || null,
   }));
+}
 
-  const drops = (hyjalLoot.items || []).map((item) => {
-    const ranked = rankDropForRoster(item, enrichedPlayers);
-    return {
-      id: item.id,
-      name: item.name,
-      icon: normalizeWowIconUrl(item.icon),
-      bossId: item.bossId,
-      bossOrder: bossOrderMap.get(item.bossId) ?? 99,
-      bossName: item.bossName,
-      bossImage: bossImageMap.get(item.bossId) || null,
-      wing: item.wing,
-      badge: item.badge,
-      quality: item.quality,
-      ilvl: item.ilvl,
-      slot: inferDisplaySlot(item),
-      itemSubclass: item.itemSubclass,
-      classes: item.classes,
-      weaponDps: item.weaponDps,
-      weaponSpeed: item.weaponSpeed,
-      armor: item.armor,
-      keyStats: extractDropKeyStats(item),
-      equipEffects: item.equipEffects || [],
-      manualToken: ranked.manualToken,
-      nonGearBook: ranked.nonGearBook,
-      note: ranked.note || null,
-      rankings: ranked.rankings,
-    };
-  });
+function payloadRaidList(hyjalLoot) {
+  const raidList = (hyjalLoot.raids || []).map((r) => ({ id: r.id, name: r.name, size: r.size }));
+  if (raidList.length === 0) raidList.push({ id: 'hyjal-summit', name: 'Hyjal Summit', size: 20 });
+  return raidList;
+}
 
-  drops.sort((a, b) => a.bossOrder - b.bossOrder || (b.ilvl || 0) - (a.ilvl || 0) || a.name.localeCompare(b.name));
+function payloadDrop(item, enrichedPlayers, bossOrderMap, bossImageMap) {
+  const ranked = rankDropForRoster(item, enrichedPlayers);
+  return {
+    id: item.id,
+    name: item.name,
+    icon: normalizeWowIconUrl(item.icon),
+    raidId: item.raidId || 'hyjal-summit',
+    wowheadUrl: item.wowheadUrl || `https://www.wowhead.com/forever/item=${item.id}`,
+    ownedBy: ranked.ownedBy || [],
+    bossId: item.bossId,
+    bossOrder: bossOrderMap.get(item.bossId) ?? 99,
+    bossName: item.bossName,
+    bossImage: bossImageMap.get(item.bossId) || null,
+    wing: item.wing,
+    badge: item.badge,
+    quality: item.quality,
+    ilvl: item.ilvl,
+    slot: inferDisplaySlot(item),
+    itemSubclass: item.itemSubclass,
+    classes: item.classes,
+    weaponDps: item.weaponDps,
+    weaponSpeed: item.weaponSpeed,
+    armor: item.armor,
+    keyStats: extractDropKeyStats(item),
+    equipEffects: item.equipEffects || [],
+    manualToken: ranked.manualToken,
+    nonGearBook: ranked.nonGearBook,
+    note: ranked.note || null,
+    rankings: ranked.rankings,
+  };
+}
+
+function sortPayloadDrops(drops, raidList) {
+  const raidOrder = new Map(raidList.map((r, i) => [r.id, i]));
+  drops.sort((a, b) => (raidOrder.get(a.raidId) ?? 99) - (raidOrder.get(b.raidId) ?? 99) || a.bossOrder - b.bossOrder || (b.ilvl || 0) - (a.ilvl || 0) || a.name.localeCompare(b.name));
+  return drops;
+}
+
+function buildLootPayload(hyjalLoot, hyjalPrep, enrichedPlayers, bossImageMap) {
+  const prepBosses = lootBossesFor(hyjalLoot, hyjalPrep);
+  const bossOrderMap = new Map(prepBosses.map((b) => [b.id, b.order]));
+  const bosses = payloadBosses(prepBosses, bossImageMap);
+  const raidList = payloadRaidList(hyjalLoot);
+  const items = hyjalLoot.items || [];
+  const drops = items.map((item) => payloadDrop(item, enrichedPlayers, bossOrderMap, bossImageMap));
+  sortPayloadDrops(drops, raidList);
+  const guildDrops = buildGuildDrops(items, enrichedPlayers, bosses, raidList);
+  const raids = buildRaidsSummary(raidList, bosses, items, guildDrops);
 
   return {
     generatedAt: new Date().toISOString(),
     ratingDivisor: RATING_TO_PCT_DIVISOR,
     weightsLegend: ARCHETYPE_WEIGHTS,
+    raids,
     bosses,
     drops,
+    guildDrops,
   };
 }
 
@@ -234,14 +297,13 @@ function logAuditSummary(audit, lootData) {
 }
 
 async function main() {
-  const [rawText, hyjalLootText, hyjalPrepText] = await Promise.all([
+  const [rawText, hyjalPrepText] = await Promise.all([
     fs.readFile(RAW_PATH, 'utf8'),
-    fs.readFile(HYJAL_LOOT_PATH, 'utf8'),
     fs.readFile(HYJAL_PREP_PATH, 'utf8'),
   ]);
 
   const raw = JSON.parse(rawText);
-  const hyjalLoot = JSON.parse(hyjalLootText);
+  const hyjalLoot = await loadLootRaw();
   const hyjalPrep = JSON.parse(hyjalPrepText);
 
   const players = raw.players || [];
@@ -278,6 +340,8 @@ async function main() {
 
   await atomicWriteJson(PUBLIC_AUDIT_PATH, audit);
   await atomicWriteJson(PUBLIC_LOOT_PATH, lootData);
+  const { history, payload } = await updateHistoryFiles(audit);
+  console.log(`History: ${history.length} snapshots; changelog: ${payload.events.length} events (${payload.majorEvents.length} major)`);
   logAuditSummary(audit, lootData);
 }
 

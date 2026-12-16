@@ -11,6 +11,9 @@ import {
   rankDropForRoster,
   computeEasyUpgrades,
   buildBossPrepChecklist,
+  buildLootPayload,
+  scoreDropForPlayer,
+  getCurrentItemsForDrop,
 } from '../src/loot-scoring.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -205,4 +208,127 @@ test('regression: zero cross-role weights and Use: cooldown crit not counted as 
     ],
   });
   assert.equal(blackhands.critPct, 1.0);
+});
+
+const syntheticChest = {
+  id: 900001, name: 'Owned Hyjal Chest', raidId: 'hyjal-summit', bossId: 'bandalar', bossName: 'Bandalar',
+  wing: 'Gatekeeper', slot: 'CHEST', itemSubclass: 'Cloth', quality: 'EPIC', ilvl: 65, icon: 'inv_chest_01',
+  spellPower: 20, healingPower: 20, intellect: 10, stamina: 5, classes: null, equipEffects: [],
+};
+const syntheticBarrowChest = {
+  ...syntheticChest, id: 900002, name: 'Owned Barrow Chest', raidId: 'barrow-deeps', bossId: 'chillhowl',
+  bossName: 'Chillhowl', wing: 'Entrance', ilvl: 60,
+};
+const syntheticMage = {
+  name: 'Test Mage', slug: 'test-mage', className: 'Mage', role: 'CASTER', spec: 'Fire', specLabel: 'Fire', status: 'OK',
+  armory: { items: [{ id: 900001, name: 'Owned Hyjal Chest', slot: 'CHEST', ilvl: 65, itemSubclass: 'Cloth', spellPower: 20, intellect: 10 }] },
+  rawItems: [{ id: 900001, name: 'Owned Hyjal Chest', slot: 'CHEST', ilvl: 65, itemSubclass: 'Cloth', spellPower: 20, intellect: 10 }],
+};
+const syntheticPriest = {
+  name: 'Test Priest', slug: 'test-priest', className: 'Priest', role: 'HEALER', spec: 'Holy', specLabel: 'Holy', status: 'OK',
+  armory: { items: [{ id: 900002, name: 'Owned Barrow Chest', slot: 'CHEST', ilvl: 60, itemSubclass: 'Cloth', healingPower: 20, intellect: 10 }] },
+  rawItems: [{ id: 900002, name: 'Owned Barrow Chest', slot: 'CHEST', ilvl: 60, itemSubclass: 'Cloth', healingPower: 20, intellect: 10 }],
+};
+
+test('already-owned: owner gets Equipped verdict with deltaPts 0, never an upgrade recommendation', () => {
+  const ranked = rankDropForRoster(syntheticChest, [syntheticMage, syntheticPriest]);
+  const ownerRow = ranked.rankings.find((r) => r.name === 'Test Mage');
+  assert.ok(ownerRow, 'Expected owner row in rankings');
+  assert.equal(ownerRow.verdict, 'Equipped');
+  assert.equal(ownerRow.alreadyOwned, true);
+  assert.equal(ownerRow.deltaPts, 0);
+  assert.equal(ownerRow.dpsDelta, 0);
+  assert.equal(ownerRow.hpsDelta, 0);
+  assert.equal(ownerRow.survDelta, 0);
+  assert.equal(ownerRow.currentItem, 'Owned Hyjal Chest');
+  assert.equal(ownerRow.currentPts, ownerRow.dropPts);
+  assert.equal(ownerRow.reason, 'Already equipped');
+
+  const single = scoreDropForPlayer(syntheticChest, syntheticMage);
+  assert.equal(single.verdict, 'Equipped');
+  assert.equal(single.deltaPts, 0);
+
+  const priestRow = ranked.rankings.find((r) => r.name === 'Test Priest');
+  assert.notEqual(priestRow.verdict, 'Equipped');
+  assert.equal(priestRow.alreadyOwned, false);
+});
+
+test('multi-raid payload: guildDrops, ownedBy, raids summary incl. empty bosses, raidId preserved', () => {
+  const lootRaw = {
+    raids: [
+      {
+        id: 'hyjal-summit', name: 'Hyjal Summit', size: 20,
+        bosses: [
+          { id: 'bandalar', order: 1, name: 'Bandalar', wing: 'Gatekeeper' },
+          { id: 'kathris', order: 2, name: 'Kathris', wing: 'North: Undergrove' },
+        ],
+      },
+      {
+        id: 'barrow-deeps', name: 'Barrow Deeps', size: 10,
+        bosses: [
+          { id: 'chillhowl', order: 1, name: 'Chillhowl', wing: 'Entrance' },
+          { id: 'sonya-darkhallow', order: 2, name: 'Sonya Darkhallow', wing: 'Finale' },
+        ],
+      },
+    ],
+    items: [syntheticChest, syntheticBarrowChest],
+  };
+  const payload = buildLootPayload(lootRaw, { bosses: [] }, [syntheticMage, syntheticPriest]);
+
+  assert.equal(payload.guildDrops.length, 2);
+  assert.equal(payload.guildDrops[0].raidId, 'hyjal-summit');
+  assert.equal(payload.guildDrops[0].raidName, 'Hyjal Summit');
+  assert.equal(payload.guildDrops[0].dropId, 900001);
+  assert.equal(payload.guildDrops[0].playerName, 'Test Mage');
+  assert.equal(payload.guildDrops[0].playerSlug, 'test-mage');
+  assert.equal(payload.guildDrops[0].equippedSlot, 'CHEST');
+  assert.equal(payload.guildDrops[0].bossOrder, 1);
+  assert.equal(payload.guildDrops[1].raidId, 'barrow-deeps');
+  assert.equal(payload.guildDrops[1].dropId, 900002);
+  assert.equal(payload.guildDrops[1].playerName, 'Test Priest');
+
+  const hyjalDrop = payload.drops.find((d) => d.id === 900001);
+  assert.equal(hyjalDrop.raidId, 'hyjal-summit');
+  assert.equal(hyjalDrop.ownedBy.length, 1);
+  assert.equal(hyjalDrop.ownedBy[0].name, 'Test Mage');
+  assert.equal(hyjalDrop.ownedBy[0].slug, 'test-mage');
+  assert.equal(hyjalDrop.ownedBy[0].spec, 'Fire');
+  assert.equal(hyjalDrop.ownedBy[0].slot, 'CHEST');
+  const barrowDrop = payload.drops.find((d) => d.id === 900002);
+  assert.equal(barrowDrop.raidId, 'barrow-deeps');
+  assert.equal(barrowDrop.ownedBy.length, 1);
+  assert.equal(barrowDrop.ownedBy[0].name, 'Test Priest');
+
+  const hyjal = payload.raids.find((r) => r.id === 'hyjal-summit');
+  assert.equal(hyjal.size, 20);
+  assert.equal(hyjal.bossCount, 2);
+  assert.equal(hyjal.loggedBossCount, 1);
+  assert.equal(hyjal.dropCount, 1);
+  assert.equal(hyjal.guildDropCount, 1);
+  const barrow = payload.raids.find((r) => r.id === 'barrow-deeps');
+  assert.equal(barrow.size, 10);
+  assert.equal(barrow.bossCount, 2);
+  assert.equal(barrow.loggedBossCount, 1);
+  assert.equal(barrow.dropCount, 1);
+  assert.equal(barrow.guildDropCount, 1);
+  assert.equal(payload.bosses.find((b) => b.id === 'sonya-darkhallow').raidId, 'barrow-deeps');
+});
+
+test('SHIELD drops compare against OFF_HAND equipped item', () => {
+  const shieldDrop = {
+    id: 900003, name: 'Test Shield', slot: 'SHIELD', itemSubclass: 'Shield', quality: 'EPIC', ilvl: 65,
+    defense: 10, armor: 100, stamina: 10, classes: null, equipEffects: [],
+  };
+  const tank = {
+    name: 'Test Tank', slug: 'test-tank', className: 'Warrior', role: 'TANK', spec: 'Protection', specLabel: 'Protection', status: 'OK',
+    armory: { items: [{ id: 1, name: 'Old Shield', slot: 'OFF_HAND', ilvl: 50, defense: 5, armor: 50, itemSubclass: 'Shield' }] },
+    rawItems: [{ id: 1, name: 'Old Shield', slot: 'OFF_HAND', ilvl: 50, defense: 5, armor: 50, itemSubclass: 'Shield' }],
+  };
+  const current = getCurrentItemsForDrop(shieldDrop, tank);
+  assert.equal(current.length, 1);
+  assert.equal(current[0].name, 'Old Shield');
+
+  const row = rankDropForRoster(shieldDrop, [tank]).rankings.find((r) => r.name === 'Test Tank');
+  assert.ok(row, 'Expected tank eligible for Shield');
+  assert.equal(row.currentItem, 'Old Shield');
 });

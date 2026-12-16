@@ -16,6 +16,8 @@ import {
   renderShoppingListHtml,
   updateSortHeadersForTable,
 } from './dom-helpers.js';
+import { renderImprovementsMonitor } from './improvements-view.js';
+import { getClassIconUrl, getClassSlug, getRoleIconUrl, wowIconImg } from './wow-visuals.js';
 
 export function renderKpis(audit) {
   const s = audit.summary;
@@ -85,6 +87,14 @@ export function renderRosterInfographics(audit) {
       <div class="viz-body">${renderMissingBySlotSvg(players)}</div>
     </article>
   `;
+}
+
+export function renderRosterImprovements(changelog) {
+  const mount = document.getElementById('rosterImprovementsMount');
+  if (!mount) return '';
+  const html = renderImprovementsMonitor(changelog, { showChangelogLink: true, compact: false });
+  mount.innerHTML = html;
+  return html;
 }
 
 const STATUS_FILTERS = {
@@ -257,13 +267,13 @@ function buildRosterRowHtml(p, idx, isExpanded) {
       <td class="col-rank">${idx + 1}</td>
       <td class="player-cell">
         <div class="player-name-row">
-          ${renderPlayerProfileLink(p)}
+          ${wowIconImg(getClassIconUrl(p.className), '', 18)}${renderPlayerProfileLink(p, `wow-cls-${getClassSlug(p.className) || 'unknown'}`)}
           <a class="armory-link" href="${escapeHtml(safeArmoryUrl(p.armoryUrl))}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Armory</a>
         </div>
         <div class="player-sub">${escapeHtml(p.className)} &middot; ${escapeHtml(p.guild || 'No Guild')}${loginPart}</div>
         ${renderBadges(p)}
       </td>
-      <td><span class="role-pill">${escapeHtml(p.roleLabel)}</span><div class="spec-sub">${escapeHtml(p.specLabel)}</div>${buildMetaBadgeHtml(p)}</td>
+      <td><span class="role-pill">${wowIconImg(getRoleIconUrl(p.roleLabel || p.role), '', 14)}<span>${escapeHtml(p.roleLabel)}</span></span><div class="spec-sub">${escapeHtml(p.specLabel)}</div>${buildMetaBadgeHtml(p)}</td>
       <td class="score-cell">${buildScoreDisplay(p, isVerify, dash)}</td>
       ${buildQtyCells(p, isVerify, dash)}
       <td>${buildMissingPillsHtml(p, isVerify)}</td>

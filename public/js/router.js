@@ -12,7 +12,10 @@ export const TAB_ROUTES = {
   '/enchants': 'catalog',
   '/catalog': 'catalog',
   '/raids': 'raids',
+  '/raids/analysis': 'raids',
+  '/analysis': 'raids',
   '/comp': 'comp',
+  '/changelog': 'changelog',
 };
 
 export const TAB_CANONICAL_PATH = {
@@ -24,6 +27,7 @@ export const TAB_CANONICAL_PATH = {
   catalog: '/enchants',
   raids: '/raids',
   comp: '/comp',
+  changelog: '/changelog',
 };
 
 export const TAB_TITLES = {
@@ -35,6 +39,7 @@ export const TAB_TITLES = {
   catalog: 'All Enchants Catalog — Suppressed Guild',
   raids: 'Raids — Suppressed Guild',
   comp: 'Comp & Guild — Suppressed Guild',
+  changelog: 'Changelog — Suppressed Guild',
 };
 
 const TAB_BREADCRUMB_LABELS = {
@@ -46,7 +51,49 @@ const TAB_BREADCRUMB_LABELS = {
   catalog: 'Enchants Catalog',
   raids: 'Raids',
   comp: 'Comp & Guild',
+  changelog: 'Changelog',
 };
+
+export const LOOT_VIEWS = ['council', 'guild-drops', 'by-boss'];
+export const LOOT_RAID_FILTERS = ['all', 'hyjal-summit', 'barrow-deeps'];
+export const DEFAULT_LOOT_VIEW = 'council';
+export const DEFAULT_LOOT_RAID = 'all';
+
+export function parseLootQuery(search = '') {
+  const raw = typeof search === 'string' ? search : '';
+  const qIdx = raw.indexOf('?');
+  const params = new URLSearchParams(qIdx === -1 ? raw : raw.slice(qIdx + 1));
+  const viewParam = params.get('view');
+  const raidParam = params.get('raid');
+  const lootView = LOOT_VIEWS.includes(viewParam) ? viewParam : DEFAULT_LOOT_VIEW;
+  const lootRaid = LOOT_RAID_FILTERS.includes(raidParam) ? raidParam : DEFAULT_LOOT_RAID;
+  const parsed = { lootView, lootRaid };
+  Object.defineProperties(parsed, {
+    view: { value: lootView, enumerable: false },
+    raid: { value: lootRaid, enumerable: false },
+  });
+  return parsed;
+}
+
+export function lootPathFor(lootView, lootRaid) {
+  const { lootView: v, lootRaid: r } = parseLootQuery(`?view=${lootView || ''}&raid=${lootRaid || ''}`);
+  return `/loot?view=${v}&raid=${r}`;
+}
+
+function splitPathAndSearch(pathname, search) {
+  const rawSearch = typeof search === 'string' ? search : '';
+  const rawPath = typeof pathname === 'string' && pathname ? pathname : '/';
+  const qIdx = rawPath.indexOf('?');
+  if (qIdx === -1) return { path: rawPath, search: rawSearch };
+  return { path: rawPath.slice(0, qIdx) || '/', search: rawSearch || rawPath.slice(qIdx) };
+}
+
+function normalizeResolveArgs(playersOrPath, pathnameOrSearch, maybeSearch) {
+  if (typeof playersOrPath === 'string') {
+    return { players: [], ...splitPathAndSearch(playersOrPath, pathnameOrSearch) };
+  }
+  return { players: playersOrPath || [], ...splitPathAndSearch(pathnameOrSearch, maybeSearch) };
+}
 
 export function findPlayerByRouteSegment(players, segment) {
   let decoded = segment;
@@ -64,16 +111,37 @@ export function findPlayerByRouteSegment(players, segment) {
   );
 }
 
-export function resolveRoute(players, pathname) {
-  let clean = pathname || '/';
+function raidsSubTabForPath(lower) {
+  if (lower === '/raids/analysis' || lower === '/analysis') return 'analysis';
+  if (lower === '/raids') return 'overview';
+  return null;
+}
+
+function lootRouteFields(tab, search) {
+  if (tab !== 'loot') return {};
+  const { lootView, lootRaid } = parseLootQuery(search);
+  return { lootView, lootRaid };
+}
+
+function profileSegmentFor(clean) {
+  const playerMatch = clean.match(/^\/player\/([^/]+)$/);
+  if (playerMatch) return playerMatch[1];
+  return /^\/[^/]+$/.test(clean) ? clean.slice(1) : null;
+}
+
+export function resolveRoute(playersOrPath, pathnameOrSearch, maybeSearch) {
+  const { players, path, search } = normalizeResolveArgs(playersOrPath, pathnameOrSearch, maybeSearch);
+  let clean = path || '/';
   if (clean.length > 1 && clean.endsWith('/')) clean = clean.slice(0, -1);
   const lower = clean.toLowerCase();
 
   if (TAB_ROUTES[lower]) {
-    return { view: 'tab', tab: TAB_ROUTES[lower], fallbackNotice: null };
+    const tab = TAB_ROUTES[lower];
+    return { view: 'tab', tab, raidsSubTab: raidsSubTabForPath(lower), fallbackNotice: null, ...lootRouteFields(tab, search) };
   }
-  if (/^\/[^/]+$/.test(clean)) {
-    const player = findPlayerByRouteSegment(players, clean.slice(1));
+  const segment = profileSegmentFor(clean);
+  if (segment) {
+    const player = findPlayerByRouteSegment(players, segment);
     if (player) return { view: 'profile', player, fallbackNotice: null };
   }
   return {
@@ -112,9 +180,14 @@ function updateFallbackBanner(notice) {
 }
 
 function syncHistoryUrl(targetUrl, shouldPush, shouldReplace) {
-  if (window.location.pathname === targetUrl) return;
+  const currentUrl = `${window.location.pathname}${window.location.search || ''}`;
+  if (currentUrl === targetUrl) return;
   if (shouldPush) window.history.pushState({ route: targetUrl }, '', targetUrl);
   else if (shouldReplace) window.history.replaceState({ route: targetUrl }, '', targetUrl);
+}
+
+export function syncLootHistoryUrl(lootView, lootRaid, shouldPush = true) {
+  syncHistoryUrl(lootPathFor(lootView, lootRaid), shouldPush, !shouldPush);
 }
 
 function activateProfilePanels() {
@@ -142,38 +215,94 @@ function renderBreadcrumb(resolved) {
     )}</span>`;
     return;
   }
+  if (resolved.tab === 'raids' && resolved.raidsSubTab === 'analysis') {
+    el.innerHTML = `${rootLink}${sep}<a href="/raids" data-route="/raids">Raids</a>${sep}<span>Raid Analysis</span>`;
+    return;
+  }
+  if (resolved.tab === 'loot' && resolved.lootView && resolved.lootView !== 'council') {
+    el.innerHTML = `${rootLink}${sep}<a href="/loot" data-route="/loot">Loot Council</a>${sep}<span>${escapeHtml(resolved.lootView)}</span>`;
+    return;
+  }
   const label = TAB_BREADCRUMB_LABELS[resolved.tab] || 'Home';
   el.innerHTML = `${rootLink}${sep}<span>${escapeHtml(label)}</span>`;
 }
 
-export function applyRoute(state, onRenderProfile, pathname, { push = false, replace = false } = {}) {
-  const resolved = resolveRoute(state.audit?.players, pathname);
-  updateFallbackBanner(resolved.fallbackNotice);
-  renderBreadcrumb(resolved);
+function isRaidAnalysisRoute(resolved) {
+  return resolved.tab === 'raids' && resolved.raidsSubTab === 'analysis';
+}
 
+const SUBTAB_TITLES = {
+  'guild-drops': 'Guild Drops — Who Got What — Suppressed Guild',
+  'by-boss': 'Loot Council By Boss — Suppressed Guild',
+};
+
+function pageTitleFor(resolved) {
+  if (isRaidAnalysisRoute(resolved)) return 'Raid Analysis — Suppressed Guild';
+  if (resolved.tab === 'loot' && SUBTAB_TITLES[resolved.lootView]) return SUBTAB_TITLES[resolved.lootView];
+  return TAB_TITLES[resolved.tab] || TAB_TITLES.home;
+}
+
+function canonicalPathFor(resolved) {
+  if (isRaidAnalysisRoute(resolved)) return '/raids/analysis';
+  if (resolved.tab === 'loot') return lootPathFor(resolved.lootView, resolved.lootRaid);
+  return TAB_CANONICAL_PATH[resolved.tab] || '/';
+}
+
+function hideKpiGridFor(tab) {
+  return tab === 'home' || tab === 'loot' || tab === 'raids' || tab === 'changelog';
+}
+
+function renderRaidsIfNeeded(resolved, onRenderRaids) {
+  if (resolved.tab === 'raids' && typeof onRenderRaids === 'function') onRenderRaids();
+}
+
+function renderLootIfNeeded(resolved, onRenderLoot) {
+  if (resolved.tab === 'loot' && typeof onRenderLoot === 'function') onRenderLoot();
+}
+
+function applyLootState(state, resolved) {
+  if (resolved.tab !== 'loot') return;
+  state.lootView = resolved.lootView || DEFAULT_LOOT_VIEW;
+  state.lootRaid = resolved.lootRaid || DEFAULT_LOOT_RAID;
+}
+
+function applyProfileRoute(state, resolved, onRenderProfile, push, replace) {
+  const slug = getPlayerSlug(resolved.player);
+  state.activeTab = 'profile';
+  state.activePlayerSlug = slug;
+  const raidKpiGrid = document.getElementById('raidKpiGrid');
+  if (raidKpiGrid) raidKpiGrid.hidden = true;
+  activateProfilePanels();
+  onRenderProfile(resolved.player);
+  document.title = `${resolved.player.name} — Suppressed Guild Raid Audit`;
+  syncHistoryUrl(`/player/${slug}`, push, replace);
+}
+
+function applyTabRoute(state, resolved, opts) {
   const raidKpiGrid = document.getElementById('raidKpiGrid');
   const profilePanel = document.getElementById('panel-profile');
+  state.activePlayerSlug = null;
+  if (raidKpiGrid) raidKpiGrid.hidden = hideKpiGridFor(resolved.tab);
+  if (profilePanel) profilePanel.hidden = true;
+  if (resolved.raidsSubTab) state.raidsSubTab = resolved.raidsSubTab;
+  applyLootState(state, resolved);
+  switchTab(state, resolved.tab);
+  document.title = pageTitleFor(resolved);
+  syncHistoryUrl(canonicalPathFor(resolved), opts.push, opts.replace || Boolean(resolved.fallbackNotice));
+  renderRaidsIfNeeded(resolved, opts.onRenderRaids);
+  renderLootIfNeeded(resolved, opts.onRenderLoot);
+}
 
+export function applyRoute(state, onRenderProfile, pathname, { push = false, replace = false, onRenderRaids = null, onRenderLoot = null, onRenderLootView = null } = {}) {
+  const { path, search } = splitPathAndSearch(pathname, '');
+  const resolved = resolveRoute(state.audit?.players, path, search);
+  updateFallbackBanner(resolved.fallbackNotice);
+  renderBreadcrumb(resolved);
   if (resolved.view === 'profile') {
-    const slug = getPlayerSlug(resolved.player);
-    state.activeTab = 'profile';
-    state.activePlayerSlug = slug;
-    if (raidKpiGrid) raidKpiGrid.hidden = true;
-    activateProfilePanels();
-    onRenderProfile(resolved.player);
-    document.title = `${resolved.player.name} — Suppressed Guild Raid Audit`;
-    syncHistoryUrl(`/${slug}`, push, replace);
+    applyProfileRoute(state, resolved, onRenderProfile, push, replace);
     return;
   }
-
-  state.activePlayerSlug = null;
-  if (raidKpiGrid) {
-    raidKpiGrid.hidden = resolved.tab === 'home' || resolved.tab === 'loot' || resolved.tab === 'raids';
-  }
-  if (profilePanel) profilePanel.hidden = true;
-  switchTab(state, resolved.tab);
-  document.title = TAB_TITLES[resolved.tab] || TAB_TITLES.home;
-  syncHistoryUrl(TAB_CANONICAL_PATH[resolved.tab] || '/', push, replace || Boolean(resolved.fallbackNotice));
+  applyTabRoute(state, resolved, { push, replace, onRenderRaids, onRenderLoot: onRenderLoot || onRenderLootView });
 }
 
 function isPlainLeftClick(e) {
@@ -217,6 +346,6 @@ export function wireRoutingEvents(navigateTo) {
   });
 
   window.addEventListener('popstate', () => {
-    navigateTo(window.location.pathname);
+    navigateTo(`${window.location.pathname}${window.location.search || ''}`);
   });
 }

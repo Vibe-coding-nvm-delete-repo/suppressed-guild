@@ -5,10 +5,13 @@ import {
   CLASS_ARMOR_PROFICIENCY,
   CLASS_WEAPON_PROFICIENCY,
   RELIC_AND_OFFHAND_CLASSES,
+  RATING_TO_PCT_DIVISOR,
+  ARCHETYPE_WEIGHTS,
   normalizeItemStats,
   scoreItemForRole,
 } from './loot-weights.mjs';
 import { buildBossPrepChecklist } from './loot-prep.mjs';
+import { playerSlug } from './scoring-rules.mjs';
 
 export { buildBossPrepChecklist };
 
@@ -29,6 +32,7 @@ export const GEAR_SLOT_LABELS = {
   TRINKET_2: 'Trinket 2',
   TWO_HAND: 'Two-Hand',
   ONE_HAND: 'One-Hand',
+  SHIELD: 'Shield',
   TOME: 'Skill Tome',
 };
 
@@ -166,6 +170,31 @@ function getItemsMap(player) {
   return new Map(items.filter(Boolean).map((it) => [it.slot, it]));
 }
 
+const equippedItemsOf = (p) => [...(p?.rawItems || []), ...(p?.armory?.items || [])].filter((it, idx, arr) => it && arr.findIndex((x) => x?.slot === it.slot && Number(x?.id) === Number(it.id)) === idx);
+const slugOf = (p) => p?.slug || playerSlug(p?.name || '');
+const specOf = (p) => p?.spec || p?.specLabel || null;
+const classOf = (p) => p?.className || p?.armory?.className || null;
+export function findOwnedItem(player, dropId) {
+  if (dropId === null || dropId === undefined) return null;
+  return equippedItemsOf(player).find((it) => Number(it.id) === Number(dropId)) || null;
+}
+export function buildOwnedBy(drop, players) {
+  const out = [];
+  for (const p of players || []) for (const it of equippedItemsOf(p)) {
+    if (Number(it.id) === Number(drop?.id)) out.push({ name: p.name, slug: slugOf(p), className: classOf(p), spec: specOf(p), role: p.role || null, slot: it.slot || null });
+  }
+  return out;
+}
+export function getCurrentItemsForDrop(drop, player) {
+  const bySlot = getItemsMap(player || {});
+  const slot = inferDisplaySlot(drop);
+  if (slot === 'TWO_HAND') return [bySlot.get('MAIN_HAND'), bySlot.get('OFF_HAND')].filter(Boolean);
+  if (slot === 'FINGER' || slot === 'TRINKET') return [bySlot.get(`${slot}_1`), bySlot.get(`${slot}_2`)].filter(Boolean);
+  const target = slot === 'SHIELD' ? 'OFF_HAND' : slot === 'ONE_HAND' ? 'MAIN_HAND' : slot;
+  const item = bySlot.get(target);
+  return item ? [item] : [];
+}
+
 function scoreEquippedItem(item, player, slot, opts = {}) {
   if (!item) return { totalPts: 0, dpsPts: 0, hpsPts: 0, survPts: 0 };
   return scoreItemForRole(normalizeItemStats(item), player.role, player.className, slot, opts);
@@ -200,27 +229,20 @@ function compareTwoHandCurrent(bySlot, player) {
   };
 }
 
+function targetSlotFor(slot) { return slot === 'SHIELD' ? 'OFF_HAND' : slot === 'ONE_HAND' ? 'MAIN_HAND' : slot; }
+function comparePairCurrent(bySlot, slot, player) {
+  const weaker = pickWeakerPairSlot(bySlot, `${slot}_1`, `${slot}_2`, player);
+  return { currentName: weaker.item?.name || `Empty ${GEAR_SLOT_LABELS[slot] || slot}`, currentIlvl: weaker.item?.ilvl ?? null, currentScore: weaker.score };
+}
+function compareSingleCurrent(bySlot, slot, player) {
+  const targetSlot = targetSlotFor(slot); const cur = bySlot.get(targetSlot) || null;
+  return { currentName: cur?.name || `Empty ${GEAR_SLOT_LABELS[targetSlot] || targetSlot}`, currentIlvl: cur?.ilvl ?? null, currentScore: scoreEquippedItem(cur, player, targetSlot) };
+}
 function getCurrentComparison(drop, player) {
-  const bySlot = getItemsMap(player);
-  const slot = inferDisplaySlot(drop);
+  const bySlot = getItemsMap(player); const slot = inferDisplaySlot(drop);
   if (slot === 'TWO_HAND') return compareTwoHandCurrent(bySlot, player);
-
-  if (slot === 'FINGER' || slot === 'TRINKET') {
-    const weaker = pickWeakerPairSlot(bySlot, `${slot}_1`, `${slot}_2`, player);
-    return {
-      currentName: weaker.item?.name || `Empty ${GEAR_SLOT_LABELS[slot] || slot}`,
-      currentIlvl: weaker.item?.ilvl ?? null,
-      currentScore: weaker.score,
-    };
-  }
-
-  const targetSlot = slot === 'ONE_HAND' ? 'MAIN_HAND' : slot;
-  const cur = bySlot.get(targetSlot) || null;
-  return {
-    currentName: cur?.name || `Empty ${GEAR_SLOT_LABELS[targetSlot] || targetSlot}`,
-    currentIlvl: cur?.ilvl ?? null,
-    currentScore: scoreEquippedItem(cur, player, targetSlot),
-  };
+  if (slot === 'FINGER' || slot === 'TRINKET') return comparePairCurrent(bySlot, slot, player);
+  return compareSingleCurrent(bySlot, slot, player);
 }
 
 function assignVerdict(row, rankIndex, manualToken) {
@@ -253,25 +275,28 @@ function scorePlayerForDrop(drop, normDrop, displaySlot, manualToken, player) {
     : scoreItemForRole(normDrop, player.role, player.className, displaySlot);
   const cmp = getCurrentComparison(drop, player);
   const deltaPts = manualToken ? 0 : r1(dropScore.totalPts - cmp.currentScore.totalPts);
-
-  return {
-    name: player.name,
-    slug: player.slug,
-    className: player.className,
-    role: player.role,
-    roleLabel: player.roleLabel,
-    specLabel: player.specLabel,
-    currentItem: cmp.currentName,
-    currentIlvl: cmp.currentIlvl,
-    currentPts: cmp.currentScore.totalPts,
-    dropPts: dropScore.totalPts,
-    deltaPts,
+  const base = {
+    name: player.name, slug: slugOf(player), className: player.className, spec: specOf(player),
+    role: player.role, roleLabel: player.roleLabel, specLabel: player.specLabel,
+    raidId: drop.raidId || 'hyjal-summit', alreadyOwned: false,
+    currentItem: cmp.currentName, currentIlvl: cmp.currentIlvl, currentPts: cmp.currentScore.totalPts,
+    dropPts: dropScore.totalPts, deltaPts,
     deltaDpsPts: manualToken ? 0 : r1(dropScore.dpsPts - cmp.currentScore.dpsPts),
     deltaHpsPts: manualToken ? 0 : r1(dropScore.hpsPts - cmp.currentScore.hpsPts),
     deltaSurvPts: manualToken ? 0 : r1(dropScore.survPts - cmp.currentScore.survPts),
-    verdict: 'Sidegrade',
-    reason: '',
+    verdict: 'Sidegrade', reason: '',
   };
+  const owned = findOwnedItem(player, drop.id);
+  if (!owned) return base;
+  return {
+    ...base, currentItem: owned.name, currentIlvl: owned.ilvl ?? drop.ilvl, currentPts: dropScore.totalPts,
+    deltaPts: 0, deltaDpsPts: 0, deltaHpsPts: 0, deltaSurvPts: 0, dpsDelta: 0, hpsDelta: 0, survDelta: 0,
+    verdict: 'Equipped', alreadyOwned: true, reason: 'Already equipped',
+  };
+}
+export function scoreDropForPlayer(drop, player) {
+  if (!player) return null;
+  return rankDropForRoster(drop, [player]).rankings[0] || null;
 }
 
 /**
@@ -279,12 +304,11 @@ function scorePlayerForDrop(drop, normDrop, displaySlot, manualToken, player) {
  */
 export function rankDropForRoster(drop, players) {
   const displaySlot = inferDisplaySlot(drop);
+  const ownedBy = buildOwnedBy(drop, players);
+  const raidId = drop?.raidId || 'hyjal-summit';
   if (isNonGearBook(drop)) {
     return {
-      manualToken: false,
-      nonGearBook: true,
-      displaySlot,
-      rankings: [],
+      manualToken: false, nonGearBook: true, displaySlot, rankings: [], ownedBy, raidId,
       note: 'Non-gear Hunter skill tome (Tranquilizing Shot — required for Council of Thorns)',
     };
   }
@@ -298,11 +322,12 @@ export function rankDropForRoster(drop, players) {
 
   candidates.forEach((row, idx) => {
     row.rank = idx + 1;
+    if (row.alreadyOwned && !manualToken) { row.verdict = 'Equipped'; row.reason = 'Already equipped'; return; }
     row.verdict = assignVerdict(row, idx, manualToken);
     row.reason = buildUpgradeReason(drop, row.currentItem, row.currentIlvl, row.deltaPts, manualToken);
   });
 
-  return { manualToken, nonGearBook: false, displaySlot, rankings: candidates };
+  return { manualToken, nonGearBook: false, displaySlot, rankings: candidates, ownedBy, raidId };
 }
 
 function calcMedian(nums) {
@@ -386,4 +411,77 @@ export function computeEasyUpgrades(player) {
 
   easyUpgrades.sort(compareEasyUpgrades);
   return { gearPointsTotal, medianSlotPts, easyUpgrades };
+}
+const RAID_META = { 'hyjal-summit': { name: 'Hyjal Summit', size: 20 }, 'barrow-deeps': { name: 'Barrow Deeps', size: 10 } };
+const pick = (...vals) => vals.find((v) => v !== null && v !== undefined && v !== '');
+const raidIdOf = (x) => x?.raidId || 'hyjal-summit'; const wowheadUrlOf = (item) => item?.wowheadUrl || `https://www.wowhead.com/forever/item=${item?.id}`;
+const raidMeta = (id) => RAID_META[id] || { name: id, size: id === 'barrow-deeps' ? 10 : 20 };
+function deriveBosses(items) {
+  const seen = new Map(); for (const item of items) if (item?.bossId && !seen.has(item.bossId)) seen.set(item.bossId, { id: item.bossId, name: item.bossName || item.bossId, wing: item.wing || null, raidId: raidIdOf(item) });
+  return [...seen.values()]; }
+function normalizeBosses(loot, prepBosses, items) {
+  let raw = [];
+  if (Array.isArray(loot?.raids)) { raw = loot.raids.flatMap((r) => (r.bosses || []).map((b) => ({ ...b, raidId: pick(b.raidId, r.id) }))); if (!raw.length) raw = prepBosses.length ? prepBosses : deriveBosses(items); }
+  else if (Array.isArray(loot?.bosses) && loot.bosses.length) raw = loot.bosses;
+  else if (prepBosses.length) raw = prepBosses;
+  else raw = deriveBosses(items);
+  return raw.map((b, i) => ({ id: b.id, order: pick(b.order, i + 1), name: pick(b.name, b.id), wing: pick(b.wing, null), raidId: raidIdOf(b) }));
+}
+function normalizeRaids(loot, bosses, items) {
+  if (Array.isArray(loot?.raids) && loot.raids.length) return loot.raids.map((r) => ({ id: r.id, name: pick(r.name, raidMeta(r.id).name), size: pick(r.size, raidMeta(r.id).size) }));
+  const ids = [...new Set([...bosses.map((b) => b.raidId), ...items.map((i) => raidIdOf(i))])];
+  return ids.map((id) => ({ id, name: raidMeta(id).name, size: raidMeta(id).size }));
+}
+function guildDropEntry(item, p, eq, boss, raidById) {
+  const raidId = pick(item.raidId, boss?.raidId, 'hyjal-summit');
+  return { raidId, raidName: pick(raidById.get(raidId)?.name, raidMeta(raidId).name), bossId: item.bossId, bossName: pick(item.bossName, boss?.name, null), bossOrder: pick(boss?.order, item.bossOrder, 99), wing: pick(item.wing, boss?.wing, null), dropId: item.id, dropName: item.name, icon: pick(item.icon, null), quality: pick(item.quality, null), ilvl: pick(item.ilvl, null), slot: inferDisplaySlot(item), itemSubclass: pick(item.itemSubclass, null), wowheadUrl: wowheadUrlOf(item), playerName: p.name, playerSlug: slugOf(p), className: classOf(p), spec: specOf(p), role: pick(p.role, null), equippedSlot: pick(eq.slot, null) };
+}
+export function buildGuildDrops(items, players, bosses, raids) {
+  const bossById = new Map(pick(bosses, []).map((b) => [b.id, b]));
+  const raidById = new Map(pick(raids, []).map((r) => [r.id, r]));
+  const raidIdx = new Map(pick(raids, []).map((r, i) => [r.id, i]));
+  const out = [];
+  for (const item of pick(items, [])) for (const p of pick(players, [])) for (const eq of equippedItemsOf(p)) {
+    if (Number(eq.id) === Number(item.id)) out.push(guildDropEntry(item, p, eq, bossById.get(item.bossId), raidById));
+  }
+  out.sort((a, b) => pick(raidIdx.get(a.raidId), 99) - pick(raidIdx.get(b.raidId), 99) || a.bossOrder - b.bossOrder || String(a.dropName).localeCompare(String(b.dropName)) || String(a.playerName).localeCompare(String(b.playerName)));
+  return out;
+}
+export function buildRaidsSummary(raids, bosses, items, guildDrops) {
+  return (raids || []).map((raid) => {
+    const raidBosses = (bosses || []).filter((b) => b.raidId === raid.id);
+    const raidItems = (items || []).filter((i) => raidIdOf(i) === raid.id);
+    const logged = new Set(raidItems.map((i) => i.bossId));
+    return { id: raid.id, name: raid.name, size: pick(raid.size, raidMeta(raid.id).size), bossCount: raidBosses.length, loggedBossCount: raidBosses.filter((b) => logged.has(b.id)).length, dropCount: raidItems.length, guildDropCount: (guildDrops || []).filter((g) => g.raidId === raid.id).length };
+  });
+}
+function imageFor(map, id) {
+  if (!map) return null; return map instanceof Map ? pick(map.get(id), null) : pick(map[id], null); }
+function resolvePayloadArgs(args) {
+  let loot = args[0];
+  const state = { prepBosses: [], players: [], bossImageMap: null };
+  if (Array.isArray(loot)) loot = { items: loot };
+  if (loot?.players || loot?.loot) {
+    state.players = pick(loot.players, []); state.prepBosses = pick(loot.prep?.bosses, loot.bosses, []);
+    state.bossImageMap = pick(loot.bossImageMap, loot.images); loot = pick(loot.loot, { items: pick(loot.items, []), raids: loot.raids, bosses: loot.bosses });
+  }
+  for (const arg of args.slice(1)) { if (Array.isArray(arg)) state.players = arg; else if (arg?.bosses) state.prepBosses = arg.bosses; else if (arg) state.bossImageMap = arg; }
+  return { ...state, loot: pick(loot, { items: [] }) };
+}
+function payloadDrop(item, players, bossById, bossImageMap) {
+  const ranked = rankDropForRoster(item, players); const boss = bossById.get(item.bossId);
+  return { id: item.id, name: item.name, icon: pick(item.icon, null), raidId: raidIdOf(item), bossId: item.bossId, bossOrder: pick(boss?.order, item.bossOrder, 99), bossName: pick(item.bossName, boss?.name, null), bossImage: imageFor(bossImageMap, item.bossId), wing: pick(item.wing, boss?.wing, null), badge: pick(item.badge, null), quality: pick(item.quality, null), ilvl: pick(item.ilvl, null), slot: inferDisplaySlot(item), itemSubclass: pick(item.itemSubclass, null), classes: pick(item.classes, null), weaponDps: pick(item.weaponDps, null), weaponSpeed: pick(item.weaponSpeed, null), armor: pick(item.armor, 0), wowheadUrl: wowheadUrlOf(item), equipEffects: item.equipEffects || [], manualToken: ranked.manualToken, nonGearBook: ranked.nonGearBook, note: pick(ranked.note, null), rankings: ranked.rankings, ownedBy: ranked.ownedBy };
+}
+export function buildLootPayload(...args) {
+  const { loot, prepBosses, players, bossImageMap } = resolvePayloadArgs(args);
+  const items = pick(loot.items, loot.drops, []);
+  const bosses = normalizeBosses(loot, prepBosses, items);
+  const raids = normalizeRaids(loot, bosses, items);
+  const guildDrops = buildGuildDrops(items, players, bosses, raids);
+  const raidsSummary = buildRaidsSummary(raids, bosses, items, guildDrops);
+  const bossById = new Map(bosses.map((b) => [b.id, b]));
+  const raidIdx = new Map(raids.map((r, i) => [r.id, i]));
+  const drops = items.map((item) => payloadDrop(item, players, bossById, bossImageMap));
+  drops.sort((a, b) => pick(raidIdx.get(a.raidId), 99) - pick(raidIdx.get(b.raidId), 99) || a.bossOrder - b.bossOrder || pick(b.ilvl, 0) - pick(a.ilvl, 0) || String(a.name).localeCompare(String(b.name)));
+  return { generatedAt: new Date().toISOString(), ratingDivisor: RATING_TO_PCT_DIVISOR, weightsLegend: ARCHETYPE_WEIGHTS, raids: raidsSummary, bosses: bosses.map((b) => ({ id: b.id, order: b.order, name: b.name, wing: b.wing, raidId: b.raidId, bossImage: imageFor(bossImageMap, b.id) })), drops, guildDrops };
 }

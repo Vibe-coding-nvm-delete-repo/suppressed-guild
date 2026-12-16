@@ -1,4 +1,5 @@
 import { escapeHtml } from './dom-helpers.js';
+import { renderRaidAnalysisSection, renderRaidsSubTab, wireRaidAnalysisEvents } from './raid-analysis-view.js';
 import {
   buildBossDeepDiveBody,
   buildStripTileHtml,
@@ -9,13 +10,7 @@ import {
   getTierClass,
 } from './raids-stats.js';
 
-const HYJAL_WINGS = [
-  'Gatekeeper',
-  'North: Undergrove',
-  'East: Labyrinth',
-  'South: Peaks',
-  'Finale',
-];
+const HYJAL_WINGS = ['Gatekeeper', 'North: Undergrove', 'East: Labyrinth', 'South: Peaks', 'Finale'];
 
 const FALLBACK_BOSSES = [
   { id: 'bandalar', order: 1, name: 'Bandalar, Summit Guardian', wing: 'Gatekeeper' },
@@ -393,17 +388,26 @@ function buildBossCardHtml(boss, dropCounts, stat, totalGuilds, prog) {
   `;
 }
 
+function raidsLootContext(loot) {
+  const bosses = (loot.bosses?.length ? loot.bosses : FALLBACK_BOSSES).filter((b) => (b.raidId || 'hyjal-summit') === 'hyjal-summit');
+  const hyjalDrops = (loot.drops || []).filter((d) => (d.raidId || 'hyjal-summit') === 'hyjal-summit');
+  return { bosses, hyjalDrops, totalDrops: hyjalDrops.length || 138, guildDropCount: loot.guildDrops?.length || 0 };
+}
+
 export function renderRaidsView(state) {
   const panel = document.getElementById('panel-raids');
   if (!panel) return;
+  if (state.raidsSubTab === 'analysis') {
+    panel.innerHTML = `${renderRaidsSubTab(state)}<div id="raRoot">${renderRaidAnalysisSection(state)}</div>`;
+    return;
+  }
 
   const loot = state.loot || {};
   const hyjalStats = state.hyjalStats || {};
   const statsMap = hyjalStats.bosses || {};
   const totalGuilds = hyjalStats.totalLoggingGuilds || 2789;
-  const bosses = loot.bosses?.length ? loot.bosses : FALLBACK_BOSSES;
-  const totalDrops = loot.drops?.length || 85;
-  const dropCounts = countDropsByBoss(loot.drops);
+  const { bosses, hyjalDrops, totalDrops, guildDropCount } = raidsLootContext(loot);
+  const dropCounts = countDropsByBoss(hyjalDrops);
   const prog = resolveProgression(state, bosses);
   const next = nextBossEntry(prog);
   const nextText = next ? (next.name || next.shortName || '') : 'Full clear';
@@ -412,6 +416,7 @@ export function renderRaidsView(state) {
   const bossCardsHtml = bosses.map((boss) => buildBossCardHtml(boss, dropCounts, statsMap[boss.id], totalGuilds, prog)).join('');
 
   panel.innerHTML = `
+    ${renderRaidsSubTab(state)}
     <div class="raids-stack">
       <section class="raids-hero-card" aria-label="Hyjal Summit Active Raid Tier">
         <div class="raids-hero-top">
@@ -426,6 +431,7 @@ export function renderRaidsView(state) {
           <div class="raids-hero-actions">
             <a href="/raids/hyjal" class="btn btn-primary">Open 13-Boss Strategy Guide</a>
             <a href="/loot" data-route="/loot" class="btn btn-subtle">Open Hyjal Loot Council</a>
+            <a href="/loot?view=guild-drops" data-route="/loot?view=guild-drops" class="btn btn-subtle">Guild Drops (${guildDropCount})</a>
           </div>
         </div>
 
@@ -481,4 +487,8 @@ export function renderRaidsView(state) {
       </section>
     </div>
   `;
+}
+
+export function wireRaidsEvents(state) {
+  wireRaidAnalysisEvents(state, () => renderRaidsView(state));
 }

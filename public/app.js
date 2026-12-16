@@ -1,13 +1,15 @@
 import { applyRoute, wireRoutingEvents } from '/js/router.js';
 import { initShellClock } from '/js/shell-clock.js';
 import { renderHomeView, wireHomeEvents } from '/js/home-view.js';
-import { renderKpis, renderRosterInfographics, renderRosterTable, wireRosterEvents } from '/js/roster-view.js';
+import { renderKpis, renderRosterInfographics, renderRosterImprovements, renderRosterTable, wireRosterEvents } from '/js/roster-view.js';
 import { renderImpactSummary, renderImpactInfographics, renderImpactTable, wireImpactEvents } from '/js/impact-view.js';
 import { renderLootView, wireLootEvents } from '/js/loot-view.js';
 import { renderProfilePage, wireProfileEvents } from '/js/profile-view.js';
 import { renderMatrix, renderCatalog, wireMatrixCatalogEvents } from '/js/matrix-catalog-view.js';
-import { renderRaidsView } from '/js/raids-view.js';
+import { renderRaidsView, wireRaidsEvents } from '/js/raids-view.js';
 import { renderCompView, wireCompEvents } from '/js/comp-view.js';
+import { renderChangelogView, wireChangelogEvents } from '/js/changelog-view.js';
+import { initNotifications } from '/js/notifications.js';
 
 const state = {
   audit: null,
@@ -25,6 +27,9 @@ const state = {
   impactSortDir: 'desc',
   expandedImpactPlayers: new Set(),
   impactFilters: { search: '', role: 'ALL' },
+  lootView: 'council',
+  lootRaid: 'all',
+  lootFiltersOpen: false,
   lootFilters: {
     search: '',
     bosses: new Set(),
@@ -33,6 +38,7 @@ const state = {
     player: 'ALL',
     bisOnly: false,
     upgradesOnly: false,
+    hideOwned: false,
   },
   showLootWeights: false,
   expandedLootDrops: new Set(),
@@ -44,7 +50,15 @@ const state = {
     showSpecMismatch: true,
   },
   catalogFilters: { search: '', slot: 'ALL', tier: 'ALL' },
+  changelog: null,
+  changelogFilters: { search: '', category: 'ALL', majorOnly: false },
   compBuffFilter: 'ALL',
+  raidAnalysis: null,
+  raidsSubTab: 'overview',
+  analysisWipeBoss: 'kathris',
+  analysisFight: 'overall',
+  analysisRole: 'ALL',
+  analysisSearch: '',
 };
 
 async function loadJson(url, fallbackElId = null) {
@@ -58,21 +72,26 @@ async function loadJson(url, fallbackElId = null) {
 }
 
 async function init() {
-  const [audit, loot, news, hyjalStats] = await Promise.all([
+  const [audit, loot, news, hyjalStats, raidAnalysis, changelog] = await Promise.all([
     loadJson('/data/audit.json', 'audit-data-inline'),
     loadJson('/data/loot.json', 'loot-data-inline').catch(() => null),
     loadJson('/data/news.json', 'news-data-inline').catch(() => null),
     loadJson('/data/hyjal-stats.json', 'hyjal-stats-inline').catch(() => null),
+    loadJson('/data/raid-analysis.json', 'raid-analysis-inline').catch(() => null),
+    loadJson('/data/changelog.json', 'changelog-data-inline').catch(() => null),
   ]);
   state.audit = audit;
   state.loot = loot;
   state.news = news;
   state.hyjalStats = hyjalStats;
+  state.raidAnalysis = raidAnalysis;
+  state.changelog = changelog;
 
   initShellClock(state.news);
   renderHomeView(state);
   renderKpis(state.audit);
   renderRosterInfographics(state.audit);
+  renderRosterImprovements(state.changelog);
   renderRosterTable(state);
   renderImpactSummary(state.audit);
   renderImpactInfographics(state.audit);
@@ -82,11 +101,14 @@ async function init() {
   renderCatalog(state);
   renderRaidsView(state);
   renderCompView(state);
+  renderChangelogView(state);
 
   const navigateTo = (pathname, opts) =>
-    applyRoute(state, (player) => renderProfilePage(state, player), pathname, opts);
+    applyRoute(state, (player) => renderProfilePage(state, player), pathname, { ...opts, onRenderRaids: () => renderRaidsView(state), onRenderLoot: () => renderLootView(state) });
 
   wireRoutingEvents(navigateTo);
+  wireChangelogEvents(state);
+  initNotifications(state.changelog, navigateTo);
   wireHomeEvents(state);
   wireProfileEvents(state);
   wireRosterEvents(state);
@@ -94,7 +116,8 @@ async function init() {
   wireLootEvents(state);
   wireMatrixCatalogEvents(state);
   wireCompEvents(state);
-  navigateTo(window.location.pathname);
+  wireRaidsEvents(state);
+  navigateTo(`${window.location.pathname}${window.location.search || ''}`);
 }
 
 init().catch((err) => {

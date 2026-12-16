@@ -1,0 +1,2819 @@
+[
+  {
+    "timestamp": "2026-12-15T17:03:17.671Z",
+    "totalPlayers": 19,
+    "verifiedCount": 19,
+    "coveredSlots": 90,
+    "totalSlots": 163,
+    "coveragePct": 55.2,
+    "missingEnchants": 69,
+    "upgradeableEnchants": 4,
+    "avgMissingScore": 40.6,
+    "cheapDpsLost": 65.1,
+    "cheapHpsLost": 13.94,
+    "cheapGoldMid": 913,
+    "bisDpsLost": 95.41,
+    "bisHpsLost": 45.25,
+    "bisGoldMid": 2052.5,
+    "hyjalKills": null,
+    "barrowKills": null,
+    "players": {
+      "tiny-smoke": {
+        "name": "Tiny Smoke",
+        "slug": "tiny-smoke",
+        "className": "Priest",
+        "role": "CASTER",
+        "missingQty": 8,
+        "upgradeQty": 1,
+        "equippedValidQty": 0,
+        "missingScore": 91.4,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "CHEST": {
+            "status": "UPGRADEABLE",
+            "enchant": "Spell Power +4 and Armor +24"
+          },
+          "WRIST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "HANDS": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "LEGS": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "FEET": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "MAIN_HAND": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "OFF_HAND": {
+            "status": "MISSING",
+            "enchant": null
+          }
+        }
+      },
+      "zero-focus": {
+        "name": "Zero Focus",
+        "slug": "zero-focus",
+        "className": "Paladin",
+        "role": "MELEE",
+        "missingQty": 7,
+        "upgradeQty": 0,
+        "equippedValidQty": 1,
+        "missingScore": 80,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "CHEST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "WRIST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "HANDS": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "LEGS": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "FEET": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Crusader"
+          }
+        }
+      },
+      "gerthy-bahkshawts": {
+        "name": "Gerthy Bahkshawts",
+        "slug": "gerthy-bahkshawts",
+        "className": "Rogue",
+        "role": "MELEE",
+        "missingQty": 6,
+        "upgradeQty": 0,
+        "equippedValidQty": 3,
+        "missingScore": 68,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "CHEST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "WRIST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Agility +10"
+          },
+          "LEGS": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "FEET": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Crusader"
+          },
+          "OFF_HAND": {
+            "status": "OK",
+            "enchant": "Crusader"
+          }
+        }
+      },
+      "cornbob-porkbun": {
+        "name": "Cornbob Porkbun",
+        "slug": "cornbob-porkbun",
+        "className": "Druid",
+        "role": "HEALER",
+        "missingQty": 5,
+        "upgradeQty": 0,
+        "equippedValidQty": 3,
+        "missingScore": 63.3,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "Intellect +10"
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "Intellect +5"
+          },
+          "HANDS": {
+            "status": "NON_COMBAT",
+            "enchant": "Herbalism +5"
+          },
+          "LEGS": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Spirit +5"
+          },
+          "MAIN_HAND": {
+            "status": "MISSING",
+            "enchant": null
+          }
+        }
+      },
+      "jug-oathbrew": {
+        "name": "Jug Oathbrew",
+        "slug": "jug-oathbrew",
+        "className": "Shaman",
+        "role": "MELEE",
+        "missingQty": 4,
+        "upgradeQty": 1,
+        "equippedValidQty": 3,
+        "missingScore": 57.6,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "CHEST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "Strength +7"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Strength +7"
+          },
+          "LEGS": {
+            "status": "UPGRADEABLE",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Stamina +5"
+          },
+          "MAIN_HAND": {
+            "status": "MISSING",
+            "enchant": null
+          }
+        }
+      },
+      "frendzy-zone": {
+        "name": "Frendzy Zone",
+        "slug": "frendzy-zone",
+        "className": "Druid",
+        "role": "MELEE",
+        "missingQty": 5,
+        "upgradeQty": 0,
+        "equippedValidQty": 3,
+        "missingScore": 56,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "CHEST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "WRIST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Attack Power +10 and Armor +40"
+          },
+          "LEGS": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Agility +7"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Crusader"
+          }
+        }
+      },
+      "carlos-mendez": {
+        "name": "Carlos Mendez",
+        "slug": "carlos-mendez",
+        "className": "Hunter",
+        "role": "HUNTER",
+        "missingQty": 5,
+        "upgradeQty": 0,
+        "equippedValidQty": 4,
+        "missingScore": 54,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "OK",
+            "enchant": "Agility +3"
+          },
+          "CHEST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "Agility +5"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Agility +10"
+          },
+          "LEGS": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "FEET": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "MAIN_HAND": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "RANGED": {
+            "status": "OK",
+            "enchant": "Scope (+7 Damage)"
+          }
+        }
+      },
+      "thickee-mouse": {
+        "name": "Thickee Mouse",
+        "slug": "thickee-mouse",
+        "className": "Priest",
+        "role": "HEALER",
+        "missingQty": 4,
+        "upgradeQty": 0,
+        "equippedValidQty": 4,
+        "missingScore": 46.9,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "Spell Power +6 and Armor +40"
+          },
+          "WRIST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Spell Power +6 and Armor +40"
+          },
+          "LEGS": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Spell Power +6 and Armor +40"
+          },
+          "MAIN_HAND": {
+            "status": "MISSING",
+            "enchant": null
+          }
+        }
+      },
+      "brother-grippy": {
+        "name": "Brother Grippy",
+        "slug": "brother-grippy",
+        "className": "Warrior",
+        "role": "MELEE",
+        "missingQty": 3,
+        "upgradeQty": 0,
+        "equippedValidQty": 6,
+        "missingScore": 38,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "OK",
+            "enchant": "Agility +3"
+          },
+          "CHEST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "Strength +7"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Strength +10"
+          },
+          "LEGS": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Agility +5"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Crusader"
+          },
+          "OFF_HAND": {
+            "status": "OK",
+            "enchant": "Crusader"
+          }
+        }
+      },
+      "fallen-leaf": {
+        "name": "Fällën Lëäf",
+        "slug": "fallen-leaf",
+        "className": "Druid",
+        "role": "MELEE",
+        "missingQty": 3,
+        "upgradeQty": 0,
+        "equippedValidQty": 5,
+        "missingScore": 34,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "OK",
+            "enchant": "Armor +60"
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "+10 Stamina"
+          },
+          "WRIST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Attack Power +10 and Armor +40"
+          },
+          "LEGS": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Attack Power +10 and Armor +40"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Recovery"
+          }
+        }
+      },
+      "budds-lightyear": {
+        "name": "Budds Lightyear",
+        "slug": "budds-lightyear",
+        "className": "Mage",
+        "role": "CASTER",
+        "missingQty": 4,
+        "upgradeQty": 0,
+        "equippedValidQty": 5,
+        "missingScore": 32.7,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "WRIST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "LEGS": {
+            "status": "OK",
+            "enchant": "Spell Power +6 and Armor +40"
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Revelation"
+          },
+          "OFF_HAND": {
+            "status": "MISSING",
+            "enchant": null
+          }
+        }
+      },
+      "cytokine-stormz": {
+        "name": "Cytokine Stormz",
+        "slug": "cytokine-stormz",
+        "className": "Warrior",
+        "role": "TANK",
+        "missingQty": 3,
+        "upgradeQty": 0,
+        "equippedValidQty": 6,
+        "missingScore": 32,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "+10 Stamina"
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "Stamina +7"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Strength +7"
+          },
+          "LEGS": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Stamina +7"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Crusader"
+          },
+          "OFF_HAND": {
+            "status": "OK",
+            "enchant": "Stamina +9"
+          }
+        }
+      },
+      "tatertot-surprise": {
+        "name": "Tatertot Surprise",
+        "slug": "tatertot-surprise",
+        "className": "Mage",
+        "role": "CASTER",
+        "missingQty": 3,
+        "upgradeQty": 1,
+        "equippedValidQty": 5,
+        "missingScore": 26.5,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "Intellect +10"
+          },
+          "WRIST": {
+            "status": "UPGRADEABLE",
+            "enchant": "Stamina +7"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Spell Power +6 and Armor +40"
+          },
+          "LEGS": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Revelation"
+          },
+          "OFF_HAND": {
+            "status": "MISSING",
+            "enchant": null
+          }
+        }
+      },
+      "aoe-ceo": {
+        "name": "Aoe Ceo",
+        "slug": "aoe-ceo",
+        "className": "Druid",
+        "role": "TANK",
+        "missingQty": 2,
+        "upgradeQty": 0,
+        "equippedValidQty": 6,
+        "missingScore": 24,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "OK",
+            "enchant": "Armor +60"
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "Stamina +5 and Armor +40"
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "Defense +7"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Stamina +5 and Armor +40"
+          },
+          "LEGS": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Stamina +5 and Armor +40"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Recovery"
+          }
+        }
+      },
+      "whiteboi-dru": {
+        "name": "Whiteboi Dru",
+        "slug": "whiteboi-dru",
+        "className": "Druid",
+        "role": "HEALER",
+        "missingQty": 2,
+        "upgradeQty": 0,
+        "equippedValidQty": 7,
+        "missingScore": 18.4,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "OK",
+            "enchant": "Healing Spells +11, Damage Spells +4"
+          },
+          "BACK": {
+            "status": "OK",
+            "enchant": "+5 All Resistances"
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "Spell Power +6 and Armor +40"
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "Spirit +7"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Spell Power +6 and Armor +40"
+          },
+          "LEGS": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "FEET": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Insight"
+          },
+          "OFF_HAND": {
+            "status": "MISSING",
+            "enchant": null
+          }
+        }
+      },
+      "cloud-bane": {
+        "name": "Cloud Bane",
+        "slug": "cloud-bane",
+        "className": "Warlock",
+        "role": "CASTER",
+        "missingQty": 2,
+        "upgradeQty": 0,
+        "equippedValidQty": 7,
+        "missingScore": 16.3,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "Spell Power +6 and Armor +40"
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "+16 Spell Power"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Haste +1%"
+          },
+          "LEGS": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Minor Speed Increase"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Revelation"
+          },
+          "OFF_HAND": {
+            "status": "OK",
+            "enchant": "+6 Intellect and +5 Spirit"
+          }
+        }
+      },
+      "mana-check": {
+        "name": "Mana Check",
+        "slug": "mana-check",
+        "className": "Mage",
+        "role": "CASTER",
+        "missingQty": 2,
+        "upgradeQty": 0,
+        "equippedValidQty": 7,
+        "missingScore": 16.3,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "OK",
+            "enchant": "+5 All Resistances"
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "Intellect +8"
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "Healing Spells +16, Damage Spells +6"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "LEGS": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Revelation"
+          },
+          "OFF_HAND": {
+            "status": "MISSING",
+            "enchant": null
+          }
+        }
+      },
+      "mekree-theking": {
+        "name": "Mekree Theking",
+        "slug": "mekree-theking",
+        "className": "Rogue",
+        "role": "MELEE",
+        "missingQty": 1,
+        "upgradeQty": 0,
+        "equippedValidQty": 8,
+        "missingScore": 10,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "OK",
+            "enchant": "+5 Agility"
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "Stamina +8"
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "+9 Agility"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Agility +7"
+          },
+          "LEGS": {
+            "status": "OK",
+            "enchant": "Attack Power +8 and Armor +32"
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Agility +7"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Crusader"
+          },
+          "OFF_HAND": {
+            "status": "OK",
+            "enchant": "Crusader"
+          }
+        }
+      },
+      "lodie-thunderbeard": {
+        "name": "Lodie Thunderbeard",
+        "slug": "lodie-thunderbeard",
+        "className": "Shaman",
+        "role": "MELEE",
+        "missingQty": 0,
+        "upgradeQty": 1,
+        "equippedValidQty": 7,
+        "missingScore": 5.6,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "OK",
+            "enchant": "Strength +5"
+          },
+          "BACK": {
+            "status": "OK",
+            "enchant": "+5 All Resistances"
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "All Stats +3"
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "Strength +7"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Haste +1%"
+          },
+          "LEGS": {
+            "status": "UPGRADEABLE",
+            "enchant": "Spell Power +6 and Armor +40"
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Agility +5"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Crusader"
+          }
+        }
+      }
+    }
+  },
+  {
+    "timestamp": "2026-12-15T18:49:40.764Z",
+    "totalPlayers": 19,
+    "verifiedCount": 19,
+    "coveredSlots": 93,
+    "totalSlots": 163,
+    "coveragePct": 57.1,
+    "missingEnchants": 66,
+    "upgradeableEnchants": 4,
+    "avgMissingScore": 39.1,
+    "cheapDpsLost": 63.9,
+    "cheapHpsLost": 13.24,
+    "cheapGoldMid": 851,
+    "bisDpsLost": 94.21,
+    "bisHpsLost": 43.2,
+    "bisGoldMid": 1990.5,
+    "hyjalKills": null,
+    "barrowKills": null,
+    "players": {
+      "tiny-smoke": {
+        "name": "Tiny Smoke",
+        "slug": "tiny-smoke",
+        "className": "Priest",
+        "role": "CASTER",
+        "missingQty": 8,
+        "upgradeQty": 1,
+        "equippedValidQty": 0,
+        "missingScore": 91.4,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "CHEST": {
+            "status": "UPGRADEABLE",
+            "enchant": "Spell Power +4 and Armor +24"
+          },
+          "WRIST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "HANDS": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "LEGS": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "FEET": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "MAIN_HAND": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "OFF_HAND": {
+            "status": "MISSING",
+            "enchant": null
+          }
+        }
+      },
+      "zero-focus": {
+        "name": "Zero Focus",
+        "slug": "zero-focus",
+        "className": "Paladin",
+        "role": "MELEE",
+        "missingQty": 7,
+        "upgradeQty": 0,
+        "equippedValidQty": 1,
+        "missingScore": 80,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "CHEST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "WRIST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "HANDS": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "LEGS": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "FEET": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Crusader"
+          }
+        }
+      },
+      "gerthy-bahkshawts": {
+        "name": "Gerthy Bahkshawts",
+        "slug": "gerthy-bahkshawts",
+        "className": "Rogue",
+        "role": "MELEE",
+        "missingQty": 6,
+        "upgradeQty": 0,
+        "equippedValidQty": 3,
+        "missingScore": 68,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "CHEST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "WRIST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Agility +10"
+          },
+          "LEGS": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "FEET": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Crusader"
+          },
+          "OFF_HAND": {
+            "status": "OK",
+            "enchant": "Crusader"
+          }
+        }
+      },
+      "cornbob-porkbun": {
+        "name": "Cornbob Porkbun",
+        "slug": "cornbob-porkbun",
+        "className": "Druid",
+        "role": "HEALER",
+        "missingQty": 5,
+        "upgradeQty": 0,
+        "equippedValidQty": 3,
+        "missingScore": 63.3,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "Intellect +10"
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "Intellect +5"
+          },
+          "HANDS": {
+            "status": "NON_COMBAT",
+            "enchant": "Herbalism +5"
+          },
+          "LEGS": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Spirit +5"
+          },
+          "MAIN_HAND": {
+            "status": "MISSING",
+            "enchant": null
+          }
+        }
+      },
+      "jug-oathbrew": {
+        "name": "Jug Oathbrew",
+        "slug": "jug-oathbrew",
+        "className": "Shaman",
+        "role": "MELEE",
+        "missingQty": 4,
+        "upgradeQty": 1,
+        "equippedValidQty": 3,
+        "missingScore": 57.6,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "CHEST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "Strength +7"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Strength +7"
+          },
+          "LEGS": {
+            "status": "UPGRADEABLE",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Stamina +5"
+          },
+          "MAIN_HAND": {
+            "status": "MISSING",
+            "enchant": null
+          }
+        }
+      },
+      "frendzy-zone": {
+        "name": "Frendzy Zone",
+        "slug": "frendzy-zone",
+        "className": "Druid",
+        "role": "MELEE",
+        "missingQty": 5,
+        "upgradeQty": 0,
+        "equippedValidQty": 3,
+        "missingScore": 56,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "CHEST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "WRIST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Attack Power +10 and Armor +40"
+          },
+          "LEGS": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Agility +7"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Crusader"
+          }
+        }
+      },
+      "carlos-mendez": {
+        "name": "Carlos Mendez",
+        "slug": "carlos-mendez",
+        "className": "Hunter",
+        "role": "HUNTER",
+        "missingQty": 5,
+        "upgradeQty": 0,
+        "equippedValidQty": 4,
+        "missingScore": 54,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "OK",
+            "enchant": "Agility +3"
+          },
+          "CHEST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "Agility +5"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Agility +10"
+          },
+          "LEGS": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "FEET": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "MAIN_HAND": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "RANGED": {
+            "status": "OK",
+            "enchant": "Scope (+7 Damage)"
+          }
+        }
+      },
+      "thickee-mouse": {
+        "name": "Thickee Mouse",
+        "slug": "thickee-mouse",
+        "className": "Priest",
+        "role": "HEALER",
+        "missingQty": 4,
+        "upgradeQty": 0,
+        "equippedValidQty": 4,
+        "missingScore": 46.9,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "Spell Power +6 and Armor +40"
+          },
+          "WRIST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Spell Power +6 and Armor +40"
+          },
+          "LEGS": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Spell Power +6 and Armor +40"
+          },
+          "MAIN_HAND": {
+            "status": "MISSING",
+            "enchant": null
+          }
+        }
+      },
+      "brother-grippy": {
+        "name": "Brother Grippy",
+        "slug": "brother-grippy",
+        "className": "Warrior",
+        "role": "MELEE",
+        "missingQty": 3,
+        "upgradeQty": 0,
+        "equippedValidQty": 6,
+        "missingScore": 38,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "OK",
+            "enchant": "Agility +3"
+          },
+          "CHEST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "Strength +7"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Strength +10"
+          },
+          "LEGS": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Agility +5"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Crusader"
+          },
+          "OFF_HAND": {
+            "status": "OK",
+            "enchant": "Crusader"
+          }
+        }
+      },
+      "fallen-leaf": {
+        "name": "Fällën Lëäf",
+        "slug": "fallen-leaf",
+        "className": "Druid",
+        "role": "MELEE",
+        "missingQty": 3,
+        "upgradeQty": 0,
+        "equippedValidQty": 5,
+        "missingScore": 34,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "OK",
+            "enchant": "Armor +60"
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "+10 Stamina"
+          },
+          "WRIST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Attack Power +10 and Armor +40"
+          },
+          "LEGS": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Attack Power +10 and Armor +40"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Recovery"
+          }
+        }
+      },
+      "budds-lightyear": {
+        "name": "Budds Lightyear",
+        "slug": "budds-lightyear",
+        "className": "Mage",
+        "role": "CASTER",
+        "missingQty": 4,
+        "upgradeQty": 0,
+        "equippedValidQty": 5,
+        "missingScore": 32.7,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "WRIST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "LEGS": {
+            "status": "OK",
+            "enchant": "Spell Power +6 and Armor +40"
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Revelation"
+          },
+          "OFF_HAND": {
+            "status": "MISSING",
+            "enchant": null
+          }
+        }
+      },
+      "cytokine-stormz": {
+        "name": "Cytokine Stormz",
+        "slug": "cytokine-stormz",
+        "className": "Warrior",
+        "role": "TANK",
+        "missingQty": 3,
+        "upgradeQty": 0,
+        "equippedValidQty": 6,
+        "missingScore": 32,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "+10 Stamina"
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "Stamina +7"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Strength +7"
+          },
+          "LEGS": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Stamina +7"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Crusader"
+          },
+          "OFF_HAND": {
+            "status": "OK",
+            "enchant": "Stamina +9"
+          }
+        }
+      },
+      "tatertot-surprise": {
+        "name": "Tatertot Surprise",
+        "slug": "tatertot-surprise",
+        "className": "Mage",
+        "role": "CASTER",
+        "missingQty": 3,
+        "upgradeQty": 1,
+        "equippedValidQty": 5,
+        "missingScore": 26.5,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "Intellect +10"
+          },
+          "WRIST": {
+            "status": "UPGRADEABLE",
+            "enchant": "Stamina +7"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Spell Power +6 and Armor +40"
+          },
+          "LEGS": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Revelation"
+          },
+          "OFF_HAND": {
+            "status": "MISSING",
+            "enchant": null
+          }
+        }
+      },
+      "aoe-ceo": {
+        "name": "Aoe Ceo",
+        "slug": "aoe-ceo",
+        "className": "Druid",
+        "role": "TANK",
+        "missingQty": 2,
+        "upgradeQty": 0,
+        "equippedValidQty": 6,
+        "missingScore": 24,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "OK",
+            "enchant": "Armor +60"
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "Stamina +5 and Armor +40"
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "Defense +7"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Stamina +5 and Armor +40"
+          },
+          "LEGS": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Stamina +5 and Armor +40"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Recovery"
+          }
+        }
+      },
+      "mana-check": {
+        "name": "Mana Check",
+        "slug": "mana-check",
+        "className": "Mage",
+        "role": "CASTER",
+        "missingQty": 2,
+        "upgradeQty": 0,
+        "equippedValidQty": 7,
+        "missingScore": 16.3,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "OK",
+            "enchant": "+5 All Resistances"
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "Intellect +8"
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "Healing Spells +16, Damage Spells +6"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "LEGS": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Revelation"
+          },
+          "OFF_HAND": {
+            "status": "MISSING",
+            "enchant": null
+          }
+        }
+      },
+      "mekree-theking": {
+        "name": "Mekree Theking",
+        "slug": "mekree-theking",
+        "className": "Rogue",
+        "role": "MELEE",
+        "missingQty": 1,
+        "upgradeQty": 0,
+        "equippedValidQty": 8,
+        "missingScore": 10,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "OK",
+            "enchant": "+5 Agility"
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "Stamina +8"
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "+9 Agility"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Agility +7"
+          },
+          "LEGS": {
+            "status": "OK",
+            "enchant": "Attack Power +8 and Armor +32"
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Agility +7"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Crusader"
+          },
+          "OFF_HAND": {
+            "status": "OK",
+            "enchant": "Crusader"
+          }
+        }
+      },
+      "cloud-bane": {
+        "name": "Cloud Bane",
+        "slug": "cloud-bane",
+        "className": "Warlock",
+        "role": "CASTER",
+        "missingQty": 1,
+        "upgradeQty": 0,
+        "equippedValidQty": 8,
+        "missingScore": 6.1,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "OK",
+            "enchant": "+6 Spell Power"
+          },
+          "BACK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "Spell Power +6 and Armor +40"
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "+16 Spell Power"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Haste +1%"
+          },
+          "LEGS": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Minor Speed Increase"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Revelation"
+          },
+          "OFF_HAND": {
+            "status": "OK",
+            "enchant": "+6 Intellect and +5 Spirit"
+          }
+        }
+      },
+      "lodie-thunderbeard": {
+        "name": "Lodie Thunderbeard",
+        "slug": "lodie-thunderbeard",
+        "className": "Shaman",
+        "role": "MELEE",
+        "missingQty": 0,
+        "upgradeQty": 1,
+        "equippedValidQty": 7,
+        "missingScore": 5.6,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "OK",
+            "enchant": "Strength +5"
+          },
+          "BACK": {
+            "status": "OK",
+            "enchant": "+5 All Resistances"
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "All Stats +3"
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "Strength +7"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Haste +1%"
+          },
+          "LEGS": {
+            "status": "UPGRADEABLE",
+            "enchant": "Spell Power +6 and Armor +40"
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Agility +5"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Crusader"
+          }
+        }
+      },
+      "whiteboi-dru": {
+        "name": "Whiteboi Dru",
+        "slug": "whiteboi-dru",
+        "className": "Druid",
+        "role": "HEALER",
+        "missingQty": 0,
+        "upgradeQty": 0,
+        "equippedValidQty": 9,
+        "missingScore": 0,
+        "gearscore": null,
+        "talentStatus": null,
+        "enchants": {
+          "NECK": {
+            "status": "OK",
+            "enchant": "Healing Spells +11, Damage Spells +4"
+          },
+          "BACK": {
+            "status": "OK",
+            "enchant": "+5 All Resistances"
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "Spell Power +6 and Armor +40"
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "Spirit +7"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Spell Power +6 and Armor +40"
+          },
+          "LEGS": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Minor Speed Increase"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Insight"
+          },
+          "OFF_HAND": {
+            "status": "OK",
+            "enchant": "+6 Intellect and +5 Spirit"
+          }
+        }
+      }
+    }
+  },
+  {
+    "timestamp": "2026-12-16T15:56:32.154Z",
+    "totalPlayers": 19,
+    "verifiedCount": 19,
+    "coveredSlots": 115,
+    "totalSlots": 163,
+    "coveragePct": 70.6,
+    "missingEnchants": 44,
+    "upgradeableEnchants": 4,
+    "avgMissingScore": 24.7,
+    "cheapDpsLost": 30.73,
+    "cheapHpsLost": 8.79,
+    "cheapGoldMid": 633,
+    "bisDpsLost": 49.83,
+    "bisHpsLost": 24.07,
+    "bisGoldMid": 1165,
+    "hyjalKills": 6,
+    "barrowKills": 5,
+    "players": {
+      "tiny-smoke": {
+        "name": "Tiny Smoke",
+        "slug": "tiny-smoke",
+        "className": "Priest",
+        "role": "CASTER",
+        "missingQty": 7,
+        "upgradeQty": 1,
+        "equippedValidQty": 1,
+        "missingScore": 77.1,
+        "gearscore": null,
+        "talentStatus": "OPTIMAL",
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "CHEST": {
+            "status": "UPGRADEABLE",
+            "enchant": "Spell Power +4 and Armor +24"
+          },
+          "WRIST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "HANDS": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "LEGS": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "FEET": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Revelation"
+          },
+          "OFF_HAND": {
+            "status": "MISSING",
+            "enchant": null
+          }
+        }
+      },
+      "gerthy-bahkshawts": {
+        "name": "Gerthy Bahkshawts",
+        "slug": "gerthy-bahkshawts",
+        "className": "Rogue",
+        "role": "MELEE",
+        "missingQty": 6,
+        "upgradeQty": 0,
+        "equippedValidQty": 3,
+        "missingScore": 68,
+        "gearscore": null,
+        "talentStatus": "OPTIMAL",
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "CHEST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "WRIST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Agility +10"
+          },
+          "LEGS": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "FEET": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Crusader"
+          },
+          "OFF_HAND": {
+            "status": "OK",
+            "enchant": "Crusader"
+          }
+        }
+      },
+      "cornbob-porkbun": {
+        "name": "Cornbob Porkbun",
+        "slug": "cornbob-porkbun",
+        "className": "Druid",
+        "role": "HEALER",
+        "missingQty": 4,
+        "upgradeQty": 0,
+        "equippedValidQty": 4,
+        "missingScore": 49,
+        "gearscore": null,
+        "talentStatus": "MINOR_DIFF",
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "Intellect +10"
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "Intellect +5"
+          },
+          "HANDS": {
+            "status": "NON_COMBAT",
+            "enchant": "Herbalism +5"
+          },
+          "LEGS": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Spirit +5"
+          },
+          "MAIN_HAND": {
+            "status": "MISSING",
+            "enchant": null
+          }
+        }
+      },
+      "zero-focus": {
+        "name": "Zero Focus",
+        "slug": "zero-focus",
+        "className": "Paladin",
+        "role": "MELEE",
+        "missingQty": 4,
+        "upgradeQty": 0,
+        "equippedValidQty": 4,
+        "missingScore": 42,
+        "gearscore": null,
+        "talentStatus": "OPTIMAL",
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "All Stats +3"
+          },
+          "WRIST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Strength +7"
+          },
+          "LEGS": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Agility +5"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Crusader"
+          }
+        }
+      },
+      "jug-oathbrew": {
+        "name": "Jug Oathbrew",
+        "slug": "jug-oathbrew",
+        "className": "Shaman",
+        "role": "MELEE",
+        "missingQty": 3,
+        "upgradeQty": 1,
+        "equippedValidQty": 4,
+        "missingScore": 37.6,
+        "gearscore": null,
+        "talentStatus": "MINOR_DIFF",
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "CHEST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "Strength +7"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Strength +7"
+          },
+          "LEGS": {
+            "status": "UPGRADEABLE",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Stamina +5"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Crusader"
+          }
+        }
+      },
+      "budds-lightyear": {
+        "name": "Budds Lightyear",
+        "slug": "budds-lightyear",
+        "className": "Mage",
+        "role": "CASTER",
+        "missingQty": 4,
+        "upgradeQty": 0,
+        "equippedValidQty": 5,
+        "missingScore": 32.7,
+        "gearscore": null,
+        "talentStatus": "RESPEC_RECOMMENDED",
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "WRIST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "LEGS": {
+            "status": "OK",
+            "enchant": "Spell Power +6 and Armor +40"
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Revelation"
+          },
+          "OFF_HAND": {
+            "status": "MISSING",
+            "enchant": null
+          }
+        }
+      },
+      "tatertot-surprise": {
+        "name": "Tatertot Surprise",
+        "slug": "tatertot-surprise",
+        "className": "Mage",
+        "role": "CASTER",
+        "missingQty": 3,
+        "upgradeQty": 1,
+        "equippedValidQty": 5,
+        "missingScore": 26.5,
+        "gearscore": null,
+        "talentStatus": "MINOR_DIFF",
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "Intellect +10"
+          },
+          "WRIST": {
+            "status": "UPGRADEABLE",
+            "enchant": "Stamina +7"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Spell Power +6 and Armor +40"
+          },
+          "LEGS": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Revelation"
+          },
+          "OFF_HAND": {
+            "status": "MISSING",
+            "enchant": null
+          }
+        }
+      },
+      "brother-grippy": {
+        "name": "Brother Grippy",
+        "slug": "brother-grippy",
+        "className": "Warrior",
+        "role": "MELEE",
+        "missingQty": 2,
+        "upgradeQty": 0,
+        "equippedValidQty": 7,
+        "missingScore": 24,
+        "gearscore": null,
+        "talentStatus": "OPTIMAL",
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "OK",
+            "enchant": "Agility +3"
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "All Stats +3"
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "Strength +7"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Strength +10"
+          },
+          "LEGS": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Agility +5"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Crusader"
+          },
+          "OFF_HAND": {
+            "status": "OK",
+            "enchant": "Crusader"
+          }
+        }
+      },
+      "fallen-leaf": {
+        "name": "Fällën Lëäf",
+        "slug": "fallen-leaf",
+        "className": "Druid",
+        "role": "MELEE",
+        "missingQty": 2,
+        "upgradeQty": 0,
+        "equippedValidQty": 6,
+        "missingScore": 24,
+        "gearscore": null,
+        "talentStatus": "RESPEC_RECOMMENDED",
+        "enchants": {
+          "NECK": {
+            "status": "WRONG_ROLE",
+            "enchant": "Defense +5"
+          },
+          "BACK": {
+            "status": "OK",
+            "enchant": "Armor +60"
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "+10 Stamina"
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "Defense +9"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Attack Power +10 and Armor +40"
+          },
+          "LEGS": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Attack Power +10 and Armor +40"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Recovery"
+          }
+        }
+      },
+      "mana-check": {
+        "name": "Mana Check",
+        "slug": "mana-check",
+        "className": "Mage",
+        "role": "CASTER",
+        "missingQty": 2,
+        "upgradeQty": 0,
+        "equippedValidQty": 7,
+        "missingScore": 16.3,
+        "gearscore": null,
+        "talentStatus": "MINOR_DIFF",
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "OK",
+            "enchant": "+5 All Resistances"
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "Intellect +8"
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "Healing Spells +16, Damage Spells +6"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "LEGS": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Revelation"
+          },
+          "OFF_HAND": {
+            "status": "MISSING",
+            "enchant": null
+          }
+        }
+      },
+      "thickee-mouse": {
+        "name": "Thickee Mouse",
+        "slug": "thickee-mouse",
+        "className": "Priest",
+        "role": "HEALER",
+        "missingQty": 2,
+        "upgradeQty": 0,
+        "equippedValidQty": 6,
+        "missingScore": 16.3,
+        "gearscore": null,
+        "talentStatus": "OPTIMAL",
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "Spell Power +6 and Armor +40"
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "Healing Spells +16, Damage Spells +6"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Spell Power +6 and Armor +40"
+          },
+          "LEGS": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Spell Power +6 and Armor +40"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Insight"
+          }
+        }
+      },
+      "lodie-thunderbeard": {
+        "name": "Lodie Thunderbeard",
+        "slug": "lodie-thunderbeard",
+        "className": "Shaman",
+        "role": "MELEE",
+        "missingQty": 1,
+        "upgradeQty": 1,
+        "equippedValidQty": 6,
+        "missingScore": 15.6,
+        "gearscore": null,
+        "talentStatus": "MINOR_DIFF",
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "OK",
+            "enchant": "+5 All Resistances"
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "All Stats +3"
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "Strength +7"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Haste +1%"
+          },
+          "LEGS": {
+            "status": "UPGRADEABLE",
+            "enchant": "Spell Power +6 and Armor +40"
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Agility +5"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "+65 Spell Power"
+          }
+        }
+      },
+      "aoe-ceo": {
+        "name": "Aoe Ceo",
+        "slug": "aoe-ceo",
+        "className": "Druid",
+        "role": "TANK",
+        "missingQty": 1,
+        "upgradeQty": 0,
+        "equippedValidQty": 7,
+        "missingScore": 14,
+        "gearscore": null,
+        "talentStatus": "RESPEC_RECOMMENDED",
+        "enchants": {
+          "NECK": {
+            "status": "OK",
+            "enchant": "Defense +5"
+          },
+          "BACK": {
+            "status": "OK",
+            "enchant": "Armor +60"
+          },
+          "CHEST": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "Stamina +9"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Stamina +5 and Armor +40"
+          },
+          "LEGS": {
+            "status": "OK",
+            "enchant": "Stamina +5 and Armor +40"
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Stamina +5 and Armor +40"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Recovery"
+          }
+        }
+      },
+      "carlos-mendez": {
+        "name": "Carlos Mendez",
+        "slug": "carlos-mendez",
+        "className": "Hunter",
+        "role": "HUNTER",
+        "missingQty": 1,
+        "upgradeQty": 0,
+        "equippedValidQty": 8,
+        "missingScore": 10,
+        "gearscore": null,
+        "talentStatus": "MINOR_DIFF",
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "OK",
+            "enchant": "Agility +3"
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "All Stats +3"
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "Agility +5"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Agility +10"
+          },
+          "LEGS": {
+            "status": "OK",
+            "enchant": "Attack Power +10 and Armor +40"
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Speed Increase"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Counterweight +3% Attack Speed"
+          },
+          "RANGED": {
+            "status": "OK",
+            "enchant": "Scope (+7 Damage)"
+          }
+        }
+      },
+      "mekree-theking": {
+        "name": "Mekree Theking",
+        "slug": "mekree-theking",
+        "className": "Rogue",
+        "role": "MELEE",
+        "missingQty": 1,
+        "upgradeQty": 0,
+        "equippedValidQty": 8,
+        "missingScore": 10,
+        "gearscore": null,
+        "talentStatus": "OPTIMAL",
+        "enchants": {
+          "NECK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "BACK": {
+            "status": "OK",
+            "enchant": "+5 Agility"
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "Stamina +8"
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "+9 Agility"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Agility +7"
+          },
+          "LEGS": {
+            "status": "OK",
+            "enchant": "Attack Power +8 and Armor +32"
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Agility +7"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Crusader"
+          },
+          "OFF_HAND": {
+            "status": "OK",
+            "enchant": "Crusader"
+          }
+        }
+      },
+      "cloud-bane": {
+        "name": "Cloud Bane",
+        "slug": "cloud-bane",
+        "className": "Warlock",
+        "role": "CASTER",
+        "missingQty": 1,
+        "upgradeQty": 0,
+        "equippedValidQty": 8,
+        "missingScore": 6.1,
+        "gearscore": null,
+        "talentStatus": "OPTIMAL",
+        "enchants": {
+          "NECK": {
+            "status": "OK",
+            "enchant": "+6 Spell Power"
+          },
+          "BACK": {
+            "status": "MISSING",
+            "enchant": null
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "Spell Power +6 and Armor +40"
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "+16 Spell Power"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Haste +1%"
+          },
+          "LEGS": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Minor Speed Increase"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Revelation"
+          },
+          "OFF_HAND": {
+            "status": "OK",
+            "enchant": "+6 Intellect and +5 Spirit"
+          }
+        }
+      },
+      "cytokine-stormz": {
+        "name": "Cytokine Stormz",
+        "slug": "cytokine-stormz",
+        "className": "Warrior",
+        "role": "TANK",
+        "missingQty": 0,
+        "upgradeQty": 0,
+        "equippedValidQty": 9,
+        "missingScore": 0,
+        "gearscore": null,
+        "talentStatus": "MINOR_DIFF",
+        "enchants": {
+          "NECK": {
+            "status": "OK",
+            "enchant": "Defense +5"
+          },
+          "BACK": {
+            "status": "OK",
+            "enchant": "Armor +70"
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "+10 Stamina"
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "Stamina +7"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Strength +7"
+          },
+          "LEGS": {
+            "status": "OK",
+            "enchant": "Stamina +5 and Armor +40"
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Stamina +7"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Crusader"
+          },
+          "OFF_HAND": {
+            "status": "OK",
+            "enchant": "Stamina +9"
+          }
+        }
+      },
+      "frendzy-zone": {
+        "name": "Frendzy Zone",
+        "slug": "frendzy-zone",
+        "className": "Druid",
+        "role": "MELEE",
+        "missingQty": 0,
+        "upgradeQty": 0,
+        "equippedValidQty": 8,
+        "missingScore": 0,
+        "gearscore": null,
+        "talentStatus": "RESPEC_RECOMMENDED",
+        "enchants": {
+          "NECK": {
+            "status": "OK",
+            "enchant": "Agility +5"
+          },
+          "BACK": {
+            "status": "OK",
+            "enchant": "Agility +3"
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "All Stats +3"
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "Agility +7"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Agility +10"
+          },
+          "LEGS": {
+            "status": "OK",
+            "enchant": "Attack Power +10 and Armor +40"
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Agility +5"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Crusader"
+          }
+        }
+      },
+      "whiteboi-dru": {
+        "name": "Whiteboi Dru",
+        "slug": "whiteboi-dru",
+        "className": "Druid",
+        "role": "HEALER",
+        "missingQty": 0,
+        "upgradeQty": 0,
+        "equippedValidQty": 9,
+        "missingScore": 0,
+        "gearscore": null,
+        "talentStatus": "OPTIMAL",
+        "enchants": {
+          "NECK": {
+            "status": "OK",
+            "enchant": "Healing Spells +11, Damage Spells +4"
+          },
+          "BACK": {
+            "status": "OK",
+            "enchant": "+5 All Resistances"
+          },
+          "CHEST": {
+            "status": "OK",
+            "enchant": "Spell Power +6 and Armor +40"
+          },
+          "WRIST": {
+            "status": "OK",
+            "enchant": "Spirit +7"
+          },
+          "HANDS": {
+            "status": "OK",
+            "enchant": "Spell Power +6 and Armor +40"
+          },
+          "LEGS": {
+            "status": "OK",
+            "enchant": "Spell Power +5 and Armor +32"
+          },
+          "FEET": {
+            "status": "OK",
+            "enchant": "Minor Speed Increase"
+          },
+          "MAIN_HAND": {
+            "status": "OK",
+            "enchant": "Insight"
+          },
+          "OFF_HAND": {
+            "status": "OK",
+            "enchant": "+6 Intellect and +5 Spirit"
+          }
+        }
+      }
+    }
+  }
+]

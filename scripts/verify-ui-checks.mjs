@@ -1,18 +1,16 @@
 import assert from 'node:assert/strict';
 
+export { verifyLootAndProfile } from './verify-ui-loot.mjs';
+export { verifyChangelogAndNotifications } from './verify-ui-changelog.mjs';
+
 export async function auditLightThemeAndBorders(page, expectedCanvasRgb = 'rgb(248, 250, 252)') {
   const audit = await page.evaluate(() => {
     const bodyBg = getComputedStyle(document.body).backgroundColor;
     const thickElements = [];
     for (const el of document.querySelectorAll('*')) {
       const cs = getComputedStyle(el);
-      const sides = [
-        ['borderTopStyle', 'borderTopWidth'],
-        ['borderRightStyle', 'borderRightWidth'],
-        ['borderBottomStyle', 'borderBottomWidth'],
-        ['borderLeftStyle', 'borderLeftWidth'],
-        ['outlineStyle', 'outlineWidth'],
-      ];
+      const sides = [['borderTopStyle', 'borderTopWidth'], ['borderRightStyle', 'borderRightWidth'],
+        ['borderBottomStyle', 'borderBottomWidth'], ['borderLeftStyle', 'borderLeftWidth'], ['outlineStyle', 'outlineWidth']];
       for (const [sp, wp] of sides) {
         if (cs[sp] === 'none') continue;
         const val = parseFloat(cs[wp]);
@@ -21,44 +19,25 @@ export async function auditLightThemeAndBorders(page, expectedCanvasRgb = 'rgb(2
         }
       }
     }
-    return {
-      bodyBg,
-      thickElements,
-      scrollWidth: document.documentElement.scrollWidth,
-      innerWidth: window.innerWidth,
-    };
+    return { bodyBg, thickElements, scrollWidth: document.documentElement.scrollWidth, innerWidth: window.innerWidth };
   });
   assert.equal(audit.bodyBg, expectedCanvasRgb, `Expected body bg ${expectedCanvasRgb}, got ${audit.bodyBg}`);
   assert.equal(audit.thickElements.length, 0, `CSS border/outline >= 3px: ${audit.thickElements.join(', ')}`);
   assert.ok(audit.scrollWidth <= audit.innerWidth + 2, `Overflow: ${audit.scrollWidth} > ${audit.innerWidth}`);
   return audit;
 }
-
 export async function assertUniversalHeaderAndFooter(page, expectedActiveTabId, expectedBreadcrumbRe = null) {
   const info = await page.evaluate((activeId) => {
     const utility = document.querySelector('.sg-top-utility');
     const header = document.querySelector('.sg-shell-header');
     const breadcrumb = document.querySelector('#sgBreadcrumb');
     const footer = document.querySelector('.sg-shell-footer');
-    const tabs = [...document.querySelectorAll('.sg-shell-nav .tab-btn')].map((el) => ({
-      id: el.id,
-      text: el.textContent.trim(),
-      active: el.classList.contains('active'),
-    }));
+    const tabs = [...document.querySelectorAll('.sg-shell-nav .tab-btn')].map((el) => ({ id: el.id, text: el.textContent.trim(), active: el.classList.contains('active') }));
     const footerLinks = [...document.querySelectorAll('.sg-footer-links a')].map((el) => el.getAttribute('href'));
-    return {
-      hasUtility: Boolean(utility),
-      utilityText: utility?.innerText || '',
-      hasHeader: Boolean(header),
-      headerHeight: header ? Math.round(header.getBoundingClientRect().height) : 0,
-      headerText: header?.innerText || '',
-      breadcrumbText: breadcrumb?.innerText.replace(/\s+/g, ' ').trim() || '',
-      hasFooter: Boolean(footer),
-      footerText: footer?.innerText || '',
-      tabs,
-      activeTab: tabs.find((t) => t.id === activeId)?.active || false,
-      footerLinks,
-    };
+    return { hasUtility: Boolean(utility), utilityText: utility?.innerText || '', hasHeader: Boolean(header),
+      headerHeight: header ? Math.round(header.getBoundingClientRect().height) : 0, headerText: header?.innerText || '',
+      breadcrumbText: breadcrumb?.innerText.replace(/\s+/g, ' ').trim() || '', hasFooter: Boolean(footer),
+      footerText: footer?.innerText || '', tabs, activeTab: tabs.find((t) => t.id === activeId)?.active || false, footerLinks };
   }, expectedActiveTabId);
 
   assert.ok(info.hasUtility, 'Expected Top Server Bar (.sg-top-utility)');
@@ -67,7 +46,7 @@ export async function assertUniversalHeaderAndFooter(page, expectedActiveTabId, 
   assert.match(info.utilityText, /Reset in \d+d \d+h/);
   assert.ok(info.hasHeader, 'Expected Universal Header (.sg-shell-header)');
   assert.match(info.headerText, /Suppressed Guild/);
-  assert.equal(info.tabs.length, 8, `Expected 8 nav tabs, got ${info.tabs.length}`);
+  assert.equal(info.tabs.length, 9, `Expected 9 nav tabs, got ${info.tabs.length}`);
   assert.ok(info.activeTab, `Expected ${expectedActiveTabId} to be active`);
   if (expectedBreadcrumbRe) {
     assert.match(info.breadcrumbText, expectedBreadcrumbRe);
@@ -78,9 +57,9 @@ export async function assertUniversalHeaderAndFooter(page, expectedActiveTabId, 
   assert.ok(info.footerLinks.includes('/raids/hyjal'), 'Expected /raids/hyjal link in Universal Footer');
   assert.ok(info.footerLinks.includes('/loot'), 'Expected /loot link in Universal Footer');
   assert.ok(info.footerLinks.includes('/comp'), 'Expected /comp link in Universal Footer');
+  assert.ok(info.footerLinks.includes('/changelog'), 'Expected /changelog link in Universal Footer');
   return info;
 }
-
 export async function assertChromeMetrics(page, { label, maxHeader, maxTopChrome = 0 }) {
   const m = await page.evaluate(() => {
     const tabs = [...document.querySelectorAll('.sg-shell-nav .tab-btn')];
@@ -90,46 +69,38 @@ export async function assertChromeMetrics(page, { label, maxHeader, maxTopChrome
     };
     const nav = document.querySelector('.sg-nav-inline');
     return {
-      headerHeight: heightOf('.sg-shell-header'),
+      headerHeight: heightOf('.sg-shell-header'), navScrollWidth: nav ? nav.scrollWidth : 0, navClientWidth: nav ? nav.clientWidth : 0,
       topChrome: heightOf('.sg-top-utility') + heightOf('.sg-shell-header') + heightOf('.sg-breadcrumb-bar'),
-      tops: tabs.map((el) => Math.round(el.getBoundingClientRect().top)),
-      navScrollWidth: nav ? nav.scrollWidth : 0,
-      navClientWidth: nav ? nav.clientWidth : 0,
-      scrollWidth: document.documentElement.scrollWidth,
-      innerWidth: window.innerWidth,
+      tops: tabs.map((el) => Math.round(el.getBoundingClientRect().top)), scrollWidth: document.documentElement.scrollWidth, innerWidth: window.innerWidth,
     };
   });
   assert.ok(m.headerHeight <= maxHeader, `${label}: header ${m.headerHeight}px > ${maxHeader}px`);
   if (maxTopChrome > 0) {
     assert.ok(m.topChrome <= maxTopChrome, `${label}: top chrome ${m.topChrome}px > ${maxTopChrome}px`);
   }
-  assert.equal(m.tops.length, 8, `${label}: expected 8 nav tabs, got ${m.tops.length}`);
+  assert.equal(m.tops.length, 9, `${label}: expected 9 nav tabs, got ${m.tops.length}`);
   const spread = Math.max(...m.tops) - Math.min(...m.tops);
   assert.ok(spread <= 2, `${label}: nav tabs not on one row (tops ${m.tops.join(',')})`);
   assert.ok(m.navScrollWidth <= m.navClientWidth + 2, `${label}: nav tabs clipped (${m.navScrollWidth} > ${m.navClientWidth})`);
   assert.ok(m.scrollWidth <= m.innerWidth + 2, `${label}: overflow ${m.scrollWidth} > ${m.innerWidth}`);
   return m;
 }
-
 export async function assertNavVisible(page, label) {
   const m = await page.evaluate(() => {
     const tabs = [...document.querySelectorAll('.sg-shell-nav .tab-btn')];
     const header = document.querySelector('.sg-shell-header');
     return {
-      headerHeight: header ? Math.round(header.getBoundingClientRect().height) : 0,
-      tabCount: tabs.length,
+      headerHeight: header ? Math.round(header.getBoundingClientRect().height) : 0, tabCount: tabs.length,
       minTabWidth: tabs.length ? Math.min(...tabs.map((el) => el.getBoundingClientRect().width)) : 0,
-      scrollWidth: document.documentElement.scrollWidth,
-      innerWidth: window.innerWidth,
+      scrollWidth: document.documentElement.scrollWidth, innerWidth: window.innerWidth,
     };
   });
   assert.ok(m.headerHeight > 0, `${label}: header not visible`);
-  assert.equal(m.tabCount, 8, `${label}: expected 8 nav tabs, got ${m.tabCount}`);
+  assert.equal(m.tabCount, 9, `${label}: expected 9 nav tabs, got ${m.tabCount}`);
   assert.ok(m.minTabWidth > 0, `${label}: a nav tab is clipped (min width ${m.minTabWidth})`);
   assert.ok(m.scrollWidth <= m.innerWidth + 2, `${label}: overflow ${m.scrollWidth} > ${m.innerWidth}`);
   return m;
 }
-
 export async function assertPrintHidesChrome(page, selectors) {
   await page.emulateMedia({ media: 'print' });
   try {
@@ -152,20 +123,13 @@ export async function verifyHomeView(page, baseUrl, shotPath) {
   await assertChromeMetrics(page, { label: 'home 1440', maxHeader: 52, maxTopChrome: 104 });
 
   const homeCounts = await page.evaluate(() => ({
-    navIcons: document.querySelectorAll('.sg-shell-nav .tab-btn svg').length,
-    utilityIcons: document.querySelectorAll('.sg-top-utility .sg-utility-item svg').length,
-    donutSvg: document.querySelectorAll('#panel-home .viz-donut-svg').length,
-    jumpCards: document.querySelectorAll('#panel-home .home-jump-card').length,
-    jumpIcons: document.querySelectorAll('#panel-home .home-jump-icon svg').length,
-    priorityCards: document.querySelectorAll('#panel-home .home-priority-card').length,
-    newsCards: document.querySelectorAll('#panel-home .home-news-card').length,
-    newsItems: document.querySelectorAll('#panel-home .home-news-item').length,
-    filterPills: document.querySelectorAll('#panel-home .home-filter-pill').length,
-    headerMaxW: getComputedStyle(document.querySelector('.sg-header-inner')).maxWidth,
-    shellMaxW: getComputedStyle(document.querySelector('.app-shell')).maxWidth,
-    homeText: document.querySelector('#panel-home')?.innerText || '',
-  }));
-  assert.equal(homeCounts.navIcons, 8, `Expected 8 nav icons, got ${homeCounts.navIcons}`);
+    navIcons: document.querySelectorAll('.sg-shell-nav .tab-btn svg').length, utilityIcons: document.querySelectorAll('.sg-top-utility .sg-utility-item svg').length,
+    donutSvg: document.querySelectorAll('#panel-home .viz-donut-svg').length, jumpCards: document.querySelectorAll('#panel-home .home-jump-card').length,
+    jumpIcons: document.querySelectorAll('#panel-home .home-jump-icon svg').length, priorityCards: document.querySelectorAll('#panel-home .home-priority-card').length,
+    newsCards: document.querySelectorAll('#panel-home .home-news-card').length, newsItems: document.querySelectorAll('#panel-home .home-news-item').length,
+    filterPills: document.querySelectorAll('#panel-home .home-filter-pill').length, headerMaxW: getComputedStyle(document.querySelector('.sg-header-inner')).maxWidth,
+    shellMaxW: getComputedStyle(document.querySelector('.app-shell')).maxWidth, homeText: document.querySelector('#panel-home')?.innerText || '' }));
+  assert.equal(homeCounts.navIcons, 9, `Expected 9 nav icons, got ${homeCounts.navIcons}`);
   assert.equal(homeCounts.utilityIcons, 2, `Expected 2 top bar icons, got ${homeCounts.utilityIcons}`);
   assert.equal(homeCounts.donutSvg, 1, `Expected readiness donut SVG on homepage, got ${homeCounts.donutSvg}`);
   assert.equal(homeCounts.jumpCards, 4, `Expected 4 quick-jump cards, got ${homeCounts.jumpCards}`);
@@ -193,8 +157,7 @@ export async function verifyHomeView(page, baseUrl, shotPath) {
   await page.click('#panel-home .home-filter-pill[data-news-filter="ALL"]');
   await page.click('#panel-home .home-news-toggle[data-news-col="wowhead"]');
 
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.waitForTimeout(150);
+  await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(150);
   const mobileAudit = await auditLightThemeAndBorders(page, 'rgb(248, 250, 252)');
   await assertNavVisible(page, 'home 390');
   await page.setViewportSize({ width: 1024, height: 768 });
@@ -214,7 +177,9 @@ export async function verifyRaidsHub(page, baseUrl, shotPath) {
   const raidText = await page.$eval('#panel-raids', (el) => el.innerText);
   assert.match(raidText, /Hyjal Summit \(20-Man\)/i);
   assert.match(raidText, /13 Bosses/i);
-  assert.match(raidText, /85 Drops Tracked/i);
+  const dropsTracked = raidText.match(/(\d+) Drops Tracked/i);
+  assert.ok(dropsTracked && Number(dropsTracked[1]) >= 130, `Expected >=130 Hyjal drops tracked, got ${dropsTracked?.[1] || 'none'}`);
+  assert.match(raidText, /Guild Drops \(\d+\)/);
   assert.match(raidText, /Bandalar 3:56/i);
   assert.match(raidText, /6\s*\/\s*13/);
   assert.match(raidText, /Kathris/i);
@@ -229,11 +194,39 @@ export async function verifyRaidsHub(page, baseUrl, shotPath) {
   const deskAudit = await auditLightThemeAndBorders(page, 'rgb(248, 250, 252)');
   if (shotPath) await page.screenshot({ path: shotPath, fullPage: true });
 
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.waitForTimeout(150);
+  await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(150);
   const mobileAudit = await auditLightThemeAndBorders(page, 'rgb(248, 250, 252)');
   await page.setViewportSize({ width: 1440, height: 900 });
   return { bossCards: bossCards.length, desktopOverflow: deskAudit, mobileOverflow: mobileAudit };
+}
+
+export async function verifyRaidAnalysis(page, baseUrl, shotPath) {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${baseUrl}/raids/analysis`, { waitUntil: 'networkidle' });
+  await page.waitForSelector('#panel-raids:not([hidden]) .ra-kpi-card');
+  await assertUniversalHeaderAndFooter(page, 'tab-raids', /Suppressed Guild\s*\/\s*Raids\s*\/\s*Raid Analysis/i);
+  assert.match(await page.title(), /Raid Analysis — Suppressed Guild/);
+  const counts = await page.evaluate(() => ({
+    kpis: document.querySelectorAll('#panel-raids .ra-kpi-card').length, wipePills: document.querySelectorAll('#panel-raids [data-ra-wipe]').length,
+    fightPills: document.querySelectorAll('#panel-raids [data-ra-fight]').length, fightRows: document.querySelectorAll('#panel-raids .ra-fight-table tbody tr').length,
+    optCards: document.querySelectorAll('#panel-raids .ra-opt-card').length, mirrorCards: document.querySelectorAll('#panel-raids .ra-mirror-card').length,
+    text: document.querySelector('#panel-raids')?.innerText || '' }));
+  assert.equal(counts.kpis, 4, `Expected 4 KPI cards, got ${counts.kpis}`); assert.equal(counts.wipePills, 5, `Expected 5 wipe boss pills, got ${counts.wipePills}`);
+  assert.equal(counts.fightPills, 8, `Expected 8 fight selector pills, got ${counts.fightPills}`); assert.ok(counts.fightRows >= 19, `Expected >=19 rotation table rows, got ${counts.fightRows}`);
+  assert.equal(counts.optCards, 6, `Expected 6 optimization cards, got ${counts.optCards}`); assert.equal(counts.mirrorCards, 3, `Expected 3 mirror cards, got ${counts.mirrorCards}`);
+  assert.match(counts.text, /3\.6%/);
+  assert.match(counts.text, /Malady/);
+  assert.match(counts.text, /Mind Flay 40/);
+  assert.match(counts.text, /Rotation Breakdown \/ Key Optimization/);
+  assert.match(counts.text, /Tatertot Surprise/);
+  const deskAudit = await auditLightThemeAndBorders(page, 'rgb(248, 250, 252)');
+  if (shotPath) await page.screenshot({ path: shotPath, fullPage: true });
+  await page.click('#panel-raids [data-ra-fight="kathris-w6"]'); await page.waitForTimeout(150);
+  assert.match(await page.$eval('#panel-raids .ra-fight-table', (el) => el.innerText), /Mana Check/);
+  await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(150);
+  const mobileAudit = await auditLightThemeAndBorders(page, 'rgb(248, 250, 252)');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  return { fightRows: counts.fightRows, deskAudit, mobileAudit };
 }
 
 export async function verifyHyjalGuide(page, baseUrl, shotPath) {
@@ -242,28 +235,18 @@ export async function verifyHyjalGuide(page, baseUrl, shotPath) {
   await page.waitForSelector('#infographic-root[data-rendered="true"]');
   await page.waitForLoadState('networkidle');
   assert.equal(new URL(page.url()).pathname, '/raids/hyjal');
-  const shell = await assertUniversalHeaderAndFooter(
-    page,
-    'tab-raids',
-    /Suppressed Guild\s*\/\s*Raids\s*\/\s*Hyjal Summit/i
-  );
+  const shell = await assertUniversalHeaderAndFooter(page, 'tab-raids', /Suppressed Guild\s*\/\s*Raids\s*\/\s*Hyjal Summit/i);
   assert.ok(shell.headerHeight <= 52, `Expected compact Hyjal header <= 52px, got ${shell.headerHeight}px`);
   await assertChromeMetrics(page, { label: 'hyjal 1440', maxHeader: 52, maxTopChrome: 104 });
-  const hyjalWidths = await page.evaluate(() => ({
-    rootMaxW: getComputedStyle(document.querySelector('.infographic-root')).maxWidth,
-    navMaxW: getComputedStyle(document.querySelector('.boss-nav')).maxWidth,
-    navIcons: document.querySelectorAll('.sg-shell-nav .tab-btn svg').length,
-    mastheadTop: Math.round(document.querySelector('.masthead')?.getBoundingClientRect().top || 0),
-  }));
+  const hyjalWidths = await page.evaluate(() => ({ rootMaxW: getComputedStyle(document.querySelector('.infographic-root')).maxWidth,
+    navMaxW: getComputedStyle(document.querySelector('.boss-nav')).maxWidth, navIcons: document.querySelectorAll('.sg-shell-nav .tab-btn svg').length,
+    mastheadTop: Math.round(document.querySelector('.masthead')?.getBoundingClientRect().top || 0) }));
   assert.ok(hyjalWidths.mastheadTop > 0 && hyjalWidths.mastheadTop <= 230, `Expected Hyjal masthead top <= 230px, got ${hyjalWidths.mastheadTop}px`);
   assert.equal(hyjalWidths.rootMaxW, '1200px', `Expected 1200px Hyjal root max-width, got ${hyjalWidths.rootMaxW}`);
   assert.equal(hyjalWidths.navMaxW, '1152px', `Expected 1152px Hyjal boss-nav max-width, got ${hyjalWidths.navMaxW}`);
-  assert.equal(hyjalWidths.navIcons, 8, `Expected 8 nav icons on Hyjal page, got ${hyjalWidths.navIcons}`);
+  assert.equal(hyjalWidths.navIcons, 9, `Expected 9 nav icons on Hyjal page, got ${hyjalWidths.navIcons}`);
 
-  const boss1Images = await page.$$eval('#infographic-root img', (imgs) => ({
-    total: imgs.length,
-    broken: imgs.filter((i) => !i.complete || i.naturalWidth <= 0).map((i) => i.getAttribute('src')),
-  }));
+  const boss1Images = await page.$$eval('#infographic-root img', (imgs) => ({ total: imgs.length, broken: imgs.filter((i) => !i.complete || i.naturalWidth <= 0).map((i) => i.getAttribute('src')) }));
   assert.equal(boss1Images.total, 16, `Expected 16 images on Hyjal Boss 1, got ${boss1Images.total}`);
   assert.equal(boss1Images.broken.length, 0, `Broken Boss 1 images: ${boss1Images.broken.join(', ')}`);
 
@@ -291,98 +274,6 @@ export async function verifyHyjalGuide(page, baseUrl, shotPath) {
   return { boss1Images: boss1Images.total, desktopOverflow: desktopAudit, mobileOverflow: mobileAudit };
 }
 
-async function verifyLootImagesAndTooltip(page) {
-  const imgAudit = await page.evaluate(async () => {
-    const imgs = [...document.querySelectorAll('#panel-loot img')].filter((img) => !img.closest('[hidden]'));
-    for (const img of imgs) img.loading = 'eager';
-    await Promise.all(
-      imgs.map((img) =>
-        img.complete
-          ? Promise.resolve()
-          : new Promise((res) => {
-              img.addEventListener('load', res, { once: true });
-              img.addEventListener('error', res, { once: true });
-            })
-      )
-    );
-    const broken = imgs
-      .filter((img) => !img.complete || img.naturalWidth <= 0)
-      .map((img) => img.getAttribute('src'));
-    return { total: imgs.length, broken };
-  });
-  assert.ok(imgAudit.total >= 200, `Expected >=200 loot/portrait/slot icons, got ${imgAudit.total}`);
-  assert.equal(imgAudit.broken.length, 0, `Broken loot images: ${imgAudit.broken.join(', ')}`);
-
-  await page.hover('#panel-loot .loot-card:not([hidden]) .loot-item-icon');
-  await page.waitForSelector('#loot-tooltip:not([hidden])');
-  const tipText = await page.$eval('#loot-tooltip', (el) => el.innerText.trim());
-  assert.match(tipText, /Item Level\s+\d+/i);
-  assert.match(tipText, /Drops from #/i);
-  await page.mouse.move(0, 0);
-  return imgAudit;
-}
-
-async function benchmarkLootCheckboxFilters(page) {
-  const res = await page.evaluate(() => {
-    const checks = [
-      ...document.querySelectorAll('#panel-loot .loot-pill-check'),
-      document.getElementById('lootBisOnly'),
-      document.getElementById('lootUpgradesOnly'),
-    ].filter(Boolean);
-    const samples = checks.slice(0, 10);
-    const times = [];
-    for (const cb of samples) {
-      const t0 = performance.now();
-      cb.click();
-      times.push(performance.now() - t0);
-    }
-    const resetBtn = document.getElementById('resetLootFiltersBtn');
-    if (resetBtn) resetBtn.click();
-    const avgMs = times.reduce((a, b) => a + b, 0) / times.length;
-    return { toggles: times.length, avgMs: Math.round(avgMs * 1000) / 1000 };
-  });
-  assert.equal(res.toggles, 10);
-  assert.ok(res.avgMs < 10, `Expected checkbox filter avg < 10ms, got ${res.avgMs}ms`);
-  return res;
-}
-
-export async function verifyLootAndProfile(page, baseUrl, shots = {}) {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(`${baseUrl}/loot`, { waitUntil: 'networkidle' });
-  await page.waitForSelector('#panel-loot:not([hidden]) .loot-card');
-  await assertUniversalHeaderAndFooter(page, 'tab-loot', /Suppressed Guild\s*\/\s*Loot Council/i);
-  assert.equal(await page.$$eval('#panel-loot .loot-card:not([hidden])', (els) => els.length), 85);
-
-  await page.click('#toggleWeightsBtn');
-  assert.equal(await page.$eval('#weightsFormulaPanel', (el) => el.hidden), false);
-
-  await page.click('input.loot-pill-check[data-filter-group="boss"][value="bandalar"]');
-  assert.equal(await page.$$eval('#panel-loot .loot-card:not([hidden])', (els) => els.length), 7);
-  await page.click('input.loot-pill-check[data-filter-group="boss"][value="old-gloomlurker"]');
-  assert.ok((await page.$$eval('#panel-loot .loot-card:not([hidden])', (els) => els.length)) > 7);
-  await page.click('#resetLootFiltersBtn');
-  assert.equal(await page.$$eval('#panel-loot .loot-card:not([hidden])', (els) => els.length), 85);
-
-  const filterBench = await benchmarkLootCheckboxFilters(page);
-  const imgAudit = await verifyLootImagesAndTooltip(page);
-  await auditLightThemeAndBorders(page, 'rgb(248, 250, 252)');
-  if (shots.loot) await page.screenshot({ path: shots.loot, clip: { x: 0, y: 0, width: 1440, height: 2200 } });
-
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.waitForTimeout(150);
-  await auditLightThemeAndBorders(page, 'rgb(248, 250, 252)');
-
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(`${baseUrl}/mana-check`, { waitUntil: 'networkidle' });
-  await page.waitForSelector('#panel-profile:not([hidden]) .profile-hero-card');
-  assert.match(await page.title(), /^Mana Check/i);
-  const breadcrumb = await page.$eval('#sgBreadcrumb', (el) => el.innerText.replace(/\s+/g, ' ').trim());
-  assert.match(breadcrumb, /Suppressed Guild\s*\/\s*Roster\s*\/\s*Mana Check/i);
-  await auditLightThemeAndBorders(page, 'rgb(248, 250, 252)');
-  if (shots.profile) await page.screenshot({ path: shots.profile, fullPage: true });
-  return { filterBench, imgAudit };
-}
-
 export async function verifyCompView(page, baseUrl, shots = {}) {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${baseUrl}/comp`, { waitUntil: 'networkidle' });
@@ -392,17 +283,11 @@ export async function verifyCompView(page, baseUrl, shots = {}) {
   await assertChromeMetrics(page, { label: 'comp 1440', maxHeader: 52 });
 
   const compCounts = await page.evaluate(() => ({
-    sections: document.querySelectorAll('#panel-comp .comp-section').length,
-    buffRows: document.querySelectorAll('#panel-comp .comp-buff-row').length,
-    providerLinks: document.querySelectorAll('#panel-comp .comp-provider-link').length,
-    roleCards: document.querySelectorAll('#panel-comp .comp-role-card').length,
-    classCards: document.querySelectorAll('#panel-comp .comp-class-card').length,
-    recruitCards: document.querySelectorAll('#panel-comp .comp-recruit-card').length,
-    filterPills: document.querySelectorAll('#panel-comp .comp-filter-pill').length,
-    printButton: document.querySelectorAll('#panel-comp .comp-print-btn').length,
-    brokenImgs: [...document.querySelectorAll('#panel-comp img')].filter((i) => !i.complete || i.naturalWidth <= 0).length,
-    compText: document.querySelector('#panel-comp')?.innerText || '',
-  }));
+    sections: document.querySelectorAll('#panel-comp .comp-section').length, buffRows: document.querySelectorAll('#panel-comp .comp-buff-row').length,
+    providerLinks: document.querySelectorAll('#panel-comp .comp-provider-link').length, roleCards: document.querySelectorAll('#panel-comp .comp-role-card').length,
+    classCards: document.querySelectorAll('#panel-comp .comp-class-card').length, recruitCards: document.querySelectorAll('#panel-comp .comp-recruit-card').length,
+    filterPills: document.querySelectorAll('#panel-comp .comp-filter-pill').length, printButton: document.querySelectorAll('#panel-comp .comp-print-btn').length,
+    brokenImgs: [...document.querySelectorAll('#panel-comp img')].filter((i) => !i.complete || i.naturalWidth <= 0).length, compText: document.querySelector('#panel-comp')?.innerText || '' }));
   assert.equal(compCounts.sections, 4, `Expected 4 comp sections, got ${compCounts.sections}`);
   assert.equal(compCounts.buffRows, 16, `Expected 16 buff coverage rows, got ${compCounts.buffRows}`);
   assert.equal(compCounts.roleCards, 4, `Expected 4 role cards, got ${compCounts.roleCards}`);
