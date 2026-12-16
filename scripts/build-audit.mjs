@@ -5,6 +5,9 @@ import { auditRoster, normalizeArmoryUrl } from '../src/scoring.mjs';
 import { computePlayerImpact, computeRaidImpact } from '../src/impact.mjs';
 import { RATING_TO_PCT_DIVISOR, ARCHETYPE_WEIGHTS, normalizeItemStats } from '../src/loot-weights.mjs';
 import { rankDropForRoster, computeEasyUpgrades, buildBossPrepChecklist, inferDisplaySlot } from '../src/loot-scoring.mjs';
+import { computeGuildProgression } from '../src/boss-progress.mjs';
+import { auditPlayerTalents } from '../src/talent-audit.mjs';
+import { computeRaidCompAnalysis } from '../src/raid-comp.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -13,6 +16,7 @@ const HYJAL_LOOT_PATH = path.join(ROOT_DIR, 'data', 'hyjal-loot-raw.json');
 const HYJAL_PREP_PATH = path.join(ROOT_DIR, 'data', 'hyjal-prep.json');
 const PUBLIC_AUDIT_PATH = path.join(ROOT_DIR, 'public', 'data', 'audit.json');
 const PUBLIC_LOOT_PATH = path.join(ROOT_DIR, 'public', 'data', 'loot.json');
+const META_BUILDS_PATH = path.join(ROOT_DIR, 'public', 'data', 'meta-builds.json');
 const GUILD_API_URL = 'https://armorywowforever.com/api/guild/forever/us/pvp/suppressed';
 
 const VERIFIED_GUILD_FALLBACK = {
@@ -56,6 +60,15 @@ async function fetchSuppressedGuildMap() {
     return parseGuildMembers(await res.json());
   } catch {
     return null;
+  }
+}
+
+async function loadMetaBuilds() {
+  try {
+    const parsed = JSON.parse(await fs.readFile(META_BUILDS_PATH, 'utf8'));
+    return parsed && typeof parsed === 'object' ? parsed : { builds: {} };
+  } catch {
+    return { builds: {} };
   }
 }
 
@@ -236,6 +249,7 @@ async function main() {
   for (const p of players) hydratePlayerMetadata(p, liveGuildMap);
   await atomicWriteJson(RAW_PATH, raw);
 
+  const metaBuilds = await loadMetaBuilds();
   const audit = auditRoster(raw);
   const rawByName = new Map(players.map((p) => [p.name, p]));
   const enrichedPlayers = [];
@@ -251,9 +265,14 @@ async function main() {
     player.medianSlotPts = easy.medianSlotPts;
     player.easyUpgrades = easy.easyUpgrades;
     player.raidPrepChecklist = buildBossPrepChecklist(player, hyjalPrep);
+    const rawPlayer = rawByName.get(player.name) || {};
+    player.talentAudit = auditPlayerTalents({ ...rawPlayer, ...player }, metaBuilds.builds || {});
+    player.bossKills = rawPlayer.bossKills || null;
   }
 
   audit.summary.impact = computeRaidImpact(audit.players);
+  audit.progression = computeGuildProgression(raw.players);
+  audit.raidComp = computeRaidCompAnalysis(audit.players);
   const bossImageMap = await resolveBossImages(hyjalPrep.bosses || []);
   const lootData = buildLootPayload(hyjalLoot, hyjalPrep, enrichedPlayers, bossImageMap);
 

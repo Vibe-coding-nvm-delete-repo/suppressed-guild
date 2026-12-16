@@ -4,6 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Suppressed Guild — WoW Forever Guild Hub</title>
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('sg-theme');
+        var t = s === 'dark' || s === 'light'
+          ? s
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://render.worldofwarcraft.com" crossorigin />
   <link rel="preconnect" href="https://wow.zamimg.com" crossorigin />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e293b'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' text-anchor='middle' fill='%23f8fafc'%3ESG%3C/text%3E%3C/svg%3E" />
@@ -14,6 +25,8 @@
   <link rel="stylesheet" href="/css/loot.css" />
   <link rel="stylesheet" href="/css/raids.css" />
   <link rel="stylesheet" href="/css/home.css" />
+  <link rel="stylesheet" href="/css/comp.css" />
+  <link rel="stylesheet" href="/css/theme-dark.css" />
 </head>
 <body>
   <div class="sg-top-utility" aria-label="Realm Status and Server Clock">
@@ -49,8 +62,10 @@
         <a id="tab-matrix" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-matrix" data-tab="matrix" data-route="/matrix" href="/matrix"><svg class="sg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>Matrix</a>
         <a id="tab-catalog" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-catalog" data-tab="catalog" data-route="/enchants" href="/enchants"><svg class="sg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.8 4.8L5.5 9.5l4.7 1.7L12 16l1.8-4.8 4.7-1.7-4.7-1.7Z"/><path d="M5 17v4"/><path d="M3 19h4"/></svg>Enchants</a>
         <a id="tab-raids" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-raids" data-tab="raids" data-route="/raids" href="/raids"><svg class="sg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="M5 14l4 4"/><path d="M7 17l-3 3"/><path d="M3 19l2 2"/></svg>Raids</a>
+        <a id="tab-comp" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-comp" data-tab="comp" data-route="/comp" href="/comp"><svg class="sg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Comp</a>
       </nav>
       <div class="header-actions">
+        <button id="sgThemeToggle" type="button" class="sg-theme-toggle" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="sg-icon sg-theme-icon-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="sg-icon sg-theme-icon-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span class="sg-theme-toggle-label">Dark</span></button>
         <button id="copyAllSummaryBtn" type="button" class="btn btn-primary btn-sm">Copy Summary</button>
       </div>
     </div>
@@ -273,6 +288,7 @@
           <div>
             <h2>Raid Enchant Matrix (Players &times; Slots)</h2>
             <p class="section-sub">Click any player name or cell to inspect exact enchant details and affordable upgrades.</p>
+            <p id="matrixLastUpdated" class="matrix-updated-meta">Last updated: &mdash;</p>
           </div>
           <div class="legend-row">
             <span class="legend-pill verdict-ok">OK</span>
@@ -406,6 +422,9 @@
       <!-- TAB 6: RAIDS CATEGORY HUB -->
       <section id="panel-raids" class="tab-panel" role="tabpanel" aria-labelledby="tab-raids" hidden></section>
 
+      <!-- TAB 7: IDEAL COMP & GUILD -->
+      <section id="panel-comp" class="tab-panel" role="tabpanel" aria-labelledby="tab-comp" hidden></section>
+
       <!-- DEDICATED PLAYER PROFILE VIEW -->
       <section id="panel-profile" class="tab-panel" aria-label="Player Enchant Profile" hidden></section>
     </main>
@@ -421,6 +440,7 @@
           <a href="/impact" data-route="/impact">DPS/HPS &amp; Cost</a>
           <a href="/loot" data-route="/loot">Loot Council</a>
           <a href="/raids" data-route="/raids">Raids</a>
+          <a href="/comp" data-route="/comp">Comp &amp; Guild</a>
           <a href="/raids/hyjal">Hyjal Summit</a>
           <a href="https://github.com/Vibe-coding-nvm-delete-repo/suppressed-guild" target="_blank" rel="noopener noreferrer">GitHub</a>
         </nav>

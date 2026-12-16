@@ -33,39 +33,28 @@ const FALLBACK_BOSSES = [
   { id: 'the-wild-king', order: 13, name: 'The Wild King (Valdrus Blackthorne)', wing: 'Finale' },
 ];
 
-const LOGGED_KILLS = {
-  bandalar: '3:56',
-  'old-gloomlurker': '6:52',
-};
+const FALLBACK_CLEARED_IDS = ['bandalar', 'ancient-of-decay', 'time-lost-battalion', 'sylvestris', 'old-gloomlurker', 'gharalis'];
+const FALLBACK_KILL_TIMES = { bandalar: '3:56', 'old-gloomlurker': '6:52' };
+const FALLBACK_BARROW_CLEARED = 5;
+const WING_LABELS = { Gatekeeper: 'Gatekeeper', 'North: Undergrove': 'Undergrove', 'East: Labyrinth': 'Labyrinth', 'South: Peaks': 'Peaks', Finale: 'Finale' };
+const WING_WINDOWS = { Gatekeeper: 'Cleared (Wk 1)', 'North: Undergrove': 'Next Reset (Wk 1-2)', 'East: Labyrinth': 'Projected Wk 2-3', 'South: Peaks': 'Projected Wk 3-4', Finale: 'Projected Wk 4-5' };
 
-const BOSS_STATUS_BY_ID = {
-  bandalar: 'cleared',
-  'old-gloomlurker': 'cleared',
-  gharalis: 'next',
-  kathris: 'projected',
-  'ancient-of-decay': 'soon',
-  'time-lost-battalion': 'soon',
-  sylvestris: 'soon',
-};
+function shortBossName(name) {
+  return String(name || '').split(',')[0].replace(/\s*\(.*?\)/, '').trim();
+}
 
-const WING_ROADMAP = [
-  { key: 'Gatekeeper', label: 'Gatekeeper', ratio: '1/1', window: 'Cleared (Wk 1)', pillClass: 'is-cleared', projCount: 0 },
-  { key: 'North: Undergrove', label: 'Undergrove', ratio: '1/3', window: 'Next Reset (Wk 1-2)', pillClass: 'is-next', projCount: 2 },
-  { key: 'East: Labyrinth', label: 'Labyrinth', ratio: '0/3', window: 'Projected Wk 2-3', pillClass: 'is-soon', projCount: 0 },
-  { key: 'South: Peaks', label: 'Peaks', ratio: '0/3', window: 'Projected Wk 3-4', pillClass: 'is-upcoming', projCount: 0 },
-  { key: 'Finale', label: 'Finale', ratio: '0/3', window: 'Projected Wk 4-5', pillClass: 'is-upcoming', projCount: 0 },
-];
+function bossEntry(prog, bossId) {
+  return prog?.hyjal?.bosses?.[bossId] || {};
+}
 
-const SEGMENT_LEGEND = [
-  { cls: 'seg-cleared', label: 'Cleared (2)' },
-  { cls: 'seg-next', label: 'Next Target (1)' },
-  { cls: 'seg-projected', label: 'Next Reset Goal (1)' },
-  { cls: 'seg-soon', label: 'Projected Wk 2-3 (3)' },
-  { cls: 'seg-upcoming', label: 'Remaining (6)' },
-];
+function getBossStatus(prog, bossId) {
+  const entry = bossEntry(prog, bossId);
+  if (entry.status) return entry.status;
+  return entry.cleared ? 'cleared' : 'upcoming';
+}
 
-function getBossStatus(bossId) {
-  return BOSS_STATUS_BY_ID[bossId] || 'upcoming';
+function getBossKillTime(prog, bossId) {
+  return bossEntry(prog, bossId).killTime || null;
 }
 
 function countDropsByBoss(drops) {
@@ -77,38 +66,185 @@ function countDropsByBoss(drops) {
   return counts;
 }
 
-function buildProgressBarHtml(bosses, statsMap) {
+function orderedEntries(bossList, bossesMap) {
+  return bossList
+    .map((boss) => bossesMap[boss.id])
+    .filter(Boolean)
+    .sort((a, b) => (a.order || 0) - (b.order || 0));
+}
+
+function pillForWing(wingEntries, cleared) {
+  if (wingEntries.length > 0 && cleared === wingEntries.length) return 'is-cleared';
+  if (wingEntries.some((b) => b.status === 'next')) return 'is-next';
+  if (wingEntries.some((b) => b.status === 'projected')) return 'is-projected';
+  if (wingEntries.some((b) => b.status === 'soon')) return 'is-soon';
+  return 'is-upcoming';
+}
+
+function windowForWing(wing, wingEntries, cleared) {
+  if (wingEntries.length > 0 && cleared === wingEntries.length) return wing === 'Gatekeeper' ? 'Cleared (Wk 1)' : 'Cleared';
+  if (wingEntries.some((b) => b.status === 'next')) return wing === 'North: Undergrove' ? 'Next Reset (Wk 1-2)' : 'Next Reset';
+  return WING_WINDOWS[wing] || 'Projected';
+}
+
+function buildWings(bossList, bossesMap) {
+  const entries = orderedEntries(bossList, bossesMap);
+  return HYJAL_WINGS.map((wing) => {
+    const wingEntries = entries.filter((b) => b.wing === wing);
+    const cleared = wingEntries.filter((b) => b.cleared).length;
+    const projCount = wingEntries.filter((b) => b.status === 'next' || b.status === 'projected').length;
+    return {
+      key: wing, label: WING_LABELS[wing] || wing, cleared, total: wingEntries.length,
+      ratio: `${cleared}/${wingEntries.length}`,
+      clearedPct: wingEntries.length ? Math.round((cleared / wingEntries.length) * 100) : 0,
+      projCount, pillClass: pillForWing(wingEntries, cleared), window: windowForWing(wing, wingEntries, cleared),
+    };
+  });
+}
+
+function buildLegend(bossesMap) {
+  const defs = [['cleared', 'Cleared'], ['next', 'Next Target'], ['projected', 'Next Reset Goal'], ['soon', 'Projected Wk 2-3'], ['upcoming', 'Remaining']];
+  return defs.map(([status, label]) => {
+    const count = Object.values(bossesMap).filter((b) => b.status === status).length;
+    return { cls: `seg-${status}`, label: `${label} (${count})` };
+  });
+}
+
+function fallbackStatuses() {
+  const entries = {};
+  let uncleared = 0;
+  for (const boss of FALLBACK_BOSSES) {
+    const cleared = FALLBACK_CLEARED_IDS.includes(boss.id);
+    let status = 'cleared';
+    if (!cleared) {
+      status = uncleared === 0 ? 'next' : uncleared <= 2 ? 'projected' : uncleared <= 5 ? 'soon' : 'upcoming';
+      uncleared += 1;
+    }
+    entries[boss.id] = {
+      id: boss.id, name: boss.name, shortName: shortBossName(boss.name), wing: boss.wing, order: boss.order,
+      cleared, status, killTime: FALLBACK_KILL_TIMES[boss.id] || null,
+    };
+  }
+  return entries;
+}
+
+function fallbackProgression(bossList) {
+  const bossesMap = fallbackStatuses();
+  const clearedEntries = Object.values(bossesMap).filter((b) => b.cleared);
+  const next = Object.values(bossesMap).find((b) => b.status === 'next') || null;
+  return {
+    hyjal: {
+      clearedCount: clearedEntries.length, total: 13,
+      clearedPct: Math.round((clearedEntries.length / 13) * 100),
+      clearedBossIds: clearedEntries.map((b) => b.id),
+      nextBossId: next ? next.id : null, nextBossName: next ? next.name : null,
+      bosses: bossesMap, wings: buildWings(bossList, bossesMap), legend: buildLegend(bossesMap),
+    },
+    barrowDeeps: { clearedCount: FALLBACK_BARROW_CLEARED, total: 8 },
+  };
+}
+
+function normalizeLiveBosses(rawBosses, bossList) {
+  const map = {};
+  for (const boss of bossList) {
+    const raw = rawBosses[boss.id] || {};
+    map[boss.id] = {
+      id: boss.id, name: raw.name || boss.name, shortName: raw.shortName || shortBossName(boss.name),
+      wing: raw.wing || boss.wing, order: raw.order || boss.order, cleared: Boolean(raw.cleared),
+      status: raw.status || (raw.cleared ? 'cleared' : 'upcoming'), killTime: raw.killTime || null,
+    };
+  }
+  return map;
+}
+
+function liveProgression(raw, hyjal, bossList) {
+  const bossesMap = normalizeLiveBosses(hyjal.bosses, bossList);
+  const clearedEntries = Object.values(bossesMap).filter((b) => b.cleared);
+  const next = orderedEntries(bossList, bossesMap).find((b) => b.status === 'next') || null;
+  const wings = Array.isArray(hyjal.wings) && hyjal.wings.length > 0 ? hyjal.wings : buildWings(bossList, bossesMap);
+  const legend = Array.isArray(hyjal.legend) && hyjal.legend.length > 0 ? hyjal.legend : buildLegend(bossesMap);
+  const barrowCount = Number(raw?.barrowDeeps?.clearedCount);
+  const barrowCleared = Number.isFinite(barrowCount) ? Math.min(8, Math.max(0, barrowCount)) : FALLBACK_BARROW_CLEARED;
+  return {
+    hyjal: {
+      clearedCount: clearedEntries.length, total: 13,
+      clearedPct: Math.round((clearedEntries.length / 13) * 100),
+      clearedBossIds: clearedEntries.map((b) => b.id),
+      nextBossId: next ? next.id : null, nextBossName: next ? next.name : null,
+      bosses: bossesMap, wings, legend,
+    },
+    barrowDeeps: { clearedCount: barrowCleared, total: 8 },
+  };
+}
+
+function resolveProgression(state, bossList) {
+  const raw = state?.audit?.progression;
+  const hyjal = raw?.hyjal;
+  if (hyjal?.bosses) {
+    const live = liveProgression(raw, hyjal, bossList);
+    if (live.hyjal.clearedCount > 0) return live;
+  }
+  return fallbackProgression(bossList);
+}
+
+function nextBossEntry(prog) {
+  const hyjal = prog.hyjal;
+  if (hyjal.nextBossId && hyjal.bosses[hyjal.nextBossId]) return hyjal.bosses[hyjal.nextBossId];
+  return Object.values(hyjal.bosses).find((b) => b.status === 'next') || null;
+}
+
+function clearedShortNames(prog) {
+  const names = orderedEntries(Object.values(prog.hyjal.bosses), prog.hyjal.bosses)
+    .filter((b) => b.cleared)
+    .map((b) => b.shortName || shortBossName(b.name));
+  return names.length > 0 ? names.join(', ') : 'None yet';
+}
+
+function loggedKillsText(prog) {
+  const parts = orderedEntries(Object.values(prog.hyjal.bosses), prog.hyjal.bosses)
+    .filter((b) => b.killTime)
+    .map((b) => `${b.shortName || shortBossName(b.name)} ${b.killTime}`);
+  return parts.length > 0 ? parts.join(' · ') : 'No logged kill times';
+}
+
+function buildProgressBarHtml(bosses, statsMap, prog) {
   const tiles = bosses.map((boss) => {
-    const status = getBossStatus(boss.id);
+    const status = getBossStatus(prog, boss.id);
     return buildStripTileHtml(boss, statsMap[boss.id], status);
   }).join('');
 
-  const legend = SEGMENT_LEGEND.map((item) => `
+  const legend = prog.hyjal.legend.map((item) => `
     <span class="raids-legend-item">
       <span class="raids-legend-swatch ${item.cls}" aria-hidden="true"></span>
       <span>${escapeHtml(item.label)}</span>
     </span>
   `).join('');
 
+  const next = nextBossEntry(prog);
+  const nextVal = next ? (next.shortName || shortBossName(next.name)) : 'Full Clear';
+  const nextSub = next ? `Finish ${WING_LABELS[next.wing] || next.wing}` : 'All 13 bosses cleared';
+  const barrow = prog.barrowDeeps;
+  const barrowPct = barrow.total > 0 ? Math.round((barrow.clearedCount / barrow.total) * 100) : 0;
+
   return `
     <div class="raids-progress-wrap">
       <div class="raids-kpi-strip" aria-label="Hyjal Summit progression milestones">
         <div class="raids-kpi-step is-cleared">
           <div class="raids-kpi-label">Cleared So Far</div>
-          <div class="raids-kpi-val">2 / 13 (15%)</div>
-          <div class="raids-kpi-sub">Bandalar &amp; Old Gloomlurker</div>
+          <div class="raids-kpi-val">${escapeHtml(prog.hyjal.clearedCount)} / ${escapeHtml(prog.hyjal.total)} (${escapeHtml(prog.hyjal.clearedPct)}%)</div>
+          <div class="raids-kpi-sub">${escapeHtml(clearedShortNames(prog))}</div>
         </div>
         <div class="raids-kpi-arrow" aria-hidden="true">&rarr;</div>
         <div class="raids-kpi-step is-next">
-          <div class="raids-kpi-label">Projected Next Reset</div>
-          <div class="raids-kpi-val">4 / 13 (31%)</div>
-          <div class="raids-kpi-sub">Finish Undergrove (Gharalis &amp; Kathris)</div>
+          <div class="raids-kpi-label">Next Target</div>
+          <div class="raids-kpi-val">${escapeHtml(nextVal)}</div>
+          <div class="raids-kpi-sub">${escapeHtml(nextSub)}</div>
         </div>
         <div class="raids-kpi-arrow" aria-hidden="true">&rarr;</div>
         <div class="raids-kpi-step is-goal">
-          <div class="raids-kpi-label">Full Clear Projection</div>
-          <div class="raids-kpi-val">13 / 13 (100%)</div>
-          <div class="raids-kpi-sub">Est. 4-5 resets at 2-3 new kills/wk</div>
+          <div class="raids-kpi-label">Barrow Deeps 10-Man</div>
+          <div class="raids-kpi-val">${escapeHtml(barrow.clearedCount)} / ${escapeHtml(barrow.total)}</div>
+          <div class="raids-kpi-sub">${escapeHtml(barrowPct)}% through Barrow Deeps</div>
         </div>
       </div>
       <div class="raids-strip-grid" role="navigation" aria-label="13-boss progression strip">${tiles}</div>
@@ -117,9 +253,9 @@ function buildProgressBarHtml(bosses, statsMap) {
   `;
 }
 
-function formatWingBossLine(boss) {
-  const status = getBossStatus(boss.id);
-  const killTime = LOGGED_KILLS[boss.id];
+function formatWingBossLine(boss, prog) {
+  const status = getBossStatus(prog, boss.id);
+  const killTime = getBossKillTime(prog, boss.id);
   const shortName = boss.name.split(',')[0].replace(/\s*\(.*?\)/, '');
   let marker = '&bull;';
   let rightTag = '';
@@ -143,13 +279,13 @@ function formatWingBossLine(boss) {
   `;
 }
 
-function buildWingCardHtml(wingCfg, bosses, statsMap) {
+function buildWingCardHtml(wingCfg, bosses, statsMap, prog) {
   const wingBosses = bosses.filter((b) => b.wing === wingCfg.key);
   const total = wingBosses.length || 1;
-  const clearedCount = wingBosses.filter((b) => getBossStatus(b.id) === 'cleared').length;
+  const clearedCount = Number(wingCfg.cleared) || 0;
   const clearedPct = Math.round((clearedCount / total) * 100);
-  const projPct = Math.round((wingCfg.projCount / total) * 100);
-  const bossListHtml = wingBosses.map(formatWingBossLine).join('');
+  const projPct = Math.round(((Number(wingCfg.projCount) || 0) / total) * 100);
+  const bossListHtml = wingBosses.map((b) => formatWingBossLine(b, prog)).join('');
   const telemetryHtml = buildWingStatsLine(wingBosses, statsMap);
 
   return `
@@ -169,8 +305,8 @@ function buildWingCardHtml(wingCfg, bosses, statsMap) {
   `;
 }
 
-function buildWingSectionHtml(bosses, audit, statsMap) {
-  const wingCardsHtml = WING_ROADMAP.map((cfg) => buildWingCardHtml(cfg, bosses, statsMap)).join('');
+function buildWingSectionHtml(bosses, audit, statsMap, prog) {
+  const wingCardsHtml = prog.hyjal.wings.map((cfg) => buildWingCardHtml(cfg, bosses, statsMap, prog)).join('');
   const summary = audit?.summary || {};
   const coveragePct = Number(summary.coveragePct ?? 57.1).toFixed(1);
   const cheapDps = Number(summary.impact?.cheap?.dpsMid ?? 63.9).toFixed(1);
@@ -180,7 +316,7 @@ function buildWingSectionHtml(bosses, audit, statsMap) {
     <section class="raids-section-card" aria-label="Wing-by-Wing Progression and Projected Pace">
       <div class="section-head">
         <h2>Wing-by-Wing Progression &amp; Projected Pace</h2>
-        <p class="section-sub">Current 2/13 clear baseline mapped against our 4-5 reset Hyjal Summit progression roadmap.</p>
+        <p class="section-sub">Current ${escapeHtml(prog.hyjal.clearedCount)}/${escapeHtml(prog.hyjal.total)} clear mapped against our 4-5 reset Hyjal Summit progression roadmap.</p>
       </div>
       <div class="raids-wing-grid">${wingCardsHtml}</div>
       <div class="raids-wing-callout">
@@ -194,12 +330,12 @@ function buildWingSectionHtml(bosses, audit, statsMap) {
   `;
 }
 
-function buildBossCardFoot(boss, status, dropsText) {
-  const killTime = LOGGED_KILLS[boss.id];
+function buildBossCardFoot(boss, status, dropsText, prog) {
+  const killTime = getBossKillTime(prog, boss.id);
   if (status === 'cleared') {
     return `
       <span>${escapeHtml(dropsText)}</span>
-      <span class="raids-kill-pill">${escapeHtml(killTime)} Kill</span>
+      <span class="raids-kill-pill">${escapeHtml(killTime ? `${killTime} Kill` : 'Cleared')}</span>
     `;
   }
   if (status === 'next') {
@@ -226,9 +362,9 @@ function buildBossCardFoot(boss, status, dropsText) {
   `;
 }
 
-function buildBossCardHtml(boss, dropCounts, stat, totalGuilds) {
+function buildBossCardHtml(boss, dropCounts, stat, totalGuilds, prog) {
   const dropCount = dropCounts.get(boss.id) || 0;
-  const status = getBossStatus(boss.id);
+  const status = getBossStatus(prog, boss.id);
   const dropsText = dropCount > 0 ? `${dropCount} tracked drops` : 'Boss encounter guide';
   const orderPrefix = status === 'cleared' ? '&#10003; ' : '';
   const imgUrl = getBossImage(boss);
@@ -252,7 +388,7 @@ function buildBossCardHtml(boss, dropCounts, stat, totalGuilds) {
         </div>
       </div>
       ${bodyHtml}
-      <div class="raids-boss-foot">${buildBossCardFoot(boss, status, dropsText)}</div>
+      <div class="raids-boss-foot">${buildBossCardFoot(boss, status, dropsText, prog)}</div>
     </a>
   `;
 }
@@ -268,9 +404,12 @@ export function renderRaidsView(state) {
   const bosses = loot.bosses?.length ? loot.bosses : FALLBACK_BOSSES;
   const totalDrops = loot.drops?.length || 85;
   const dropCounts = countDropsByBoss(loot.drops);
-  const progressBarHtml = buildProgressBarHtml(bosses, statsMap);
-  const wingSectionHtml = buildWingSectionHtml(bosses, state.audit, statsMap);
-  const bossCardsHtml = bosses.map((boss) => buildBossCardHtml(boss, dropCounts, statsMap[boss.id], totalGuilds)).join('');
+  const prog = resolveProgression(state, bosses);
+  const next = nextBossEntry(prog);
+  const nextText = next ? (next.name || next.shortName || '') : 'Full clear';
+  const progressBarHtml = buildProgressBarHtml(bosses, statsMap, prog);
+  const wingSectionHtml = buildWingSectionHtml(bosses, state.audit, statsMap, prog);
+  const bossCardsHtml = bosses.map((boss) => buildBossCardHtml(boss, dropCounts, statsMap[boss.id], totalGuilds, prog)).join('');
 
   panel.innerHTML = `
     <div class="raids-stack">
@@ -305,8 +444,8 @@ export function renderRaidsView(state) {
           </div>
           <div class="raids-meta-box">
             <div class="raids-meta-label">Logged Guild Kills</div>
-            <div class="raids-meta-value">Bandalar 3:56 &middot; Old Gloomlurker 6:52</div>
-            <div class="raids-meta-sub">Baseline 648s fight duration model</div>
+            <div class="raids-meta-value">${escapeHtml(loggedKillsText(prog))}</div>
+            <div class="raids-meta-sub">${escapeHtml(prog.hyjal.clearedCount)}/${escapeHtml(prog.hyjal.total)} cleared &middot; Next: ${escapeHtml(nextText)}</div>
           </div>
           <div class="raids-meta-box">
             <div class="raids-meta-label">Loot Council Tracking</div>

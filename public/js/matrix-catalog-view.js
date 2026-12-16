@@ -25,7 +25,28 @@ function buildMatrixCellHtml(p, ms) {
   return `<td><button type="button" class="matrix-cell-btn ${verdictClass(slot.verdict)}" data-player="${escapeHtml(p.name)}" data-slot="${ms.key}" title="${escapeHtml(tip)}">${shortText}</button></td>`;
 }
 
+function formatMatrixUpdatedAt(iso) {
+  if (!iso) return '\u2014';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return String(iso);
+  return d.toLocaleString(undefined, {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZoneName: 'short',
+  });
+}
+
 export function renderMatrix(audit) {
+  const updatedEl = document.getElementById('matrixLastUpdated');
+  if (updatedEl) {
+    const ts = audit?.fetchedAt || audit?.generatedAt || '';
+    updatedEl.textContent = `Last updated: ${formatMatrixUpdatedAt(ts)}`;
+    updatedEl.title = ts;
+  }
+
   const head = document.getElementById('matrixHead');
   const body = document.getElementById('matrixBody');
 

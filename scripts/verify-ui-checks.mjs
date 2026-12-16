@@ -67,7 +67,7 @@ export async function assertUniversalHeaderAndFooter(page, expectedActiveTabId, 
   assert.match(info.utilityText, /Reset in \d+d \d+h/);
   assert.ok(info.hasHeader, 'Expected Universal Header (.sg-shell-header)');
   assert.match(info.headerText, /Suppressed Guild/);
-  assert.equal(info.tabs.length, 7, `Expected 7 nav tabs, got ${info.tabs.length}`);
+  assert.equal(info.tabs.length, 8, `Expected 8 nav tabs, got ${info.tabs.length}`);
   assert.ok(info.activeTab, `Expected ${expectedActiveTabId} to be active`);
   if (expectedBreadcrumbRe) {
     assert.match(info.breadcrumbText, expectedBreadcrumbRe);
@@ -77,6 +77,7 @@ export async function assertUniversalHeaderAndFooter(page, expectedActiveTabId, 
   assert.ok(info.footerLinks.includes('/'), 'Expected / link in Universal Footer');
   assert.ok(info.footerLinks.includes('/raids/hyjal'), 'Expected /raids/hyjal link in Universal Footer');
   assert.ok(info.footerLinks.includes('/loot'), 'Expected /loot link in Universal Footer');
+  assert.ok(info.footerLinks.includes('/comp'), 'Expected /comp link in Universal Footer');
   return info;
 }
 
@@ -102,7 +103,7 @@ export async function assertChromeMetrics(page, { label, maxHeader, maxTopChrome
   if (maxTopChrome > 0) {
     assert.ok(m.topChrome <= maxTopChrome, `${label}: top chrome ${m.topChrome}px > ${maxTopChrome}px`);
   }
-  assert.equal(m.tops.length, 7, `${label}: expected 7 nav tabs, got ${m.tops.length}`);
+  assert.equal(m.tops.length, 8, `${label}: expected 8 nav tabs, got ${m.tops.length}`);
   const spread = Math.max(...m.tops) - Math.min(...m.tops);
   assert.ok(spread <= 2, `${label}: nav tabs not on one row (tops ${m.tops.join(',')})`);
   assert.ok(m.navScrollWidth <= m.navClientWidth + 2, `${label}: nav tabs clipped (${m.navScrollWidth} > ${m.navClientWidth})`);
@@ -123,7 +124,7 @@ export async function assertNavVisible(page, label) {
     };
   });
   assert.ok(m.headerHeight > 0, `${label}: header not visible`);
-  assert.equal(m.tabCount, 7, `${label}: expected 7 nav tabs, got ${m.tabCount}`);
+  assert.equal(m.tabCount, 8, `${label}: expected 8 nav tabs, got ${m.tabCount}`);
   assert.ok(m.minTabWidth > 0, `${label}: a nav tab is clipped (min width ${m.minTabWidth})`);
   assert.ok(m.scrollWidth <= m.innerWidth + 2, `${label}: overflow ${m.scrollWidth} > ${m.innerWidth}`);
   return m;
@@ -164,7 +165,7 @@ export async function verifyHomeView(page, baseUrl, shotPath) {
     shellMaxW: getComputedStyle(document.querySelector('.app-shell')).maxWidth,
     homeText: document.querySelector('#panel-home')?.innerText || '',
   }));
-  assert.equal(homeCounts.navIcons, 7, `Expected 7 nav icons, got ${homeCounts.navIcons}`);
+  assert.equal(homeCounts.navIcons, 8, `Expected 8 nav icons, got ${homeCounts.navIcons}`);
   assert.equal(homeCounts.utilityIcons, 2, `Expected 2 top bar icons, got ${homeCounts.utilityIcons}`);
   assert.equal(homeCounts.donutSvg, 1, `Expected readiness donut SVG on homepage, got ${homeCounts.donutSvg}`);
   assert.equal(homeCounts.jumpCards, 4, `Expected 4 quick-jump cards, got ${homeCounts.jumpCards}`);
@@ -215,7 +216,10 @@ export async function verifyRaidsHub(page, baseUrl, shotPath) {
   assert.match(raidText, /13 Bosses/i);
   assert.match(raidText, /85 Drops Tracked/i);
   assert.match(raidText, /Bandalar 3:56/i);
-  assert.match(raidText, /Old Gloomlurker 6:52/i);
+  assert.match(raidText, /6\s*\/\s*13/);
+  assert.match(raidText, /Kathris/i);
+  assert.match(raidText, /Barrow Deeps/i);
+  assert.match(raidText, /Sylvestris/i);
 
   const bossCards = await page.$$eval('#panel-raids .raids-boss-card', (els) =>
     els.map((el) => el.getAttribute('href'))
@@ -254,7 +258,7 @@ export async function verifyHyjalGuide(page, baseUrl, shotPath) {
   assert.ok(hyjalWidths.mastheadTop > 0 && hyjalWidths.mastheadTop <= 230, `Expected Hyjal masthead top <= 230px, got ${hyjalWidths.mastheadTop}px`);
   assert.equal(hyjalWidths.rootMaxW, '1200px', `Expected 1200px Hyjal root max-width, got ${hyjalWidths.rootMaxW}`);
   assert.equal(hyjalWidths.navMaxW, '1152px', `Expected 1152px Hyjal boss-nav max-width, got ${hyjalWidths.navMaxW}`);
-  assert.equal(hyjalWidths.navIcons, 7, `Expected 7 nav icons on Hyjal page, got ${hyjalWidths.navIcons}`);
+  assert.equal(hyjalWidths.navIcons, 8, `Expected 8 nav icons on Hyjal page, got ${hyjalWidths.navIcons}`);
 
   const boss1Images = await page.$$eval('#infographic-root img', (imgs) => ({
     total: imgs.length,
@@ -377,4 +381,84 @@ export async function verifyLootAndProfile(page, baseUrl, shots = {}) {
   await auditLightThemeAndBorders(page, 'rgb(248, 250, 252)');
   if (shots.profile) await page.screenshot({ path: shots.profile, fullPage: true });
   return { filterBench, imgAudit };
+}
+
+export async function verifyCompView(page, baseUrl, shots = {}) {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${baseUrl}/comp`, { waitUntil: 'networkidle' });
+  await page.waitForSelector('#panel-comp:not([hidden]) .comp-section');
+  const shell = await assertUniversalHeaderAndFooter(page, 'tab-comp', /Suppressed Guild\s*\/\s*Comp & Guild/i);
+  assert.ok(shell.headerHeight <= 52, `Expected compact single-row desktop header <= 52px, got ${shell.headerHeight}px`);
+  await assertChromeMetrics(page, { label: 'comp 1440', maxHeader: 52 });
+
+  const compCounts = await page.evaluate(() => ({
+    sections: document.querySelectorAll('#panel-comp .comp-section').length,
+    buffRows: document.querySelectorAll('#panel-comp .comp-buff-row').length,
+    providerLinks: document.querySelectorAll('#panel-comp .comp-provider-link').length,
+    roleCards: document.querySelectorAll('#panel-comp .comp-role-card').length,
+    classCards: document.querySelectorAll('#panel-comp .comp-class-card').length,
+    recruitCards: document.querySelectorAll('#panel-comp .comp-recruit-card').length,
+    filterPills: document.querySelectorAll('#panel-comp .comp-filter-pill').length,
+    printButton: document.querySelectorAll('#panel-comp .comp-print-btn').length,
+    brokenImgs: [...document.querySelectorAll('#panel-comp img')].filter((i) => !i.complete || i.naturalWidth <= 0).length,
+    compText: document.querySelector('#panel-comp')?.innerText || '',
+  }));
+  assert.equal(compCounts.sections, 4, `Expected 4 comp sections, got ${compCounts.sections}`);
+  assert.equal(compCounts.buffRows, 16, `Expected 16 buff coverage rows, got ${compCounts.buffRows}`);
+  assert.equal(compCounts.roleCards, 4, `Expected 4 role cards, got ${compCounts.roleCards}`);
+  assert.equal(compCounts.classCards, 9, `Expected 9 class cards, got ${compCounts.classCards}`);
+  assert.equal(compCounts.recruitCards, 7, `Expected 7 recruitment priority cards, got ${compCounts.recruitCards}`);
+  assert.equal(compCounts.filterPills, 3, `Expected 3 buff filter pills, got ${compCounts.filterPills}`);
+  assert.equal(compCounts.printButton, 1, `Expected 1 Print 1-Pager button, got ${compCounts.printButton}`);
+  assert.equal(compCounts.brokenImgs, 0, `Expected 0 broken comp images, got ${compCounts.brokenImgs}`);
+  assert.ok(compCounts.providerLinks > 0, `Expected provider profile links, got ${compCounts.providerLinks}`);
+  assert.match(compCounts.compText, /Ideal 20-Man Comp/i);
+  assert.match(compCounts.compText, /Buff Coverage/i);
+  assert.match(compCounts.compText, /COVERED/);
+  assert.match(compCounts.compText, /THIN/);
+  assert.match(compCounts.compText, /MISSING/);
+  assert.match(compCounts.compText, /Recruitment Priorities/);
+  assert.match(compCounts.compText, /Retribution Paladin/);
+  assert.match(compCounts.compText, /Protection Paladin/);
+  assert.match(compCounts.compText, /Warlock/);
+  assert.match(compCounts.compText, /Shadow Priest/);
+  assert.match(compCounts.compText, /Hunter/);
+  assert.match(compCounts.compText, /Enhancement Shaman/);
+  assert.match(compCounts.compText, /Balance Druid/);
+  assert.match(compCounts.compText, /Feral Bear\/Cat covered/);
+  assert.match(compCounts.compText, /2x 10-Man/);
+  assert.match(compCounts.compText, /Tank bottleneck/i);
+  assert.match(compCounts.compText, /Guild Expectations & Loot Guidelines/);
+  assert.match(compCounts.compText, /Print \/ Save 1-Pager/);
+  assert.match(compCounts.compText, /whisper an officer after raid/i);
+  assert.match(compCounts.compText, /never mid-raid drama/i);
+  assert.match(compCounts.compText, /Week 1-2/);
+  assert.doesNotMatch(compCounts.compText, /kick/i);
+
+  await page.click('#panel-comp .comp-filter-pill[data-comp-filter="NEEDS"]');
+  const needsRows = await page.$$eval('#panel-comp .comp-buff-row', (els) => els.length);
+  assert.ok(needsRows > 0, `Expected Missing & Thin filter to show rows, got ${needsRows}`);
+  assert.ok(needsRows < compCounts.buffRows, `Expected Missing & Thin filter to narrow rows, got ${needsRows}`);
+  const needsStatuses = await page.$$eval('#panel-comp .comp-buff-row', (els) => els.map((el) => el.dataset.status));
+  assert.ok(needsStatuses.every((s) => s !== 'COVERED'), `Missing & Thin rows must exclude COVERED, got ${needsStatuses.join(',')}`);
+  await page.click('#panel-comp .comp-filter-pill[data-comp-filter="COVERED"]');
+  const coveredRows = await page.$$eval('#panel-comp .comp-buff-row', (els) => els.length);
+  assert.ok(coveredRows > 0, `Expected Covered filter to show rows, got ${coveredRows}`);
+  assert.ok(coveredRows < compCounts.buffRows, `Expected Covered filter to narrow rows, got ${coveredRows}`);
+  await page.click('#panel-comp .comp-filter-pill[data-comp-filter="ALL"]');
+  assert.equal(await page.$$eval('#panel-comp .comp-buff-row', (els) => els.length), 16);
+
+  const deskAudit = await auditLightThemeAndBorders(page, 'rgb(248, 250, 252)');
+  if (shots.desktop) await page.screenshot({ path: shots.desktop, fullPage: true });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(150);
+  const mobileAudit = await auditLightThemeAndBorders(page, 'rgb(248, 250, 252)');
+  await assertNavVisible(page, 'comp 390');
+  if (shots.mobile) await page.screenshot({ path: shots.mobile, fullPage: true });
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.waitForTimeout(150);
+  await assertChromeMetrics(page, { label: 'comp 1024', maxHeader: 52 });
+  await assertPrintHidesChrome(page, ['.sg-top-utility', '.sg-shell-header', '.sg-breadcrumb-bar', '.comp-print-btn']);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  return { buffRows: compCounts.buffRows, recruitCards: compCounts.recruitCards, deskAudit, mobileAudit };
 }

@@ -14,15 +14,15 @@ export const MATRIX_SLOTS = [
 ];
 
 export const LIGHT_CLASS_COLORS = {
-  Warrior: '#7C2D12',
-  Paladin: '#BE185D',
-  Hunter: '#15803D',
-  Rogue: '#A16207',
-  Priest: '#334155',
-  Shaman: '#1D4ED8',
-  Mage: '#0369A1',
-  Warlock: '#6D28D9',
-  Druid: '#C2410C',
+  Warrior: 'var(--class-warrior, #7C2D12)',
+  Paladin: 'var(--class-paladin, #BE185D)',
+  Hunter: 'var(--class-hunter, #15803D)',
+  Rogue: 'var(--class-rogue, #A16207)',
+  Priest: 'var(--class-priest, #334155)',
+  Shaman: 'var(--class-shaman, #1D4ED8)',
+  Mage: 'var(--class-mage, #0369A1)',
+  Warlock: 'var(--class-warlock, #6D28D9)',
+  Druid: 'var(--class-druid, #C2410C)',
 };
 
 export function escapeHtml(value) {

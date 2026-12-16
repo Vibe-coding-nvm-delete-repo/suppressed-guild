@@ -131,8 +131,10 @@ document.addEventListener('keydown', (e) => {
 });
 
 function applyLightTheme() {
-  document.documentElement.setAttribute('data-theme', 'light');
-  return 'light';
+  if (!document.documentElement.getAttribute('data-theme')) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+  return document.documentElement.getAttribute('data-theme') || 'light';
 }
 
 applyLightTheme();

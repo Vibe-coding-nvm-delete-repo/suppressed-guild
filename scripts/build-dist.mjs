@@ -16,6 +16,8 @@ const CSS_FILES = [
   'loot.css',
   'raids.css',
   'home.css',
+  'comp.css',
+  'theme-dark.css',
 ];
 
 function minifyCss(css) {
@@ -118,6 +120,8 @@ function buildHeadersContent() {
     noStore,
     '/raids',
     noStore,
+    '/comp',
+    noStore,
     '/roster',
     noStore,
     '/impact',
@@ -163,10 +167,14 @@ function buildDistIndexHtml(indexHtml, minCss, safeInlineAudit, safeInlineLoot, 
     );
 }
 
-function buildDistHyjalHtml(hyjalHtml, minBaseCss, buildVer) {
+function buildDistHyjalHtml(hyjalHtml, minBaseCss, minDarkCss, buildVer) {
   const baseCssPattern = /<link\s+rel="stylesheet"\s+href="\/css\/base\.css"\s*\/?>/i;
   if (!baseCssPattern.test(hyjalHtml)) {
     throw new Error('Could not find /css/base.css link in public/raids/hyjal/index.html');
+  }
+  const darkCssPattern = /<link\s+rel="stylesheet"\s+href="\/css\/theme-dark\.css"\s*\/?>/i;
+  if (!darkCssPattern.test(hyjalHtml)) {
+    throw new Error('Could not find /css/theme-dark.css link in public/raids/hyjal/index.html');
   }
   const hyjalCssPattern = /href="\/hyjal\/src\/styles\.css"/i;
   const hyjalJsPattern = /src="\/hyjal\/dist\/bundle\.js"/i;
@@ -177,6 +185,7 @@ function buildDistHyjalHtml(hyjalHtml, minBaseCss, buildVer) {
   return hyjalHtml
     .replace(baseCssPattern, `<style>${minBaseCss}</style>`)
     .replace(hyjalCssPattern, `href="/hyjal/src/styles.css?v=${buildVer}"`)
+    .replace(darkCssPattern, `<style>${minDarkCss}</style>`)
     .replace(hyjalJsPattern, `src="/hyjal/dist/bundle.js?v=${buildVer}"`)
     .replace(shellClockPattern, `src="/js/shell-clock.js?v=${buildVer}"`);
 }
@@ -197,6 +206,7 @@ async function buildDist() {
   ]);
 
   const minBaseCss = minifyCss(cssParts[0]);
+  const minDarkCss = minifyCss(cssParts[cssParts.length - 1]);
   const minCss = minifyCss(cssParts.join('\n'));
   const minAuditJson = JSON.stringify(JSON.parse(auditRaw));
   const minLootJson = JSON.stringify(JSON.parse(lootRaw));
@@ -212,7 +222,7 @@ async function buildDist() {
     escapeInlineJson(minHyjalStatsJson),
     buildVer
   );
-  const distHyjalHtml = buildDistHyjalHtml(hyjalHtml, minBaseCss, buildVer);
+  const distHyjalHtml = buildDistHyjalHtml(hyjalHtml, minBaseCss, minDarkCss, buildVer);
   const distAppJs = stampEsModuleImports(appJsRaw, buildVer);
 
   const redirectsContent = [

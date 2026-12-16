@@ -10,6 +10,7 @@ import {
   verifyRaidsHub,
   verifyHyjalGuide,
   verifyLootAndProfile,
+  verifyCompView,
 } from './verify-ui-checks.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -26,6 +27,8 @@ const SHOTS = {
   loot: path.join(ARTIFACT_DIR, 'loot-1440.png'),
   raids: path.join(ARTIFACT_DIR, 'raids-1440.png'),
   raidsHyjal: path.join(ARTIFACT_DIR, 'raids-hyjal-1440.png'),
+  compDesktop: path.join(ARTIFACT_DIR, 'comp-desktop.png'),
+  compMobile: path.join(ARTIFACT_DIR, 'comp-mobile.png'),
 };
 
 async function loadPlaywright() {
@@ -138,6 +141,7 @@ async function runSuite(browser, label, serverOpts, saveShots) {
     const loot = await verifyLootAndProfile(page, baseUrl, saveShots ? { loot: SHOTS.loot, profile: SHOTS.profile } : {});
     const raids = await verifyRaidsHub(page, baseUrl, saveShots ? SHOTS.raids : null);
     const hyjal = await verifyHyjalGuide(page, baseUrl, saveShots ? SHOTS.raidsHyjal : null);
+    const comp = await verifyCompView(page, baseUrl, saveShots ? { desktop: SHOTS.compDesktop, mobile: SHOTS.compMobile } : {});
 
     if (label === 'dist') {
       const versioned = monitors.requestedUrls.filter((u) => /\?v=[a-f0-9]{8}$/.test(u));
@@ -146,6 +150,7 @@ async function runSuite(browser, label, serverOpts, saveShots) {
         '/js/router.js?v=',
         '/js/shell-clock.js?v=',
         '/js/home-view.js?v=',
+        '/js/comp-view.js?v=',
         '/hyjal/dist/bundle.js?v=',
         '/hyjal/src/styles.css?v=',
       ]) {
@@ -157,7 +162,7 @@ async function runSuite(browser, label, serverOpts, saveShots) {
     assert.equal(monitors.consoleErrors.length, 0, `[${label}] Console errors: ${monitors.consoleErrors.join('; ')}`);
     assert.equal(monitors.pageErrors.length, 0, `[${label}] Page errors: ${monitors.pageErrors.join('; ')}`);
 
-    return { home, dash, loot, raids, hyjal };
+    return { home, dash, loot, raids, hyjal, comp };
   } finally {
     await context.close();
     await new Promise((resolve) => server.close(resolve));
@@ -183,9 +188,10 @@ async function main() {
         `85 loot drops (filter avg ${distRes.loot.filterBench.avgMs}ms across ${distRes.loot.filterBench.toggles} toggles, ` +
         `${distRes.loot.imgAudit.total} icons 0 broken), raids (${pubRes.raids.bossCards} bosses), hyjal (${distRes.hyjal.boss1Images} imgs, Boss 2 Old Gloomlurker), ` +
         `overflows 0px (desktop ${distRes.hyjal.desktopOverflow.scrollWidth}/${distRes.hyjal.desktopOverflow.innerWidth}px, ` +
-        `mobile ${distRes.hyjal.mobileOverflow.scrollWidth}/${distRes.hyjal.mobileOverflow.innerWidth}px), 0 errors.`
+        `mobile ${distRes.hyjal.mobileOverflow.scrollWidth}/${distRes.hyjal.mobileOverflow.innerWidth}px), 0 errors, ` +
+        `comp (${distRes.comp.buffRows} buff rows, ${distRes.comp.recruitCards} recruit cards).`
     );
-    console.log(`Screenshots saved:\n  - ${SHOTS.home}\n  - ${SHOTS.raids}\n  - ${SHOTS.raidsHyjal}\n  - ${SHOTS.loot}`);
+    console.log(`Screenshots saved:\n  - ${SHOTS.home}\n  - ${SHOTS.raids}\n  - ${SHOTS.raidsHyjal}\n  - ${SHOTS.loot}\n  - ${SHOTS.compDesktop}\n  - ${SHOTS.compMobile}`);
   } finally {
     await browser.close();
   }

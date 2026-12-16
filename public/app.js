@@ -7,6 +7,7 @@ import { renderLootView, wireLootEvents } from '/js/loot-view.js';
 import { renderProfilePage, wireProfileEvents } from '/js/profile-view.js';
 import { renderMatrix, renderCatalog, wireMatrixCatalogEvents } from '/js/matrix-catalog-view.js';
 import { renderRaidsView } from '/js/raids-view.js';
+import { renderCompView, wireCompEvents } from '/js/comp-view.js';
 
 const state = {
   audit: null,
@@ -43,6 +44,7 @@ const state = {
     showSpecMismatch: true,
   },
   catalogFilters: { search: '', slot: 'ALL', tier: 'ALL' },
+  compBuffFilter: 'ALL',
 };
 
 async function loadJson(url, fallbackElId = null) {
@@ -79,6 +81,7 @@ async function init() {
   renderMatrix(state.audit);
   renderCatalog(state);
   renderRaidsView(state);
+  renderCompView(state);
 
   const navigateTo = (pathname, opts) =>
     applyRoute(state, (player) => renderProfilePage(state, player), pathname, opts);
@@ -90,6 +93,7 @@ async function init() {
   wireImpactEvents(state);
   wireLootEvents(state);
   wireMatrixCatalogEvents(state);
+  wireCompEvents(state);
   navigateTo(window.location.pathname);
 }
 

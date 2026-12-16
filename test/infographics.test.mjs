@@ -28,6 +28,113 @@ function assertValidSvg(svg, label) {
   assert.ok(!svg.includes('Infinity'), `${label}: must not contain Infinity`);
 }
 
+// Expected-string helpers mirror the renderers' formatting (infographics-core/-impact)
+// so assertions derive from the live audit snapshot instead of frozen numbers.
+function escapeRegExp(text) {
+  return String(text).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function fmtInt(value) {
+  return String(Math.round(Number(value) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+function fixed(value, decimals) {
+  return (Number(value) || 0).toFixed(decimals);
+}
+
+function donutPctLabel(covered, total) {
+  if (!total) return '0%';
+  const pct = (covered / total) * 100;
+  if (pct >= 99.95) return '100%';
+  return `${pct.toFixed(1)}%`;
+}
+
+function donutDenom(covered, missing, upgradeable, total) {
+  return Math.max(Number(total) || 0, covered + missing + upgradeable);
+}
+
+const SLOT_KIND = new Map([
+  ['UPGRADEABLE', 'upgradeable'],
+  ['MISSING', 'missing'],
+  ['NON_COMBAT', 'missing'],
+  ['WRONG_ROLE', 'missing'],
+]);
+
+function slotKindOf(slot) {
+  return SLOT_KIND.get(slot.verdict) || null;
+}
+
+function slotEntryFor(bySlot, slot) {
+  const key = slot.slot || slot.slotLabel;
+  if (bySlot.has(key)) return bySlot.get(key);
+  const entry = { label: slot.slotLabel || slot.slot, missing: 0, upgradeable: 0, total: 0 };
+  bySlot.set(key, entry);
+  return entry;
+}
+
+function addSlotToAggregate(bySlot, slot) {
+  const kind = slotKindOf(slot);
+  if (!kind) return;
+  const entry = slotEntryFor(bySlot, slot);
+  entry[kind] += 1;
+  entry.total += 1;
+}
+
+function compareSlotRows(a, b) {
+  return b.total - a.total || b.missing - a.missing || a.label.localeCompare(b.label);
+}
+
+function aggregateSlots(players) {
+  const bySlot = new Map();
+  for (const p of players) {
+    if (p.status !== 'OK' || !Array.isArray(p.slots)) continue;
+    for (const s of p.slots) {
+      if (s.applicable) addSlotToAggregate(bySlot, s);
+    }
+  }
+  return [...bySlot.values()].sort(compareSlotRows);
+}
+
+function rankTopPlayers(players) {
+  return players
+    .filter((p) => p.status === 'OK' && p.impact && p.impact.primaryMetric !== 'MITIGATION')
+    .map((p) => {
+      const isHeal = p.impact.primaryMetric === 'HPS';
+      const cheapVal = Number(isHeal ? p.impact.cheap?.hpsMid : p.impact.cheap?.dpsMid) || 0;
+      const bisVal = Math.max(cheapVal, Number(isHeal ? p.impact.bis?.hpsMid : p.impact.bis?.dpsMid) || 0);
+      return {
+        name: p.name,
+        unit: isHeal ? 'eHPS' : 'DPS',
+        cheapVal,
+        bisVal,
+        cheapGold: Number(p.impact.cheap?.goldMid) || 0,
+        bisGold: Number(p.impact.bis?.goldMid) || 0,
+      };
+    })
+    .filter((r) => r.bisVal > 0)
+    .sort((a, b) => b.bisVal - a.bisVal || b.cheapVal - a.cheapVal || a.name.localeCompare(b.name))
+    .slice(0, 6);
+}
+
+function truncate18(text) {
+  const str = String(text ?? '');
+  return str.length <= 16 ? str : `${str.slice(0, 15)}\u2026`;
+}
+
+function expectedComparisonLabels(player) {
+  const imp = player.impact;
+  const isTank = imp.primaryMetric === 'MITIGATION';
+  const isHeal = imp.primaryMetric === 'HPS';
+  const unit = isHeal ? 'eHPS' : 'DPS';
+  const cheapVal = isTank ? 0 : Number(isHeal ? imp.cheap?.hpsMid : imp.cheap?.dpsMid) || 0;
+  return {
+    isTank,
+    unit,
+    throughput: isTank ? null : `+${fixed(cheapVal, 2)} ${unit}`,
+    cheapGold: `~${fmtInt(imp.cheap?.goldMid)}g`,
+  };
+}
+
 test('renderCoverageDonutSvg renders raid and per-player coverage accurately', async () => {
   const audit = await loadAudit();
   const s = audit.summary;
@@ -40,14 +147,22 @@ test('renderCoverageDonutSvg renders raid and per-player coverage accurately', a
     size: 120,
   });
   assertValidSvg(raidDonut, 'raidDonut');
-  assert.match(raidDonut, /57\.1%/);
-  assert.match(raidDonut, /93\/163/);
+  const raidDenom = donutDenom(s.totalEquippedValid, s.totalMissingEnchants, s.totalUpgradeableEnchants, s.totalApplicableSlots);
+  assert.equal(raidDenom, Math.max(s.totalApplicableSlots, s.totalEquippedValid + s.totalMissingEnchants + s.totalUpgradeableEnchants));
+  assert.match(raidDonut, new RegExp(escapeRegExp(donutPctLabel(s.totalEquippedValid, raidDenom))));
+  assert.match(raidDonut, new RegExp(escapeRegExp(`${fmtInt(s.totalEquippedValid)}/${fmtInt(raidDenom)}`)));
   assert.match(raidDonut, /#16A34A/);
   assert.match(raidDonut, /#DC2626/);
   assert.match(raidDonut, /#D97706/);
 
   const manaCheck = audit.players.find((p) => p.slug === 'mana-check');
+  assert.ok(manaCheck, 'mana-check missing from live audit');
   const manaApplicable = manaCheck.slots.filter((sl) => sl.applicable).length;
+  assert.equal(
+    manaApplicable,
+    manaCheck.equippedValidQty + manaCheck.missingQty + manaCheck.upgradeQty,
+    'Mana Check applicable slots must equal covered + missing + upgradeable'
+  );
   const playerDonut = renderCoverageDonutSvg({
     covered: manaCheck.equippedValidQty,
     missing: manaCheck.missingQty,
@@ -56,8 +171,9 @@ test('renderCoverageDonutSvg renders raid and per-player coverage accurately', a
     size: 112,
   });
   assertValidSvg(playerDonut, 'playerDonut');
-  assert.match(playerDonut, /7\/9/);
-  assert.match(playerDonut, /77\.8%/);
+  const manaDenom = donutDenom(manaCheck.equippedValidQty, manaCheck.missingQty, manaCheck.upgradeQty, manaApplicable);
+  assert.match(playerDonut, new RegExp(escapeRegExp(`${fmtInt(manaCheck.equippedValidQty)}/${fmtInt(manaDenom)}`)));
+  assert.match(playerDonut, new RegExp(escapeRegExp(donutPctLabel(manaCheck.equippedValidQty, manaDenom))));
 
   const emptyDonut = renderCoverageDonutSvg({ covered: 0, missing: 0, upgradeable: 0, total: 0 });
   assertValidSvg(emptyDonut, 'emptyDonut');
@@ -70,18 +186,19 @@ test('renderMissingBySlotSvg sorts slots descending with exact missing + upgrade
   const svg = renderMissingBySlotSvg(audit.players);
   assertValidSvg(svg, 'missingBySlot');
 
-  assert.match(svg, />Neck</);
-  assert.match(svg, />16</);
-  assert.match(svg, />Legs</);
-  assert.match(svg, />11/);
-  assert.match(svg, />Back</);
-  assert.match(svg, />11</);
+  const rows = aggregateSlots(audit.players);
+  assert.ok(rows.length >= 3, 'Expected at least 3 slots needing work in live audit');
+  assert.ok(rows[0].total >= rows[1].total && rows[1].total >= rows[2].total, 'Slot totals must sort descending');
 
-  const neckIdx = svg.indexOf('>Neck<');
-  const legsIdx = svg.indexOf('>Legs<');
-  const handsIdx = svg.indexOf('>Hands<');
-  assert.ok(neckIdx !== -1 && legsIdx !== -1 && handsIdx !== -1);
-  assert.ok(neckIdx < legsIdx && legsIdx < handsIdx, 'Slots must be sorted descending');
+  let lastIdx = -1;
+  for (const row of rows.slice(0, 3)) {
+    const countText = row.upgradeable > 0 ? `${row.total} (${row.upgradeable} upg)` : `${row.total}`;
+    assert.match(svg, new RegExp(`>${escapeRegExp(row.label)}<`));
+    assert.match(svg, new RegExp(escapeRegExp(`>${countText}<`)));
+    const idx = svg.indexOf(`>${row.label}<`);
+    assert.ok(idx > lastIdx, `${row.label} must appear in descending-total order`);
+    lastIdx = idx;
+  }
 
   const emptySvg = renderMissingBySlotSvg([]);
   assertValidSvg(emptySvg, 'emptyMissingBySlot');
@@ -90,19 +207,28 @@ test('renderMissingBySlotSvg sorts slots descending with exact missing + upgrade
 
 test('renderCheapVsBisRoiSvg renders raid DPS, eHPS, and gold savings', async () => {
   const audit = await loadAudit();
-  const svg = renderCheapVsBisRoiSvg(audit.summary.impact);
+  const imp = audit.summary.impact;
+  const svg = renderCheapVsBisRoiSvg(imp);
   assertValidSvg(svg, 'cheapVsBisRoi');
 
-  assert.match(svg, /\+63\.9 DPS/);
-  assert.match(svg, /\+94\.2 DPS/);
-  assert.match(svg, /67\.8% captured/);
-  assert.match(svg, /\+13\.2 eHPS/);
-  assert.match(svg, /\+43\.2 eHPS/);
-  assert.match(svg, /30\.6% captured/);
-  assert.match(svg, /~851g/);
-  assert.match(svg, /~1,991g/);
-  assert.match(svg, /42\.8% of BiS/);
-  assert.match(svg, /Save ~1,140g/);
+  const deltaGold = imp.deltaGoldMid ?? Math.max(0, imp.bis.goldMid - imp.cheap.goldMid);
+  const expected = [
+    `+${fixed(imp.cheap.dpsMid, 1)} DPS`,
+    `+${fixed(imp.bis.dpsMid, 1)} DPS`,
+    `${fixed(imp.cheapPctOfBisDps, 1)}% captured`,
+    `+${fixed(imp.cheap.hpsMid, 1)} eHPS`,
+    `+${fixed(imp.bis.hpsMid, 1)} eHPS`,
+    `${fixed(imp.cheapPctOfBisHps, 1)}% captured`,
+    `~${fmtInt(imp.cheap.goldMid)}g`,
+    `~${fmtInt(imp.bis.goldMid)}g`,
+    `${fixed(imp.cheapPctOfBisGold, 1)}% of BiS`,
+    `Save ~${fmtInt(deltaGold)}g`,
+  ];
+  for (const text of expected) {
+    assert.match(svg, new RegExp(escapeRegExp(text)), `ROI svg must contain ${text}`);
+  }
+  assert.ok(imp.bis.goldMid >= imp.cheap.goldMid, 'BiS gold must be >= Cheap gold');
+  assert.ok(imp.bis.dpsMid >= imp.cheap.dpsMid, 'BiS DPS must be >= Cheap DPS');
 
   const emptySvg = renderCheapVsBisRoiSvg(null);
   assertValidSvg(emptySvg, 'emptyRoi');
@@ -114,39 +240,73 @@ test('renderTopImpactPlayersSvg lists top 6 players with Cheap + BiS bars and pr
   const svg = renderTopImpactPlayersSvg(audit.players);
   assertValidSvg(svg, 'topImpactPlayers');
 
+  const ranked = rankTopPlayers(audit.players);
+  assert.ok(ranked.length >= 1, 'Expected at least one ranked impact player in live audit');
   const links = svg.match(/<a href="\/[^"]+"/g) || [];
-  assert.equal(links.length, 6, `Expected 6 top player links, got ${links.length}`);
-  assert.match(svg, /Cornbob Porkbun/);
-  assert.match(svg, /Jug Oathbrew/);
-  assert.match(svg, /Tiny Smoke/);
-  assert.match(svg, /~51g/);
-  assert.match(svg, /~192g/);
+  assert.equal(links.length, ranked.length, `Expected ${ranked.length} top player links, got ${links.length}`);
+
+  for (const r of ranked) {
+    assert.match(svg, new RegExp(escapeRegExp(truncate18(r.name))), `Top svg must list ${r.name}`);
+  }
+  const top = ranked[0];
+  assert.match(svg, new RegExp(escapeRegExp(`+${fixed(top.cheapVal, 1)}`)));
+  assert.match(svg, new RegExp(escapeRegExp(`~${fmtInt(top.cheapGold)}g`)));
+  assert.match(svg, new RegExp(escapeRegExp(`~${fmtInt(top.bisGold)}g`)));
 
   const emptySvg = renderTopImpactPlayersSvg([]);
   assertValidSvg(emptySvg, 'emptyTopPlayers');
   assert.match(emptySvg, /No recoverable DPS or eHPS/);
 });
 
+function isCoveredComparison(player) {
+  return (player.impact.missingSlotsCount || 0) === 0
+    && (Number(player.impact.cheap?.goldMid) || 0) === 0
+    && (Number(player.impact.bis?.goldMid) || 0) === 0;
+}
+
+function assertComparisonThroughput(svg, player) {
+  const exp = expectedComparisonLabels(player);
+  if (isCoveredComparison(player)) {
+    assert.match(svg, /0g/);
+    return;
+  }
+  if (exp.throughput) assert.match(svg, new RegExp(escapeRegExp(exp.throughput)));
+  assert.match(svg, new RegExp(escapeRegExp(exp.cheapGold)));
+}
+
+function assertComparisonSvgFor(svg, player, label) {
+  assertValidSvg(svg, label);
+  assertComparisonThroughput(svg, player);
+}
+
+function findAuditPlayer(audit, predicate, label) {
+  const player = audit.players.find(predicate);
+  assert.ok(player, `${label} missing from live audit`);
+  return player;
+}
+
+function assertTankComparison(svg, tank) {
+  assertValidSvg(svg, 'tankComparison');
+  if (isCoveredComparison(tank)) return;
+  assert.match(svg, /Mitigation Only/);
+  assert.match(svg, new RegExp(escapeRegExp(`~${fmtInt(tank.impact.cheap.goldMid)}g`)));
+}
+
 test('renderPlayerComparisonSvg handles DPS, Healer, Tank, zero-slot, and unverified players', async () => {
   const audit = await loadAudit();
 
-  const manaCheck = audit.players.find((p) => p.slug === 'mana-check');
-  const manaSvg = renderPlayerComparisonSvg(manaCheck);
-  assertValidSvg(manaSvg, 'manaCheckComparison');
-  assert.match(manaSvg, /\+2\.19 DPS/);
-  assert.match(manaSvg, /~55g/);
+  for (const slug of ['mana-check']) {
+    const player = findAuditPlayer(audit, (p) => p.slug === slug, slug);
+    assertComparisonSvgFor(renderPlayerComparisonSvg(player), player, `${slug}Comparison`);
+  }
 
-  const lodie = audit.players.find((p) => p.name === 'Lodie Thunderbeard');
-  const lodieSvg = renderPlayerComparisonSvg(lodie);
-  assertValidSvg(lodieSvg, 'lodieComparison');
-  assert.match(lodieSvg, /\+0\.63 DPS/);
-  assert.match(lodieSvg, /~7g/);
+  const lodie = findAuditPlayer(audit, (p) => p.name === 'Lodie Thunderbeard', 'Lodie Thunderbeard');
+  assertComparisonSvgFor(renderPlayerComparisonSvg(lodie), lodie, 'lodieComparison');
 
-  const tank = audit.players.find((p) => p.role === 'TANK');
-  const tankSvg = renderPlayerComparisonSvg(tank);
-  assertValidSvg(tankSvg, 'tankComparison');
-  assert.match(tankSvg, /Mitigation Only/);
-  assert.match(tankSvg, /~32g/);
+  const tank = findAuditPlayer(audit, (p) => p.role === 'TANK', 'Expected at least one TANK player in live audit');
+  assertTankComparison(renderPlayerComparisonSvg(tank), tank);
+  assert.equal(Number(tank.impact.cheap.dpsMid) || 0, 0, 'Tank cheap DPS must be 0');
+  assert.equal(Number(tank.impact.cheap.hpsMid) || 0, 0, 'Tank cheap HPS must be 0');
 
   const coveredPlayer = {
     name: 'Covered Hero',

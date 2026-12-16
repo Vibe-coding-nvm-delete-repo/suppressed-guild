@@ -9,6 +9,8 @@ import {
   CORE_ENCHANTABLE_SLOTS,
   EXTRA_POTENTIAL_SLOTS,
 } from './roster-manifest.mjs';
+import { extractDetailedSpecializations } from '../src/talent-audit.mjs';
+import { extractPlayerBossKills } from '../src/boss-progress.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -167,35 +169,8 @@ function computeAverageIlvl(rawResult, items) {
   return Math.round((combatIlvls.reduce((sum, n) => sum + n, 0) / combatIlvls.length) * 10) / 10;
 }
 
-function getTreePoints(s) {
-  if (typeof s?.spent_points === 'number') return s.spent_points;
-  return (s?.talents || []).reduce((sum, t) => sum + (t?.talent_rank ?? t?.rank ?? 1), 0);
-}
-
-function collectPointsByTree(rawSpecs) {
-  const pointsByName = new Map();
-  for (const s of rawSpecs) {
-    if (s?.specialization?.name) pointsByName.set(s.specialization.name, getTreePoints(s));
-  }
-  return pointsByName;
-}
-
-function normalizeSpecializations(specPayload, className) {
-  const data = specPayload?.data || specPayload;
-  const groups = data?.specialization_groups;
-  if (!Array.isArray(groups) || groups.length === 0) return null;
-  const activeGroup = groups.find((g) => g?.is_active) || groups[0];
-  const rawSpecs = activeGroup?.specializations;
-  if (!Array.isArray(rawSpecs) || rawSpecs.length === 0) return null;
-
-  const pointsByName = collectPointsByTree(rawSpecs);
-  const canonicalTrees = CLASS_TALENT_TREES[className] || [];
-  const trees = canonicalTrees.map((name) => ({ name, points: pointsByName.get(name) ?? 0 }));
-  const seen = new Set(canonicalTrees);
-  for (const [name, points] of pointsByName.entries()) {
-    if (!seen.has(name)) trees.push({ name, points });
-  }
-  return [{ active: true, trees }];
+function detailedSpecializations(specPayload, className) {
+  return extractDetailedSpecializations(specPayload, className, CLASS_TALENT_TREES[className]);
 }
 
 function formatSpec(talents) {
@@ -209,11 +184,17 @@ function formatSpec(talents) {
 
 async function resolveTalents(picked, region, slug, className) {
   if (Array.isArray(picked.specializations?.specialization_groups)) {
-    return normalizeSpecializations(picked.specializations, className);
+    return detailedSpecializations(picked.specializations, className);
   }
   const specUrl = `${API_BASE}/api/section?region=${encodeURIComponent(region)}&slug=${encodeURIComponent(slug)}&section=specializations`;
   const specRes = await fetchJson(specUrl);
-  return specRes.ok && specRes.data ? normalizeSpecializations(specRes.data, className) : null;
+  return specRes.ok && specRes.data ? detailedSpecializations(specRes.data, className) : null;
+}
+
+async function resolveBossKills(region, slug) {
+  const achUrl = `${API_BASE}/api/section?region=${encodeURIComponent(region)}&slug=${encodeURIComponent(slug)}&section=achievements`;
+  const achRes = await fetchJson(achUrl);
+  return extractPlayerBossKills(achRes.data);
 }
 
 const orNull = (v) => (v === undefined ? null : v);
@@ -273,7 +254,7 @@ async function fetchPlayerLive(player, index) {
     console.log(`[${index + 1}/${ROSTER.length}] ${player.name} -> NOT_FOUND`);
     return {
       ...player, status: 'NOT_FOUND', region: 'us', server: 'pvp',
-      armoryUrl: null, apiUrl: null, armoryFetchedAt: null, lastLogin: null, armory: null, talents: null,
+      armoryUrl: null, apiUrl: null, armoryFetchedAt: null, lastLogin: null, armory: null, talents: null, bossKills: null,
     };
   }
 
@@ -282,6 +263,7 @@ async function fetchPlayerLive(player, index) {
   const fetchedAtMs = Date.now();
   const armory = buildArmoryRecord(player, picked, items, averageIlvl, fetchedAtMs);
   const talents = await resolveTalents(picked, armory.region, armory.slug, armory.className);
+  const bossKills = await resolveBossKills(armory.region, armory.slug);
   const armoryUrl = `${SITE_BASE}/armoury?q=${encodeURIComponent(armory.slug)}&region=${encodeURIComponent(armory.region)}`;
 
   const enchCount = items.filter((it) => Boolean(it.enchant)).length;
@@ -301,6 +283,7 @@ async function fetchPlayerLive(player, index) {
     lastLogin: armory.lastLogin,
     armory,
     talents,
+    bossKills,
   };
 }
 

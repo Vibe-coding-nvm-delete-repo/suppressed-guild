@@ -1,3 +1,5 @@
+import { initThemeToggle } from './theme-toggle.js';
+
 const PT_FORMATTER = new Intl.DateTimeFormat('en-US', {
   timeZone: 'America/Los_Angeles',
   hour: 'numeric',
@@ -73,6 +75,7 @@ async function resolveNewsStatus() {
 }
 
 export function initShellClock(newsData = null) {
+  initThemeToggle();
   tickShellClock();
   if (!clockTimerId) {
     clockTimerId = setInterval(tickShellClock, 1000);

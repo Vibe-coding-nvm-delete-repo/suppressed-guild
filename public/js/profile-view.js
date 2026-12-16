@@ -185,6 +185,104 @@ function buildProfileSlotRow(s, impSlot, isTank, isHeal, unit) {
   `;
 }
 
+function talentMatchTone(ta) {
+  if (!ta || ta.status === 'UNVERIFIED') return 'is-unverified';
+  if (ta.matchPct >= 90) return 'is-optimal';
+  if (ta.matchPct >= 75) return 'is-minor';
+  return 'is-respec';
+}
+
+function formatRotationList(value) {
+  if (Array.isArray(value)) return value.map((v) => escapeHtml(String(v))).join(' · ');
+  return value ? escapeHtml(String(value)) : '';
+}
+
+function missingTalentsChipsHtml(ta) {
+  const missing = ta.missingTalents || [];
+  if (missing.length === 0) return '<span class="section-sub">No missing meta talents.</span>';
+  return missing.map((m) => {
+    const critNote = m.critical ? ' · Critical' : '';
+    const label = `${m.name} ${m.playerRank}/${m.metaRank}${critNote}`;
+    return `<span class="talent-chip${m.critical ? ' is-critical' : ''}" title="${escapeHtml(label)}">${escapeHtml(label)}</span>`;
+  }).join('');
+}
+
+function rotationRowsHtml(rot) {
+  const opener = formatRotationList(rot.opener);
+  const priority = formatRotationList(rot.priority);
+  const cooldowns = formatRotationList(rot.cooldowns);
+  const notes = rot.notes ? escapeHtml(String(rot.notes)) : '';
+  let html = '';
+  if (opener) html += `<div class="talent-rotation-row"><strong>Opener:</strong> ${opener}</div>`;
+  if (priority) html += `<div class="talent-rotation-row"><strong>Priority:</strong> ${priority}</div>`;
+  if (cooldowns) html += `<div class="talent-rotation-row"><strong>Cooldowns:</strong> ${cooldowns}</div>`;
+  if (notes) html += `<div class="talent-rotation-row"><strong>Notes:</strong> ${notes}</div>`;
+  return html;
+}
+
+function rotationSectionHtml(ta) {
+  const rot = ta.rotation;
+  const isObjRot = Boolean(rot && typeof rot === 'object' && !Array.isArray(rot));
+  const rows = isObjRot ? rotationRowsHtml(rot) : (rot ? formatRotationList(rot) : '');
+  const courseUrl = isObjRot ? rot.courseUrl : null;
+  const courseHtml = courseUrl
+    ? `<div class="talent-rotation-row"><a href="${escapeHtml(courseUrl)}" target="_blank" rel="noopener noreferrer">TalentsForever class rotation course</a></div>`
+    : '';
+  const body = rows || '<span class="section-sub">Rotation guide unavailable for this spec.</span>';
+  return `<div class="talent-rotation"><h4>Raid Rotation &amp; Priority</h4>${body}${courseHtml}</div>`;
+}
+
+function bossKillCountsOf(player) {
+  const bk = player.bossKills;
+  const hyjalMap = bk?.hyjal?.bosses;
+  let hyjalCount = Number(bk?.hyjal?.clearedCount);
+  if (!Number.isFinite(hyjalCount) && hyjalMap && typeof hyjalMap === 'object') {
+    hyjalCount = Object.values(hyjalMap).filter((b) => b?.killed).length;
+  }
+  const barrowCount = Number(bk?.barrowDeeps?.clearedCount);
+  return {
+    hyjal: Number.isFinite(hyjalCount) ? hyjalCount : null,
+    barrow: Number.isFinite(barrowCount) ? barrowCount : null,
+  };
+}
+
+function bossKillsBadgeHtml(player) {
+  const counts = bossKillCountsOf(player);
+  const hyjalText = counts.hyjal === null ? '—/13' : `${counts.hyjal}/13`;
+  const barrowText = counts.barrow === null ? '—/8' : `${counts.barrow}/8`;
+  return `<span class="boss-kill-badge">Hyjal Summit: ${escapeHtml(hyjalText)} &middot; Barrow Deeps: ${escapeHtml(barrowText)}</span>`;
+}
+
+function buildTalentAuditCard(player) {
+  const ta = player.talentAudit;
+  if (!ta) return '';
+  const matchText = ta.status === 'UNVERIFIED' ? 'Unverified' : `${ta.matchPct}%`;
+  const metaLink = ta.metaUrl
+    ? `<a href="${escapeHtml(ta.metaUrl)}" target="_blank" rel="noopener noreferrer">Open Meta Build on TalentsForever</a>`
+    : '<span class="section-sub">Meta build unavailable</span>';
+  const offSpecHtml = ta.offSpec
+    ? `<div class="talent-offspec">Off-spec: <strong>${escapeHtml(ta.offSpec.primaryTree || 'Unknown')}</strong> (${escapeHtml(ta.offSpec.split || '')})</div>`
+    : '';
+  return `
+    <section class="viz-card profile-talent-card" aria-label="Spec, Talents vs Top Meta and Raid Rotation">
+      <div class="viz-card-head">
+        <div>
+          <h2 class="viz-card-title">Spec, Talents vs. Top Meta &amp; Raid Rotation</h2>
+          <p class="viz-card-sub">Live split ${escapeHtml(ta.playerSplit || '')} (${escapeHtml(ta.playerTotalPoints ?? 0)} pts) vs. Top PvE Meta split ${escapeHtml(ta.metaSplit || '')} (${escapeHtml(ta.metaTotalPoints ?? 0)} pts) &middot; ${escapeHtml(ta.specLabel || '')}</p>
+        </div>
+        <span class="talent-match-badge ${talentMatchTone(ta)}">${escapeHtml(matchText)}</span>
+      </div>
+      <div class="talent-meta-line">${metaLink} ${bossKillsBadgeHtml(player)}</div>
+      ${offSpecHtml}
+      <div class="talent-missing">
+        <h4>Missing / Diff Talents</h4>
+        <div class="talent-missing-chips">${missingTalentsChipsHtml(ta)}</div>
+      </div>
+      ${rotationSectionHtml(ta)}
+    </section>
+  `;
+}
+
 export function renderProfilePage(state, player) {
   const panel = document.getElementById('panel-profile');
   const slug = getPlayerSlug(player);
@@ -206,6 +304,7 @@ export function renderProfilePage(state, player) {
     ${buildProfileTopbar(player, slug, prevPlayer, nextPlayer)}
     ${buildProfileHero(player, applicableSlots, isVerify)}
     ${buildProfileKpis(player, imp, applicableSlots, isVerify, isTank, isHeal, unit)}
+    ${buildTalentAuditCard(player)}
     <section class="viz-card profile-comparison-card" aria-label="Cheap Minimum vs Most Expensive BiS Comparison">
       <div class="viz-card-head">
         <div>

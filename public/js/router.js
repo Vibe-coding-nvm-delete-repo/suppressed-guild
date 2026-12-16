@@ -12,6 +12,7 @@ export const TAB_ROUTES = {
   '/enchants': 'catalog',
   '/catalog': 'catalog',
   '/raids': 'raids',
+  '/comp': 'comp',
 };
 
 export const TAB_CANONICAL_PATH = {
@@ -22,6 +23,7 @@ export const TAB_CANONICAL_PATH = {
   matrix: '/matrix',
   catalog: '/enchants',
   raids: '/raids',
+  comp: '/comp',
 };
 
 export const TAB_TITLES = {
@@ -32,6 +34,7 @@ export const TAB_TITLES = {
   matrix: 'Raid Enchant Matrix — Suppressed Guild',
   catalog: 'All Enchants Catalog — Suppressed Guild',
   raids: 'Raids — Suppressed Guild',
+  comp: 'Comp & Guild — Suppressed Guild',
 };
 
 const TAB_BREADCRUMB_LABELS = {
@@ -42,6 +45,7 @@ const TAB_BREADCRUMB_LABELS = {
   matrix: 'Enchant Matrix',
   catalog: 'Enchants Catalog',
   raids: 'Raids',
+  comp: 'Comp & Guild',
 };
 
 export function findPlayerByRouteSegment(players, segment) {

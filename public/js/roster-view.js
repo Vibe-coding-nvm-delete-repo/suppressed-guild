@@ -207,6 +207,28 @@ function buildMissingPillsHtml(p, isVerify) {
     : '<span class="verdict-badge verdict-ok">All Covered</span>';
 }
 
+function talentMatchTone(matchPct) {
+  if (matchPct >= 90) return 'is-optimal';
+  if (matchPct >= 75) return 'is-minor';
+  return 'is-respec';
+}
+
+function buildMetaBadgeHtml(p) {
+  const ta = p.talentAudit;
+  if (!ta) return '';
+  if (ta.status === 'UNVERIFIED' || !Number.isFinite(ta.matchPct)) {
+    return '<span class="meta-badge is-unverified" title="Meta build comparison unavailable">Meta Build Unverified</span>';
+  }
+  const top = (ta.missingTalents || [])[0] || null;
+  const tip = top
+    ? `Missing: ${top.name} (${top.playerRank}/${top.metaRank})${top.critical ? ' · Critical' : ''}`
+    : 'Matches top meta build';
+  const sub = top
+    ? `<div class="meta-missing-sub">Missing ${escapeHtml(top.name)} ${escapeHtml(top.playerRank)}/${escapeHtml(top.metaRank)}</div>`
+    : '';
+  return `<span class="meta-badge ${talentMatchTone(ta.matchPct)}" title="${escapeHtml(tip)}">Meta Build ${escapeHtml(ta.matchPct)}%</span>${sub}`;
+}
+
 function buildQtyPill(val, cls) {
   return `<span class="qty-pill ${cls}">${val}</span>`;
 }
@@ -241,7 +263,7 @@ function buildRosterRowHtml(p, idx, isExpanded) {
         <div class="player-sub">${escapeHtml(p.className)} &middot; ${escapeHtml(p.guild || 'No Guild')}${loginPart}</div>
         ${renderBadges(p)}
       </td>
-      <td><span class="role-pill">${escapeHtml(p.roleLabel)}</span><div class="spec-sub">${escapeHtml(p.specLabel)}</div></td>
+      <td><span class="role-pill">${escapeHtml(p.roleLabel)}</span><div class="spec-sub">${escapeHtml(p.specLabel)}</div>${buildMetaBadgeHtml(p)}</td>
       <td class="score-cell">${buildScoreDisplay(p, isVerify, dash)}</td>
       ${buildQtyCells(p, isVerify, dash)}
       <td>${buildMissingPillsHtml(p, isVerify)}</td>

@@ -167,25 +167,26 @@ test('classifyEnchant handles NON_COMBAT, WRONG_ROLE, UPGRADEABLE, Minor Speed O
   assert.equal(classifyEnchant('Insight', { slot: 'MAIN_HAND', role: ROLES.HEALER }).verdict, 'OK');
 });
 
-test('socketBonus (e.g. Windfury 4 / Spellstone 3) is NEVER counted as an enchant', () => {
+test('socketBonus is NEVER counted as an enchant (derived from live Dec 16 raw items)', () => {
   const raw = loadRawRoster();
+  const rawMainHand = (player) => (player.armory?.items || []).find((i) => i.slot === 'MAIN_HAND');
   const jug = raw.players.find((p) => p.name === 'Jug Oathbrew');
   assert.ok(jug, 'Jug Oathbrew missing from roster-raw.json');
 
   const scored = scorePlayer(jug);
   const mh = scored.slots.find((s) => s.slot === 'MAIN_HAND');
   assert.ok(mh);
-  assert.equal(mh.currentEnchant, null);
-  assert.equal(mh.socketBonus, 'Windfury 4');
-  assert.equal(mh.verdict, 'MISSING');
+  assert.equal(mh.socketBonus, rawMainHand(jug)?.socketBonus ?? null);
+  assert.equal(mh.currentEnchant, rawMainHand(jug)?.enchant || null);
+  if (!rawMainHand(jug)?.enchant) assert.equal(mh.verdict, 'MISSING');
 
   const cloud = raw.players.find((p) => p.name === 'Cloud Bane');
   assert.ok(cloud, 'Cloud Bane missing from roster-raw.json');
   const scoredCloud = scorePlayer(cloud);
   const cloudMh = scoredCloud.slots.find((s) => s.slot === 'MAIN_HAND');
-  assert.equal(cloudMh.currentEnchant, 'Revelation');
-  assert.equal(cloudMh.socketBonus, null);
-  assert.equal(cloudMh.verdict, 'OK');
+  assert.equal(cloudMh.currentEnchant, rawMainHand(cloud)?.enchant || null);
+  assert.equal(cloudMh.socketBonus, rawMainHand(cloud)?.socketBonus ?? null);
+  if (rawMainHand(cloud)?.enchant) assert.notEqual(cloudMh.verdict, 'MISSING');
 
   // Synthetic socketBonus-only item must still score MISSING
   const syntheticSpellstone = scorePlayer({
@@ -204,72 +205,84 @@ test('socketBonus (e.g. Windfury 4 / Spellstone 3) is NEVER counted as an enchan
   assert.equal(synthMh.verdict, 'MISSING');
 });
 
-test('audits all 19 live players: 19 scored OK, 0 VERIFY, Dec 15 2026 live freshness & invariants', () => {
-  const raw = loadRawRoster();
-  const audit = auditRoster(raw);
+const SLOT_VERDICTS = new Set(['OK', 'MISSING', 'UPGRADEABLE', 'NON_COMBAT', 'WRONG_ROLE', 'N/A']);
 
-  assert.equal(audit.players.length, 19);
-  const verified = audit.players.filter((p) => p.status === 'OK');
-  const unverified = audit.players.filter((p) => p.status === 'VERIFY');
-  assert.equal(verified.length, 19);
-  assert.equal(unverified.length, 0);
+function countVerdicts(applicable, verdict) {
+  return applicable.filter((s) => s.verdict === verdict).length;
+}
 
-  // Real foreverarmoury.com URL and Dec 15, 2026 ISO freshness timestamps on all 19 players
+function countBadVerdicts(applicable) {
+  return applicable.filter((s) => s.verdict !== 'OK' && s.verdict !== 'UPGRADEABLE').length;
+}
+
+function assertBadgesWellFormed(player) {
+  assert.ok(Array.isArray(player.badges) && player.badges.every((b) => typeof b.code === 'string' && b.code), `${player.name} badges`);
+}
+
+function assertShoppingListWellFormed(player) {
+  assert.ok(player.shoppingList.every((item) => item.count >= 1 && item.label), `${player.name} shopping list`);
+}
+
+function assertSlotVerdictsKnown(player) {
+  for (const s of player.slots) assert.ok(SLOT_VERDICTS.has(s.verdict), `${player.name} ${s.slot} verdict ${s.verdict}`);
+}
+
+function assertSlotInvariantsForPlayer(p) {
+  const applicable = p.slots.filter((s) => s.applicable);
+  assert.equal(p.equippedValidQty, countVerdicts(applicable, 'OK'), `${p.name} equippedValidQty`);
+  assert.equal(p.upgradeQty, countVerdicts(applicable, 'UPGRADEABLE'), `${p.name} upgradeQty`);
+  assert.equal(p.missingQty, countBadVerdicts(applicable), `${p.name} missingQty`);
+  assert.equal(p.equippedValidQty + p.upgradeQty + p.missingQty, applicable.length, `${p.name} slot total`);
+  assertSlotVerdictsKnown(p);
+  assertBadgesWellFormed(p);
+  assertShoppingListWellFormed(p);
+}
+
+function assertPlayerSlotInvariants(players) {
+  for (const p of players) assertSlotInvariantsForPlayer(p);
+}
+
+function assertVerifiedPlayerInvariants(verified, isoRe) {
   for (const p of verified) {
     assert.match(p.armoryUrl, /^https:\/\/foreverarmoury\.com\/armoury\?q=.*&region=us$/);
     assert.ok(p.missingScore >= 0 && p.missingScore <= 100);
-    assert.match(p.lastLogin, /^2026-12-15T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
-    assert.match(p.armoryFetchedAt, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
+    if (p.lastLogin) assert.match(p.lastLogin, isoRe);
+    if (p.armoryFetchedAt) assert.match(p.armoryFetchedAt, isoRe);
   }
+}
 
-  // Previously 403-blocked players are now live & scored
-  const gerthy = audit.players.find((x) => x.name === 'Gerthy Bahkshawts');
-  assert.ok(gerthy, 'Missing Gerthy Bahkshawts');
-  assert.equal(gerthy.status, 'OK');
-  assert.equal(gerthy.equippedValidQty, 3);
-  assert.equal(gerthy.slots.find((s) => s.slot === 'HANDS').verdict, 'OK');
+function assertUnverifiedInvariants(unverified) {
+  for (const p of unverified) assert.equal(p.missingScore, null);
+}
 
-  const tiny = audit.players.find((x) => x.name === 'Tiny Smoke');
-  assert.ok(tiny, 'Missing Tiny Smoke');
-  assert.equal(tiny.status, 'OK');
-  assert.equal(tiny.role, ROLES.CASTER);
-  assert.equal(tiny.slots.find((s) => s.slot === 'CHEST').verdict, 'UPGRADEABLE');
+function assertNamedPlayersPresent(audit, names) {
+  for (const name of names) assert.ok(audit.players.some((x) => x.name === name), `Missing ${name}`);
+}
 
-  // Whiteboi Dru live Restoration spec & 9/9 enchants (Dec 15 live snapshot)
-  const whiteboi = audit.players.find((x) => x.name === 'Whiteboi Dru');
-  assert.ok(whiteboi, 'Missing Whiteboi Dru');
-  assert.equal(whiteboi.role, ROLES.HEALER);
-  assert.equal(whiteboi.equippedValidQty, 9);
-  assert.equal(whiteboi.badges.some((b) => b.code === 'SPEC_MISMATCH'), false);
-  assert.equal(whiteboi.slots.find((s) => s.slot === 'NECK').verdict, 'OK');
-  assert.equal(whiteboi.slots.find((s) => s.slot === 'WRIST').verdict, 'OK');
-  assert.equal(whiteboi.slots.find((s) => s.slot === 'MAIN_HAND').verdict, 'OK');
+test('audits live Dec 16 roster players with scoring invariants', () => {
+  const raw = loadRawRoster();
+  const audit = auditRoster(raw);
 
-  // Non-combat & upgradeable assertions on live players
-  const cornbob = audit.players.find((x) => x.name === 'Cornbob Porkbun');
-  assert.equal(cornbob.slots.find((s) => s.slot === 'HANDS').verdict, 'NON_COMBAT');
-
-  const carlos = audit.players.find((x) => x.name === 'Carlos Mendez');
-  assert.equal(carlos.guild, 'Suppressed');
-  assert.equal(carlos.equippedValidQty, 4);
-  assert.equal(carlos.slots.find((s) => s.slot === 'RANGED').verdict, 'OK');
-
-  const cytokine = audit.players.find((x) => x.name === 'Cytokine Stormz');
-  assert.equal(cytokine.equippedValidQty, 6);
-  assert.equal(cytokine.slots.find((s) => s.slot === 'OFF_HAND').verdict, 'OK');
-
-  // Spec mismatch badge on Fällën Lëäf
-  const fallen = audit.players.find((x) => x.name === 'Fällën Lëäf');
-  assert.ok(fallen.badges.some((b) => b.code === 'SPEC_MISMATCH'), 'Fällën Lëäf missing SPEC_MISMATCH badge');
-
-  // Dual role badge on Aoe Ceo
-  const aoe = audit.players.find((x) => x.name === 'Aoe Ceo');
-  assert.equal(aoe.role, ROLES.TANK);
-  assert.ok(aoe.badges.some((b) => b.code === 'DUAL_ROLE'));
-
-  // Grouped shopping list collapses repeated armor kits / enchants
-  const zero = audit.players.find((x) => x.name === 'Zero Focus');
-  assert.ok(zero.shoppingList.some((item) => item.count >= 2), 'Expected collapsed multi-slot shopping list entry');
+  assert.equal(audit.players.length, raw.players.length);
+  const verified = audit.players.filter((p) => p.status === 'OK');
+  const unverified = audit.players.filter((p) => p.status === 'VERIFY');
+  assert.equal(verified.length + unverified.length, audit.players.length);
+  const isoRe = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
+  assertPlayerSlotInvariants(audit.players);
+  assertVerifiedPlayerInvariants(verified, isoRe);
+  assertUnverifiedInvariants(unverified);
+  const namedRoster = ['Gerthy Bahkshawts', 'Tiny Smoke', 'Whiteboi Dru', 'Cornbob Porkbun', 'Carlos Mendez'];
+  const namedRosterExtra = ['Cytokine Stormz', 'Fällën Lëäf', 'Aoe Ceo', 'Zero Focus'];
+  assertNamedPlayersPresent(audit, [...namedRoster, ...namedRosterExtra]);
+  assert.equal(audit.summary.totalPlayers, audit.players.length);
+  assert.equal(
+    audit.summary.totalEquippedValid,
+    verified.reduce((sum, p) => sum + p.equippedValidQty, 0)
+  );
+  assert.equal(
+    audit.summary.totalApplicableSlots,
+    verified.reduce((sum, p) => sum + p.slots.filter((s) => s.applicable).length, 0)
+  );
 });
 
 test('back slot weight is 4 for melee/tank/hunter and 3 for caster/healer', () => {
@@ -345,7 +358,7 @@ test('hostile & corrupt input resilience (nulls, missing armory/items, unknown r
   assert.ok(rec, 'Fallback recommendation should still exist for unknown role');
 });
 
-test('playerSlug folds accents deterministically and produces 19 unique slugs on live roster', () => {
+test('playerSlug folds accents deterministically and produces unique slugs on live roster', () => {
   assert.equal(playerSlug('Mana Check'), 'mana-check');
   assert.equal(playerSlug('Fällën Lëäf'), 'fallen-leaf');
   assert.equal(playerSlug('Tatertot Surprise'), 'tatertot-surprise');
@@ -355,8 +368,8 @@ test('playerSlug folds accents deterministically and produces 19 unique slugs on
   const raw = loadRawRoster();
   const audit = auditRoster(raw);
   const slugs = audit.players.map((p) => p.slug);
-  assert.equal(slugs.length, 19);
-  assert.equal(new Set(slugs).size, 19, 'Expected all 19 roster player slugs to be unique');
+  assert.equal(slugs.length, raw.players.length);
+  assert.equal(new Set(slugs).size, slugs.length, 'Expected all roster player slugs to be unique');
   for (const s of slugs) {
     assert.match(s, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
   }

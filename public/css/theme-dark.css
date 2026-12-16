@@ -1,0 +1,496 @@
+/* Suppressed Guild - Whole-Site Dark Mode & Theme Toggle */
+:root {
+  --class-warrior: #7C2D12;
+  --class-paladin: #BE185D;
+  --class-hunter: #15803D;
+  --class-rogue: #A16207;
+  --class-priest: #334155;
+  --class-shaman: #1D4ED8;
+  --class-mage: #0369A1;
+  --class-warlock: #6D28D9;
+  --class-druid: #C2410C;
+}
+
+/* Theme Toggle Button (Light + Dark) */
+.sg-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--border-subtle, #CBD5E1);
+  background: var(--bg-surface, #FFFFFF);
+  color: var(--text-primary, #0F172A);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.sg-theme-toggle:hover {
+  background: var(--bg-hover, #F1F5F9);
+}
+
+.sg-theme-toggle .sg-icon {
+  width: 13px;
+  height: 13px;
+}
+
+.sg-theme-icon-sun { display: none; }
+.sg-theme-icon-moon { display: inline-block; }
+
+html[data-theme="dark"] .sg-theme-icon-sun { display: inline-block; }
+html[data-theme="dark"] .sg-theme-icon-moon { display: none; }
+
+/* Core Dark Palette */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #0B1120;
+  --bg-surface: #111827;
+  --bg-elevated: #1E293B;
+  --bg-hover: #263348;
+  --border-subtle: #283548;
+  --border-strong: #3B4C66;
+  --text-primary: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --accent: #60A5FA;
+  --accent-bg: rgba(59, 130, 246, 0.16);
+  --accent-border: rgba(96, 165, 250, 0.4);
+  --ok-text: #4ADE80;
+  --ok-bg: rgba(34, 197, 94, 0.14);
+  --ok-border: rgba(74, 222, 128, 0.35);
+  --warn-text: #FBBF24;
+  --warn-bg: rgba(245, 158, 11, 0.14);
+  --warn-border: rgba(251, 191, 36, 0.35);
+  --bad-text: #F87171;
+  --bad-bg: rgba(239, 68, 68, 0.15);
+  --bad-border: rgba(248, 113, 113, 0.38);
+  --info-text: #60A5FA;
+  --info-bg: rgba(59, 130, 246, 0.16);
+  --info-border: rgba(96, 165, 250, 0.4);
+  --neutral-text: #CBD5E1;
+  --neutral-bg: #1E293B;
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.45);
+  --class-warrior: #E5A97C;
+  --class-paladin: #F48CBA;
+  --class-hunter: #AAD372;
+  --class-rogue: #FFF468;
+  --class-priest: #F1F5F9;
+  --class-shaman: #60A5FA;
+  --class-mage: #3FC7EB;
+  --class-warlock: #C084FC;
+  --class-druid: #FB923C;
+}
+
+/* Scoped Universal Chrome Dark Overrides */
+html[data-theme="dark"] .sg-top-utility,
+html[data-theme="dark"] .sg-shell-header,
+html[data-theme="dark"] .sg-shell-nav,
+html[data-theme="dark"] .sg-breadcrumb-bar,
+html[data-theme="dark"] .sg-shell-footer {
+  --bg-surface: #111827;
+  --bg-elevated: #1E293B;
+  --bg-hover: #263348;
+  --border-subtle: #283548;
+  --border-strong: #3B4C66;
+  --text-primary: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --accent: #60A5FA;
+  --accent-bg: rgba(59, 130, 246, 0.16);
+  --accent-border: rgba(96, 165, 250, 0.4);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] .sg-top-utility {
+  background: #060A14;
+  border-bottom-color: #1E293B;
+}
+
+html[data-theme="dark"] .sg-shell-header {
+  background: #0F172A;
+  border-bottom-color: #283548;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+html[data-theme="dark"] .brand-link,
+html[data-theme="dark"] .brand-title {
+  color: #F1F5F9;
+}
+
+html[data-theme="dark"] .brand-crest {
+  background: #1E293B;
+  color: #F8FAFC;
+  border: 1px solid #3B4C66;
+}
+
+html[data-theme="dark"] .tab-btn {
+  color: #94A3B8;
+}
+
+html[data-theme="dark"] .tab-btn:hover {
+  color: #F1F5F9;
+  background: #1E293B;
+}
+
+html[data-theme="dark"] .tab-btn.active {
+  background: #2563EB;
+  color: #FFFFFF;
+  border-color: #3B82F6;
+}
+
+html[data-theme="dark"] .sg-nav-inline {
+  border-top-color: #1E293B;
+}
+
+html[data-theme="dark"] .sg-breadcrumb-bar {
+  background: #0D1424;
+  border-bottom-color: #283548;
+}
+
+html[data-theme="dark"] .sg-breadcrumb {
+  color: #F1F5F9;
+}
+
+html[data-theme="dark"] .sg-breadcrumb a,
+html[data-theme="dark"] .sg-breadcrumb-action {
+  color: #60A5FA;
+}
+
+html[data-theme="dark"] .sg-breadcrumb-sep,
+html[data-theme="dark"] .sg-breadcrumb-meta {
+  color: #94A3B8;
+}
+
+html[data-theme="dark"] .sg-shell-footer {
+  border-top-color: #283548;
+  color: #94A3B8;
+}
+
+html[data-theme="dark"] .sg-footer-brand strong {
+  color: #F1F5F9;
+}
+
+html[data-theme="dark"] .sg-footer-links a {
+  color: #CBD5E1;
+}
+
+html[data-theme="dark"] .sg-footer-links a:hover {
+  color: #60A5FA;
+}
+
+html[data-theme="dark"] .sg-footer-note {
+  color: #94A3B8;
+}
+
+html[data-theme="dark"] .btn-primary {
+  background: #2563EB;
+  border-color: #3B82F6;
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .btn-primary:hover {
+  background: #1D4ED8;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background: #0F172A;
+  color: #F1F5F9;
+  border-color: #3B4C66;
+}
+
+html[data-theme="dark"] input::placeholder {
+  color: #64748B;
+}
+
+/* Home, Tables & Loot Hardcoded Surface Overrides */
+html[data-theme="dark"] .home-hero {
+  background: linear-gradient(135deg, #111827 0%, #0F172A 100%);
+  border-color: var(--border-subtle);
+}
+
+html[data-theme="dark"] .home-kpi,
+html[data-theme="dark"] .home-card,
+html[data-theme="dark"] .home-news-author {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+}
+
+html[data-theme="dark"] .home-badge-spec {
+  background: rgba(139, 92, 246, 0.16);
+  color: #C4B5FD;
+  border-color: rgba(167, 139, 250, 0.35);
+}
+
+html[data-theme="dark"] .home-tone-blue,
+html[data-theme="dark"] .home-source-blue {
+  background: var(--accent-bg);
+  color: #93C5FD;
+  border-color: var(--accent-border);
+}
+
+html[data-theme="dark"] .home-tone-emerald {
+  background: var(--ok-bg);
+  color: #4ADE80;
+  border-color: var(--ok-border);
+}
+
+html[data-theme="dark"] .home-tone-amber {
+  background: var(--warn-bg);
+  color: #FBBF24;
+  border-color: var(--warn-border);
+}
+
+html[data-theme="dark"] .home-tone-violet {
+  background: rgba(139, 92, 246, 0.16);
+  color: #C4B5FD;
+  border-color: rgba(167, 139, 250, 0.35);
+}
+
+html[data-theme="dark"] .home-tone-red {
+  background: var(--bad-bg);
+  color: #FCA5A5;
+  border-color: var(--bad-border);
+}
+
+html[data-theme="dark"] .home-source-wowhead {
+  background: rgba(234, 88, 12, 0.16);
+  color: #FDBA74;
+  border-color: rgba(251, 146, 60, 0.35);
+}
+
+html[data-theme="dark"] .home-score-track,
+html[data-theme="dark"] .progress-track,
+html[data-theme="dark"] .score-bar {
+  background: #1E293B;
+}
+
+html[data-theme="dark"] .home-filter-pill.active {
+  background: #2563EB;
+  color: #FFFFFF;
+  border-color: #3B82F6;
+}
+
+html[data-theme="dark"] .detail-row td {
+  background: #0F172A;
+}
+
+html[data-theme="dark"] .impact-dps { color: #FBBF24; }
+html[data-theme="dark"] .impact-hps { color: #4ADE80; }
+html[data-theme="dark"] .impact-ok { color: #4ADE80; }
+html[data-theme="dark"] .impact-accent { color: #60A5FA; }
+
+html[data-theme="dark"] .loot-pill-epic,
+html[data-theme="dark"] .verdict-token {
+  background: rgba(168, 85, 247, 0.16);
+  color: #D8B4FE;
+  border-color: rgba(192, 132, 252, 0.35);
+}
+
+html[data-theme="dark"] .loot-pill-boss {
+  background: rgba(234, 88, 12, 0.16);
+  color: #FDBA74;
+  border-color: rgba(251, 146, 60, 0.35);
+}
+
+html[data-theme="dark"] .loot-tooltip {
+  background: #0B1120;
+  border-color: #3B4C66;
+}
+
+/* /raids Hardcoded Surface Overrides */
+html[data-theme="dark"] .tier-very-hard {
+  background: rgba(244, 63, 94, 0.16);
+  color: #FDA4AF;
+  border-color: rgba(251, 113, 133, 0.38);
+}
+
+html[data-theme="dark"] .tier-wall {
+  background: rgba(239, 68, 68, 0.18);
+  color: #FCA5A5;
+  border-color: rgba(248, 113, 113, 0.42);
+}
+
+html[data-theme="dark"] .raids-strip-killer { color: #FCA5A5; }
+html[data-theme="dark"] .raids-deaths-title { color: #FDA4AF; }
+html[data-theme="dark"] .raids-boss-order.is-cleared,
+html[data-theme="dark"] .raids-kill-pill {
+  background: var(--ok-bg);
+  color: var(--ok-text);
+  border-color: var(--ok-border);
+}
+
+html[data-theme="dark"] .seg-cleared,
+html[data-theme="dark"] .raids-wing-meter-ok {
+  background: #16A34A;
+}
+
+/* Talent & Meta Audit Dark Overrides */
+html[data-theme="dark"] .meta-badge.is-optimal,
+html[data-theme="dark"] .talent-match-badge.is-optimal {
+  background: rgba(34, 197, 94, 0.14);
+  color: #4ADE80;
+  border-color: rgba(74, 222, 128, 0.35);
+}
+
+html[data-theme="dark"] .meta-badge.is-minor,
+html[data-theme="dark"] .talent-match-badge.is-minor {
+  background: rgba(245, 158, 11, 0.14);
+  color: #FBBF24;
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+html[data-theme="dark"] .meta-badge.is-respec,
+html[data-theme="dark"] .talent-match-badge.is-respec,
+html[data-theme="dark"] .talent-chip.is-critical {
+  background: rgba(239, 68, 68, 0.15);
+  color: #F87171;
+  border-color: rgba(248, 113, 113, 0.38);
+}
+
+html[data-theme="dark"] .meta-badge.is-unverified,
+html[data-theme="dark"] .talent-match-badge.is-unverified {
+  background: rgba(59, 130, 246, 0.16);
+  color: #60A5FA;
+  border-color: rgba(96, 165, 250, 0.4);
+}
+
+html[data-theme="dark"] .raids-legend-swatch.seg-upcoming {
+  background: #334155;
+  border-color: #64748B;
+}
+
+/* Inline SVG Dark Overrides */
+html[data-theme="dark"] .viz-svg [fill="#FFFFFF" i] { fill: var(--bg-surface); }
+html[data-theme="dark"] .viz-svg [fill="#F1F5F9" i] { fill: var(--bg-elevated); }
+html[data-theme="dark"] .viz-svg [stroke="#E2E8F0" i] { stroke: var(--border-subtle); }
+html[data-theme="dark"] .viz-svg [stroke="#FFFFFF" i] { stroke: var(--bg-surface); }
+html[data-theme="dark"] .viz-svg [fill="#0F172A" i] { fill: var(--text-primary); }
+html[data-theme="dark"] .viz-svg [fill="#334155" i] { fill: var(--text-secondary); }
+html[data-theme="dark"] .viz-svg [fill="#64748B" i] { fill: var(--text-muted); }
+html[data-theme="dark"] .viz-svg [fill="#1D4ED8" i] { fill: var(--accent); }
+
+/* /raids/hyjal Standalone Guide Dark Mode */
+html[data-theme="dark"] body.sg-hyjal-page {
+  --bg-canvas: #0B1120;
+  --bg-tray: #0F172A;
+  --bg-card: #111827;
+  --bg-card-head: #1E293B;
+  --bg-subtle: #1E293B;
+  --bg-slate-pill: #1E293B;
+  --border-card: #283548;
+  --border-subtle: #3B4C66;
+  --text-primary: #F1F5F9;
+  --text-heading: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --accent-bronze: #F59E0B;
+  --accent-amber: #FBBF24;
+  --accent-gold-border: #B45309;
+  --accent-crimson: #F87171;
+  --accent-crimson-dark: #FCA5A5;
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --shadow-frame: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+html[data-theme="dark"] .sg-hyjal-page .callout-danger {
+  background-color: rgba(239, 68, 68, 0.14);
+  border-color: rgba(248, 113, 113, 0.45);
+}
+
+html[data-theme="dark"] .sg-hyjal-page .callout-warn {
+  background-color: rgba(245, 158, 11, 0.14);
+  border-color: rgba(251, 191, 36, 0.45);
+}
+
+html[data-theme="dark"] .sg-hyjal-page .semantic-tag.kind-role-danger { background-color: rgba(239, 68, 68, 0.16); border-color: rgba(248, 113, 113, 0.4); color: #FCA5A5; }
+html[data-theme="dark"] .sg-hyjal-page .semantic-tag.kind-school-nature { background-color: rgba(34, 197, 94, 0.16); border-color: rgba(74, 222, 128, 0.35); color: #86EFAC; }
+html[data-theme="dark"] .sg-hyjal-page .semantic-tag.kind-school-magic { background-color: rgba(59, 130, 246, 0.16); border-color: rgba(96, 165, 250, 0.4); color: #93C5FD; }
+html[data-theme="dark"] .sg-hyjal-page .semantic-tag.kind-adds { background-color: rgba(20, 184, 166, 0.16); border-color: rgba(45, 212, 191, 0.35); color: #5EEAD4; }
+html[data-theme="dark"] .sg-hyjal-page .semantic-tag.kind-timing { background-color: #1E293B; border-color: #3B4C66; color: #E2E8F0; }
+html[data-theme="dark"] .sg-hyjal-page .semantic-tag.kind-hotfix { background-color: rgba(245, 158, 11, 0.16); border-color: rgba(251, 191, 36, 0.4); color: #FDE68A; }
+html[data-theme="dark"] .sg-hyjal-page .semantic-tag.kind-school-shadow,
+html[data-theme="dark"] .sg-hyjal-page .semantic-tag.kind-curse { background-color: rgba(168, 85, 247, 0.16); border-color: rgba(192, 132, 252, 0.4); color: #D8B4FE; }
+html[data-theme="dark"] .sg-hyjal-page .semantic-tag.kind-school-frost { background-color: rgba(14, 165, 233, 0.16); border-color: rgba(56, 189, 248, 0.4); color: #7DD3FC; }
+html[data-theme="dark"] .sg-hyjal-page .semantic-tag.kind-school-fire { background-color: rgba(249, 115, 22, 0.16); border-color: rgba(251, 146, 60, 0.4); color: #FDBA74; }
+html[data-theme="dark"] .sg-hyjal-page .semantic-tag.kind-school-arcane { background-color: rgba(217, 70, 239, 0.16); border-color: rgba(232, 121, 249, 0.4); color: #F0ABFC; }
+html[data-theme="dark"] .sg-hyjal-page .semantic-tag.kind-school-physical { background-color: rgba(234, 179, 8, 0.16); border-color: rgba(250, 204, 21, 0.4); color: #FDE047; }
+html[data-theme="dark"] .sg-hyjal-page .semantic-tag.kind-poison { background-color: rgba(132, 204, 22, 0.16); border-color: rgba(163, 230, 53, 0.4); color: #BEF264; }
+html[data-theme="dark"] .sg-hyjal-page .semantic-tag.kind-disease { background-color: rgba(234, 179, 8, 0.16); border-color: rgba(250, 204, 21, 0.4); color: #FEF08A; }
+
+html[data-theme="dark"] .sg-hyjal-page .class-tag.cls-warrior { background-color: rgba(194, 120, 60, 0.18); border-color: rgba(229, 169, 124, 0.4); color: #F3C69F; }
+html[data-theme="dark"] .sg-hyjal-page .class-tag.cls-paladin { background-color: rgba(244, 140, 186, 0.16); border-color: rgba(244, 140, 186, 0.4); color: #F9A8D4; }
+html[data-theme="dark"] .sg-hyjal-page .class-tag.cls-hunter { background-color: rgba(132, 204, 22, 0.16); border-color: rgba(170, 211, 114, 0.4); color: #BEF264; }
+html[data-theme="dark"] .sg-hyjal-page .class-tag.cls-rogue { background-color: rgba(250, 204, 21, 0.16); border-color: rgba(255, 244, 104, 0.4); color: #FEF08A; }
+html[data-theme="dark"] .sg-hyjal-page .class-tag.cls-priest { background-color: #1E293B; border-color: #475569; color: #F8FAFC; }
+html[data-theme="dark"] .sg-hyjal-page .class-tag.cls-shaman { background-color: rgba(59, 130, 246, 0.18); border-color: rgba(96, 165, 250, 0.4); color: #93C5FD; }
+html[data-theme="dark"] .sg-hyjal-page .class-tag.cls-mage { background-color: rgba(56, 189, 248, 0.16); border-color: rgba(63, 199, 235, 0.4); color: #7DD3FC; }
+html[data-theme="dark"] .sg-hyjal-page .class-tag.cls-warlock { background-color: rgba(168, 85, 247, 0.18); border-color: rgba(192, 132, 252, 0.4); color: #D8B4FE; }
+html[data-theme="dark"] .sg-hyjal-page .class-tag.cls-druid { background-color: rgba(249, 115, 22, 0.18); border-color: rgba(251, 146, 60, 0.4); color: #FDBA74; }
+html[data-theme="dark"] .sg-hyjal-page .class-tag.cls-all { background-color: #1E293B; border-color: #3B4C66; color: #E2E8F0; }
+
+html[data-theme="dark"] .sg-hyjal-page .wipe-rule-banner { background-color: rgba(220, 38, 38, 0.16); border-color: rgba(248, 113, 113, 0.36); color: #F1F5F9; }
+html[data-theme="dark"] .sg-hyjal-page .wipe-rule-title { color: #FCA5A5; }
+html[data-theme="dark"] .sg-hyjal-page .wipe-rule-detail { color: #F1F5F9; }
+
+html[data-theme="dark"] .sg-hyjal-page .pull-rules-box { background-color: rgba(217, 119, 6, 0.15); border-color: rgba(251, 191, 36, 0.36); color: #F1F5F9; }
+html[data-theme="dark"] .sg-hyjal-page .pull-rules-heading { color: #FCD34D; }
+html[data-theme="dark"] .sg-hyjal-page .pull-rule-item,
+html[data-theme="dark"] .sg-hyjal-page .pull-rule-text { color: #F1F5F9; }
+
+html[data-theme="dark"] .sg-hyjal-page .see-do-row.is-see-line { background-color: #172033; border-color: #334155; color: #CBD5E1; }
+html[data-theme="dark"] .sg-hyjal-page .see-do-row.is-do-plate { background-color: #1E293B; border-color: #B45309; color: #F1F5F9; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45); }
+html[data-theme="dark"] .sg-hyjal-page .callout-see { color: #CBD5E1; }
+html[data-theme="dark"] .sg-hyjal-page .callout-do,
+html[data-theme="dark"] .sg-hyjal-page .do-micro-line { color: #F1F5F9; }
+
+html[data-theme="dark"] .sg-hyjal-page .inline-tok.tok-danger { color: #FCA5A5; }
+html[data-theme="dark"] .sg-hyjal-page .inline-tok.tok-nature { color: #86EFAC; }
+html[data-theme="dark"] .sg-hyjal-page .inline-tok.tok-magic,
+html[data-theme="dark"] .sg-hyjal-page .inline-tok.tok-dispel { color: #93C5FD; }
+html[data-theme="dark"] .sg-hyjal-page .inline-tok.tok-shadow { color: #D8B4FE; }
+html[data-theme="dark"] .sg-hyjal-page .inline-tok.tok-frost { color: #7DD3FC; }
+html[data-theme="dark"] .sg-hyjal-page .inline-tok.tok-fire { color: #FDBA74; }
+html[data-theme="dark"] .sg-hyjal-page .inline-tok.tok-arcane { color: #F0ABFC; }
+html[data-theme="dark"] .sg-hyjal-page .inline-tok.tok-physical { color: #FDE047; }
+html[data-theme="dark"] .sg-hyjal-page .inline-tok.tok-curse { color: #C4B5FD; }
+html[data-theme="dark"] .sg-hyjal-page .inline-tok.tok-poison { color: #BEF264; }
+html[data-theme="dark"] .sg-hyjal-page .inline-tok.tok-disease { color: #FEF08A; }
+html[data-theme="dark"] .sg-hyjal-page .inline-tok.tok-adds { color: #5EEAD4; }
+html[data-theme="dark"] .sg-hyjal-page .inline-tok.tok-hotfix { color: #FCD34D; }
+html[data-theme="dark"] .sg-hyjal-page .inline-tok.tok-bomb { color: #67E8F9; }
+html[data-theme="dark"] .sg-hyjal-page .inline-tok.tok-epic { color: #D8B4FE; }
+html[data-theme="dark"] .sg-hyjal-page .inline-tok.tok-timing { color: #E2E8F0; }
+html[data-theme="dark"] .sg-hyjal-page .inline-tok.tok-warrior { color: #F3C69F; }
+html[data-theme="dark"] .sg-hyjal-page .inline-tok.tok-paladin { color: #F9A8D4; }
+html[data-theme="dark"] .sg-hyjal-page .inline-tok.tok-hunter { color: #BEF264; }
+html[data-theme="dark"] .sg-hyjal-page .inline-tok.tok-rogue { color: #FEF08A; }
+html[data-theme="dark"] .sg-hyjal-page .inline-tok.tok-priest { color: #F8FAFC; }
+html[data-theme="dark"] .sg-hyjal-page .inline-tok.tok-shaman { color: #93C5FD; }
+html[data-theme="dark"] .sg-hyjal-page .inline-tok.tok-mage { color: #7DD3FC; }
+html[data-theme="dark"] .sg-hyjal-page .inline-tok.tok-warlock { color: #D8B4FE; }
+html[data-theme="dark"] .sg-hyjal-page .inline-tok.tok-druid { color: #FDBA74; }
+
+html[data-theme="dark"] .sg-hyjal-page .loot-ilvl-badge.tone-gold { background-color: rgba(245, 158, 11, 0.18); border-color: rgba(251, 191, 36, 0.45); color: #FCD34D; }
+html[data-theme="dark"] .sg-hyjal-page .loot-ilvl-badge.tone-epic { background-color: rgba(168, 85, 247, 0.18); border-color: rgba(192, 132, 252, 0.45); color: #D8B4FE; }
+html[data-theme="dark"] .sg-hyjal-page .loot-ilvl-badge.tone-neutral { background-color: #1E293B; border-color: #475569; color: #CBD5E1; }
+
+html[data-theme="dark"] .sg-hyjal-page .flagship-combo-top { background-color: rgba(220, 38, 38, 0.16); border-bottom-color: rgba(248, 113, 113, 0.32); }
+html[data-theme="dark"] .sg-hyjal-page .flagship-combo-title { color: #F8FAFC; }
+html[data-theme="dark"] .sg-hyjal-page .flagship-combo-badge { background-color: rgba(30, 41, 59, 0.9); color: #E2E8F0; border: 1px solid #475569; }
+/* /comp Dark Overrides */
+html[data-theme="dark"] .comp-section, html[data-theme="dark"] .comp-kpi-card, html[data-theme="dark"] .comp-role-card, html[data-theme="dark"] .comp-class-card, html[data-theme="dark"] .comp-recruit-card, html[data-theme="dark"] .comp-guide-card, html[data-theme="dark"] .comp-split-card { background: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-primary); }
+html[data-theme="dark"] .comp-sub, html[data-theme="dark"] .comp-card-meta, html[data-theme="dark"] .comp-card-note, html[data-theme="dark"] .comp-card-players, html[data-theme="dark"] .comp-cell-sub { color: var(--text-muted); }
+html[data-theme="dark"] .comp-badge-covered { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
+html[data-theme="dark"] .comp-badge-thin { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+html[data-theme="dark"] .comp-badge-missing { background: var(--bad-bg); color: var(--bad-text); border-color: var(--bad-border); }
+html[data-theme="dark"] .comp-table th { background: var(--bg-elevated); color: var(--text-secondary); border-bottom-color: var(--border-subtle); }
+html[data-theme="dark"] .comp-table td { border-bottom-color: var(--border-subtle); }
+html[data-theme="dark"] .comp-filter-pill.active { background: #2563EB; color: #FFFFFF; border-color: #3B82F6; }
+html[data-theme="dark"] .comp-covered-callout, html[data-theme="dark"] .comp-onepager { background: var(--bg-surface); border-color: var(--ok-border); }
+html[data-theme="dark"] .comp-provider-link { color: var(--accent); }

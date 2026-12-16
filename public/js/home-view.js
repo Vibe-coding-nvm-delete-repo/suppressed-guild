@@ -70,7 +70,51 @@ function getSummaryStats(audit, loot) {
   };
 }
 
-function buildQuickJumpCards(st) {
+function countClearedBosses(hyjal) {
+  const bosses = hyjal?.bosses;
+  if (!bosses || typeof bosses !== 'object') return 0;
+  return Object.values(bosses).filter((b) => b?.cleared).length;
+}
+
+function resolveClearedCount(hyjal) {
+  const declared = Number(hyjal?.clearedCount);
+  if (Number.isFinite(declared) && declared > 0) return declared;
+  const counted = countClearedBosses(hyjal);
+  return counted > 0 ? counted : 6;
+}
+
+function resolveBarrowCount(prog) {
+  const declared = Number(prog?.barrowDeeps?.clearedCount);
+  if (Number.isFinite(declared) && declared > 0) return Math.min(8, declared);
+  return 5;
+}
+
+function resolveNextBossName(hyjal, clearedCount) {
+  const declared = hyjal?.nextBossName;
+  if (declared) return declared;
+  const bosses = hyjal?.bosses;
+  if (bosses && typeof bosses === 'object') {
+    const next = Object.values(bosses).find((b) => b?.status === 'next');
+    if (next?.name) return next.name;
+  }
+  return clearedCount >= 13 ? 'Full clear' : 'Kathris the Haunted';
+}
+
+function getProgressionSummary(state) {
+  const prog = state?.audit?.progression;
+  const hyjal = prog?.hyjal;
+  const clearedCount = resolveClearedCount(hyjal);
+  const total = Number(hyjal?.total) || 13;
+  return {
+    clearedCount,
+    total,
+    barrowCleared: resolveBarrowCount(prog),
+    barrowTotal: Number(prog?.barrowDeeps?.total) || 8,
+    nextBossName: resolveNextBossName(hyjal, clearedCount),
+  };
+}
+
+function buildQuickJumpCards(st, progSummary) {
   const cards = [
     {
       title: 'Raid Roster',
@@ -101,8 +145,8 @@ function buildQuickJumpCards(st) {
     },
     {
       title: 'Hyjal Summit Guide',
-      stat: `${st.bossCount} Bosses · 135 Screenshots`,
-      sub: 'Bandalar 3:56 & Old Gloomlurker 6:52 logged',
+      stat: `${progSummary.clearedCount}/${progSummary.total} Cleared · Barrow ${progSummary.barrowCleared}/${progSummary.barrowTotal}`,
+      sub: `Next: ${progSummary.nextBossName}`,
       href: '/raids/hyjal',
       spa: false,
       icon: 'swords',
@@ -248,6 +292,7 @@ export function renderHomeView(state) {
   if (!panel) return;
 
   const st = getSummaryStats(state.audit, state.loot);
+  const progSummary = getProgressionSummary(state);
   const news = state.news || {};
   const activeFilter = state.homeNewsFilter || 'ALL';
   const expanded = state.homeNewsExpanded || { wowhead: false, blue: false };
@@ -289,15 +334,15 @@ export function renderHomeView(state) {
               <div class="home-donut-wrap">${donutSvg}</div>
             </div>
             <a href="/raids/hyjal" class="home-hyjal-progress">
-              <span class="home-hyjal-pill">Hyjal Progress &middot; 2/13 Logged</span>
-              <span class="home-hyjal-kills">Bandalar 3:56 &middot; Old Gloomlurker 6:52</span>
+              <span class="home-hyjal-pill">Hyjal Progress &middot; ${escapeHtml(progSummary.clearedCount)}/${escapeHtml(progSummary.total)} Cleared</span>
+              <span class="home-hyjal-kills">Barrow Deeps ${escapeHtml(progSummary.barrowCleared)}/${escapeHtml(progSummary.barrowTotal)} &middot; Next: ${escapeHtml(progSummary.nextBossName)}</span>
             </a>
           </div>
         </div>
       </section>
 
       <section class="home-jump-grid" aria-label="Guild Quick Jump">
-        ${buildQuickJumpCards(st)}
+        ${buildQuickJumpCards(st, progSummary)}
       </section>
 
       <section class="home-priorities-card" aria-label="Top 3 Raid Priorities">

@@ -1,15 +1,27 @@
 {
-  "fetchedAt": "2026-12-15T19:41:54.449Z",
+  "fetchedAt": "2026-12-16T15:31:33.919Z",
   "serverStatus": {
     "realm": "US PvP",
     "region": "US",
     "status": "online",
     "label": "Online",
-    "checkedAt": "2026-12-15T19:41:53.934Z"
+    "checkedAt": "2026-12-16T15:31:33.405Z"
   },
   "wowheadSource": "wowhead-rss",
   "blueSource": "blizzard-tracker-json",
   "wowheadNews": [
+    {
+      "title": "Health and Damage Nerfs to Barrow Deeps and Hyjal Summit Raids - WoW: Forever Hotfixes for December 15, 2026",
+      "link": "https://www.wowhead.com/news=384248/health-and-damage-nerfs-to-barrow-deeps-and-hyjal-summit-raids-wow-forever",
+      "pubDate": "2026-12-15T21:53:02.000Z",
+      "category": "Forever",
+      "tags": [
+        "Forever",
+        "Hyjal",
+        "Hotfix"
+      ],
+      "excerpt": "Blizzard has posted the official hotfixes for today, which includes health and damage nerfs to the Barrow Deeps and Hyjal Summit raids."
+    },
     {
       "title": "More Changes to Anara Chillwind in Hyjal Summit - WoW: Forever Hotfixes for December 11th",
       "link": "https://www.wowhead.com/news=384203/more-changes-to-anara-chillwind-in-hyjal-summit-wow-forever-hotfixes-for",
@@ -21,18 +33,6 @@
         "Hotfix"
       ],
       "excerpt": "Blizzard has posted hotfixes for today, which include more changes to the Anara Chillwind encounter in Hyjal Summit."
-    },
-    {
-      "title": "Reset Cheese Fixed on Drakkisath in UBRS - WoW: Forever Hotfixes for December 10th",
-      "link": "https://www.wowhead.com/news=384192/reset-cheese-fixed-on-drakkisath-in-ubrs-wow-forever-hotfixes-for-december-10th",
-      "pubDate": "2026-12-11T02:16:30.000Z",
-      "category": "Forever",
-      "tags": [
-        "Forever",
-        "Hyjal",
-        "Hotfix"
-      ],
-      "excerpt": "Blizzard has posted hotfixes for today, which includes removing the reset cheese from the last boss in UBRS and nerfs to Barrow Deeps and Hyjal Summit raids."
     },
     {
       "title": "Final Boss Nerfed - Barrow Deeps and Hyjal Summit Raid Nerfs in WoW: Forever",
@@ -57,17 +57,6 @@
       "excerpt": "Blizzard has announced that they are improving the item level of drops in the latter half of Barrow Deeps and Hyjal Summit, and improving the usefulness of items in the first half of the raids."
     },
     {
-      "title": "Massive WoW: Forever Raid Nerfs to Barrow Deeps and Hyjal Summit - 25% Melee Damage Across the Board",
-      "link": "https://www.wowhead.com/news=384190/massive-wow-forever-raid-nerfs-to-barrow-deeps-and-hyjal-summit",
-      "pubDate": "2026-12-10T23:22:52.000Z",
-      "category": "Forever",
-      "tags": [
-        "Forever",
-        "Hyjal"
-      ],
-      "excerpt": "Blizzard has pushed massive nerfs to the new raids in WoW: Forever, reducing the health and damage of many enemies in the raids."
-    },
-    {
       "title": "Rallying Cry of the Dragonslayer World Buff is Fantastic for Leveling in Forever",
       "link": "https://www.wowhead.com/news=384221/rallying-cry-of-the-dragonslayer-world-buff-is-fantastic-for-leveling-in-forever",
       "pubDate": "2026-12-15T00:14:32.000Z",
@@ -77,6 +66,17 @@
         "Classic"
       ],
       "excerpt": "The Rallying Cry of the Dragonslayer World Buff in Forever provides more stats than the Classic version and is especially potent for leveling!"
+    },
+    {
+      "title": "Over 250 More Items Buffed in WoW: Forever Hotfixes - PvP Gear, Tier Gear & Barrow Deeps Rep Rings",
+      "link": "https://www.wowhead.com/news=384255/over-250-more-items-buffed-in-wow-forever-hotfixes-pvp-gear-tier-gear-and-barrow",
+      "pubDate": "2026-12-16T01:50:32.000Z",
+      "category": "Forever",
+      "tags": [
+        "Forever",
+        "Hotfix"
+      ],
+      "excerpt": "Over 250 more items were buffed in today's hotfixes, including PvP Gear, Tier Gear & Barrow Deeps reputation rings."
     },
     {
       "title": "Raid Fixes - WoW: Forever Hotfixes for December 14, 2026",
@@ -101,31 +101,53 @@
       "excerpt": "With hotfixes that are now on live servers, shields from Mages and Priests have been buffed."
     },
     {
-      "title": "Ice Bear Claims World First 22/22 Raid Tier Completion in WoW: Forever",
-      "link": "https://www.wowhead.com/news=384244/ice-bear-claims-world-first-22-22-raid-tier-completion-in-wow-forever",
-      "pubDate": "2026-12-15T18:51:15.000Z",
+      "title": "Blizzard Acknowledges Consumble Issue with WoW: Forever Raids - Almost Every Encounter Will Be Nerfed Soon",
+      "link": "https://www.wowhead.com/news=384256/blizzard-acknowledges-consumble-issue-with-wow-forever-raids-almost-every",
+      "pubDate": "2026-12-16T02:14:42.000Z",
       "category": "Forever",
       "tags": [
         "Forever"
       ],
-      "excerpt": "Congratulations to Ice Bear, who has claimed the World First 22/22 raid tier completion in WoW: Forever!"
+      "excerpt": "Blizzard has acknowledged the consumable issue with the WoW: Forever raids and almost every encounter will have \"impactful reductions\" the health and damage."
     },
     {
-      "title": "Backpedal as Fast as a Mount with New Trinket - Initial Items from Final Bosses of Barrow Deeps Raid",
-      "link": "https://www.wowhead.com/news=384242/backpedal-as-fast-as-a-mount-with-new-trinket-initial-look-at-items-from-final",
-      "pubDate": "2026-12-15T17:59:55.000Z",
+      "title": "SD Models for Skyborne and Skyborne Druid Forms Revealed on Forever PTR",
+      "link": "https://www.wowhead.com/news=384253/sd-models-for-skyborne-and-skyborne-druid-forms-revealed-on-forever-ptr",
+      "pubDate": "2026-12-15T23:59:18.000Z",
       "category": "Forever",
       "tags": [
         "Forever"
       ],
-      "excerpt": "As the final bosses of the Barrow Deeps are now available, new items have been revealed, including an item that lets you backpedal much faster!"
+      "excerpt": "The Forever PTR is now available, and the SD models for Skyborne and their Druid forms have been revealed!"
     }
   ],
   "bluePosts": [
     {
-      "title": "WoW: Forever Hotfixes - December 14, 2026",
+      "title": "WoW: Forever Additional Raid Adjustments - December 16",
       "author": "Kaivax",
-      "link": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-14-2026/2403040/25",
+      "link": "https://us.forums.blizzard.com/en/wow/t/wow-forever-additional-raid-adjustments-december-16/2452302/1",
+      "pubDate": "2026-12-16T02:13:28.609Z",
+      "tags": [
+        "Forever",
+        "Hyjal"
+      ],
+      "excerpt": "Greetings, As many players have correctly pointed out, Hyjal Summit and Barrow Deeps have been quite challenging and prohibitively expensive when it comes to consumable usage to progress. We agree,..."
+    },
+    {
+      "title": "WoW: Forever Hotfixes - December 15, 2026",
+      "author": "Kaivax",
+      "link": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040/26",
+      "pubDate": "2026-12-15T21:50:23.043Z",
+      "tags": [
+        "Forever",
+        "Hotfix"
+      ],
+      "excerpt": "December 15, 2026 Classes Developers’ notes: We previewed the following class changes on Friday, December 11, as an effort to improve the healing of three classes who have fallen behind in group co..."
+    },
+    {
+      "title": "WoW: Forever Hotfixes - December 15, 2026",
+      "author": "Kaivax",
+      "link": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040/25",
       "pubDate": "2026-12-15T01:09:30.465Z",
       "tags": [
         "Forever",
@@ -134,15 +156,25 @@
       "excerpt": "December 14, 2026 Classes Mage Winter’s Chill’s chance to apply with Frostbolt is based on the cast time of the Frostbolt spell compared to the maximum cast time of Frostbolt. Developers’ notes: Th..."
     },
     {
-      "title": "WoW: Forever Hotfixes - December 14, 2026",
+      "title": "WoW: Forever Hotfixes - December 15, 2026",
       "author": "Kaivax",
-      "link": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-14-2026/2403040/24",
+      "link": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040/24",
       "pubDate": "2026-12-12T01:07:21.021Z",
       "tags": [
         "Forever",
         "Hotfix"
       ],
       "excerpt": "December 11, 2026 Classes Developers’ notes: Several damage absorb spells and Drain Life have been increased in effectiveness for their lower-rank versions, to better reflect current player Health..."
+    },
+    {
+      "title": "The WoW Forever Patch 1.60.2 Public Test Realm",
+      "author": "Kaivax",
+      "link": "https://us.forums.blizzard.com/en/wow/t/the-wow-forever-patch-1602-public-test-realm/2452142/1",
+      "pubDate": "2026-12-16T00:04:43.476Z",
+      "tags": [
+        "Forever"
+      ],
+      "excerpt": "Today, we’ve opened the WoW Forever 1.60.2 PTR for testing of upcoming WoW Forever content. To get started testing the PTR, first install its unique client by going to your Battle.net Launcher app,..."
     },
     {
       "title": "WoW Forever Raid Items Update Incoming",
@@ -193,36 +225,6 @@
         "Blizzard"
       ],
       "excerpt": "Yes. We’ve been working on updates to PvP items. The summary of that work is: Adjusting epic PvP armor to be iLvl 68 Adusting epic PvP chests and legs to be iLvl 70 Adjusting Rank 14 (High Warlord..."
-    },
-    {
-      "title": "Adjustments to Consumables are Now Live - December 11",
-      "author": "Kaivax",
-      "link": "https://us.forums.blizzard.com/en/wow/t/adjustments-to-consumables-are-now-live-december-11/2447585/1",
-      "pubDate": "2026-12-11T22:06:43.435Z",
-      "tags": [
-        "Blizzard"
-      ],
-      "excerpt": "Over the first 48 hours of raids and the adjustments that we made to encounters yesterday, we’ve been keeping a close eye on raid consumable usage and costs. We want preparing for raid night to fee..."
-    },
-    {
-      "title": "Feedback: Echo of Archaedas (Mythic)",
-      "author": "Whimsickle",
-      "link": "https://us.forums.blizzard.com/en/wow/t/feedback-echo-of-archaedas-mythic/2447336/1",
-      "pubDate": "2026-12-11T18:15:41.793Z",
-      "tags": [
-        "Blizzard"
-      ],
-      "excerpt": "Hello, Please share any feedback you have about your experience with the Echo of Archaedas (Mythic) in this thread. Noting the nature of your group (pre-made vs. guild), the size of your raid, and..."
-    },
-    {
-      "title": "Feedback: The Oracle (Mythic)",
-      "author": "Whimsickle",
-      "link": "https://us.forums.blizzard.com/en/wow/t/feedback-the-oracle-mythic/2447335/1",
-      "pubDate": "2026-12-11T18:15:20.113Z",
-      "tags": [
-        "Blizzard"
-      ],
-      "excerpt": "Hello, Please share any feedback you have about your experience with The Oracle (Mythic) in this thread. Noting the nature of your group (pre-made vs. guild), the size of your raid, and the class/s..."
     }
   ]
 }
