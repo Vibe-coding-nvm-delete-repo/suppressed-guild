@@ -138,7 +138,7 @@ function headerHtml(state) {
   const link = ` <a class="ra-wcl-link" href="${escapeHtml(wcl)}" target="_blank" rel="noopener noreferrer">WCL report &#8599;</a>`;
   return `
     <section class="ra-card ra-header" aria-label="Raid analysis summary">
-      <div class="ra-eyebrow">Dec 15 Hyjal Summit &middot; ${escapeHtml(fmtInt(report.kills))} Kills &middot; ${escapeHtml(fmtInt(report.wipes))} Wipes</div>
+      <div class="ra-eyebrow">${escapeHtml(dateLabel(report.date))} Hyjal Summit &middot; ${escapeHtml(fmtInt(report.kills))} Kills &middot; ${escapeHtml(fmtInt(report.wipes))} Wipes</div>
       <h2 class="ra-title">Raid Analysis — Why We Stalled at Kathris</h2>
       <p class="ra-lede">Plain-English root causes from the ${escapeHtml(dateLabel(report.date))} logs, fight-by-fight wipe breakdowns, and the exact rotation fixes worth the most raid DPS next reset.</p>
       <div class="ra-kpi-grid">
@@ -297,7 +297,7 @@ export function renderRaidFightTable(state) {
 function fightPillsHtml(state) {
   const analysis = state.raidAnalysis || {};
   const selected = state.analysisFight || 'overall';
-  const options = [{ key: 'overall', label: 'Overall (7 Fights)' }];
+  const options = [{ key: 'overall', label: `Overall (${(analysis.fights || []).length} Fights)` }];
   for (const f of analysis.fights || []) options.push({ key: f.key, label: f.shortName || f.bossName || f.key });
   return options.map((opt) => {
     const active = opt.key === selected ? ' active' : '';
@@ -384,7 +384,7 @@ function optimizationSectionHtml(state) {
 
 export function renderRaidAnalysisSection(state) {
   if (!state?.raidAnalysis?.fights?.length) {
-    return `<section class="ra-card"><h2 class="ra-title">Raid Analysis</h2><p class="ra-muted">Raid analysis data is unavailable right now. Check the live WCL report for the full Dec 15 Hyjal logs.</p></section>`;
+    return `<section class="ra-card"><h2 class="ra-title">Raid Analysis</h2><p class="ra-muted">Raid analysis data is unavailable right now. Check the live WCL report for the full ${escapeHtml(dateLabel(state?.raidAnalysis?.report?.date))} Hyjal logs.</p></section>`;
   }
   return `
     <div class="ra-stack">

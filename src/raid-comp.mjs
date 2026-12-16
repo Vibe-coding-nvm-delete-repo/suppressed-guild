@@ -3,21 +3,21 @@ import { getActiveTalentInfo } from './scoring-rules.mjs';
 export const IDEAL_20MAN_COMP = {
   raidSize: 20,
   roles: {
-    Tank: { min: 2, ideal: 3 },
+    Tank: { min: 2, ideal: 2 },
     Healer: { min: 4, ideal: 5 },
     'Melee DPS': { min: 4, ideal: 5 },
     'Ranged DPS': { min: 7, ideal: 8 },
   },
   classes: {
-    Mage: { min: 1, ideal: 2, max: 2, specs: ['Caster DPS'], note: '2 Mages - core ranged caster DPS' },
-    Warlock: { min: 1, ideal: 2, max: 2, specs: ['Caster DPS'], note: 'Target 2 Mages + 2 Warlocks for steady ranged damage' },
-    Priest: { min: 1, ideal: 2, max: 2, specs: ['Shadow', 'Healer'], note: '2 Priests [1 Shadow, 1 Healer]' },
-    Paladin: { min: 1, ideal: 2, max: 2, specs: ['Protection', 'Retribution', 'Holy'], note: '2 Paladins [1 Prot/Ret, 1 Ret/Holy]' },
-    Shaman: { min: 1, ideal: 2, max: 2, specs: ['Enhancement', 'Restoration'], note: '2 Shamans [Enh/Resto]' },
-    Druid: { min: 1, ideal: 2, max: 2, specs: ['Feral', 'Restoration', 'Balance'], note: '2 Druids [1 Feral Bear/Cat, 1 Resto or Boomkin]' },
-    Hunter: { min: 1, ideal: 2, max: 2, specs: ['Ranged DPS'], note: '2 Hunters - reliable ranged DPS and Trueshot Aura' },
-    Warrior: { min: 1, ideal: 2, max: 2, specs: ['Protection', 'Fury', 'Arms'], note: '2 Warriors [1 Prot, 1 Fury/Arms]' },
-    Rogue: { min: 1, ideal: 2, max: 2, specs: ['Melee DPS'], note: '1-2 Rogues - flexible melee slot' },
+    Mage: { min: 1, ideal: 2, max: 3, specs: ['Arcane', 'Fire', 'Frost'], note: '2 Mages - core ranged caster DPS' },
+    Warlock: { min: 1, ideal: 2, max: 3, specs: ['Affliction', 'Demonology', 'Destruction'], note: '2 Warlocks - Curse of the Elements (+10% all magic) & Curse of Recklessness' },
+    Priest: { min: 1, ideal: 2, max: 3, specs: ['Shadow', 'Holy', 'Discipline'], note: '2 Priests [1 Shadow, 1 Healer]' },
+    Paladin: { min: 1, ideal: 2, max: 3, specs: ['Protection', 'Holy', 'Retribution'], note: '2 Paladins - Kings + Might/Wisdom Blessings [Prot/Holy/Ret]' },
+    Shaman: { min: 1, ideal: 2, max: 3, specs: ['Enhancement', 'Restoration', 'Elemental'], note: '2 Shamans - raid-wide Windfury/Grace of Air + Resto Mana Tide' },
+    Druid: { min: 2, ideal: 3, max: 4, specs: ['Feral', 'Restoration', 'Balance'], note: '3 Druids [Feral Bear/Cat for 3% raid crit + Resto/flex]' },
+    Hunter: { min: 1, ideal: 2, max: 2, specs: ['Marksmanship', 'Survival', 'Beast Mastery'], note: '2 Hunters - ranged DPS (Marksmanship brings raid-wide +90 Ranged AP Trueshot Aura)' },
+    Warrior: { min: 2, ideal: 3, max: 3, specs: ['Protection', 'Fury', 'Arms'], note: '3 Warriors [1-2 Prot, 1-2 Fury/Arms]' },
+    Rogue: { min: 1, ideal: 2, max: 2, specs: ['Combat', 'Subtlety', 'Assassination'], note: '2 Rogues - interrupts & melee DPS' },
   },
 };
 
@@ -69,38 +69,88 @@ const isClassSpec = (cls, needle) => (player) => classOf(player) === cls && spec
 const isWarriorOrRogue = (player) => classOf(player) === 'Warrior' || classOf(player) === 'Rogue';
 const isSanctityProvider = (player) => classOf(player) === 'Paladin' && specOf(player).toLowerCase().includes('ret');
 
+const CRIT_TALENT_NAMES = new Set(['leader of the pack', 'moonkin form', 'moonkin aura']);
+
+function talentRankOf(entry) {
+  const raw = entry?.rank ?? entry?.playerRank;
+  const num = Number(raw);
+  return Number.isFinite(num) ? num : null;
+}
+
+function talentEntriesOf(source) {
+  if (Array.isArray(source)) {
+    const groups = source.filter((e) => e && Array.isArray(e.trees));
+    if (groups.length > 0) {
+      const active = groups.filter((g) => g.active);
+      const chosen = active.length > 0 ? active : groups;
+      return chosen.flatMap((g) => g.trees.flatMap((t) => talentEntriesOf(t?.talents || t)));
+    }
+    return source.flatMap((e) => talentEntriesOf(e));
+  }
+  if (!source || typeof source !== 'object') return [];
+  const rank = talentRankOf(source);
+  if (typeof source.name === 'string' && rank !== null) return [{ name: source.name, rank }];
+  const fromValues = Object.values(source).flatMap((v) => talentEntriesOf(v));
+  if (fromValues.length > 0) return fromValues;
+  return Object.entries(source)
+    .filter(([, v]) => Number.isFinite(Number(v)))
+    .map(([name, v]) => ({ name, rank: Number(v) }));
+}
+
+function critTalentRank(player) {
+  const p = player || {};
+  const audit = p.talentAudit || {};
+  const armory = p.armory || {};
+  const sources = [p.detailedTalents, p.talents, armory.talents, audit.missingTalents, audit.extraTalents];
+  let found = false;
+  let best = 0;
+  for (const source of sources) {
+    if (!source) continue;
+    for (const entry of talentEntriesOf(source)) {
+      if (!CRIT_TALENT_NAMES.has(String(entry.name || '').trim().toLowerCase())) continue;
+      found = true;
+      if (entry.rank > best) best = entry.rank;
+    }
+  }
+  return found ? best : null;
+}
+
+function isCritAuraProvider(player) {
+  if (!isClass('Druid')(player)) return false;
+  const rank = critTalentRank(player);
+  if (rank !== null) return rank > 0;
+  return isClassSpec('Druid', 'feral')(player) || isClassSpec('Druid', 'balance')(player);
+}
+
 function defineBuff(id, name, category, priority, providerRule, providers, aliases = []) {
   return { id, name, category, priority, providerRule, providers, aliases };
 }
 
 export const RAID_BUFF_DEFINITIONS = [
-  defineBuff('blessing-of-kings', 'Blessing of Kings / Might / Wisdom / Salvation', 'Raid Buff', 'Required', 'Paladin - any spec', isClass('Paladin'), ['Blessing of Kings', 'Blessing of Might', 'Blessing of Wisdom', 'Blessing of Salvation']),
-  defineBuff('windfury-totem', 'Windfury / Grace of Air Totem', 'Party Aura', 'Required', 'Shaman - Enhancement preferred, any Shaman', isClass('Shaman'), ['Windfury Totem', 'Grace of Air Totem']),
-  defineBuff('mana-spring-totem', 'Mana Spring / Tide Totem', 'Party Aura', 'High', 'Shaman - Restoration preferred, any Shaman', isClass('Shaman'), ['Mana Spring Totem', 'Mana Tide Totem']),
+  defineBuff('blessing-of-kings', 'Blessing of Kings / Might / Wisdom', 'Raid Buff', 'Required', 'Paladin - any spec', isClass('Paladin'), ['Blessing of Kings', 'Blessing of Might', 'Blessing of Wisdom']),
+  defineBuff('windfury-totem', 'Windfury / Grace of Air / Strength of Earth Totems', 'Raid Buff', 'Required', 'Shaman - any spec (raid-wide 30 yd; stacks with Grace of Air)', isClass('Shaman'), ['Windfury Totem', 'Grace of Air Totem', 'Strength of Earth Totem', 'Windfury / Grace of Air / Strength of Earth Totems']),
+  defineBuff('mana-spring-totem', 'Mana Spring Totem', 'Party Aura', 'High', 'Shaman - any spec', isClass('Shaman'), ['Mana Spring Totem']),
+  defineBuff('mana-tide-totem', 'Mana Tide Totem', 'Party Aura', 'High', 'Shaman - Restoration spec only', isClassSpec('Shaman', 'restoration'), ['Mana Tide Totem']),
   defineBuff('mark-of-the-wild', 'Mark of the Wild', 'Raid Buff', 'Required', 'Druid - any spec', isClass('Druid')),
-  defineBuff('leader-of-the-pack', 'Leader of the Pack', 'Party Aura', 'High', 'Druid - Feral spec', isClassSpec('Druid', 'feral')),
-  defineBuff('moonkin-aura', 'Moonkin Aura', 'Party Aura', 'High', 'Druid - Balance spec', isClassSpec('Druid', 'balance')),
+  defineBuff('crit-aura', '3% Crit Aura (Leader of the Pack / Moonkin Aura)', 'Raid Buff', 'Required', 'Druid - Feral (Leader of the Pack) or Balance (Moonkin Aura)', isCritAuraProvider, ['Leader of the Pack', 'Moonkin Aura', '3% Crit Aura']),
   defineBuff('power-word-fortitude-spirit', 'Power Word: Fortitude & Spirit', 'Raid Buff', 'Required', 'Priest - any spec', isClass('Priest'), ['Power Word: Fortitude', 'Power Word: Spirit']),
-  defineBuff('shadow-weaving-vampiric-embrace', 'Shadow Weaving / Vampiric Embrace', 'Boss Debuff', 'High', 'Priest - Shadow spec', isClassSpec('Priest', 'shadow'), ['Shadow Weaving', 'Vampiric Embrace']),
+  defineBuff('vampiric-embrace', 'Vampiric Embrace (Party Shadow Healing)', 'Party Aura', 'Nice', 'Priest - Shadow spec (10% party heal; Shadow Weaving is self-only)', isClassSpec('Priest', 'shadow'), ['Vampiric Embrace']),
   defineBuff('arcane-intellect', 'Arcane Intellect', 'Raid Buff', 'Required', 'Mage - any spec', isClass('Mage')),
-  defineBuff('curse-of-elements', 'Curse of Elements / Recklessness / Shadow', 'Boss Debuff', 'Required', 'Warlock - any spec', isClass('Warlock'), ['Curse of Elements', 'Curse of Recklessness', 'Curse of Shadow']),
-  defineBuff('trueshot-aura', 'Trueshot Aura', 'Party Aura', 'High', 'Hunter - any spec', isClass('Hunter')),
+  defineBuff('curse-of-elements', 'Curse of the Elements (All Magic +10%) / Recklessness', 'Boss Debuff', 'Required', 'Warlock - any spec', isClass('Warlock'), ['Curse of the Elements', 'Curse of Elements', 'Curse of Recklessness']),
+  defineBuff('trueshot-aura', 'Trueshot Aura (+90 Ranged AP)', 'Raid Buff', 'Nice', 'Hunter - Marksmanship spec (raid-wide 45 yd, Ranged AP only)', isClassSpec('Hunter', 'marksmanship'), ['Trueshot Aura']),
   defineBuff('battle-shout', 'Battle Shout', 'Raid Buff', 'Required', 'Warrior - any spec', isClass('Warrior')),
   defineBuff('sunder-armor-expose-armor', 'Sunder Armor / Expose Armor', 'Boss Debuff', 'Required', 'Warrior - Protection/Fury/Arms, or Rogue (Expose Armor)', isWarriorOrRogue, ['Sunder Armor', 'Expose Armor']),
   defineBuff('faerie-fire', 'Faerie Fire', 'Boss Debuff', 'High', 'Druid - any spec, Feral preferred', isClass('Druid')),
-  defineBuff('bloodlust-heroism', 'Bloodlust / Heroism', 'Raid Buff', 'High', 'Shaman - any spec (Shaman utility)', isClass('Shaman'), ['Bloodlust', 'Heroism']),
-  defineBuff('improved-sanctity-aura', 'Improved Sanctity Aura / Retribution Aura', 'Party Aura', 'Nice', 'Paladin - Retribution spec', isSanctityProvider, ['Improved Sanctity Aura', 'Imp. Sanctity', 'Retribution Aura']),
+  defineBuff('sanctity-aura', 'Sanctity Aura (+10% Holy Dmg) / Retribution Aura', 'Party Aura', 'Nice', 'Paladin - Retribution spec (party 30 yd)', isSanctityProvider, ['Sanctity Aura', 'Retribution Aura']),
 ];
 
 export const RECRUITMENT_PRIORITIES = [
-  { spec: 'Retribution Paladin', className: 'Paladin', priority: 'High', status: 'Open', note: 'Strong melee damage and raid support - a wonderful addition to our paladin team' },
-  { spec: 'Protection Paladin', className: 'Paladin', priority: 'High', status: 'Open', note: 'Serves as our 3rd tank (3rd tank + 2x 10-man flexibility) and steps in wherever the team needs' },
-  { spec: 'Warlock', className: 'Warlock', priority: 'High', status: 'Open', note: 'Growing toward a target of 2 Mages + 2 Warlocks for steady ranged damage' },
-  { spec: 'Shadow Priest', className: 'Priest', priority: 'High', status: 'Open', note: 'Brings Shadow Weaving and helpful support for our caster team' },
-  { spec: 'Hunter', className: 'Hunter', priority: 'High', status: 'Open', note: 'Reliable ranged damage and Trueshot Aura for the group' },
-  { spec: 'Enhancement Shaman', className: 'Shaman', priority: 'High', status: 'Open', note: 'Windfury Totem support that lifts our melee groups' },
-  { spec: 'Balance Druid', className: 'Druid', priority: 'High', status: 'Open', note: 'Moonkin Aura support for our caster groups - Boomkin welcome' },
-  { spec: 'Feral Druid', className: 'Druid', priority: 'Closed', status: 'Covered', note: 'Bear/Cat covered with a flexible off-spec - friendly feral players are always welcome to chat with us' },
+  { spec: 'Protection Paladin', className: 'Paladin', priority: 'High', status: 'Open', note: '3rd tank for 20-man / 4th tank for 2x 10-man splits plus 2nd Paladin Blessing (Kings/Might/Wisdom)' },
+  { spec: 'Holy Paladin', className: 'Paladin', priority: 'High', status: 'Open', note: '4th/5th healer for 20-man & 2x 10-man splits plus 2nd Paladin Blessing (Prot or Holy fills our 2nd Paladin slot)' },
+  { spec: 'Warlock', className: 'Warlock', priority: 'High', status: 'Open', note: '2nd Warlock so we run both Curse of the Elements (+10% all magic) and Curse of Recklessness together' },
+  { spec: 'Restoration Shaman', className: 'Shaman', priority: 'High', status: 'Open', note: '4th/5th healer plus Mana Tide Totem (currently missing; both current Shamans are Enhancement)' },
+  { spec: 'Marksmanship Hunter', className: 'Hunter', priority: 'Medium', status: 'Open', note: 'Ranged DPS plus fills our missing raid-wide +90 Ranged AP Trueshot Aura' },
+  { spec: 'Feral / Balance Druid', className: 'Druid', priority: 'Closed', status: 'Covered', note: '3% raid-wide crit aura (Leader of the Pack) and Druid slots are covered (5/3) - friendly Druids are always welcome to chat' },
 ];
 
 export const GUILD_GUIDELINES = {
@@ -161,7 +211,7 @@ export const GUILD_GUIDELINES = {
       summary: 'Arrive ready so the first pull starts on time, fully buffed, and strong.',
       points: [
         'Arrive 15 minutes early with your best available gear fitted and ready before raid time',
-        'Enchant your core slots using the Enchants Floor at /enchants and double-check gems before the pull',
+        'Enchant your core slots using the Enchants Floor at /enchants and double-check your enchants before the pull',
         'Bring the flask or elixir for your spec, plus your own buff food, health and mana potions, and bandages',
         'Carry repair gold so a quick town trip never stalls the raid, and run a fast self gear-check before invites',
         'Not sure what to buy first? Whisper Aoe Ceo any time for friendly, budget-aware enchant help',

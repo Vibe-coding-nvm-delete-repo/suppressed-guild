@@ -42,33 +42,44 @@ function twoGroupRoster() {
 }
 
 describe('IDEAL_20MAN_COMP', () => {
-  it('has the ideal role distribution', () => {
+  it('has the ideal role distribution summing to exactly 20', () => {
     assert.deepEqual(IDEAL_20MAN_COMP.roles, {
-      Tank: { min: 2, ideal: 3 },
+      Tank: { min: 2, ideal: 2 },
       Healer: { min: 4, ideal: 5 },
       'Melee DPS': { min: 4, ideal: 5 },
       'Ranged DPS': { min: 7, ideal: 8 },
     });
+    const roleSum = Object.values(IDEAL_20MAN_COMP.roles).reduce((sum, r) => sum + r.ideal, 0);
+    assert.equal(roleSum, 20);
   });
 
-  it('has ideal class targets for every class', () => {
-    const { classes } = IDEAL_20MAN_COMP;
-    for (const cls of ['Mage', 'Warlock', 'Priest', 'Paladin', 'Shaman', 'Druid', 'Hunter', 'Warrior']) {
-      assert.equal(classes[cls].ideal, 2, cls);
+  it('has ideal class targets summing to exactly 20 with every max >= ideal', () => {
+    assert.deepEqual(IDEAL_20MAN_COMP.classes, {
+      Mage: { min: 1, ideal: 2, max: 3, specs: ['Arcane', 'Fire', 'Frost'], note: '2 Mages - core ranged caster DPS' },
+      Warlock: { min: 1, ideal: 2, max: 3, specs: ['Affliction', 'Demonology', 'Destruction'], note: '2 Warlocks - Curse of the Elements (+10% all magic) & Curse of Recklessness' },
+      Priest: { min: 1, ideal: 2, max: 3, specs: ['Shadow', 'Holy', 'Discipline'], note: '2 Priests [1 Shadow, 1 Healer]' },
+      Paladin: { min: 1, ideal: 2, max: 3, specs: ['Protection', 'Holy', 'Retribution'], note: '2 Paladins - Kings + Might/Wisdom Blessings [Prot/Holy/Ret]' },
+      Shaman: { min: 1, ideal: 2, max: 3, specs: ['Enhancement', 'Restoration', 'Elemental'], note: '2 Shamans - raid-wide Windfury/Grace of Air + Resto Mana Tide' },
+      Druid: { min: 2, ideal: 3, max: 4, specs: ['Feral', 'Restoration', 'Balance'], note: '3 Druids [Feral Bear/Cat for 3% raid crit + Resto/flex]' },
+      Hunter: { min: 1, ideal: 2, max: 2, specs: ['Marksmanship', 'Survival', 'Beast Mastery'], note: '2 Hunters - ranged DPS (Marksmanship brings raid-wide +90 Ranged AP Trueshot Aura)' },
+      Warrior: { min: 2, ideal: 3, max: 3, specs: ['Protection', 'Fury', 'Arms'], note: '3 Warriors [1-2 Prot, 1-2 Fury/Arms]' },
+      Rogue: { min: 1, ideal: 2, max: 2, specs: ['Combat', 'Subtlety', 'Assassination'], note: '2 Rogues - interrupts & melee DPS' },
+    });
+    const classSum = Object.values(IDEAL_20MAN_COMP.classes).reduce((sum, c) => sum + c.ideal, 0);
+    assert.equal(classSum, 20);
+    for (const [cls, target] of Object.entries(IDEAL_20MAN_COMP.classes)) {
+      assert.ok(target.max >= target.ideal, `${cls} max >= ideal`);
     }
-    assert.equal(classes.Rogue.min, 1);
-    assert.equal(classes.Rogue.max, 2);
-    const text = JSON.stringify(classes);
-    for (const needle of ['Shadow', 'Feral', 'Boomkin', 'Enhancement', 'Retribution', 'Protection', 'Fury']) {
+    const text = JSON.stringify(IDEAL_20MAN_COMP.classes);
+    for (const needle of ['Shadow', 'Feral', 'Enhancement', 'Retribution', 'Protection', 'Fury', 'Marksmanship']) {
       assert.ok(text.includes(needle), needle);
     }
   });
 });
 
 describe('RAID_BUFF_DEFINITIONS', () => {
-  it('defines about 16 buffs with valid shape', () => {
-    assert.ok(RAID_BUFF_DEFINITIONS.length >= 14);
-    assert.ok(RAID_BUFF_DEFINITIONS.length <= 20);
+  it('defines 15 buffs with valid shape', () => {
+    assert.equal(RAID_BUFF_DEFINITIONS.length, 15);
     const ids = new Set();
     for (const def of RAID_BUFF_DEFINITIONS) {
       assert.ok(def.id && def.name && def.providerRule, def.id);
@@ -85,29 +96,100 @@ describe('RAID_BUFF_DEFINITIONS', () => {
       .map((d) => `${d.name} ${(d.aliases || []).join(' ')}`)
       .join(' ');
     const needles = [
-      'Blessing of Kings', 'Blessing of Might', 'Blessing of Wisdom', 'Blessing of Salvation',
-      'Windfury', 'Grace of Air', 'Mana Spring', 'Mark of the Wild', 'Leader of the Pack',
-      'Moonkin Aura', 'Power Word: Fortitude', 'Shadow Weaving', 'Vampiric Embrace',
-      'Arcane Intellect', 'Curse of Elements', 'Trueshot Aura', 'Battle Shout',
-      'Sunder Armor', 'Expose Armor', 'Faerie Fire', 'Bloodlust', 'Sanctity',
+      'Blessing of Kings', 'Blessing of Might', 'Blessing of Wisdom',
+      'Windfury', 'Grace of Air', 'Strength of Earth', 'Mana Spring', 'Mana Tide Totem', 'Mark of the Wild', 'Leader of the Pack',
+      'Moonkin Aura', '3% Crit Aura', 'Power Word: Fortitude', 'Vampiric Embrace',
+      'Arcane Intellect', 'Curse of the Elements', 'Curse of Recklessness', 'Trueshot Aura', 'Battle Shout',
+      'Sunder Armor', 'Expose Armor', 'Faerie Fire', 'Sanctity Aura',
     ];
     for (const needle of needles) assert.ok(text.includes(needle), needle);
+  });
+
+  it('matches verified WoW Forever mechanics (regression)', () => {
+    const byId = Object.fromEntries(RAID_BUFF_DEFINITIONS.map((d) => [d.id, d]));
+    const surface = RAID_BUFF_DEFINITIONS.map((d) => `${d.id} ${d.name} ${(d.aliases || []).join(' ')}`).join(' ');
+    assert.ok(!surface.includes('Salvation'), 'no Salvation blessing');
+    assert.ok(!surface.toLowerCase().includes('bloodlust'), 'no Bloodlust');
+    assert.ok(!surface.toLowerCase().includes('heroism'), 'no Heroism');
+    assert.ok(!surface.includes('Curse of Shadow'), 'no Curse of Shadow');
+    assert.ok(!surface.toLowerCase().includes('improved sanctity'), 'no Improved Sanctity Aura');
+    assert.ok(!surface.includes('shadow-weaving-vampiric-embrace'), 'no combined Shadow Weaving debuff id');
+    assert.ok(!JSON.stringify(GUILD_GUIDELINES).toLowerCase().includes('gems'), 'no gems in guidelines');
+    assert.ok(!JSON.stringify(RAID_BUFF_DEFINITIONS.map((d) => d.providerRule)).toLowerCase().includes('gems'), 'no gems in buff rules');
+    const crit = byId['crit-aura'];
+    assert.ok(crit);
+    assert.equal(crit.name, '3% Crit Aura (Leader of the Pack / Moonkin Aura)');
+    assert.equal(crit.category, 'Raid Buff');
+    assert.equal(crit.priority, 'Required');
+    assert.equal(crit.providerRule, 'Druid - Feral (Leader of the Pack) or Balance (Moonkin Aura)');
+    assert.deepEqual(crit.aliases, ['Leader of the Pack', 'Moonkin Aura', '3% Crit Aura']);
+    assert.ok(crit.providers(P('F', 'Druid', 'Feral', 'MELEE')), 'Feral covers crit aura');
+    assert.ok(crit.providers(P('B', 'Druid', 'Balance', 'CASTER')), 'Balance covers crit aura');
+    const noLotp = { ...P('F0', 'Druid', 'Feral', 'MELEE'), talents: [{ name: 'Leader of the Pack', rank: 0 }] };
+    assert.ok(!crit.providers(noLotp), 'Feral with 0-rank Leader of the Pack does not cover crit aura');
+    const lotp = { ...P('F1', 'Druid', 'Feral', 'MELEE'), detailedTalents: [{ name: 'Leader of the Pack', rank: 1 }] };
+    assert.ok(crit.providers(lotp), 'Feral with 1-rank Leader of the Pack covers crit aura');
+    const noMoonkin = { ...P('B0', 'Druid', 'Balance', 'CASTER'), talents: [{ name: 'Moonkin Form', rank: 0 }] };
+    assert.ok(!crit.providers(noMoonkin), 'Balance with 0-rank Moonkin Form does not cover crit aura');
+    const auditZero = { ...P('F2', 'Druid', 'Feral', 'MELEE'), talentAudit: { missingTalents: [{ name: 'Leader of the Pack', playerRank: 0, metaRank: 1 }] } };
+    assert.ok(!crit.providers(auditZero), 'talentAudit 0-rank leader does not cover crit aura');
+    const manaSpring = byId['mana-spring-totem'];
+    const manaTide = byId['mana-tide-totem'];
+    assert.ok(manaSpring && manaTide, 'mana spring and mana tide are separate buffs');
+    assert.equal(manaSpring.name, 'Mana Spring Totem');
+    assert.equal(manaTide.name, 'Mana Tide Totem');
+    assert.equal(manaTide.category, 'Party Aura');
+    assert.equal(manaTide.priority, 'High');
+    assert.ok(manaSpring.providers(P('SE', 'Shaman', 'Enhancement', 'MELEE')), 'any Shaman provides Mana Spring');
+    assert.ok(!manaTide.providers(P('SE2', 'Shaman', 'Enhancement', 'MELEE')), 'Enhancement does not provide Mana Tide');
+    assert.ok(manaTide.providers(P('SR', 'Shaman', 'Restoration', 'HEALER')), 'Restoration Shaman provides Mana Tide');
+    assert.ok(!byId['leader-of-the-pack'] && !byId['moonkin-aura'], 'separate crit ids removed');
+    const vampiric = byId['vampiric-embrace'];
+    assert.equal(vampiric.category, 'Party Aura');
+    assert.equal(vampiric.priority, 'Nice');
+    assert.ok(!byId['bloodlust-heroism'], 'Bloodlust raid buff removed');
+    assert.ok(!byId['improved-sanctity-aura'], 'Improved Sanctity removed');
+    assert.equal(byId['sanctity-aura'].name, 'Sanctity Aura (+10% Holy Dmg) / Retribution Aura');
+    assert.deepEqual(byId['sanctity-aura'].aliases, ['Sanctity Aura', 'Retribution Aura']);
+    assert.equal(byId['blessing-of-kings'].name, 'Blessing of Kings / Might / Wisdom');
+    assert.equal(byId['curse-of-elements'].name, 'Curse of the Elements (All Magic +10%) / Recklessness');
+    assert.equal(byId['windfury-totem'].category, 'Raid Buff');
+    assert.equal(byId['trueshot-aura'].category, 'Raid Buff');
+    assert.equal(byId['trueshot-aura'].priority, 'Nice');
+    assert.ok(byId['trueshot-aura'].providers(P('H', 'Hunter', 'Marksmanship', 'HUNTER')));
+    assert.ok(!byId['trueshot-aura'].providers(P('H2', 'Hunter', 'Survival', 'HUNTER')));
   });
 });
 
 describe('RECRUITMENT_PRIORITIES', () => {
-  it('lists high-priority specs and the covered feral slot', () => {
+  it('lists high-priority specs and the covered feral/balance slot', () => {
     const specs = RECRUITMENT_PRIORITIES.map((r) => r.spec);
-    const high = ['Retribution Paladin', 'Protection Paladin', 'Warlock', 'Shadow Priest', 'Hunter', 'Enhancement Shaman', 'Balance Druid'];
+    assert.equal(RECRUITMENT_PRIORITIES.length, 6);
+    assert.equal(RECRUITMENT_PRIORITIES.filter((r) => r.status === 'Open').length, 5);
+    assert.equal(RECRUITMENT_PRIORITIES.filter((r) => r.status === 'Covered').length, 1);
+    const high = ['Protection Paladin', 'Holy Paladin', 'Warlock', 'Restoration Shaman'];
     for (const name of high) assert.ok(specs.includes(name), name);
+    assert.equal(RECRUITMENT_PRIORITIES.find((r) => r.spec === 'Marksmanship Hunter').priority, 'Medium');
+    assert.ok(!specs.includes('Retribution Paladin'), 'Retribution Paladin dropped (Melee already 8/5)');
+    assert.ok(!specs.includes('Hunter'), 'bare Hunter replaced by Marksmanship Hunter');
     for (const entry of RECRUITMENT_PRIORITIES.filter((r) => r.priority === 'High')) {
       assert.equal(entry.status, 'Open', entry.spec);
     }
-    const feral = RECRUITMENT_PRIORITIES.find((r) => r.spec === 'Feral Druid');
-    assert.ok(feral);
-    assert.equal(feral.status, 'Covered');
-    assert.equal(feral.priority, 'Closed');
-    assert.ok(/2 Mages \+ 2 Warlocks|2 Mages and 2 Warlocks/.test(JSON.stringify(RECRUITMENT_PRIORITIES)));
+    for (const removed of ['Shadow Priest', 'Enhancement Shaman', 'Balance Druid', 'Feral Druid']) {
+      assert.ok(!specs.includes(removed), removed);
+    }
+    const druid = RECRUITMENT_PRIORITIES.find((r) => r.spec === 'Feral / Balance Druid');
+    assert.ok(druid);
+    assert.equal(druid.status, 'Covered');
+    assert.equal(druid.priority, 'Closed');
+    assert.ok(druid.note.includes('Leader of the Pack'), druid.note);
+    const text = JSON.stringify(RECRUITMENT_PRIORITIES);
+    assert.ok(text.includes('Curse of the Elements (+10% all magic)'), text);
+    assert.ok(text.includes('Mana Tide Totem'), text);
+    assert.ok(druid.note.includes('(5/3)'), druid.note);
+    assert.ok(text.includes('Curse of Recklessness'), text);
+    assert.ok(text.includes('Trueshot Aura'), text);
+    assert.ok(text.includes('2nd Paladin Blessing'), text);
   });
 
   it('is 100% positive and recruit-friendly', () => {
@@ -232,12 +314,16 @@ describe('computeRaidCompAnalysis', () => {
     const byId = Object.fromEntries(result.buffCoverage.items.map((item) => [item.id, item]));
     assert.deepEqual(byId['blessing-of-kings'].providers.sort(), ['PallyHoly', 'PallyRet']);
     assert.equal(byId['blessing-of-kings'].status, 'COVERED');
-    assert.equal(byId['leader-of-the-pack'].status, 'THIN');
-    assert.deepEqual(byId['leader-of-the-pack'].providers, ['DruidFeral']);
-    assert.equal(byId['moonkin-aura'].status, 'THIN');
+    assert.deepEqual(byId['crit-aura'].providers.sort(), ['DruidBoom', 'DruidFeral']);
+    assert.equal(byId['crit-aura'].status, 'COVERED');
+    assert.deepEqual(byId['vampiric-embrace'].providers, ['PriestShadow']);
+    assert.deepEqual(byId['sanctity-aura'].providers, ['PallyRet']);
+    assert.deepEqual(byId['trueshot-aura'].providers, ['HunterOne']);
     assert.deepEqual(byId['curse-of-elements'].providers, ['LockOne']);
     assert.equal(result.buffCoverage.coveragePct, 100);
-    assert.ok(result.buffCoverage.coveredCount >= 14);
+    assert.ok(result.buffCoverage.coveredCount >= 15);
+    assert.deepEqual(byId['mana-spring-totem'].providers.sort(), ['ShamEnh', 'ShamResto']);
+    assert.deepEqual(byId['mana-tide-totem'].providers, ['ShamResto']);
     assert.equal(result.buffCoverage.fullCount + result.buffCoverage.thinCount, result.buffCoverage.coveredCount);
     assert.ok(result.buffCoverage.thinCount > 0);
     assert.ok(result.buffCoverage.fullCount > 0);
@@ -250,7 +336,7 @@ describe('computeRaidCompAnalysis', () => {
     assert.equal(result.roleBreakdown.Healer.count, 4);
     assert.equal(result.roleBreakdown['Ranged DPS'].count, 5);
     assert.equal(result.classBreakdown.Warrior.count, 2);
-    assert.equal(result.classBreakdown.Warrior.status, 'AT_TARGET');
+    assert.equal(result.classBreakdown.Warrior.status, 'BELOW_TARGET');
     assert.equal(result.classBreakdown.Mage.status, 'BELOW_TARGET');
     assert.equal(result.classBreakdown.Rogue.count, 1);
   });

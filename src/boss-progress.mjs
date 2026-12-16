@@ -20,10 +20,10 @@ export const HYJAL_BOSS_META = [
   { id: 'the-wild-king', order: 13, name: 'The Wild King (Valdrus Blackthorne)', shortName: 'Wild King', wing: 'Finale', criteriaId: 230824 },
 ];
 const HYJAL_ACHIEVEMENT_ID = 62034, BARROW_ACHIEVEMENT_ID = 62035, BARROW_TOTAL = 8;
-const DEFAULT_KILL_TIMES = { bandalar: '3:56', 'old-gloomlurker': '6:52' };
+const DEFAULT_KILL_TIMES = { bandalar: '3:05', 'old-gloomlurker': '3:27' };
 const PROGRESS_KEYS = ['quantity', 'value', 'kills', 'count', 'max_quantity', 'maxQuantity', 'max', 'required_quantity', 'is_completed', 'completed', 'isCompleted', 'completed_timestamp'];
 const WING_LABELS = { Gatekeeper: 'Gatekeeper', 'North: Undergrove': 'Undergrove', 'East: Labyrinth': 'Labyrinth', 'South: Peaks': 'Peaks', Finale: 'Finale' };
-const WING_WINDOWS = { Gatekeeper: 'Cleared (Wk 1)', 'North: Undergrove': 'Next Reset (Wk 1-2)', 'East: Labyrinth': 'Projected Wk 2-3', 'South: Peaks': 'Projected Wk 3-4', Finale: 'Projected Wk 4-5' };
+const WING_WINDOWS = { Gatekeeper: 'Cleared', 'North: Undergrove': 'Next Target', 'East: Labyrinth': 'Next Reset Goal', 'South: Peaks': 'Upcoming', Finale: 'Finale' };
 function isObj(value) { return value !== null && typeof value === 'object'; }
 function finiteNum(value) {
   if (value === null || value === undefined || typeof value === 'boolean' || typeof value === 'object') return null;
@@ -225,9 +225,9 @@ function pillFor(wingBosses, cleared) {
   return 'is-upcoming';
 }
 function windowFor(wing, wingBosses, cleared) {
-  if (wingBosses.length > 0 && cleared === wingBosses.length) return wing === 'Gatekeeper' ? 'Cleared (Wk 1)' : 'Cleared';
-  if (wingBosses.some((b) => b.status === 'next')) return wing === 'North: Undergrove' ? 'Next Reset (Wk 1-2)' : 'Next Reset';
-  return WING_WINDOWS[wing] || 'Projected';
+  if (wingBosses.length > 0 && cleared === wingBosses.length) return 'Cleared';
+  if (wingBosses.some((b) => b.status === 'next')) return 'Next Target';
+  return WING_WINDOWS[wing] || 'Upcoming';
 }
 function buildWings(bosses) {
   return HYJAL_WINGS.map((wing) => {
@@ -243,7 +243,7 @@ function buildWings(bosses) {
   });
 }
 function buildLegend(bosses) {
-  const defs = [['seg-cleared', 'Cleared'], ['seg-next', 'Next Target'], ['seg-projected', 'Next Reset Goal'], ['seg-soon', 'Projected Wk 2-3'], ['seg-upcoming', 'Remaining']];
+  const defs = [['seg-cleared', 'Cleared'], ['seg-next', 'Next Target'], ['seg-projected', 'Next Reset Goal'], ['seg-soon', 'Upcoming'], ['seg-upcoming', 'Remaining']];
   return defs.map(([cls, label]) => {
     const status = cls.slice(4);
     const count = bosses.filter((b) => b.status === status).length;

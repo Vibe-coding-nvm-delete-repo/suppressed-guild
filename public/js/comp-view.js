@@ -36,14 +36,12 @@ const BUFF_FILTERS = [
 ];
 
 const FALLBACK_RECRUITMENT = [
-  { spec: 'Retribution Paladin', priority: 'High', status: 'Open', note: 'Strong melee damage and raid support for our paladin team' },
-  { spec: 'Protection Paladin', priority: 'High', status: 'Open', note: 'Third tank flexibility for the 20-man and both 10-man groups' },
-  { spec: 'Warlock', priority: 'High', status: 'Open', note: 'Growing toward 2 Mages and 2 Warlocks for steady ranged damage' },
-  { spec: 'Shadow Priest', priority: 'High', status: 'Open', note: 'Shadow Weaving and support for our caster team' },
-  { spec: 'Hunter', priority: 'High', status: 'Open', note: 'Reliable ranged damage and Trueshot Aura' },
-  { spec: 'Enhancement Shaman', priority: 'High', status: 'Open', note: 'Windfury Totem support that lifts our melee groups' },
-  { spec: 'Balance Druid', priority: 'High', status: 'Open', note: 'Moonkin Aura support for our caster groups' },
-  { spec: 'Feral Druid', priority: 'Closed', status: 'Covered', note: 'Bear/Cat covered with a flexible off-spec' },
+  { spec: 'Protection Paladin', className: 'Paladin', priority: 'High', status: 'Open', note: '3rd tank for 20-man / 4th tank for 2x 10-man splits plus 2nd Paladin Blessing (Kings/Might/Wisdom)' },
+  { spec: 'Holy Paladin', className: 'Paladin', priority: 'High', status: 'Open', note: '4th/5th healer for 20-man & 2x 10-man splits plus 2nd Paladin Blessing (Prot or Holy fills our 2nd Paladin slot)' },
+  { spec: 'Warlock', className: 'Warlock', priority: 'High', status: 'Open', note: '2nd Warlock so we run both Curse of the Elements (+10% all magic) and Curse of Recklessness together' },
+  { spec: 'Restoration Shaman', className: 'Shaman', priority: 'High', status: 'Open', note: '4th/5th healer plus Mana Tide Totem (currently missing; both current Shamans are Enhancement)' },
+  { spec: 'Marksmanship Hunter', className: 'Hunter', priority: 'Medium', status: 'Open', note: 'Ranged DPS plus fills our missing raid-wide +90 Ranged AP Trueshot Aura' },
+  { spec: 'Feral / Balance Druid', className: 'Druid', priority: 'Closed', status: 'Covered', note: '3% raid-wide crit aura (Leader of the Pack) and Druid slots are covered (5/3) - friendly Druids are always welcome to chat' },
 ];
 
 const FALLBACK_GUIDE_SECTIONS = [
@@ -51,7 +49,7 @@ const FALLBACK_GUIDE_SECTIONS = [
     id: 'raid-prep-enchants',
     title: 'Raid Prep, Enchants & Consumables',
     points: [
-      'Arrive with your best available enchants, gems and consumables ready before raid time',
+      'Arrive with your best available enchants and consumables ready before raid time',
       'Bring buff food, potions and bandages so the raid starts smoothly together',
       'A quick gear check before the pull helps the whole team shine',
     ],
@@ -354,8 +352,9 @@ function splitCardHtml(comp) {
 
 function coveredCalloutHtml(list) {
   const covered = coveredRecruitment(list);
-  const names = covered.map((item) => escapeHtml(item.spec || 'Feral Druid')).join(', ');
-  return `<div class="comp-covered-callout"><strong>Covered role:</strong> Feral Bear/Cat covered${names ? ` — ${names}` : ''}. Friendly feral players are always welcome to chat with us.</div>`;
+  const names = covered.map((item) => escapeHtml(item.spec || '')).filter(Boolean).join(', ');
+  const roleText = names ? `${names}. ` : '';
+  return `<div class="comp-covered-callout"><strong>Covered role:</strong> ${roleText}Friendly players are always welcome to chat with us.</div>`;
 }
 
 function recruitmentSectionHtml(comp) {

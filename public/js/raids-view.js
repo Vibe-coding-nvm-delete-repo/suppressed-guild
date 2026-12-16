@@ -29,10 +29,10 @@ const FALLBACK_BOSSES = [
 ];
 
 const FALLBACK_CLEARED_IDS = ['bandalar', 'ancient-of-decay', 'time-lost-battalion', 'sylvestris', 'old-gloomlurker', 'gharalis'];
-const FALLBACK_KILL_TIMES = { bandalar: '3:56', 'old-gloomlurker': '6:52' };
+const FALLBACK_KILL_TIMES = { bandalar: '3:05', 'old-gloomlurker': '3:27' };
 const FALLBACK_BARROW_CLEARED = 5;
 const WING_LABELS = { Gatekeeper: 'Gatekeeper', 'North: Undergrove': 'Undergrove', 'East: Labyrinth': 'Labyrinth', 'South: Peaks': 'Peaks', Finale: 'Finale' };
-const WING_WINDOWS = { Gatekeeper: 'Cleared (Wk 1)', 'North: Undergrove': 'Next Reset (Wk 1-2)', 'East: Labyrinth': 'Projected Wk 2-3', 'South: Peaks': 'Projected Wk 3-4', Finale: 'Projected Wk 4-5' };
+const WING_WINDOWS = { Gatekeeper: 'Cleared', 'North: Undergrove': 'Next Target', 'East: Labyrinth': 'Next Reset Goal', 'South: Peaks': 'Upcoming', Finale: 'Finale' };
 
 function shortBossName(name) {
   return String(name || '').split(',')[0].replace(/\s*\(.*?\)/, '').trim();
@@ -77,9 +77,9 @@ function pillForWing(wingEntries, cleared) {
 }
 
 function windowForWing(wing, wingEntries, cleared) {
-  if (wingEntries.length > 0 && cleared === wingEntries.length) return wing === 'Gatekeeper' ? 'Cleared (Wk 1)' : 'Cleared';
-  if (wingEntries.some((b) => b.status === 'next')) return wing === 'North: Undergrove' ? 'Next Reset (Wk 1-2)' : 'Next Reset';
-  return WING_WINDOWS[wing] || 'Projected';
+  if (wingEntries.length > 0 && cleared === wingEntries.length) return 'Cleared';
+  if (wingEntries.some((b) => b.status === 'next')) return 'Next Target';
+  return WING_WINDOWS[wing] || 'Upcoming';
 }
 
 function buildWings(bossList, bossesMap) {
@@ -98,7 +98,7 @@ function buildWings(bossList, bossesMap) {
 }
 
 function buildLegend(bossesMap) {
-  const defs = [['cleared', 'Cleared'], ['next', 'Next Target'], ['projected', 'Next Reset Goal'], ['soon', 'Projected Wk 2-3'], ['upcoming', 'Remaining']];
+  const defs = [['cleared', 'Cleared'], ['next', 'Next Target'], ['projected', 'Next Reset Goal'], ['soon', 'Upcoming'], ['upcoming', 'Remaining']];
   return defs.map(([status, label]) => {
     const count = Object.values(bossesMap).filter((b) => b.status === status).length;
     return { cls: `seg-${status}`, label: `${label} (${count})` };
@@ -303,9 +303,11 @@ function buildWingCardHtml(wingCfg, bosses, statsMap, prog) {
 function buildWingSectionHtml(bosses, audit, statsMap, prog) {
   const wingCardsHtml = prog.hyjal.wings.map((cfg) => buildWingCardHtml(cfg, bosses, statsMap, prog)).join('');
   const summary = audit?.summary || {};
-  const coveragePct = Number(summary.coveragePct ?? 57.1).toFixed(1);
-  const cheapDps = Number(summary.impact?.cheap?.dpsMid ?? 63.9).toFixed(1);
-  const bisDps = Number(summary.impact?.bis?.dpsMid ?? 112.4).toFixed(1);
+  const coveragePct = Number(summary.coveragePct ?? 70.6).toFixed(1);
+  const cheapDps = Number(summary.impact?.cheap?.dpsMid ?? 30.7).toFixed(1);
+  const bisDps = Number(summary.impact?.bis?.dpsMid ?? 49.8).toFixed(1);
+  const nextWingBoss = nextBossEntry(prog);
+  const nextText = nextWingBoss ? (nextWingBoss.name || nextWingBoss.shortName || '') : 'Full clear';
 
   return `
     <section class="raids-section-card" aria-label="Wing-by-Wing Progression and Projected Pace">
@@ -317,7 +319,7 @@ function buildWingSectionHtml(bosses, audit, statsMap, prog) {
       <div class="raids-wing-callout">
         <div class="raids-callout-text">
           <strong>Raid Enchant Upside:</strong> ${escapeHtml(coveragePct)}% roster coverage &middot;
-          <strong>+${escapeHtml(cheapDps)} DPS</strong> (Cheap) to <strong>+${escapeHtml(bisDps)} DPS</strong> (BiS) available for Undergrove &amp; Labyrinth.
+          <strong>+${escapeHtml(cheapDps)} DPS</strong> (Cheap) to <strong>+${escapeHtml(bisDps)} DPS</strong> (BiS) available for ${escapeHtml(nextText)} &amp; remaining bosses.
         </div>
         <a href="/impact" data-route="/impact" class="btn btn-subtle btn-sm">View DPS &amp; Cost Upside</a>
       </div>
@@ -348,7 +350,7 @@ function buildBossCardFoot(boss, status, dropsText, prog) {
   if (status === 'soon') {
     return `
       <span>${escapeHtml(dropsText)}</span>
-      <span class="raids-status-pill is-soon">Wk 2-3</span>
+      <span class="raids-status-pill is-soon">Upcoming</span>
     `;
   }
   return `
@@ -391,7 +393,8 @@ function buildBossCardHtml(boss, dropCounts, stat, totalGuilds, prog) {
 function raidsLootContext(loot) {
   const bosses = (loot.bosses?.length ? loot.bosses : FALLBACK_BOSSES).filter((b) => (b.raidId || 'hyjal-summit') === 'hyjal-summit');
   const hyjalDrops = (loot.drops || []).filter((d) => (d.raidId || 'hyjal-summit') === 'hyjal-summit');
-  return { bosses, hyjalDrops, totalDrops: hyjalDrops.length || 138, guildDropCount: loot.guildDrops?.length || 0 };
+  const totalDrops = hyjalDrops.length || 138;
+  return { bosses, hyjalDrops, totalDrops, dropsLabel: (loot.drops?.length || 0) > hyjalDrops.length ? `${totalDrops} Hyjal drops (${loot.drops.length} total)` : `${totalDrops} drops`, guildDropCount: loot.guildDrops?.length || 12 };
 }
 
 export function renderRaidsView(state) {
@@ -405,8 +408,8 @@ export function renderRaidsView(state) {
   const loot = state.loot || {};
   const hyjalStats = state.hyjalStats || {};
   const statsMap = hyjalStats.bosses || {};
-  const totalGuilds = hyjalStats.totalLoggingGuilds || 2789;
-  const { bosses, hyjalDrops, totalDrops, guildDropCount } = raidsLootContext(loot);
+  const totalGuilds = hyjalStats.totalLoggingGuilds || 2805;
+  const { bosses, hyjalDrops, totalDrops, dropsLabel, guildDropCount } = raidsLootContext(loot);
   const dropCounts = countDropsByBoss(hyjalDrops);
   const prog = resolveProgression(state, bosses);
   const next = nextBossEntry(prog);
@@ -425,7 +428,7 @@ export function renderRaidsView(state) {
             <h2 class="raids-hero-title">Hyjal Summit (20-Man)</h2>
             <p class="raids-hero-sub">
               Full 13-boss annotated strategy hub across 5 wings (${escapeHtml(HYJAL_WINGS.join(' · '))})
-              paired with Suppressed Guild's live <strong>${totalDrops}-drop</strong> Loot Council priority engine.
+              paired with Suppressed Guild's live <strong>${escapeHtml(dropsLabel)}</strong> Loot Council priority engine.
             </p>
           </div>
           <div class="raids-hero-actions">
@@ -455,7 +458,7 @@ export function renderRaidsView(state) {
           </div>
           <div class="raids-meta-box">
             <div class="raids-meta-label">Loot Council Tracking</div>
-            <div class="raids-meta-value">${totalDrops} Drops Tracked</div>
+            <div class="raids-meta-value">${escapeHtml(dropsLabel)} Tracked</div>
             <div class="raids-meta-sub">Scored against 19 live armory snapshots</div>
           </div>
         </div>

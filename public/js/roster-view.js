@@ -25,7 +25,7 @@ export function renderKpis(audit) {
   const cheapSurv = imp?.cheap?.surv || {};
 
   document.getElementById('snapshotMeta').textContent =
-    `Live Blizzard API Sync (via foreverarmoury.com) · ${s.verifiedCount}/${s.totalPlayers} Live · ${formatDate(audit.fetchedAt)}`;
+    `Live Armory Sync (foreverarmoury.com) · ${s.verifiedCount}/${s.totalPlayers} Live · ${formatDate(audit.fetchedAt)}`;
 
   if (imp) {
     document.getElementById('kpiThroughput').innerHTML =

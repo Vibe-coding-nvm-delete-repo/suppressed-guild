@@ -197,7 +197,7 @@ export function matchNonCombat(trimmed) {
 }
 
 export function matchLowTier(trimmed) {
-  if (/minor speed/i.test(trimmed)) return null;
+  if (/minor speed|minor haste|lesser agility/i.test(trimmed)) return null;
   const match = LOW_TIER_PATTERNS.find((lt) => lt.pattern.test(trimmed));
   if (!match) return null;
   return { verdict: 'UPGRADEABLE', penaltyRate: 0.4, reason: match.reason, matchedCatalogEntry: null };

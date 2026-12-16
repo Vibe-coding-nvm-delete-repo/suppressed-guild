@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T17:53:39.142Z",
+  "generatedAt": "2026-12-16T18:10:52.946Z",
   "fetchedAt": "2026-12-16T15:39:31.740Z",
   "source": "https://foreverarmoury.com",
   "summary": {
@@ -21953,7 +21953,7 @@
           "cleared": true,
           "raiderCount": 19,
           "maxKills": 1,
-          "killTime": "3:56",
+          "killTime": "3:05",
           "status": "cleared"
         },
         "old-gloomlurker": {
@@ -21965,7 +21965,7 @@
           "cleared": true,
           "raiderCount": 19,
           "maxKills": 1,
-          "killTime": "6:52",
+          "killTime": "3:27",
           "status": "cleared"
         },
         "gharalis": {
@@ -22111,7 +22111,7 @@
           "clearedPct": 100,
           "projCount": 0,
           "pillClass": "is-cleared",
-          "window": "Cleared (Wk 1)"
+          "window": "Cleared"
         },
         {
           "key": "North: Undergrove",
@@ -22122,7 +22122,7 @@
           "clearedPct": 67,
           "projCount": 1,
           "pillClass": "is-next",
-          "window": "Next Reset (Wk 1-2)"
+          "window": "Next Target"
         },
         {
           "key": "East: Labyrinth",
@@ -22144,7 +22144,7 @@
           "clearedPct": 0,
           "projCount": 2,
           "pillClass": "is-projected",
-          "window": "Projected Wk 3-4"
+          "window": "Upcoming"
         },
         {
           "key": "Finale",
@@ -22155,7 +22155,7 @@
           "clearedPct": 0,
           "projCount": 0,
           "pillClass": "is-soon",
-          "window": "Projected Wk 4-5"
+          "window": "Finale"
         }
       ],
       "legend": [
@@ -22173,7 +22173,7 @@
         },
         {
           "cls": "seg-soon",
-          "label": "Projected Wk 2-3 (3)"
+          "label": "Upcoming (3)"
         },
         {
           "cls": "seg-upcoming",
@@ -22193,9 +22193,9 @@
     "roleBreakdown": {
       "Tank": {
         "min": 2,
-        "ideal": 3,
+        "ideal": 2,
         "count": 2,
-        "status": "BELOW_TARGET",
+        "status": "AT_TARGET",
         "players": [
           "Aoe Ceo",
           "Cytokine Stormz"
@@ -22247,9 +22247,11 @@
       "Mage": {
         "min": 1,
         "ideal": 2,
-        "max": 2,
+        "max": 3,
         "specs": [
-          "Caster DPS"
+          "Arcane",
+          "Fire",
+          "Frost"
         ],
         "note": "2 Mages - core ranged caster DPS",
         "count": 3,
@@ -22263,11 +22265,13 @@
       "Warlock": {
         "min": 1,
         "ideal": 2,
-        "max": 2,
+        "max": 3,
         "specs": [
-          "Caster DPS"
+          "Affliction",
+          "Demonology",
+          "Destruction"
         ],
-        "note": "Target 2 Mages + 2 Warlocks for steady ranged damage",
+        "note": "2 Warlocks - Curse of the Elements (+10% all magic) & Curse of Recklessness",
         "count": 1,
         "status": "BELOW_TARGET",
         "players": [
@@ -22277,10 +22281,11 @@
       "Priest": {
         "min": 1,
         "ideal": 2,
-        "max": 2,
+        "max": 3,
         "specs": [
           "Shadow",
-          "Healer"
+          "Holy",
+          "Discipline"
         ],
         "note": "2 Priests [1 Shadow, 1 Healer]",
         "count": 2,
@@ -22293,13 +22298,13 @@
       "Paladin": {
         "min": 1,
         "ideal": 2,
-        "max": 2,
+        "max": 3,
         "specs": [
           "Protection",
-          "Retribution",
-          "Holy"
+          "Holy",
+          "Retribution"
         ],
-        "note": "2 Paladins [1 Prot/Ret, 1 Ret/Holy]",
+        "note": "2 Paladins - Kings + Might/Wisdom Blessings [Prot/Holy/Ret]",
         "count": 1,
         "status": "BELOW_TARGET",
         "players": [
@@ -22309,12 +22314,13 @@
       "Shaman": {
         "min": 1,
         "ideal": 2,
-        "max": 2,
+        "max": 3,
         "specs": [
           "Enhancement",
-          "Restoration"
+          "Restoration",
+          "Elemental"
         ],
-        "note": "2 Shamans [Enh/Resto]",
+        "note": "2 Shamans - raid-wide Windfury/Grace of Air + Resto Mana Tide",
         "count": 2,
         "status": "AT_TARGET",
         "players": [
@@ -22323,15 +22329,15 @@
         ]
       },
       "Druid": {
-        "min": 1,
-        "ideal": 2,
-        "max": 2,
+        "min": 2,
+        "ideal": 3,
+        "max": 4,
         "specs": [
           "Feral",
           "Restoration",
           "Balance"
         ],
-        "note": "2 Druids [1 Feral Bear/Cat, 1 Resto or Boomkin]",
+        "note": "3 Druids [Feral Bear/Cat for 3% raid crit + Resto/flex]",
         "count": 5,
         "status": "ABOVE_TARGET",
         "players": [
@@ -22347,9 +22353,11 @@
         "ideal": 2,
         "max": 2,
         "specs": [
-          "Ranged DPS"
+          "Marksmanship",
+          "Survival",
+          "Beast Mastery"
         ],
-        "note": "2 Hunters - reliable ranged DPS and Trueshot Aura",
+        "note": "2 Hunters - ranged DPS (Marksmanship brings raid-wide +90 Ranged AP Trueshot Aura)",
         "count": 1,
         "status": "BELOW_TARGET",
         "players": [
@@ -22357,17 +22365,17 @@
         ]
       },
       "Warrior": {
-        "min": 1,
-        "ideal": 2,
-        "max": 2,
+        "min": 2,
+        "ideal": 3,
+        "max": 3,
         "specs": [
           "Protection",
           "Fury",
           "Arms"
         ],
-        "note": "2 Warriors [1 Prot, 1 Fury/Arms]",
+        "note": "3 Warriors [1-2 Prot, 1-2 Fury/Arms]",
         "count": 2,
-        "status": "AT_TARGET",
+        "status": "BELOW_TARGET",
         "players": [
           "Brother Grippy",
           "Cytokine Stormz"
@@ -22378,9 +22386,11 @@
         "ideal": 2,
         "max": 2,
         "specs": [
-          "Melee DPS"
+          "Combat",
+          "Subtlety",
+          "Assassination"
         ],
-        "note": "1-2 Rogues - flexible melee slot",
+        "note": "2 Rogues - interrupts & melee DPS",
         "count": 2,
         "status": "AT_TARGET",
         "players": [
@@ -22390,16 +22400,16 @@
       }
     },
     "buffCoverage": {
-      "coveredCount": 15,
-      "fullCount": 10,
-      "thinCount": 5,
-      "missingCount": 1,
-      "totalCount": 16,
-      "coveragePct": 93.8,
+      "coveredCount": 13,
+      "fullCount": 9,
+      "thinCount": 4,
+      "missingCount": 2,
+      "totalCount": 15,
+      "coveragePct": 86.7,
       "items": [
         {
           "id": "blessing-of-kings",
-          "name": "Blessing of Kings / Might / Wisdom / Salvation",
+          "name": "Blessing of Kings / Might / Wisdom",
           "category": "Raid Buff",
           "priority": "Required",
           "providerRule": "Paladin - any spec",
@@ -22409,42 +22419,54 @@
           "aliases": [
             "Blessing of Kings",
             "Blessing of Might",
-            "Blessing of Wisdom",
-            "Blessing of Salvation"
+            "Blessing of Wisdom"
           ],
           "status": "THIN"
         },
         {
           "id": "windfury-totem",
-          "name": "Windfury / Grace of Air Totem",
-          "category": "Party Aura",
+          "name": "Windfury / Grace of Air / Strength of Earth Totems",
+          "category": "Raid Buff",
           "priority": "Required",
-          "providerRule": "Shaman - Enhancement preferred, any Shaman",
+          "providerRule": "Shaman - any spec (raid-wide 30 yd; stacks with Grace of Air)",
           "providers": [
             "Jug Oathbrew",
             "Lodie Thunderbeard"
           ],
           "aliases": [
             "Windfury Totem",
-            "Grace of Air Totem"
+            "Grace of Air Totem",
+            "Strength of Earth Totem",
+            "Windfury / Grace of Air / Strength of Earth Totems"
           ],
           "status": "COVERED"
         },
         {
           "id": "mana-spring-totem",
-          "name": "Mana Spring / Tide Totem",
+          "name": "Mana Spring Totem",
           "category": "Party Aura",
           "priority": "High",
-          "providerRule": "Shaman - Restoration preferred, any Shaman",
+          "providerRule": "Shaman - any spec",
           "providers": [
             "Jug Oathbrew",
             "Lodie Thunderbeard"
           ],
           "aliases": [
-            "Mana Spring Totem",
-            "Mana Tide Totem"
+            "Mana Spring Totem"
           ],
           "status": "COVERED"
+        },
+        {
+          "id": "mana-tide-totem",
+          "name": "Mana Tide Totem",
+          "category": "Party Aura",
+          "priority": "High",
+          "providerRule": "Shaman - Restoration spec only",
+          "providers": [],
+          "aliases": [
+            "Mana Tide Totem"
+          ],
+          "status": "MISSING"
         },
         {
           "id": "mark-of-the-wild",
@@ -22463,28 +22485,21 @@
           "status": "COVERED"
         },
         {
-          "id": "leader-of-the-pack",
-          "name": "Leader of the Pack",
-          "category": "Party Aura",
-          "priority": "High",
-          "providerRule": "Druid - Feral spec",
+          "id": "crit-aura",
+          "name": "3% Crit Aura (Leader of the Pack / Moonkin Aura)",
+          "category": "Raid Buff",
+          "priority": "Required",
+          "providerRule": "Druid - Feral (Leader of the Pack) or Balance (Moonkin Aura)",
           "providers": [
             "Fällën Lëäf",
-            "Aoe Ceo",
-            "Frendzy Zone"
+            "Aoe Ceo"
           ],
-          "aliases": [],
+          "aliases": [
+            "Leader of the Pack",
+            "Moonkin Aura",
+            "3% Crit Aura"
+          ],
           "status": "COVERED"
-        },
-        {
-          "id": "moonkin-aura",
-          "name": "Moonkin Aura",
-          "category": "Party Aura",
-          "priority": "High",
-          "providerRule": "Druid - Balance spec",
-          "providers": [],
-          "aliases": [],
-          "status": "MISSING"
         },
         {
           "id": "power-word-fortitude-spirit",
@@ -22503,16 +22518,15 @@
           "status": "COVERED"
         },
         {
-          "id": "shadow-weaving-vampiric-embrace",
-          "name": "Shadow Weaving / Vampiric Embrace",
-          "category": "Boss Debuff",
-          "priority": "High",
-          "providerRule": "Priest - Shadow spec",
+          "id": "vampiric-embrace",
+          "name": "Vampiric Embrace (Party Shadow Healing)",
+          "category": "Party Aura",
+          "priority": "Nice",
+          "providerRule": "Priest - Shadow spec (10% party heal; Shadow Weaving is self-only)",
           "providers": [
             "Tiny Smoke"
           ],
           "aliases": [
-            "Shadow Weaving",
             "Vampiric Embrace"
           ],
           "status": "THIN"
@@ -22533,7 +22547,7 @@
         },
         {
           "id": "curse-of-elements",
-          "name": "Curse of Elements / Recklessness / Shadow",
+          "name": "Curse of the Elements (All Magic +10%) / Recklessness",
           "category": "Boss Debuff",
           "priority": "Required",
           "providerRule": "Warlock - any spec",
@@ -22541,23 +22555,23 @@
             "Cloud Bane"
           ],
           "aliases": [
+            "Curse of the Elements",
             "Curse of Elements",
-            "Curse of Recklessness",
-            "Curse of Shadow"
+            "Curse of Recklessness"
           ],
           "status": "THIN"
         },
         {
           "id": "trueshot-aura",
-          "name": "Trueshot Aura",
-          "category": "Party Aura",
-          "priority": "High",
-          "providerRule": "Hunter - any spec",
-          "providers": [
-            "Carlos Mendez"
+          "name": "Trueshot Aura (+90 Ranged AP)",
+          "category": "Raid Buff",
+          "priority": "Nice",
+          "providerRule": "Hunter - Marksmanship spec (raid-wide 45 yd, Ranged AP only)",
+          "providers": [],
+          "aliases": [
+            "Trueshot Aura"
           ],
-          "aliases": [],
-          "status": "THIN"
+          "status": "MISSING"
         },
         {
           "id": "battle-shout",
@@ -22607,33 +22621,16 @@
           "status": "COVERED"
         },
         {
-          "id": "bloodlust-heroism",
-          "name": "Bloodlust / Heroism",
-          "category": "Raid Buff",
-          "priority": "High",
-          "providerRule": "Shaman - any spec (Shaman utility)",
-          "providers": [
-            "Jug Oathbrew",
-            "Lodie Thunderbeard"
-          ],
-          "aliases": [
-            "Bloodlust",
-            "Heroism"
-          ],
-          "status": "COVERED"
-        },
-        {
-          "id": "improved-sanctity-aura",
-          "name": "Improved Sanctity Aura / Retribution Aura",
+          "id": "sanctity-aura",
+          "name": "Sanctity Aura (+10% Holy Dmg) / Retribution Aura",
           "category": "Party Aura",
           "priority": "Nice",
-          "providerRule": "Paladin - Retribution spec",
+          "providerRule": "Paladin - Retribution spec (party 30 yd)",
           "providers": [
             "Zero Focus"
           ],
           "aliases": [
-            "Improved Sanctity Aura",
-            "Imp. Sanctity",
+            "Sanctity Aura",
             "Retribution Aura"
           ],
           "status": "THIN"
@@ -22656,60 +22653,46 @@
     },
     "recruitment": [
       {
-        "spec": "Retribution Paladin",
-        "className": "Paladin",
-        "priority": "High",
-        "status": "Open",
-        "note": "Strong melee damage and raid support - a wonderful addition to our paladin team"
-      },
-      {
         "spec": "Protection Paladin",
         "className": "Paladin",
         "priority": "High",
         "status": "Open",
-        "note": "Serves as our 3rd tank (3rd tank + 2x 10-man flexibility) and steps in wherever the team needs"
+        "note": "3rd tank for 20-man / 4th tank for 2x 10-man splits plus 2nd Paladin Blessing (Kings/Might/Wisdom)"
+      },
+      {
+        "spec": "Holy Paladin",
+        "className": "Paladin",
+        "priority": "High",
+        "status": "Open",
+        "note": "4th/5th healer for 20-man & 2x 10-man splits plus 2nd Paladin Blessing (Prot or Holy fills our 2nd Paladin slot)"
       },
       {
         "spec": "Warlock",
         "className": "Warlock",
         "priority": "High",
         "status": "Open",
-        "note": "Growing toward a target of 2 Mages + 2 Warlocks for steady ranged damage"
+        "note": "2nd Warlock so we run both Curse of the Elements (+10% all magic) and Curse of Recklessness together"
       },
       {
-        "spec": "Shadow Priest",
-        "className": "Priest",
-        "priority": "High",
-        "status": "Open",
-        "note": "Brings Shadow Weaving and helpful support for our caster team"
-      },
-      {
-        "spec": "Hunter",
-        "className": "Hunter",
-        "priority": "High",
-        "status": "Open",
-        "note": "Reliable ranged damage and Trueshot Aura for the group"
-      },
-      {
-        "spec": "Enhancement Shaman",
+        "spec": "Restoration Shaman",
         "className": "Shaman",
         "priority": "High",
         "status": "Open",
-        "note": "Windfury Totem support that lifts our melee groups"
+        "note": "4th/5th healer plus Mana Tide Totem (currently missing; both current Shamans are Enhancement)"
       },
       {
-        "spec": "Balance Druid",
-        "className": "Druid",
-        "priority": "High",
+        "spec": "Marksmanship Hunter",
+        "className": "Hunter",
+        "priority": "Medium",
         "status": "Open",
-        "note": "Moonkin Aura support for our caster groups - Boomkin welcome"
+        "note": "Ranged DPS plus fills our missing raid-wide +90 Ranged AP Trueshot Aura"
       },
       {
-        "spec": "Feral Druid",
+        "spec": "Feral / Balance Druid",
         "className": "Druid",
         "priority": "Closed",
         "status": "Covered",
-        "note": "Bear/Cat covered with a flexible off-spec - friendly feral players are always welcome to chat with us"
+        "note": "3% raid-wide crit aura (Leader of the Pack) and Druid slots are covered (5/3) - friendly Druids are always welcome to chat"
       }
     ],
     "guidelines": {
@@ -22827,7 +22810,7 @@
           "summary": "Arrive ready so the first pull starts on time, fully buffed, and strong.",
           "points": [
             "Arrive 15 minutes early with your best available gear fitted and ready before raid time",
-            "Enchant your core slots using the Enchants Floor at /enchants and double-check gems before the pull",
+            "Enchant your core slots using the Enchants Floor at /enchants and double-check your enchants before the pull",
             "Bring the flask or elixir for your spec, plus your own buff food, health and mana potions, and bandages",
             "Carry repair gold so a quick town trip never stalls the raid, and run a fast self gear-check before invites",
             "Not sure what to buy first? Whisper Aoe Ceo any time for friendly, budget-aware enchant help"

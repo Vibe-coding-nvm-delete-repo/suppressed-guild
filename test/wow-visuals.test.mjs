@@ -109,7 +109,7 @@ describe('ROLE_ICONS & getRoleIconUrl', () => {
 
 describe('BUFF_ICONS & BUFF_CLASS', () => {
   it('covers every raid buff ID from src/raid-comp.mjs', () => {
-    assert.equal(RAID_BUFF_DEFINITIONS.length, 16);
+    assert.equal(RAID_BUFF_DEFINITIONS.length, 15);
     for (const def of RAID_BUFF_DEFINITIONS) {
       assert.ok(BUFF_ICONS[def.id], def.id);
       assert.ok(BUFF_CLASS[def.id], def.id);
@@ -121,25 +121,49 @@ describe('BUFF_ICONS & BUFF_CLASS', () => {
 
   it('uses the specified primary provider class per buff', () => {
     const expected = {
-      'blessing-of-kings': 'Paladin', 'windfury-totem': 'Shaman', 'mana-spring-totem': 'Shaman',
-      'mark-of-the-wild': 'Druid', 'leader-of-the-pack': 'Druid', 'moonkin-aura': 'Druid',
-      'power-word-fortitude-spirit': 'Priest', 'arcane-intellect': 'Mage',
+      'blessing-of-kings': 'Paladin', 'windfury-totem': 'Shaman', 'mana-spring-totem': 'Shaman', 'mana-tide-totem': 'Shaman',
+      'mark-of-the-wild': 'Druid', 'crit-aura': 'Druid',
+      'power-word-fortitude-spirit': 'Priest', 'vampiric-embrace': 'Priest', 'arcane-intellect': 'Mage',
       'curse-of-elements': 'Warlock', 'trueshot-aura': 'Hunter', 'battle-shout': 'Warrior',
-      'faerie-fire': 'Druid', 'bloodlust-heroism': 'Shaman', 'improved-sanctity-aura': 'Paladin',
+      'faerie-fire': 'Druid', 'sanctity-aura': 'Paladin',
     };
     for (const [id, cls] of Object.entries(expected)) assert.equal(BUFF_CLASS[id], cls, id);
   });
 
   it('resolves buffs by display name and alias, with fallback', () => {
-    assert.ok(getBuffIconUrl('Blessing of Kings').includes('spell_magic_magearmor'));
+    assert.ok(getBuffIconUrl('Blessing of Kings').includes('spell_magic_greaterblessingofkings'));
     assert.ok(getBuffIconUrl('Windfury Totem').includes('spell_nature_windfury'));
     assert.ok(getBuffIconUrl('Mana Spring Totem').includes('spell_nature_manaregentotem'));
+    assert.equal(BUFF_ICONS['mana-tide-totem'], 'spell_frost_summonwaterelemental');
+    assert.ok(getBuffIconUrl('Mana Tide Totem').includes('spell_frost_summonwaterelemental'));
+    assert.equal(getBuffClass('Mana Tide Totem'), 'Shaman');
+    assert.equal(BUFF_ICONS['sanctity-aura'], 'spell_holy_auraoflight');
+    assert.ok(getBuffIconUrl('Sanctity Aura').includes('spell_holy_auraoflight'));
     assert.equal(getBuffClass('Moonkin Aura'), 'Druid');
+    assert.equal(getBuffClass('Leader of the Pack'), 'Druid');
+    assert.equal(getBuffClass('3% Crit Aura'), 'Druid');
+    assert.ok(getBuffIconUrl('crit-aura').includes('spell_nature_unyeildingstamina'));
+    assert.ok(getBuffIconUrl('vampiric-embrace').includes('spell_shadow_blackplague'));
+    assert.equal(getBuffClass('Vampiric Embrace'), 'Priest');
+    assert.equal(getBuffClass('Sanctity Aura'), 'Paladin');
+    assert.equal(getBuffClass('Retribution Aura'), 'Paladin');
     assert.equal(getBuffClass('Trueshot Aura'), 'Hunter');
     assert.equal(getBuffIconUrl('Not A Buff'), FALLBACK_URL);
     assert.equal(getBuffIconUrl(null), FALLBACK_URL);
     assert.equal(getBuffClass('Not A Buff'), null);
     assert.equal(getBuffClass(null), null);
+  });
+
+  it('rejects removed WoW Forever buffs (regression)', () => {
+    for (const gone of ['leader-of-the-pack', 'moonkin-aura', 'shadow-weaving-vampiric-embrace', 'bloodlust-heroism', 'improved-sanctity-aura']) {
+      assert.ok(!BUFF_ICONS[gone], gone);
+      assert.ok(!BUFF_CLASS[gone], gone);
+    }
+    for (const gone of ['Blessing of Salvation', 'Bloodlust', 'Heroism', 'Curse of Shadow', 'Improved Sanctity Aura', 'Shadow Weaving']) {
+      assert.equal(getBuffIconUrl(gone), FALLBACK_URL, gone);
+      assert.equal(getBuffClass(gone), null, gone);
+    }
+    assert.ok(BUFF_ICONS['crit-aura'] && BUFF_ICONS['vampiric-embrace'] && BUFF_ICONS['sanctity-aura']);
   });
 });
 
@@ -161,11 +185,13 @@ describe('SPEC_ICONS & getSpecIconUrl', () => {
       ['Shadow Priest', 'Priest', 'spell_shadow_shadowwordpain'],
       ['Holy Priest', 'Priest', 'spell_holy_guardianspirit'],
       ['Hunter', 'Hunter', 'ability_hunter_swiftstrike'],
+      ['Marksmanship Hunter', 'Hunter', 'ability_trueshot'],
       ['Enhancement Shaman', 'Shaman', 'spell_nature_lightningshield'],
       ['Elemental Shaman', 'Shaman', 'spell_nature_lightning'],
       ['Restoration Shaman', 'Shaman', 'spell_nature_magicimmunity'],
       ['Balance Druid', 'Druid', 'spell_nature_starfall'],
       ['Feral Druid', 'Druid', 'ability_druid_catform'],
+      ['Feral / Balance Druid', 'Druid', 'ability_druid_catform'],
       ['Guardian Druid', 'Druid', 'ability_racial_bearform'],
       ['Restoration Druid', 'Druid', 'spell_nature_healingtouch'],
       ['Arcane Mage', 'Mage', 'spell_holy_magicalsentry'],

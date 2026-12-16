@@ -188,8 +188,8 @@ test('computeGuildProgression assigns next, projected, soon and upcoming in orde
   assert.equal(result.hyjal.nextBossId, 'gharalis');
   assert.equal(result.hyjal.nextBossName, 'Gharalis the Abyssal');
   assert.equal(result.hyjal.bosses.bandalar.status, 'cleared');
-  assert.equal(result.hyjal.bosses.bandalar.killTime, '3:56');
-  assert.equal(result.hyjal.bosses['old-gloomlurker'].killTime, '6:52');
+  assert.equal(result.hyjal.bosses.bandalar.killTime, '3:05');
+  assert.equal(result.hyjal.bosses['old-gloomlurker'].killTime, '3:27');
   assert.equal(result.hyjal.bosses.gharalis.status, 'next');
   assert.equal(result.hyjal.bosses.gharalis.killTime, null);
   assert.equal(result.hyjal.bosses.kathris.status, 'projected');
@@ -224,6 +224,13 @@ test('computeGuildProgression builds wing summaries and legend', () => {
   assert.equal(wings[2].projCount, 1);
   assert.equal(typeof wings[2].window, 'string');
   assert.ok(wings[2].window.length > 0);
+  assert.equal(wings[0].window, 'Cleared');
+  assert.equal(wings[1].window, 'Next Target');
+  assert.equal(wings[2].window, 'Next Reset Goal');
+  assert.equal(wings[3].window, 'Upcoming');
+  assert.equal(wings[4].window, 'Finale');
+  for (const wing of wings) assert.ok(!wing.window.includes('Wk'), wing.window);
+  for (const item of result.hyjal.legend) assert.ok(!item.label.includes('Wk'), item.label);
   assert.equal(result.hyjal.legend.length, 5);
   assert.equal(result.hyjal.legend[0].label, 'Cleared (2)');
   assert.equal(result.hyjal.legend[1].label, 'Next Target (1)');
