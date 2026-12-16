@@ -240,6 +240,9 @@ describe('GUILD_GUIDELINES', () => {
     assert.ok(loot.points.join(' ').toLowerCase().includes('officer'));
     assert.ok(loot.points.join(' ').toLowerCase().includes('after raid'));
     assert.ok(loot.points.join(' ').includes('/loot'));
+    assert.ok(loot.points.join(' ').includes('Whisper an officer or the GM (Discord: mc757) after raid for a calm, private review of any drop'));
+    assert.ok(!loot.points.some((p) => /Aoe Ceo.*officer/i.test(p)), 'loot-dispute text must not label Aoe Ceo as an officer');
+    assert.ok(!loot.points.join(' ').includes('Aoe Ceo (Officer)'));
     const attendance = GUILD_GUIDELINES.sections[4].points.join(' ');
     for (const needle of ['20-man Hyjal', '10-man Barrow Deeps']) assert.ok(attendance.includes(needle), needle);
     const trial = GUILD_GUIDELINES.sections[5].points.join(' ');
@@ -252,17 +255,22 @@ describe('GUILD_GUIDELINES', () => {
 
   it('lists verified leadership and role mentor contacts without inventing a GM toon', () => {
     assert.equal(GUILD_GUIDELINES.contacts.length, 4);
-    const [gm, officer, melee, casters] = GUILD_GUIDELINES.contacts;
+    const [gm, analyst, melee, casters] = GUILD_GUIDELINES.contacts;
     assert.equal(gm.roleTitle, 'Guild Master & Recruiting');
     assert.equal(gm.icon, 'inv_crown_01');
     assert.ok(gm.fallbackText.includes('GM (Discord: mc757)'), gm.fallbackText);
     assert.deepEqual(gm.players, []);
     assert.ok(!GUILD_GUIDELINES.contacts.flatMap((c) => c.players).some((p) => p.name === 'mc757'));
-    assert.equal(officer.roleTitle, 'Officer & Raid Analysis');
+    assert.equal(analyst.roleTitle, 'Raid Analysis & Logs');
+    assert.equal(analyst.roleBadge, 'Analyst');
     assert.deepEqual(
-      officer.players.map((p) => [p.name, p.className]),
+      analyst.players.map((p) => [p.name, p.className]),
       [['Aoe Ceo', 'Druid']],
     );
+    assert.equal(analyst.players[0].note, 'Raid Analyst & Logs - logs, spec and rotation help, raid comp and 10-man splits');
+    assert.ok(!analyst.players[0].note.toLowerCase().includes('officer'), 'Aoe Ceo contact note must not label Aoe Ceo as an officer');
+    assert.ok(!analyst.roleTitle.toLowerCase().includes('officer'));
+    assert.notEqual(analyst.roleBadge, 'Officer');
     assert.deepEqual(
       melee.players.map((p) => [p.name, p.className]),
       [['Cytokine Stormz', 'Warrior'], ['Mekree Theking', 'Rogue'], ['Lodie Thunderbeard', 'Shaman']],

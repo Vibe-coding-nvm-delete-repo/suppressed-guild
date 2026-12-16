@@ -165,11 +165,11 @@ export const GUILD_GUIDELINES = {
       fallbackText: 'GM (Discord: mc757) - whisper in Discord for invites & roster questions',
     },
     {
-      roleTitle: 'Officer & Raid Analysis',
-      roleBadge: 'Officer',
+      roleTitle: 'Raid Analysis & Logs',
+      roleBadge: 'Analyst',
       icon: 'ability_druid_catform',
       players: [
-        { name: 'Aoe Ceo', className: 'Druid', note: 'Officer / Raid Analyst & Logs - logs, spec and rotation help, raid comp and 10-man splits' },
+        { name: 'Aoe Ceo', className: 'Druid', note: 'Raid Analyst & Logs - logs, spec and rotation help, raid comp and 10-man splits' },
       ],
       fallbackText: 'Whisper Aoe Ceo in-game or Discord for log reviews and raid planning help',
     },
@@ -249,7 +249,7 @@ export const GUILD_GUIDELINES = {
         'Loot uses transparent point scoring on /loot, so every raider can see how drops are decided',
         'Upgrades go where they help the raid clear bosses fastest, which lifts the whole team over time',
         'Zero mid-raid loot drama: keep focus on the pull, and we resolve loot questions calmly after raid',
-        'Whisper Aoe Ceo (Officer) or the GM (Discord: mc757) after raid for a calm, private review of any drop',
+        'Whisper an officer or the GM (Discord: mc757) after raid for a calm, private review of any drop',
         'Share your upgrade needs honestly before raid so the council can plan fairly for trials and raiders alike',
       ],
     },
