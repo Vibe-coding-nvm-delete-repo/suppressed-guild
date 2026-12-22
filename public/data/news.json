@@ -1,124 +1,119 @@
 {
-  "fetchedAt": "2026-12-16T15:31:33.919Z",
+  "fetchedAt": "2026-12-22T14:00:05.000Z",
   "serverStatus": {
     "realm": "US PvP",
     "region": "US",
     "status": "online",
     "label": "Online",
-    "checkedAt": "2026-12-16T15:31:33.405Z"
+    "checkedAt": "2026-12-22T14:00:04.177Z"
   },
   "wowheadSource": "wowhead-rss",
   "blueSource": "blizzard-tracker-json",
   "wowheadNews": [
     {
-      "title": "Health and Damage Nerfs to Barrow Deeps and Hyjal Summit Raids - WoW: Forever Hotfixes for December 15, 2026",
-      "link": "https://www.wowhead.com/news=384248/health-and-damage-nerfs-to-barrow-deeps-and-hyjal-summit-raids-wow-forever",
-      "pubDate": "2026-12-15T21:53:02.000Z",
-      "category": "Forever",
-      "tags": [
-        "Forever",
-        "Hyjal",
-        "Hotfix"
-      ],
-      "excerpt": "Blizzard has posted the official hotfixes for today, which includes health and damage nerfs to the Barrow Deeps and Hyjal Summit raids."
-    },
-    {
-      "title": "More Changes to Anara Chillwind in Hyjal Summit - WoW: Forever Hotfixes for December 11th",
-      "link": "https://www.wowhead.com/news=384203/more-changes-to-anara-chillwind-in-hyjal-summit-wow-forever-hotfixes-for",
-      "pubDate": "2026-12-12T02:24:00.000Z",
-      "category": "Forever",
-      "tags": [
-        "Forever",
-        "Hyjal",
-        "Hotfix"
-      ],
-      "excerpt": "Blizzard has posted hotfixes for today, which include more changes to the Anara Chillwind encounter in Hyjal Summit."
-    },
-    {
-      "title": "Final Boss Nerfed - Barrow Deeps and Hyjal Summit Raid Nerfs in WoW: Forever",
-      "link": "https://www.wowhead.com/news=384243/the-wild-king-nerfed-barrow-deeps-and-hyjal-summit-raid-nerfs-in-wow-forever",
-      "pubDate": "2026-12-15T18:45:28.000Z",
+      "title": "Elder Minderel in Hyjal Summit Didn't Get Nerfed in WoW: Forever",
+      "link": "https://www.wowhead.com/news=384294/elder-minderel-in-hyjal-summit-didnt-get-nerfed-after-all",
+      "pubDate": "2026-12-18T15:53:25.000Z",
       "category": "Forever",
       "tags": [
         "Forever",
         "Hyjal"
       ],
-      "excerpt": "Some stealth nerfs have hit the new WoW: Forever raids with the weekly reset, which include a nerf to the final boss of Hyjal Summit."
+      "excerpt": "Blizzard recently posted massive nerfs for Hyjal Summit, but they didn't apply any nerfs to Elder Minderel in the game. Edit: This has now been fixed."
     },
     {
-      "title": "Blizzard Increasing Item Level of Some Drops in Barrow Deeps and Hyjal Summit Raids",
-      "link": "https://www.wowhead.com/news=384202/blizzard-increasing-item-level-of-some-drops-in-barrow-deeps-and-hyjal-summit",
-      "pubDate": "2026-12-12T01:37:25.000Z",
+      "title": "Additional Changes to Last Two Bosses of Hyjal Summit",
+      "link": "https://www.wowhead.com/news=384276/additional-changes-to-last-two-bosses-of-hyjal-summit",
+      "pubDate": "2026-12-17T07:20:49.000Z",
       "category": "Forever",
       "tags": [
         "Forever",
         "Hyjal"
       ],
-      "excerpt": "Blizzard has announced that they are improving the item level of drops in the latter half of Barrow Deeps and Hyjal Summit, and improving the usefulness of items in the first half of the raids."
+      "excerpt": "The last two bosses for Hyjal Summit have two changes that don't match the announced nerfs."
     },
     {
-      "title": "Rallying Cry of the Dragonslayer World Buff is Fantastic for Leveling in Forever",
-      "link": "https://www.wowhead.com/news=384221/rallying-cry-of-the-dragonslayer-world-buff-is-fantastic-for-leveling-in-forever",
-      "pubDate": "2026-12-15T00:14:32.000Z",
+      "title": "Wild King Health Nerfed by 60% - Absolutely Massive Nerfs to Barrow Deeps and Hyjal Summit",
+      "link": "https://www.wowhead.com/news=384273/wild-king-nerfed-by-60-health-absolutely-massive-nerfs-to-barrow-deeps-and-hyjal",
+      "pubDate": "2026-12-17T01:48:40.000Z",
       "category": "Forever",
       "tags": [
         "Forever",
-        "Classic"
+        "Hyjal"
       ],
-      "excerpt": "The Rallying Cry of the Dragonslayer World Buff in Forever provides more stats than the Classic version and is especially potent for leveling!"
+      "excerpt": "Blizzard has announced absolutely massive nerfs to Barrow Deeps and Hyjal Summit, which include a 60% health nerf to the Wild King."
     },
     {
-      "title": "Over 250 More Items Buffed in WoW: Forever Hotfixes - PvP Gear, Tier Gear & Barrow Deeps Rep Rings",
-      "link": "https://www.wowhead.com/news=384255/over-250-more-items-buffed-in-wow-forever-hotfixes-pvp-gear-tier-gear-and-barrow",
-      "pubDate": "2026-12-16T01:50:32.000Z",
-      "category": "Forever",
-      "tags": [
-        "Forever",
-        "Hotfix"
-      ],
-      "excerpt": "Over 250 more items were buffed in today's hotfixes, including PvP Gear, Tier Gear & Barrow Deeps reputation rings."
-    },
-    {
-      "title": "Raid Fixes - WoW: Forever Hotfixes for December 14, 2026",
-      "link": "https://www.wowhead.com/news=384230/patch-wow-forever-hotfixes-december-14-2026",
-      "pubDate": "2026-12-15T01:12:12.000Z",
+      "title": "Paladin & Warlock Apprentice Riding Fixed in Today's WoW: Forever Hotfixes",
+      "link": "https://www.wowhead.com/news=384307/paladin-and-warlock-apprentice-riding-fixed-in-todays-wow-forever-hotfixes",
+      "pubDate": "2026-12-19T01:52:49.000Z",
       "category": "Forever",
       "tags": [
         "Forever",
         "Hotfix"
       ],
-      "excerpt": "Blizzard has posted hotfixes for today, which include fixes to raid and raid item buffs!"
+      "excerpt": "The latest Forever hotfixes have been announced, and they include a fix for Paladins and Warlocks who were missing their free apprentice riding skill."
     },
     {
-      "title": "Mage and Priest Shields Buffed in Latest Hotfixes for WoW: Forever",
-      "link": "https://www.wowhead.com/news=384196/mage-and-priest-shields-buffed-in-latest-hotfixes",
-      "pubDate": "2026-12-11T17:56:44.000Z",
+      "title": "More Mana Potions and Herbalism Changes - WoW: Forever Hotfixes for December 17th",
+      "link": "https://www.wowhead.com/news=384290/more-mana-potions-and-herbalism-changes-wow-forever-hotfixes-for-december-17th",
+      "pubDate": "2026-12-18T01:18:20.000Z",
       "category": "Forever",
       "tags": [
         "Forever",
         "Hotfix"
       ],
-      "excerpt": "With hotfixes that are now on live servers, shields from Mages and Priests have been buffed."
+      "excerpt": "Blizzard has announced hotfixes for today, which include more mana potion drops and herbalism changes!"
     },
     {
-      "title": "Blizzard Acknowledges Consumble Issue with WoW: Forever Raids - Almost Every Encounter Will Be Nerfed Soon",
-      "link": "https://www.wowhead.com/news=384256/blizzard-acknowledges-consumble-issue-with-wow-forever-raids-almost-every",
-      "pubDate": "2026-12-16T02:14:42.000Z",
+      "title": "Another Mage Gold Farm Removed - Shaper's Terrace Hotfixed in WoW: Forever",
+      "link": "https://www.wowhead.com/news=384321/another-mage-gold-farm-removed-shapers-terrace-hotfixed-in-wow-forever",
+      "pubDate": "2026-12-22T02:58:16.000Z",
       "category": "Forever",
       "tags": [
         "Forever"
       ],
-      "excerpt": "Blizzard has acknowledged the consumable issue with the WoW: Forever raids and almost every encounter will have \"impactful reductions\" the health and damage."
+      "excerpt": "Shortly after last week's Krol'dok Stronghold fix, the Mage gold farm in Shaper's Terrace has now been hotfixed in WoW: Forever."
     },
     {
-      "title": "SD Models for Skyborne and Skyborne Druid Forms Revealed on Forever PTR",
-      "link": "https://www.wowhead.com/news=384253/sd-models-for-skyborne-and-skyborne-druid-forms-revealed-on-forever-ptr",
-      "pubDate": "2026-12-15T23:59:18.000Z",
+      "title": "Eighth Boss of Barrow Deeps Nerfed in WoW: Forever",
+      "link": "https://www.wowhead.com/news=384318/eighth-boss-of-barrow-deeps-nerfed-in-wow-forever",
+      "pubDate": "2026-12-21T22:40:30.000Z",
       "category": "Forever",
       "tags": [
         "Forever"
       ],
-      "excerpt": "The Forever PTR is now available, and the SD models for Skyborne and their Druid forms have been revealed!"
+      "excerpt": "The raid nerfs continue, as the eighth boss of Barrow Deeps has just been nerfed!"
+    },
+    {
+      "title": "Mage Buffs Coming Tomorrow with Weekly Reset in WoW: Forever",
+      "link": "https://www.wowhead.com/news=384317/mage-buffs-coming-tomorrow-with-weekly-reset",
+      "pubDate": "2026-12-21T18:59:46.000Z",
+      "category": "Forever",
+      "tags": [
+        "Forever"
+      ],
+      "excerpt": "Blizzard has announced that mages are getting buffs with the weekly maintenance tomorrow!"
+    },
+    {
+      "title": "Blizzard Once Again Confirms No Plans for WoW Token or Boost in Forever",
+      "link": "https://www.wowhead.com/news=384316/blizzard-once-again-confirms-no-plans-for-wow-token-or-boost-in-forever",
+      "pubDate": "2026-12-21T18:18:59.000Z",
+      "category": "Forever",
+      "tags": [
+        "Forever"
+      ],
+      "excerpt": "Blizzard has addressed the rumors on social media regarding the WoW Token in Forever, once again confirming that there are no plans for the token to be added to the game."
+    },
+    {
+      "title": "Everything About Tier 1 Tokens in WoW: Forever - Boss Drops and Required Dungeons",
+      "link": "https://www.wowhead.com/news=384297/everything-about-tier-1-tokens-in-wow-forever-boss-drops-and-required-dungeons",
+      "pubDate": "2026-12-21T15:00:00.000Z",
+      "category": "Forever",
+      "tags": [
+        "Forever"
+      ],
+      "excerpt": "Six Tier Tokens can be obtained across the three raids in WoW: Forever. Here's where to get each token!"
     }
   ],
   "bluePosts": [
@@ -134,9 +129,42 @@
       "excerpt": "Greetings, As many players have correctly pointed out, Hyjal Summit and Barrow Deeps have been quite challenging and prohibitively expensive when it comes to consumable usage to progress. We agree,..."
     },
     {
-      "title": "WoW: Forever Hotfixes - December 15, 2026",
+      "title": "WoW: Forever Hotfixes - December 18, 2026",
       "author": "Kaivax",
-      "link": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040/26",
+      "link": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-18-2026/2403040/29",
+      "pubDate": "2026-12-19T01:17:20.721Z",
+      "tags": [
+        "Forever",
+        "Hotfix"
+      ],
+      "excerpt": "December 18, 2026 Camping Camping buffs are no longer lost when a player receives a similar buff. Developers’ notes: Now, the Camping buff shifts to provide 0 value while the non-Camping buff is ac..."
+    },
+    {
+      "title": "WoW: Forever Hotfixes - December 18, 2026",
+      "author": "Kaivax",
+      "link": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-18-2026/2403040/28",
+      "pubDate": "2026-12-18T01:04:17.609Z",
+      "tags": [
+        "Forever",
+        "Hotfix"
+      ],
+      "excerpt": "December 17, 2026 Camping Fixed an issue where Leader of the Pack and Moonkin Aura were stacking with the Camp Chair camping buff. Classes Mage Arcane Arcane Wrath now correctly benefits from the G..."
+    },
+    {
+      "title": "WoW: Forever Hotfixes - December 18, 2026",
+      "author": "Kaivax",
+      "link": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-18-2026/2403040/27",
+      "pubDate": "2026-12-17T01:45:41.221Z",
+      "tags": [
+        "Forever",
+        "Hotfix"
+      ],
+      "excerpt": "December 16, 2026 Classes Warrior Fixed an issue with the Fury Warrior Enrage talent not granting the correct damage increase from the Warrior being hit with a critical strike. Dungeons and Raids T..."
+    },
+    {
+      "title": "WoW: Forever Hotfixes - December 18, 2026",
+      "author": "Kaivax",
+      "link": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-18-2026/2403040/26",
       "pubDate": "2026-12-15T21:50:23.043Z",
       "tags": [
         "Forever",
@@ -145,9 +173,9 @@
       "excerpt": "December 15, 2026 Classes Developers’ notes: We previewed the following class changes on Friday, December 11, as an effort to improve the healing of three classes who have fallen behind in group co..."
     },
     {
-      "title": "WoW: Forever Hotfixes - December 15, 2026",
+      "title": "WoW: Forever Hotfixes - December 18, 2026",
       "author": "Kaivax",
-      "link": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040/25",
+      "link": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-18-2026/2403040/25",
       "pubDate": "2026-12-15T01:09:30.465Z",
       "tags": [
         "Forever",
@@ -156,15 +184,24 @@
       "excerpt": "December 14, 2026 Classes Mage Winter’s Chill’s chance to apply with Frostbolt is based on the cast time of the Frostbolt spell compared to the maximum cast time of Frostbolt. Developers’ notes: Th..."
     },
     {
-      "title": "WoW: Forever Hotfixes - December 15, 2026",
+      "title": "A Letter From the WoW Forever Team",
       "author": "Kaivax",
-      "link": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040/24",
-      "pubDate": "2026-12-12T01:07:21.021Z",
+      "link": "https://us.forums.blizzard.com/en/wow/t/a-letter-from-the-wow-forever-team/2455660/1",
+      "pubDate": "2026-12-19T01:26:25.028Z",
       "tags": [
-        "Forever",
-        "Hotfix"
+        "Forever"
       ],
-      "excerpt": "December 11, 2026 Classes Developers’ notes: Several damage absorb spells and Drain Life have been increased in effectiveness for their lower-rank versions, to better reflect current player Health..."
+      "excerpt": "Greetings! As you’ve no doubt noticed, WoW Forever has seen a variety of sizable changes over the past few days and weeks as players took on new content for the first time and we received a lot of..."
+    },
+    {
+      "title": "PTR Patch 1.60.2 Development Notes",
+      "author": "Kaivax",
+      "link": "https://us.forums.blizzard.com/en/wow/t/ptr-patch-1602-development-notes/2453136/1",
+      "pubDate": "2026-12-16T21:18:34.986Z",
+      "tags": [
+        "Forever"
+      ],
+      "excerpt": "We’ve now enabled the Hardcore ruleset on the WoW Forever PTR for initial testing. [image] Please note that this is in an early playtesting state, and the PTR may be taken offline at any time, pote..."
     },
     {
       "title": "The WoW Forever Patch 1.60.2 Public Test Realm",
@@ -177,54 +214,14 @@
       "excerpt": "Today, we’ve opened the WoW Forever 1.60.2 PTR for testing of upcoming WoW Forever content. To get started testing the PTR, first install its unique client by going to your Battle.net Launcher app,..."
     },
     {
-      "title": "WoW Forever Raid Items Update Incoming",
+      "title": "Please change campfire buffs to not get wiped out by blessing of kings",
       "author": "Kaivax",
-      "link": "https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-items-update-incoming/2447823/389",
-      "pubDate": "2026-12-14T21:12:01.330Z",
+      "link": "https://us.forums.blizzard.com/en/wow/t/please-change-campfire-buffs-to-not-get-wiped-out-by-blessing-of-kings/2454732/8",
+      "pubDate": "2026-12-18T18:30:23.556Z",
       "tags": [
-        "Forever"
+        "Hotfix"
       ],
-      "excerpt": "This change is now live, and all raid drops that we intended to update have now been updated."
-    },
-    {
-      "title": "WoW Forever Class Tuning Incoming - December 15",
-      "author": "Kaivax",
-      "link": "https://us.forums.blizzard.com/en/wow/t/wow-forever-class-tuning-incoming-december-15/2447984/2",
-      "pubDate": "2026-12-12T05:56:24.500Z",
-      "tags": [
-        "Forever"
-      ],
-      "excerpt": "We’re working on shoring up Warrior performance, especially in PvP situations where several spells are underperforming. With scheduled weekly maintenance next week, we’ll make the following changes..."
-    },
-    {
-      "title": "WoW Forever Class Tuning Incoming - December 15",
-      "author": "Kaivax",
-      "link": "https://us.forums.blizzard.com/en/wow/t/wow-forever-class-tuning-incoming-december-15/2447984/1",
-      "pubDate": "2026-12-12T05:55:21.882Z",
-      "tags": [
-        "Forever"
-      ],
-      "excerpt": "With scheduled weekly maintenance next week, we’re looking improve the healing of three classes who have fallen behind in group content at max level. Classes Paladin Holy Shock base healing (before..."
-    },
-    {
-      "title": "WoW Forever Raid Items Update Incoming",
-      "author": "Kaivax",
-      "link": "https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-items-update-incoming/2447823/1",
-      "pubDate": "2026-12-12T01:35:54.070Z",
-      "tags": [
-        "Forever"
-      ],
-      "excerpt": "As soon as players began finishing the encounters in the new raids, we started to see a great deal of feedback on the desirability and usefulness of the loot that was dropping. This caused us to wo..."
-    },
-    {
-      "title": "Is PvP Gear going to be updated as well?",
-      "author": "Kaivax",
-      "link": "https://us.forums.blizzard.com/en/wow/t/is-pvp-gear-going-to-be-updated-as-well/2450860/2",
-      "pubDate": "2026-12-15T03:21:30.247Z",
-      "tags": [
-        "Blizzard"
-      ],
-      "excerpt": "Yes. We’ve been working on updates to PvP items. The summary of that work is: Adjusting epic PvP armor to be iLvl 68 Adusting epic PvP chests and legs to be iLvl 70 Adjusting Rank 14 (High Warlord..."
+      "excerpt": "I have good news! With a hotfix that is now live, Camping buffs are no longer lost when a player receives a similar buff. Now, the Camping buff shifts to provide 0 value while the non-Camping buff..."
     }
   ]
 }

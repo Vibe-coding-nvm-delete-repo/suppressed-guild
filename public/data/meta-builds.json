@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-16T15:39:29.265Z",
+  "generatedAt": "2026-12-22T14:00:37.436Z",
   "source": "https://talentsforever.com",
   "builds": {
     "warrior:arms": {
       "label": "Arms Warrior",
-      "url": "https://talentsforever.com/warrior/60/30303213132215201-05050005012--12",
+      "url": "https://talentsforever.com/warrior/60/30303213132215201-05150005012--12",
       "className": "warrior",
       "spec": "arms",
-      "split": "32/18/0",
-      "totalPoints": 50,
+      "split": "32/19/0",
+      "totalPoints": 51,
       "trees": [
         {
           "name": "Arms",
@@ -88,11 +88,16 @@
         },
         {
           "name": "Fury",
-          "points": 18,
+          "points": 19,
           "talents": [
             {
               "name": "Cruelty",
               "rank": 5,
+              "maxRank": 5
+            },
+            {
+              "name": "Lingering Rage",
+              "rank": 1,
               "maxRank": 5
             },
             {
@@ -200,6 +205,11 @@
           "maxRank": 5
         },
         {
+          "name": "Lingering Rage",
+          "rank": 1,
+          "maxRank": 5
+        },
+        {
           "name": "Unbridled Wrath",
           "rank": 5,
           "maxRank": 5
@@ -242,11 +252,11 @@
     },
     "warrior:fury": {
       "label": "Fury Warrior",
-      "url": "https://talentsforever.com/warrior/60/30303213002-050530055120100231--12",
+      "url": "https://talentsforever.com/warrior/60/30303213002-050530045122100231--12",
       "className": "warrior",
       "spec": "fury",
-      "split": "17/33/0",
-      "totalPoints": 50,
+      "split": "17/34/0",
+      "totalPoints": 51,
       "trees": [
         {
           "name": "Arms",
@@ -291,7 +301,7 @@
         },
         {
           "name": "Fury",
-          "points": 33,
+          "points": 34,
           "talents": [
             {
               "name": "Cruelty",
@@ -310,7 +320,7 @@
             },
             {
               "name": "Enrage",
-              "rank": 5,
+              "rank": 4,
               "maxRank": 5
             },
             {
@@ -325,6 +335,11 @@
             },
             {
               "name": "Improved Execute",
+              "rank": 2,
+              "maxRank": 2
+            },
+            {
+              "name": "Improved Berserker Rage",
               "rank": 2,
               "maxRank": 2
             },
@@ -409,7 +424,7 @@
         },
         {
           "name": "Enrage",
-          "rank": 5,
+          "rank": 4,
           "maxRank": 5
         },
         {
@@ -424,6 +439,11 @@
         },
         {
           "name": "Improved Execute",
+          "rank": 2,
+          "maxRank": 2
+        },
+        {
+          "name": "Improved Berserker Rage",
           "rank": 2,
           "maxRank": 2
         },
@@ -469,34 +489,39 @@
     },
     "warrior:protection": {
       "label": "Protection Warrior",
-      "url": "https://talentsforever.com/warrior/60/0502-05-250533120321021351-12",
+      "url": "https://talentsforever.com/warrior/60/04-05050005-050530120301021351-12",
       "className": "warrior",
       "spec": "protection",
-      "split": "7/5/39",
+      "split": "4/15/32",
       "totalPoints": 51,
       "trees": [
         {
           "name": "Arms",
-          "points": 7,
+          "points": 4,
           "talents": [
             {
               "name": "Deflection",
-              "rank": 5,
+              "rank": 4,
               "maxRank": 5
-            },
-            {
-              "name": "Improved Charge",
-              "rank": 2,
-              "maxRank": 2
             }
           ]
         },
         {
           "name": "Fury",
-          "points": 5,
+          "points": 15,
           "talents": [
             {
               "name": "Cruelty",
+              "rank": 5,
+              "maxRank": 5
+            },
+            {
+              "name": "Unbridled Wrath",
+              "rank": 5,
+              "maxRank": 5
+            },
+            {
+              "name": "Enrage",
               "rank": 5,
               "maxRank": 5
             }
@@ -504,13 +529,8 @@
         },
         {
           "name": "Protection",
-          "points": 39,
+          "points": 32,
           "talents": [
-            {
-              "name": "Improved Bloodrage",
-              "rank": 2,
-              "maxRank": 2
-            },
             {
               "name": "Shield Specialization",
               "rank": 5,
@@ -527,11 +547,6 @@
               "maxRank": 3
             },
             {
-              "name": "Improved Thunder Clap",
-              "rank": 3,
-              "maxRank": 3
-            },
-            {
               "name": "Last Stand",
               "rank": 1,
               "maxRank": 1
@@ -544,11 +559,6 @@
             {
               "name": "Defiance",
               "rank": 3,
-              "maxRank": 3
-            },
-            {
-              "name": "Improved Sunder Armor",
-              "rank": 2,
               "maxRank": 3
             },
             {
@@ -587,13 +597,8 @@
       "talents": [
         {
           "name": "Deflection",
-          "rank": 5,
+          "rank": 4,
           "maxRank": 5
-        },
-        {
-          "name": "Improved Charge",
-          "rank": 2,
-          "maxRank": 2
         },
         {
           "name": "Cruelty",
@@ -601,9 +606,14 @@
           "maxRank": 5
         },
         {
-          "name": "Improved Bloodrage",
-          "rank": 2,
-          "maxRank": 2
+          "name": "Unbridled Wrath",
+          "rank": 5,
+          "maxRank": 5
+        },
+        {
+          "name": "Enrage",
+          "rank": 5,
+          "maxRank": 5
         },
         {
           "name": "Shield Specialization",
@@ -621,11 +631,6 @@
           "maxRank": 3
         },
         {
-          "name": "Improved Thunder Clap",
-          "rank": 3,
-          "maxRank": 3
-        },
-        {
           "name": "Last Stand",
           "rank": 1,
           "maxRank": 1
@@ -638,11 +643,6 @@
         {
           "name": "Defiance",
           "rank": 3,
-          "maxRank": 3
-        },
-        {
-          "name": "Improved Sunder Armor",
-          "rank": 2,
           "maxRank": 3
         },
         {
@@ -1411,7 +1411,7 @@
     },
     "hunter:beast-mastery": {
       "label": "Beast Mastery Hunter",
-      "url": "https://talentsforever.com/hunter/60/5120201505101251-00503520005--12",
+      "url": "https://talentsforever.com/hunter/60/5120201505101251-00530520014--12",
       "className": "hunter",
       "spec": "beast-mastery",
       "split": "31/20/0",
@@ -1493,9 +1493,9 @@
               "maxRank": 5
             },
             {
-              "name": "Efficiency",
+              "name": "Improved Stings",
               "rank": 3,
-              "maxRank": 5
+              "maxRank": 3
             },
             {
               "name": "Careful Aim",
@@ -1508,8 +1508,13 @@
               "maxRank": 2
             },
             {
+              "name": "Trueshot Aura",
+              "rank": 1,
+              "maxRank": 1
+            },
+            {
               "name": "Mortal Shots",
-              "rank": 5,
+              "rank": 4,
               "maxRank": 5
             }
           ]
@@ -1587,9 +1592,9 @@
           "maxRank": 5
         },
         {
-          "name": "Efficiency",
+          "name": "Improved Stings",
           "rank": 3,
-          "maxRank": 5
+          "maxRank": 3
         },
         {
           "name": "Careful Aim",
@@ -1602,8 +1607,13 @@
           "maxRank": 2
         },
         {
+          "name": "Trueshot Aura",
+          "rank": 1,
+          "maxRank": 1
+        },
+        {
           "name": "Mortal Shots",
-          "rank": 5,
+          "rank": 4,
           "maxRank": 5
         }
       ],
@@ -1628,32 +1638,32 @@
     },
     "hunter:marksmanship": {
       "label": "Marksmanship Hunter",
-      "url": "https://talentsforever.com/hunter/60/5-3053552011523051-5-12",
+      "url": "https://talentsforever.com/hunter/60/502-0053552501520051-5-12",
       "className": "hunter",
       "spec": "marksmanship",
-      "split": "5/41/5",
+      "split": "7/39/5",
       "totalPoints": 51,
       "trees": [
         {
           "name": "Beast Mastery",
-          "points": 5,
+          "points": 7,
           "talents": [
             {
               "name": "Deadly Aspects",
               "rank": 5,
               "maxRank": 5
+            },
+            {
+              "name": "Focused Fire",
+              "rank": 2,
+              "maxRank": 2
             }
           ]
         },
         {
           "name": "Marksmanship",
-          "points": 41,
+          "points": 39,
           "talents": [
-            {
-              "name": "Hawk Eye",
-              "rank": 3,
-              "maxRank": 3
-            },
             {
               "name": "Lethal Attacks",
               "rank": 5,
@@ -1680,9 +1690,9 @@
               "maxRank": 2
             },
             {
-              "name": "Lone Wolf",
-              "rank": 1,
-              "maxRank": 1
+              "name": "Improved Arcane Shot",
+              "rank": 5,
+              "maxRank": 5
             },
             {
               "name": "Trueshot Aura",
@@ -1698,11 +1708,6 @@
               "name": "Rapid Recuperation",
               "rank": 2,
               "maxRank": 2
-            },
-            {
-              "name": "Barrage",
-              "rank": 3,
-              "maxRank": 3
             },
             {
               "name": "Ranged Weapon Specialization",
@@ -1735,9 +1740,9 @@
           "maxRank": 5
         },
         {
-          "name": "Hawk Eye",
-          "rank": 3,
-          "maxRank": 3
+          "name": "Focused Fire",
+          "rank": 2,
+          "maxRank": 2
         },
         {
           "name": "Lethal Attacks",
@@ -1765,9 +1770,9 @@
           "maxRank": 2
         },
         {
-          "name": "Lone Wolf",
-          "rank": 1,
-          "maxRank": 1
+          "name": "Improved Arcane Shot",
+          "rank": 5,
+          "maxRank": 5
         },
         {
           "name": "Trueshot Aura",
@@ -1783,11 +1788,6 @@
           "name": "Rapid Recuperation",
           "rank": 2,
           "maxRank": 2
-        },
-        {
-          "name": "Barrage",
-          "rank": 3,
-          "maxRank": 3
         },
         {
           "name": "Ranged Weapon Specialization",
@@ -1825,26 +1825,20 @@
     },
     "hunter:survival": {
       "label": "Survival Hunter",
-      "url": "https://talentsforever.com/hunter/60/5-005005001-500230230250222151-12",
+      "url": "https://talentsforever.com/hunter/60/-00530501114-500230230050221051-12",
       "className": "hunter",
       "spec": "survival",
-      "split": "5/11/35",
+      "split": "0/20/31",
       "totalPoints": 51,
       "trees": [
         {
           "name": "Beast Mastery",
-          "points": 5,
-          "talents": [
-            {
-              "name": "Deadly Aspects",
-              "rank": 5,
-              "maxRank": 5
-            }
-          ]
+          "points": 0,
+          "talents": []
         },
         {
           "name": "Marksmanship",
-          "points": 11,
+          "points": 20,
           "talents": [
             {
               "name": "Lethal Attacks",
@@ -1852,20 +1846,40 @@
               "maxRank": 5
             },
             {
+              "name": "Improved Stings",
+              "rank": 3,
+              "maxRank": 3
+            },
+            {
               "name": "Careful Aim",
               "rank": 5,
+              "maxRank": 5
+            },
+            {
+              "name": "Improved Arcane Shot",
+              "rank": 1,
               "maxRank": 5
             },
             {
               "name": "Lone Wolf",
               "rank": 1,
               "maxRank": 1
+            },
+            {
+              "name": "Trueshot Aura",
+              "rank": 1,
+              "maxRank": 1
+            },
+            {
+              "name": "Mortal Shots",
+              "rank": 4,
+              "maxRank": 5
             }
           ]
         },
         {
           "name": "Survival",
-          "points": 35,
+          "points": 31,
           "talents": [
             {
               "name": "Improved Tracking",
@@ -1893,11 +1907,6 @@
               "maxRank": 3
             },
             {
-              "name": "Survival Tactics",
-              "rank": 2,
-              "maxRank": 2
-            },
-            {
               "name": "Predator's Edge",
               "rank": 5,
               "maxRank": 5
@@ -1914,13 +1923,8 @@
             },
             {
               "name": "Survivalist's Discipline",
-              "rank": 2,
-              "maxRank": 2
-            },
-            {
-              "name": "Strider Kick",
               "rank": 1,
-              "maxRank": 1
+              "maxRank": 2
             },
             {
               "name": "Lightning Reflexes",
@@ -1937,14 +1941,14 @@
       ],
       "talents": [
         {
-          "name": "Deadly Aspects",
+          "name": "Lethal Attacks",
           "rank": 5,
           "maxRank": 5
         },
         {
-          "name": "Lethal Attacks",
-          "rank": 5,
-          "maxRank": 5
+          "name": "Improved Stings",
+          "rank": 3,
+          "maxRank": 3
         },
         {
           "name": "Careful Aim",
@@ -1952,9 +1956,24 @@
           "maxRank": 5
         },
         {
+          "name": "Improved Arcane Shot",
+          "rank": 1,
+          "maxRank": 5
+        },
+        {
           "name": "Lone Wolf",
           "rank": 1,
           "maxRank": 1
+        },
+        {
+          "name": "Trueshot Aura",
+          "rank": 1,
+          "maxRank": 1
+        },
+        {
+          "name": "Mortal Shots",
+          "rank": 4,
+          "maxRank": 5
         },
         {
           "name": "Improved Tracking",
@@ -1982,11 +2001,6 @@
           "maxRank": 3
         },
         {
-          "name": "Survival Tactics",
-          "rank": 2,
-          "maxRank": 2
-        },
-        {
           "name": "Predator's Edge",
           "rank": 5,
           "maxRank": 5
@@ -2003,13 +2017,8 @@
         },
         {
           "name": "Survivalist's Discipline",
-          "rank": 2,
-          "maxRank": 2
-        },
-        {
-          "name": "Strider Kick",
           "rank": 1,
-          "maxRank": 1
+          "maxRank": 2
         },
         {
           "name": "Lightning Reflexes",
@@ -2041,21 +2050,16 @@
     },
     "rogue:assassination": {
       "label": "Assassination Rogue",
-      "url": "https://talentsforever.com/rogue/60/30532020201251231-3203-005210201-12",
+      "url": "https://talentsforever.com/rogue/60/00530311231251031-32030302020103-001-12",
       "className": "rogue",
       "spec": "assassination",
-      "split": "32/8/11",
+      "split": "31/19/1",
       "totalPoints": 51,
       "trees": [
         {
           "name": "Assassination",
-          "points": 32,
+          "points": 31,
           "talents": [
-            {
-              "name": "Improved Gouge",
-              "rank": 3,
-              "maxRank": 3
-            },
             {
               "name": "Malice",
               "rank": 5,
@@ -2067,19 +2071,29 @@
               "maxRank": 3
             },
             {
-              "name": "Improved Expose Armor",
-              "rank": 2,
-              "maxRank": 2
+              "name": "Improved Slice and Dice",
+              "rank": 3,
+              "maxRank": 3
             },
             {
               "name": "Vigor",
-              "rank": 2,
+              "rank": 1,
               "maxRank": 2
+            },
+            {
+              "name": "Blood Splatter",
+              "rank": 1,
+              "maxRank": 1
             },
             {
               "name": "Lethality",
               "rank": 2,
               "maxRank": 2
+            },
+            {
+              "name": "Vile Poisons",
+              "rank": 3,
+              "maxRank": 5
             },
             {
               "name": "Cold Blood",
@@ -2102,11 +2116,6 @@
               "maxRank": 1
             },
             {
-              "name": "Improved Kidney Shot",
-              "rank": 2,
-              "maxRank": 2
-            },
-            {
               "name": "Seal Fate",
               "rank": 3,
               "maxRank": 3
@@ -2120,7 +2129,7 @@
         },
         {
           "name": "Combat",
-          "points": 8,
+          "points": 19,
           "talents": [
             {
               "name": "Coup de Grace",
@@ -2136,47 +2145,47 @@
               "name": "Puncturing Wounds",
               "rank": 3,
               "maxRank": 3
+            },
+            {
+              "name": "Precision",
+              "rank": 3,
+              "maxRank": 3
+            },
+            {
+              "name": "Endurance",
+              "rank": 2,
+              "maxRank": 2
+            },
+            {
+              "name": "Composure",
+              "rank": 2,
+              "maxRank": 2
+            },
+            {
+              "name": "Flawless Execution",
+              "rank": 1,
+              "maxRank": 1
+            },
+            {
+              "name": "Aggression",
+              "rank": 3,
+              "maxRank": 3
             }
           ]
         },
         {
           "name": "Subtlety",
-          "points": 11,
+          "points": 1,
           "talents": [
             {
               "name": "Opportunity",
-              "rank": 5,
+              "rank": 1,
               "maxRank": 5
-            },
-            {
-              "name": "Dirty Deeds",
-              "rank": 2,
-              "maxRank": 2
-            },
-            {
-              "name": "Camouflage",
-              "rank": 1,
-              "maxRank": 3
-            },
-            {
-              "name": "Dirty Tricks",
-              "rank": 2,
-              "maxRank": 2
-            },
-            {
-              "name": "Premeditation",
-              "rank": 1,
-              "maxRank": 1
             }
           ]
         }
       ],
       "talents": [
-        {
-          "name": "Improved Gouge",
-          "rank": 3,
-          "maxRank": 3
-        },
         {
           "name": "Malice",
           "rank": 5,
@@ -2188,19 +2197,29 @@
           "maxRank": 3
         },
         {
-          "name": "Improved Expose Armor",
-          "rank": 2,
-          "maxRank": 2
+          "name": "Improved Slice and Dice",
+          "rank": 3,
+          "maxRank": 3
         },
         {
           "name": "Vigor",
-          "rank": 2,
+          "rank": 1,
           "maxRank": 2
+        },
+        {
+          "name": "Blood Splatter",
+          "rank": 1,
+          "maxRank": 1
         },
         {
           "name": "Lethality",
           "rank": 2,
           "maxRank": 2
+        },
+        {
+          "name": "Vile Poisons",
+          "rank": 3,
+          "maxRank": 5
         },
         {
           "name": "Cold Blood",
@@ -2221,11 +2240,6 @@
           "name": "Venom",
           "rank": 1,
           "maxRank": 1
-        },
-        {
-          "name": "Improved Kidney Shot",
-          "rank": 2,
-          "maxRank": 2
         },
         {
           "name": "Seal Fate",
@@ -2253,29 +2267,34 @@
           "maxRank": 3
         },
         {
-          "name": "Opportunity",
-          "rank": 5,
-          "maxRank": 5
-        },
-        {
-          "name": "Dirty Deeds",
-          "rank": 2,
-          "maxRank": 2
-        },
-        {
-          "name": "Camouflage",
-          "rank": 1,
+          "name": "Precision",
+          "rank": 3,
           "maxRank": 3
         },
         {
-          "name": "Dirty Tricks",
+          "name": "Endurance",
           "rank": 2,
           "maxRank": 2
         },
         {
-          "name": "Premeditation",
+          "name": "Composure",
+          "rank": 2,
+          "maxRank": 2
+        },
+        {
+          "name": "Flawless Execution",
           "rank": 1,
           "maxRank": 1
+        },
+        {
+          "name": "Aggression",
+          "rank": 3,
+          "maxRank": 3
+        },
+        {
+          "name": "Opportunity",
+          "rank": 1,
+          "maxRank": 5
         }
       ],
       "rotation": {
@@ -2297,15 +2316,15 @@
     },
     "rogue:combat": {
       "label": "Combat Rogue",
-      "url": "https://talentsforever.com/rogue/60/005303202-3200330212012321551--12",
+      "url": "https://talentsforever.com/rogue/60/00530320201-3210032202012321551--12",
       "className": "rogue",
       "spec": "combat",
-      "split": "15/36/0",
+      "split": "16/35/0",
       "totalPoints": 51,
       "trees": [
         {
           "name": "Assassination",
-          "points": 15,
+          "points": 16,
           "talents": [
             {
               "name": "Malice",
@@ -2331,12 +2350,17 @@
               "name": "Lethality",
               "rank": 2,
               "maxRank": 2
+            },
+            {
+              "name": "Cold Blood",
+              "rank": 1,
+              "maxRank": 1
             }
           ]
         },
         {
           "name": "Combat",
-          "points": 36,
+          "points": 35,
           "talents": [
             {
               "name": "Coup de Grace",
@@ -2349,9 +2373,9 @@
               "maxRank": 2
             },
             {
-              "name": "Deflection",
-              "rank": 3,
-              "maxRank": 3
+              "name": "Lightning Reflexes",
+              "rank": 1,
+              "maxRank": 5
             },
             {
               "name": "Precision",
@@ -2359,14 +2383,14 @@
               "maxRank": 3
             },
             {
-              "name": "Endurance",
+              "name": "Improved Sprint",
               "rank": 2,
               "maxRank": 2
             },
             {
-              "name": "Riposte",
-              "rank": 1,
-              "maxRank": 1
+              "name": "Endurance",
+              "rank": 2,
+              "maxRank": 2
             },
             {
               "name": "Composure",
@@ -2448,6 +2472,11 @@
           "maxRank": 2
         },
         {
+          "name": "Cold Blood",
+          "rank": 1,
+          "maxRank": 1
+        },
+        {
           "name": "Coup de Grace",
           "rank": 3,
           "maxRank": 3
@@ -2458,9 +2487,9 @@
           "maxRank": 2
         },
         {
-          "name": "Deflection",
-          "rank": 3,
-          "maxRank": 3
+          "name": "Lightning Reflexes",
+          "rank": 1,
+          "maxRank": 5
         },
         {
           "name": "Precision",
@@ -2468,14 +2497,14 @@
           "maxRank": 3
         },
         {
-          "name": "Endurance",
+          "name": "Improved Sprint",
           "rank": 2,
           "maxRank": 2
         },
         {
-          "name": "Riposte",
-          "rank": 1,
-          "maxRank": 1
+          "name": "Endurance",
+          "rank": 2,
+          "maxRank": 2
         },
         {
           "name": "Composure",
@@ -2792,25 +2821,20 @@
     },
     "priest:discipline": {
       "label": "Discipline Priest",
-      "url": "https://talentsforever.com/priest/60/005205031330011531-0250500303--12",
+      "url": "https://talentsforever.com/priest/60/005005031330011531-0350510303--12",
       "className": "priest",
       "spec": "discipline",
-      "split": "33/18/0",
+      "split": "31/20/0",
       "totalPoints": 51,
       "trees": [
         {
           "name": "Discipline",
-          "points": 33,
+          "points": 31,
           "talents": [
             {
               "name": "Twin Disciplines",
               "rank": 5,
               "maxRank": 5
-            },
-            {
-              "name": "Silent Resolve",
-              "rank": 2,
-              "maxRank": 3
             },
             {
               "name": "Mental Strength",
@@ -2866,11 +2890,11 @@
         },
         {
           "name": "Holy",
-          "points": 18,
+          "points": 20,
           "talents": [
             {
               "name": "Improved Renew",
-              "rank": 2,
+              "rank": 3,
               "maxRank": 3
             },
             {
@@ -2882,6 +2906,11 @@
               "name": "Divine Fury",
               "rank": 5,
               "maxRank": 5
+            },
+            {
+              "name": "Holy Nova",
+              "rank": 1,
+              "maxRank": 1
             },
             {
               "name": "Inspiration",
@@ -2906,11 +2935,6 @@
           "name": "Twin Disciplines",
           "rank": 5,
           "maxRank": 5
-        },
-        {
-          "name": "Silent Resolve",
-          "rank": 2,
-          "maxRank": 3
         },
         {
           "name": "Mental Strength",
@@ -2964,7 +2988,7 @@
         },
         {
           "name": "Improved Renew",
-          "rank": 2,
+          "rank": 3,
           "maxRank": 3
         },
         {
@@ -2976,6 +3000,11 @@
           "name": "Divine Fury",
           "rank": 5,
           "maxRank": 5
+        },
+        {
+          "name": "Holy Nova",
+          "rank": 1,
+          "maxRank": 1
         },
         {
           "name": "Inspiration",
@@ -3235,20 +3264,25 @@
     },
     "priest:shadow": {
       "label": "Shadow Priest",
-      "url": "https://talentsforever.com/priest/60/00500500103--50052201251312251-12",
+      "url": "https://talentsforever.com/priest/60/00530500103--50052001251302251-12",
       "className": "priest",
       "spec": "shadow",
-      "split": "14/0/37",
+      "split": "17/0/34",
       "totalPoints": 51,
       "trees": [
         {
           "name": "Discipline",
-          "points": 14,
+          "points": 17,
           "talents": [
             {
               "name": "Twin Disciplines",
               "rank": 5,
               "maxRank": 5
+            },
+            {
+              "name": "Silent Resolve",
+              "rank": 3,
+              "maxRank": 3
             },
             {
               "name": "Mental Strength",
@@ -3274,7 +3308,7 @@
         },
         {
           "name": "Shadow Magic",
-          "points": 37,
+          "points": 34,
           "talents": [
             {
               "name": "Shadow Focus",
@@ -3288,11 +3322,6 @@
             },
             {
               "name": "Improved Shadow Word: Pain",
-              "rank": 2,
-              "maxRank": 2
-            },
-            {
-              "name": "Shadow Reach",
               "rank": 2,
               "maxRank": 2
             },
@@ -3322,11 +3351,6 @@
               "maxRank": 3
             },
             {
-              "name": "Silence",
-              "rank": 1,
-              "maxRank": 1
-            },
-            {
               "name": "Devouring Contagion",
               "rank": 2,
               "maxRank": 2
@@ -3354,6 +3378,11 @@
           "name": "Twin Disciplines",
           "rank": 5,
           "maxRank": 5
+        },
+        {
+          "name": "Silent Resolve",
+          "rank": 3,
+          "maxRank": 3
         },
         {
           "name": "Mental Strength",
@@ -3386,11 +3415,6 @@
           "maxRank": 2
         },
         {
-          "name": "Shadow Reach",
-          "rank": 2,
-          "maxRank": 2
-        },
-        {
           "name": "Mind Flay",
           "rank": 1,
           "maxRank": 1
@@ -3414,11 +3438,6 @@
           "name": "Shadow Weaving",
           "rank": 3,
           "maxRank": 3
-        },
-        {
-          "name": "Silence",
-          "rank": 1,
-          "maxRank": 1
         },
         {
           "name": "Devouring Contagion",
@@ -3462,15 +3481,15 @@
     },
     "shaman:elemental": {
       "label": "Elemental Shaman",
-      "url": "https://talentsforever.com/shaman/60/5500331023121351-05-053020001-12",
+      "url": "https://talentsforever.com/shaman/60/5500331023001351-05500001-053-12",
       "className": "shaman",
       "spec": "elemental",
-      "split": "35/5/11",
+      "split": "32/11/8",
       "totalPoints": 51,
       "trees": [
         {
           "name": "Elemental Combat",
-          "points": 35,
+          "points": 32,
           "talents": [
             {
               "name": "Convection",
@@ -3508,16 +3527,6 @@
               "maxRank": 3
             },
             {
-              "name": "Earthbound",
-              "rank": 1,
-              "maxRank": 1
-            },
-            {
-              "name": "Elemental Reach",
-              "rank": 2,
-              "maxRank": 2
-            },
-            {
               "name": "Call of Thunder",
               "rank": 1,
               "maxRank": 1
@@ -3541,18 +3550,28 @@
         },
         {
           "name": "Enhancement",
-          "points": 5,
+          "points": 11,
           "talents": [
             {
               "name": "Thundering Strikes",
               "rank": 5,
               "maxRank": 5
+            },
+            {
+              "name": "Ancestral Knowledge",
+              "rank": 5,
+              "maxRank": 5
+            },
+            {
+              "name": "Shamanistic Focus",
+              "rank": 1,
+              "maxRank": 1
             }
           ]
         },
         {
           "name": "Restoration",
-          "points": 11,
+          "points": 8,
           "talents": [
             {
               "name": "Tidal Focus",
@@ -3563,16 +3582,6 @@
               "name": "Mindfulness",
               "rank": 3,
               "maxRank": 3
-            },
-            {
-              "name": "Totemic Focus",
-              "rank": 2,
-              "maxRank": 5
-            },
-            {
-              "name": "Water Shield",
-              "rank": 1,
-              "maxRank": 1
             }
           ]
         }
@@ -3614,16 +3623,6 @@
           "maxRank": 3
         },
         {
-          "name": "Earthbound",
-          "rank": 1,
-          "maxRank": 1
-        },
-        {
-          "name": "Elemental Reach",
-          "rank": 2,
-          "maxRank": 2
-        },
-        {
           "name": "Call of Thunder",
           "rank": 1,
           "maxRank": 1
@@ -3649,6 +3648,16 @@
           "maxRank": 5
         },
         {
+          "name": "Ancestral Knowledge",
+          "rank": 5,
+          "maxRank": 5
+        },
+        {
+          "name": "Shamanistic Focus",
+          "rank": 1,
+          "maxRank": 1
+        },
+        {
           "name": "Tidal Focus",
           "rank": 5,
           "maxRank": 5
@@ -3657,16 +3666,6 @@
           "name": "Mindfulness",
           "rank": 3,
           "maxRank": 3
-        },
-        {
-          "name": "Totemic Focus",
-          "rank": 2,
-          "maxRank": 5
-        },
-        {
-          "name": "Water Shield",
-          "rank": 1,
-          "maxRank": 1
         }
       ],
       "rotation": {
@@ -3689,15 +3688,15 @@
     },
     "shaman:enhancement": {
       "label": "Enhancement Shaman",
-      "url": "https://talentsforever.com/shaman/60/053-055030313051212251-04-12",
+      "url": "https://talentsforever.com/shaman/60/053303102-053030310051012251-02-12",
       "className": "shaman",
       "spec": "enhancement",
-      "split": "8/39/4",
+      "split": "17/32/2",
       "totalPoints": 51,
       "trees": [
         {
           "name": "Elemental Combat",
-          "points": 8,
+          "points": 17,
           "talents": [
             {
               "name": "Concussion",
@@ -3708,12 +3707,32 @@
               "name": "Elemental Devastation",
               "rank": 3,
               "maxRank": 3
+            },
+            {
+              "name": "Reverberation",
+              "rank": 3,
+              "maxRank": 5
+            },
+            {
+              "name": "Call of Flame",
+              "rank": 3,
+              "maxRank": 3
+            },
+            {
+              "name": "Elemental Focus",
+              "rank": 1,
+              "maxRank": 1
+            },
+            {
+              "name": "Trial by Fire",
+              "rank": 2,
+              "maxRank": 2
             }
           ]
         },
         {
           "name": "Enhancement",
-          "points": 39,
+          "points": 32,
           "talents": [
             {
               "name": "Thundering Strikes",
@@ -3722,7 +3741,7 @@
             },
             {
               "name": "Ancestral Knowledge",
-              "rank": 5,
+              "rank": 3,
               "maxRank": 5
             },
             {
@@ -3741,11 +3760,6 @@
               "maxRank": 1
             },
             {
-              "name": "Anticipation",
-              "rank": 3,
-              "maxRank": 3
-            },
-            {
               "name": "Flurry",
               "rank": 5,
               "maxRank": 5
@@ -3754,11 +3768,6 @@
               "name": "Stormstrike",
               "rank": 1,
               "maxRank": 1
-            },
-            {
-              "name": "Improved Ghost Wolf",
-              "rank": 2,
-              "maxRank": 2
             },
             {
               "name": "Spirit Weapons",
@@ -3789,11 +3798,11 @@
         },
         {
           "name": "Restoration",
-          "points": 4,
+          "points": 2,
           "talents": [
             {
               "name": "Tidal Focus",
-              "rank": 4,
+              "rank": 2,
               "maxRank": 5
             }
           ]
@@ -3811,13 +3820,33 @@
           "maxRank": 3
         },
         {
+          "name": "Reverberation",
+          "rank": 3,
+          "maxRank": 5
+        },
+        {
+          "name": "Call of Flame",
+          "rank": 3,
+          "maxRank": 3
+        },
+        {
+          "name": "Elemental Focus",
+          "rank": 1,
+          "maxRank": 1
+        },
+        {
+          "name": "Trial by Fire",
+          "rank": 2,
+          "maxRank": 2
+        },
+        {
           "name": "Thundering Strikes",
           "rank": 5,
           "maxRank": 5
         },
         {
           "name": "Ancestral Knowledge",
-          "rank": 5,
+          "rank": 3,
           "maxRank": 5
         },
         {
@@ -3836,11 +3865,6 @@
           "maxRank": 1
         },
         {
-          "name": "Anticipation",
-          "rank": 3,
-          "maxRank": 3
-        },
-        {
           "name": "Flurry",
           "rank": 5,
           "maxRank": 5
@@ -3849,11 +3873,6 @@
           "name": "Stormstrike",
           "rank": 1,
           "maxRank": 1
-        },
-        {
-          "name": "Improved Ghost Wolf",
-          "rank": 2,
-          "maxRank": 2
         },
         {
           "name": "Spirit Weapons",
@@ -3882,7 +3901,7 @@
         },
         {
           "name": "Tidal Focus",
-          "rank": 4,
+          "rank": 2,
           "maxRank": 5
         }
       ],
@@ -4104,21 +4123,16 @@
     },
     "mage:arcane": {
       "label": "Arcane Mage",
-      "url": "https://talentsforever.com/mage/60/250205203100311531-35-03303-12",
+      "url": "https://talentsforever.com/mage/60/050205203100311531-525000012001-003-12",
       "className": "mage",
       "spec": "arcane",
-      "split": "34/8/9",
+      "split": "32/16/3",
       "totalPoints": 51,
       "trees": [
         {
           "name": "Arcane",
-          "points": 34,
+          "points": 32,
           "talents": [
-            {
-              "name": "Wand Specialization",
-              "rank": 2,
-              "maxRank": 2
-            },
             {
               "name": "Improved Channeling",
               "rank": 5,
@@ -4183,36 +4197,46 @@
         },
         {
           "name": "Fire",
-          "points": 8,
+          "points": 16,
           "talents": [
             {
               "name": "Incineration",
-              "rank": 3,
+              "rank": 5,
               "maxRank": 5
             },
             {
               "name": "Accelerant",
+              "rank": 2,
+              "maxRank": 5
+            },
+            {
+              "name": "Ignite",
               "rank": 5,
               "maxRank": 5
+            },
+            {
+              "name": "Pyroblast",
+              "rank": 1,
+              "maxRank": 1
+            },
+            {
+              "name": "Improved Fire Blast",
+              "rank": 2,
+              "maxRank": 2
+            },
+            {
+              "name": "Heating Up",
+              "rank": 1,
+              "maxRank": 1
             }
           ]
         },
         {
           "name": "Frost",
-          "points": 9,
+          "points": 3,
           "talents": [
             {
-              "name": "Improved Frostbolt",
-              "rank": 3,
-              "maxRank": 5
-            },
-            {
               "name": "Precision",
-              "rank": 3,
-              "maxRank": 3
-            },
-            {
-              "name": "Frostbite",
               "rank": 3,
               "maxRank": 3
             }
@@ -4220,11 +4244,6 @@
         }
       ],
       "talents": [
-        {
-          "name": "Wand Specialization",
-          "rank": 2,
-          "maxRank": 2
-        },
         {
           "name": "Improved Channeling",
           "rank": 5,
@@ -4287,26 +4306,36 @@
         },
         {
           "name": "Incineration",
-          "rank": 3,
-          "maxRank": 5
-        },
-        {
-          "name": "Accelerant",
           "rank": 5,
           "maxRank": 5
         },
         {
-          "name": "Improved Frostbolt",
-          "rank": 3,
+          "name": "Accelerant",
+          "rank": 2,
           "maxRank": 5
         },
         {
-          "name": "Precision",
-          "rank": 3,
-          "maxRank": 3
+          "name": "Ignite",
+          "rank": 5,
+          "maxRank": 5
         },
         {
-          "name": "Frostbite",
+          "name": "Pyroblast",
+          "rank": 1,
+          "maxRank": 1
+        },
+        {
+          "name": "Improved Fire Blast",
+          "rank": 2,
+          "maxRank": 2
+        },
+        {
+          "name": "Heating Up",
+          "rank": 1,
+          "maxRank": 1
+        },
+        {
+          "name": "Precision",
           "rank": 3,
           "maxRank": 3
         }
@@ -4331,24 +4360,19 @@
     },
     "mage:fire": {
       "label": "Fire Mage",
-      "url": "https://talentsforever.com/mage/60/2302052001003-05500301230133131-002-12",
+      "url": "https://talentsforever.com/mage/60/0502052001001-55500001230133031-003-12",
       "className": "mage",
       "spec": "fire",
-      "split": "18/31/2",
+      "split": "16/32/3",
       "totalPoints": 51,
       "trees": [
         {
           "name": "Arcane",
-          "points": 18,
+          "points": 16,
           "talents": [
             {
-              "name": "Wand Specialization",
-              "rank": 2,
-              "maxRank": 2
-            },
-            {
               "name": "Improved Channeling",
-              "rank": 3,
+              "rank": 5,
               "maxRank": 5
             },
             {
@@ -4373,15 +4397,20 @@
             },
             {
               "name": "Arcane Meditation",
-              "rank": 3,
+              "rank": 1,
               "maxRank": 3
             }
           ]
         },
         {
           "name": "Fire",
-          "points": 31,
+          "points": 32,
           "talents": [
+            {
+              "name": "Incineration",
+              "rank": 5,
+              "maxRank": 5
+            },
             {
               "name": "Accelerant",
               "rank": 5,
@@ -4391,11 +4420,6 @@
               "name": "Ignite",
               "rank": 5,
               "maxRank": 5
-            },
-            {
-              "name": "Burning Soul",
-              "rank": 3,
-              "maxRank": 3
             },
             {
               "name": "Pyroblast",
@@ -4428,11 +4452,6 @@
               "maxRank": 3
             },
             {
-              "name": "Blast Wave",
-              "rank": 1,
-              "maxRank": 1
-            },
-            {
               "name": "Fire Power",
               "rank": 3,
               "maxRank": 3
@@ -4446,11 +4465,11 @@
         },
         {
           "name": "Frost",
-          "points": 2,
+          "points": 3,
           "talents": [
             {
               "name": "Precision",
-              "rank": 2,
+              "rank": 3,
               "maxRank": 3
             }
           ]
@@ -4458,13 +4477,8 @@
       ],
       "talents": [
         {
-          "name": "Wand Specialization",
-          "rank": 2,
-          "maxRank": 2
-        },
-        {
           "name": "Improved Channeling",
-          "rank": 3,
+          "rank": 5,
           "maxRank": 5
         },
         {
@@ -4489,8 +4503,13 @@
         },
         {
           "name": "Arcane Meditation",
-          "rank": 3,
+          "rank": 1,
           "maxRank": 3
+        },
+        {
+          "name": "Incineration",
+          "rank": 5,
+          "maxRank": 5
         },
         {
           "name": "Accelerant",
@@ -4501,11 +4520,6 @@
           "name": "Ignite",
           "rank": 5,
           "maxRank": 5
-        },
-        {
-          "name": "Burning Soul",
-          "rank": 3,
-          "maxRank": 3
         },
         {
           "name": "Pyroblast",
@@ -4538,11 +4552,6 @@
           "maxRank": 3
         },
         {
-          "name": "Blast Wave",
-          "rank": 1,
-          "maxRank": 1
-        },
-        {
           "name": "Fire Power",
           "rank": 3,
           "maxRank": 3
@@ -4554,7 +4563,7 @@
         },
         {
           "name": "Precision",
-          "rank": 2,
+          "rank": 3,
           "maxRank": 3
         }
       ],
@@ -4578,7 +4587,7 @@
     },
     "mage:frost": {
       "label": "Frost Mage",
-      "url": "https://talentsforever.com/mage/60/2302052001003--052530001101331251-12",
+      "url": "https://talentsforever.com/mage/60/2032250100003--053500001121331251-12",
       "className": "mage",
       "spec": "frost",
       "split": "18/0/33",
@@ -4594,12 +4603,17 @@
               "maxRank": 2
             },
             {
-              "name": "Improved Channeling",
+              "name": "Arcane Resilience",
               "rank": 3,
-              "maxRank": 5
+              "maxRank": 3
             },
             {
               "name": "Arcane Subtlety",
+              "rank": 2,
+              "maxRank": 2
+            },
+            {
+              "name": "Magic Absorption",
               "rank": 2,
               "maxRank": 2
             },
@@ -4609,14 +4623,9 @@
               "maxRank": 5
             },
             {
-              "name": "Missile Barrage",
-              "rank": 2,
-              "maxRank": 2
-            },
-            {
-              "name": "Arcane Blast",
+              "name": "Arcane Geometry",
               "rank": 1,
-              "maxRank": 1
+              "maxRank": 2
             },
             {
               "name": "Arcane Meditation",
@@ -4641,18 +4650,13 @@
             },
             {
               "name": "Precision",
-              "rank": 2,
+              "rank": 3,
               "maxRank": 3
             },
             {
               "name": "Ice Shards",
               "rank": 5,
               "maxRank": 5
-            },
-            {
-              "name": "Frostbite",
-              "rank": 3,
-              "maxRank": 3
             },
             {
               "name": "Improved Blizzard",
@@ -4663,6 +4667,11 @@
               "name": "Ice Lance",
               "rank": 1,
               "maxRank": 1
+            },
+            {
+              "name": "Arctic Reach",
+              "rank": 2,
+              "maxRank": 2
             },
             {
               "name": "Ice Block",
@@ -4709,12 +4718,17 @@
           "maxRank": 2
         },
         {
-          "name": "Improved Channeling",
+          "name": "Arcane Resilience",
           "rank": 3,
-          "maxRank": 5
+          "maxRank": 3
         },
         {
           "name": "Arcane Subtlety",
+          "rank": 2,
+          "maxRank": 2
+        },
+        {
+          "name": "Magic Absorption",
           "rank": 2,
           "maxRank": 2
         },
@@ -4724,14 +4738,9 @@
           "maxRank": 5
         },
         {
-          "name": "Missile Barrage",
-          "rank": 2,
-          "maxRank": 2
-        },
-        {
-          "name": "Arcane Blast",
+          "name": "Arcane Geometry",
           "rank": 1,
-          "maxRank": 1
+          "maxRank": 2
         },
         {
           "name": "Arcane Meditation",
@@ -4745,18 +4754,13 @@
         },
         {
           "name": "Precision",
-          "rank": 2,
+          "rank": 3,
           "maxRank": 3
         },
         {
           "name": "Ice Shards",
           "rank": 5,
           "maxRank": 5
-        },
-        {
-          "name": "Frostbite",
-          "rank": 3,
-          "maxRank": 3
         },
         {
           "name": "Improved Blizzard",
@@ -4767,6 +4771,11 @@
           "name": "Ice Lance",
           "rank": 1,
           "maxRank": 1
+        },
+        {
+          "name": "Arctic Reach",
+          "rank": 2,
+          "maxRank": 2
         },
         {
           "name": "Ice Block",
@@ -4823,16 +4832,21 @@
     },
     "warlock:affliction": {
       "label": "Affliction Warlock",
-      "url": "https://talentsforever.com/warlock/60/05500320035201351-0050203001--12",
+      "url": "https://talentsforever.com/warlock/60/25500020135201351-0050203001-05-12",
       "className": "warlock",
       "spec": "affliction",
-      "split": "35/11/0",
-      "totalPoints": 46,
+      "split": "35/11/5",
+      "totalPoints": 51,
       "trees": [
         {
           "name": "Affliction",
           "points": 35,
           "talents": [
+            {
+              "name": "Improved Life Tap",
+              "rank": 2,
+              "maxRank": 2
+            },
             {
               "name": "Suppression",
               "rank": 5,
@@ -4844,14 +4858,14 @@
               "maxRank": 5
             },
             {
-              "name": "Improved Drains",
-              "rank": 3,
-              "maxRank": 3
-            },
-            {
               "name": "Improved Bane of Agony",
               "rank": 2,
               "maxRank": 2
+            },
+            {
+              "name": "Amplify Curse",
+              "rank": 1,
+              "maxRank": 1
             },
             {
               "name": "Pandemic",
@@ -4918,11 +4932,22 @@
         },
         {
           "name": "Destruction",
-          "points": 0,
-          "talents": []
+          "points": 5,
+          "talents": [
+            {
+              "name": "Improved Shadow Bolt",
+              "rank": 5,
+              "maxRank": 5
+            }
+          ]
         }
       ],
       "talents": [
+        {
+          "name": "Improved Life Tap",
+          "rank": 2,
+          "maxRank": 2
+        },
         {
           "name": "Suppression",
           "rank": 5,
@@ -4934,14 +4959,14 @@
           "maxRank": 5
         },
         {
-          "name": "Improved Drains",
-          "rank": 3,
-          "maxRank": 3
-        },
-        {
           "name": "Improved Bane of Agony",
           "rank": 2,
           "maxRank": 2
+        },
+        {
+          "name": "Amplify Curse",
+          "rank": 1,
+          "maxRank": 1
         },
         {
           "name": "Pandemic",
@@ -4997,6 +5022,11 @@
           "name": "Demonic Sacrifice",
           "rank": 1,
           "maxRank": 1
+        },
+        {
+          "name": "Improved Shadow Bolt",
+          "rank": 5,
+          "maxRank": 5
         }
       ],
       "rotation": {
@@ -5020,7 +5050,7 @@
     },
     "warlock:demonology": {
       "label": "Demonology Warlock",
-      "url": "https://talentsforever.com/warlock/60/011-0005003231220301351-0550005003-12",
+      "url": "https://talentsforever.com/warlock/60/011-0305003201220301351-0050055003-12",
       "className": "warlock",
       "spec": "demonology",
       "split": "2/31/18",
@@ -5047,6 +5077,11 @@
           "points": 31,
           "talents": [
             {
+              "name": "Improved Imp",
+              "rank": 3,
+              "maxRank": 3
+            },
+            {
               "name": "Unholy Power",
               "rank": 5,
               "maxRank": 5
@@ -5060,11 +5095,6 @@
               "name": "Demonic Energies",
               "rank": 2,
               "maxRank": 2
-            },
-            {
-              "name": "Improved Sayaad",
-              "rank": 3,
-              "maxRank": 3
             },
             {
               "name": "Demonic Sacrifice",
@@ -5113,12 +5143,12 @@
           "points": 18,
           "talents": [
             {
-              "name": "Improved Shadow Bolt",
+              "name": "Bane",
               "rank": 5,
               "maxRank": 5
             },
             {
-              "name": "Bane",
+              "name": "Aftermath",
               "rank": 5,
               "maxRank": 5
             },
@@ -5147,6 +5177,11 @@
           "maxRank": 5
         },
         {
+          "name": "Improved Imp",
+          "rank": 3,
+          "maxRank": 3
+        },
+        {
           "name": "Unholy Power",
           "rank": 5,
           "maxRank": 5
@@ -5160,11 +5195,6 @@
           "name": "Demonic Energies",
           "rank": 2,
           "maxRank": 2
-        },
-        {
-          "name": "Improved Sayaad",
-          "rank": 3,
-          "maxRank": 3
         },
         {
           "name": "Demonic Sacrifice",
@@ -5207,12 +5237,12 @@
           "maxRank": 1
         },
         {
-          "name": "Improved Shadow Bolt",
+          "name": "Bane",
           "rank": 5,
           "maxRank": 5
         },
         {
-          "name": "Bane",
+          "name": "Aftermath",
           "rank": 5,
           "maxRank": 5
         },
@@ -5248,58 +5278,57 @@
     },
     "warlock:destruction": {
       "label": "Destruction Warlock",
-      "url": "https://talentsforever.com/warlock/60/05-0050203001-2050355103101351-12",
+      "url": "https://talentsforever.com/warlock/60/2550002013--0050355103101351-12",
       "className": "warlock",
       "spec": "destruction",
-      "split": "5/11/35",
+      "split": "18/0/33",
       "totalPoints": 51,
       "trees": [
         {
           "name": "Affliction",
-          "points": 5,
+          "points": 18,
           "talents": [
+            {
+              "name": "Improved Life Tap",
+              "rank": 2,
+              "maxRank": 2
+            },
             {
               "name": "Suppression",
               "rank": 5,
               "maxRank": 5
+            },
+            {
+              "name": "Improved Corruption",
+              "rank": 5,
+              "maxRank": 5
+            },
+            {
+              "name": "Improved Bane of Agony",
+              "rank": 2,
+              "maxRank": 2
+            },
+            {
+              "name": "Amplify Curse",
+              "rank": 1,
+              "maxRank": 1
+            },
+            {
+              "name": "Pandemic",
+              "rank": 3,
+              "maxRank": 3
             }
           ]
         },
         {
           "name": "Demonology",
-          "points": 11,
-          "talents": [
-            {
-              "name": "Demonic Embrace",
-              "rank": 5,
-              "maxRank": 5
-            },
-            {
-              "name": "Demonic Aegis",
-              "rank": 2,
-              "maxRank": 2
-            },
-            {
-              "name": "Fel Vitality",
-              "rank": 3,
-              "maxRank": 3
-            },
-            {
-              "name": "Demonic Sacrifice",
-              "rank": 1,
-              "maxRank": 1
-            }
-          ]
+          "points": 0,
+          "talents": []
         },
         {
           "name": "Destruction",
-          "points": 35,
+          "points": 33,
           "talents": [
-            {
-              "name": "Destructive Reach",
-              "rank": 2,
-              "maxRank": 2
-            },
             {
               "name": "Bane",
               "rank": 5,
@@ -5360,34 +5389,34 @@
       ],
       "talents": [
         {
+          "name": "Improved Life Tap",
+          "rank": 2,
+          "maxRank": 2
+        },
+        {
           "name": "Suppression",
           "rank": 5,
           "maxRank": 5
         },
         {
-          "name": "Demonic Embrace",
+          "name": "Improved Corruption",
           "rank": 5,
           "maxRank": 5
         },
         {
-          "name": "Demonic Aegis",
+          "name": "Improved Bane of Agony",
           "rank": 2,
           "maxRank": 2
         },
         {
-          "name": "Fel Vitality",
-          "rank": 3,
-          "maxRank": 3
-        },
-        {
-          "name": "Demonic Sacrifice",
+          "name": "Amplify Curse",
           "rank": 1,
           "maxRank": 1
         },
         {
-          "name": "Destructive Reach",
-          "rank": 2,
-          "maxRank": 2
+          "name": "Pandemic",
+          "rank": 3,
+          "maxRank": 3
         },
         {
           "name": "Bane",
@@ -5681,25 +5710,20 @@
     },
     "druid:feral-dps": {
       "label": "Feral Dps Druid",
-      "url": "https://talentsforever.com/druid/60/05102201-0520210212301212-05531001001-12",
+      "url": "https://talentsforever.com/druid/60/050022-55000032023012125001-055-12",
       "className": "druid",
       "spec": "feral-dps",
-      "split": "11/24/16",
+      "split": "9/32/10",
       "totalPoints": 51,
       "trees": [
         {
           "name": "Balance",
-          "points": 11,
+          "points": 9,
           "talents": [
             {
               "name": "Genesis",
               "rank": 5,
               "maxRank": 5
-            },
-            {
-              "name": "Moonglow",
-              "rank": 1,
-              "maxRank": 3
             },
             {
               "name": "Nature's Majesty",
@@ -5710,47 +5734,32 @@
               "name": "Nature's Reach",
               "rank": 2,
               "maxRank": 2
-            },
-            {
-              "name": "Nature's Splendor",
-              "rank": 1,
-              "maxRank": 1
             }
           ]
         },
         {
           "name": "Feral Combat",
-          "points": 24,
+          "points": 32,
           "talents": [
+            {
+              "name": "Ferocity",
+              "rank": 5,
+              "maxRank": 5
+            },
             {
               "name": "Furor",
               "rank": 5,
               "maxRank": 5
             },
             {
-              "name": "Feral Swiftness",
-              "rank": 2,
-              "maxRank": 2
-            },
-            {
-              "name": "Brutal Impact",
-              "rank": 2,
-              "maxRank": 2
-            },
-            {
-              "name": "Thick Hide",
-              "rank": 1,
+              "name": "Shredding Attacks",
+              "rank": 3,
               "maxRank": 3
             },
             {
               "name": "Savage Fury",
               "rank": 2,
               "maxRank": 2
-            },
-            {
-              "name": "Feral Charge",
-              "rank": 1,
-              "maxRank": 1
             },
             {
               "name": "Sharpened Claws",
@@ -5781,12 +5790,22 @@
               "name": "Natural Instinct",
               "rank": 2,
               "maxRank": 2
+            },
+            {
+              "name": "Rend and Tear",
+              "rank": 5,
+              "maxRank": 5
+            },
+            {
+              "name": "Shifting Power",
+              "rank": 1,
+              "maxRank": 1
             }
           ]
         },
         {
           "name": "Restoration",
-          "points": 16,
+          "points": 10,
           "talents": [
             {
               "name": "Heart of the Wild",
@@ -5797,26 +5816,6 @@
               "name": "Naturalist",
               "rank": 5,
               "maxRank": 5
-            },
-            {
-              "name": "Reflection",
-              "rank": 3,
-              "maxRank": 3
-            },
-            {
-              "name": "Natural Shapeshifter",
-              "rank": 1,
-              "maxRank": 3
-            },
-            {
-              "name": "Bloom",
-              "rank": 1,
-              "maxRank": 1
-            },
-            {
-              "name": "Swiftmend",
-              "rank": 1,
-              "maxRank": 1
             }
           ]
         }
@@ -5826,11 +5825,6 @@
           "name": "Genesis",
           "rank": 5,
           "maxRank": 5
-        },
-        {
-          "name": "Moonglow",
-          "rank": 1,
-          "maxRank": 3
         },
         {
           "name": "Nature's Majesty",
@@ -5843,9 +5837,9 @@
           "maxRank": 2
         },
         {
-          "name": "Nature's Splendor",
-          "rank": 1,
-          "maxRank": 1
+          "name": "Ferocity",
+          "rank": 5,
+          "maxRank": 5
         },
         {
           "name": "Furor",
@@ -5853,29 +5847,14 @@
           "maxRank": 5
         },
         {
-          "name": "Feral Swiftness",
-          "rank": 2,
-          "maxRank": 2
-        },
-        {
-          "name": "Brutal Impact",
-          "rank": 2,
-          "maxRank": 2
-        },
-        {
-          "name": "Thick Hide",
-          "rank": 1,
+          "name": "Shredding Attacks",
+          "rank": 3,
           "maxRank": 3
         },
         {
           "name": "Savage Fury",
           "rank": 2,
           "maxRank": 2
-        },
-        {
-          "name": "Feral Charge",
-          "rank": 1,
-          "maxRank": 1
         },
         {
           "name": "Sharpened Claws",
@@ -5908,6 +5887,16 @@
           "maxRank": 2
         },
         {
+          "name": "Rend and Tear",
+          "rank": 5,
+          "maxRank": 5
+        },
+        {
+          "name": "Shifting Power",
+          "rank": 1,
+          "maxRank": 1
+        },
+        {
           "name": "Heart of the Wild",
           "rank": 5,
           "maxRank": 5
@@ -5916,26 +5905,6 @@
           "name": "Naturalist",
           "rank": 5,
           "maxRank": 5
-        },
-        {
-          "name": "Reflection",
-          "rank": 3,
-          "maxRank": 3
-        },
-        {
-          "name": "Natural Shapeshifter",
-          "rank": 1,
-          "maxRank": 3
-        },
-        {
-          "name": "Bloom",
-          "rank": 1,
-          "maxRank": 1
-        },
-        {
-          "name": "Swiftmend",
-          "rank": 1,
-          "maxRank": 1
         }
       ],
       "rotation": {
@@ -5959,25 +5928,20 @@
     },
     "druid:feral-tank": {
       "label": "Feral Tank Druid",
-      "url": "https://talentsforever.com/druid/60/05102201-0520210212301212-05531001001-12",
+      "url": "https://talentsforever.com/druid/60/050022-55000032023012125001-055-12",
       "className": "druid",
       "spec": "feral-tank",
-      "split": "11/24/16",
+      "split": "9/32/10",
       "totalPoints": 51,
       "trees": [
         {
           "name": "Balance",
-          "points": 11,
+          "points": 9,
           "talents": [
             {
               "name": "Genesis",
               "rank": 5,
               "maxRank": 5
-            },
-            {
-              "name": "Moonglow",
-              "rank": 1,
-              "maxRank": 3
             },
             {
               "name": "Nature's Majesty",
@@ -5988,47 +5952,32 @@
               "name": "Nature's Reach",
               "rank": 2,
               "maxRank": 2
-            },
-            {
-              "name": "Nature's Splendor",
-              "rank": 1,
-              "maxRank": 1
             }
           ]
         },
         {
           "name": "Feral Combat",
-          "points": 24,
+          "points": 32,
           "talents": [
+            {
+              "name": "Ferocity",
+              "rank": 5,
+              "maxRank": 5
+            },
             {
               "name": "Furor",
               "rank": 5,
               "maxRank": 5
             },
             {
-              "name": "Feral Swiftness",
-              "rank": 2,
-              "maxRank": 2
-            },
-            {
-              "name": "Brutal Impact",
-              "rank": 2,
-              "maxRank": 2
-            },
-            {
-              "name": "Thick Hide",
-              "rank": 1,
+              "name": "Shredding Attacks",
+              "rank": 3,
               "maxRank": 3
             },
             {
               "name": "Savage Fury",
               "rank": 2,
               "maxRank": 2
-            },
-            {
-              "name": "Feral Charge",
-              "rank": 1,
-              "maxRank": 1
             },
             {
               "name": "Sharpened Claws",
@@ -6059,12 +6008,22 @@
               "name": "Natural Instinct",
               "rank": 2,
               "maxRank": 2
+            },
+            {
+              "name": "Rend and Tear",
+              "rank": 5,
+              "maxRank": 5
+            },
+            {
+              "name": "Shifting Power",
+              "rank": 1,
+              "maxRank": 1
             }
           ]
         },
         {
           "name": "Restoration",
-          "points": 16,
+          "points": 10,
           "talents": [
             {
               "name": "Heart of the Wild",
@@ -6075,26 +6034,6 @@
               "name": "Naturalist",
               "rank": 5,
               "maxRank": 5
-            },
-            {
-              "name": "Reflection",
-              "rank": 3,
-              "maxRank": 3
-            },
-            {
-              "name": "Natural Shapeshifter",
-              "rank": 1,
-              "maxRank": 3
-            },
-            {
-              "name": "Bloom",
-              "rank": 1,
-              "maxRank": 1
-            },
-            {
-              "name": "Swiftmend",
-              "rank": 1,
-              "maxRank": 1
             }
           ]
         }
@@ -6104,11 +6043,6 @@
           "name": "Genesis",
           "rank": 5,
           "maxRank": 5
-        },
-        {
-          "name": "Moonglow",
-          "rank": 1,
-          "maxRank": 3
         },
         {
           "name": "Nature's Majesty",
@@ -6121,9 +6055,9 @@
           "maxRank": 2
         },
         {
-          "name": "Nature's Splendor",
-          "rank": 1,
-          "maxRank": 1
+          "name": "Ferocity",
+          "rank": 5,
+          "maxRank": 5
         },
         {
           "name": "Furor",
@@ -6131,29 +6065,14 @@
           "maxRank": 5
         },
         {
-          "name": "Feral Swiftness",
-          "rank": 2,
-          "maxRank": 2
-        },
-        {
-          "name": "Brutal Impact",
-          "rank": 2,
-          "maxRank": 2
-        },
-        {
-          "name": "Thick Hide",
-          "rank": 1,
+          "name": "Shredding Attacks",
+          "rank": 3,
           "maxRank": 3
         },
         {
           "name": "Savage Fury",
           "rank": 2,
           "maxRank": 2
-        },
-        {
-          "name": "Feral Charge",
-          "rank": 1,
-          "maxRank": 1
         },
         {
           "name": "Sharpened Claws",
@@ -6186,6 +6105,16 @@
           "maxRank": 2
         },
         {
+          "name": "Rend and Tear",
+          "rank": 5,
+          "maxRank": 5
+        },
+        {
+          "name": "Shifting Power",
+          "rank": 1,
+          "maxRank": 1
+        },
+        {
           "name": "Heart of the Wild",
           "rank": 5,
           "maxRank": 5
@@ -6194,26 +6123,6 @@
           "name": "Naturalist",
           "rank": 5,
           "maxRank": 5
-        },
-        {
-          "name": "Reflection",
-          "rank": 3,
-          "maxRank": 3
-        },
-        {
-          "name": "Natural Shapeshifter",
-          "rank": 1,
-          "maxRank": 3
-        },
-        {
-          "name": "Bloom",
-          "rank": 1,
-          "maxRank": 1
-        },
-        {
-          "name": "Swiftmend",
-          "rank": 1,
-          "maxRank": 1
         }
       ],
       "rotation": {
@@ -6238,21 +6147,16 @@
     },
     "druid:restoration": {
       "label": "Restoration Druid",
-      "url": "https://talentsforever.com/druid/60/4532220110001--055300310311305-12",
+      "url": "https://talentsforever.com/druid/60/05302001--5553005103113251-12",
       "className": "druid",
       "spec": "restoration",
-      "split": "21/0/30",
+      "split": "11/0/40",
       "totalPoints": 51,
       "trees": [
         {
           "name": "Balance",
-          "points": 21,
+          "points": 11,
           "talents": [
-            {
-              "name": "Starlight Wrath",
-              "rank": 4,
-              "maxRank": 5
-            },
             {
               "name": "Genesis",
               "rank": 5,
@@ -6264,32 +6168,12 @@
               "maxRank": 3
             },
             {
-              "name": "Moon and Stars",
-              "rank": 2,
-              "maxRank": 2
-            },
-            {
               "name": "Nature's Majesty",
               "rank": 2,
               "maxRank": 2
             },
             {
-              "name": "Nature's Reach",
-              "rank": 2,
-              "maxRank": 2
-            },
-            {
               "name": "Nature's Splendor",
-              "rank": 1,
-              "maxRank": 1
-            },
-            {
-              "name": "Insect Swarm",
-              "rank": 1,
-              "maxRank": 1
-            },
-            {
-              "name": "Nature's Grace",
               "rank": 1,
               "maxRank": 1
             }
@@ -6302,8 +6186,13 @@
         },
         {
           "name": "Restoration",
-          "points": 30,
+          "points": 40,
           "talents": [
+            {
+              "name": "Nature's Focus",
+              "rank": 5,
+              "maxRank": 5
+            },
             {
               "name": "Heart of the Wild",
               "rank": 5,
@@ -6321,7 +6210,7 @@
             },
             {
               "name": "Gift of Nature",
-              "rank": 3,
+              "rank": 5,
               "maxRank": 5
             },
             {
@@ -6350,19 +6239,24 @@
               "maxRank": 3
             },
             {
+              "name": "Improved Tranquility",
+              "rank": 2,
+              "maxRank": 2
+            },
+            {
               "name": "Improved Regrowth",
               "rank": 5,
               "maxRank": 5
+            },
+            {
+              "name": "Wild Growth",
+              "rank": 1,
+              "maxRank": 1
             }
           ]
         }
       ],
       "talents": [
-        {
-          "name": "Starlight Wrath",
-          "rank": 4,
-          "maxRank": 5
-        },
         {
           "name": "Genesis",
           "rank": 5,
@@ -6374,17 +6268,7 @@
           "maxRank": 3
         },
         {
-          "name": "Moon and Stars",
-          "rank": 2,
-          "maxRank": 2
-        },
-        {
           "name": "Nature's Majesty",
-          "rank": 2,
-          "maxRank": 2
-        },
-        {
-          "name": "Nature's Reach",
           "rank": 2,
           "maxRank": 2
         },
@@ -6394,14 +6278,9 @@
           "maxRank": 1
         },
         {
-          "name": "Insect Swarm",
-          "rank": 1,
-          "maxRank": 1
-        },
-        {
-          "name": "Nature's Grace",
-          "rank": 1,
-          "maxRank": 1
+          "name": "Nature's Focus",
+          "rank": 5,
+          "maxRank": 5
         },
         {
           "name": "Heart of the Wild",
@@ -6420,7 +6299,7 @@
         },
         {
           "name": "Gift of Nature",
-          "rank": 3,
+          "rank": 5,
           "maxRank": 5
         },
         {
@@ -6449,9 +6328,19 @@
           "maxRank": 3
         },
         {
+          "name": "Improved Tranquility",
+          "rank": 2,
+          "maxRank": 2
+        },
+        {
           "name": "Improved Regrowth",
           "rank": 5,
           "maxRank": 5
+        },
+        {
+          "name": "Wild Growth",
+          "rank": 1,
+          "maxRank": 1
         }
       ],
       "rotation": {

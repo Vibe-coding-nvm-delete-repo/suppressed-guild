@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-16T15:39:31.740Z",
+  "fetchedAt": "2026-12-22T13:59:43.324Z",
   "source": "https://foreverarmoury.com",
   "apiBase": "https://forever-armory-api.jack-taylor1809.workers.dev",
   "totalPlayers": 19,
@@ -18,8 +18,8 @@
       "server": "pvp",
       "armoryUrl": "https://foreverarmoury.com/armoury?q=tatertot-surprise&region=us",
       "apiUrl": "https://forever-armory-api.jack-taylor1809.workers.dev/api/character?q=Tatertot%20Surprise&region=us",
-      "armoryFetchedAt": 1797435569646,
-      "lastLogin": 1797394860000,
+      "armoryFetchedAt": 1797947975072,
+      "lastLogin": 1797884731000,
       "armory": {
         "blizzardId": 9930466,
         "name": "Tatertot Surprise",
@@ -34,8 +34,8 @@
         "guild": "Suppressed",
         "guildSlug": "suppressed",
         "slug": "tatertot-surprise",
-        "lastLogin": 1797394860000,
-        "fetchedAt": 1797435569646,
+        "lastLogin": 1797884731000,
+        "fetchedAt": 1797947975072,
         "region": "us",
         "server": "pvp",
         "avatar": "https://render.worldofwarcraft.com/forever-us/character/6922/226/9930466-avatar.jpg",
@@ -616,8 +616,8 @@
             "quality": "EPIC",
             "ilvl": null,
             "icon": null,
-            "enchant": null,
-            "enchantId": null,
+            "enchant": "+5 All Resistances",
+            "enchantId": 1888,
             "socketBonus": null,
             "armor": 50,
             "itemClass": "Armor",
@@ -1130,7 +1130,7 @@
           }
         },
         "barrowDeeps": {
-          "clearedCount": 0,
+          "clearedCount": 7,
           "total": 8
         }
       }
@@ -1148,8 +1148,8 @@
       "server": "pvp",
       "armoryUrl": "https://foreverarmoury.com/armoury?q=mekree-theking&region=us",
       "apiUrl": "https://forever-armory-api.jack-taylor1809.workers.dev/api/character?q=Mekree%20Theking&region=us",
-      "armoryFetchedAt": 1797435569801,
-      "lastLogin": 1797401204000,
+      "armoryFetchedAt": 1797947974914,
+      "lastLogin": 1797912436000,
       "armory": {
         "blizzardId": 5369720,
         "name": "Mekree Theking",
@@ -1164,12 +1164,12 @@
         "guild": "Suppressed",
         "guildSlug": "suppressed",
         "slug": "mekree-theking",
-        "lastLogin": 1797401204000,
-        "fetchedAt": 1797435569801,
+        "lastLogin": 1797912436000,
+        "fetchedAt": 1797947974914,
         "region": "us",
         "server": "pvp",
         "avatar": "https://render.worldofwarcraft.com/forever-us/character/6924/120/5369720-avatar.jpg",
-        "averageIlvl": 60.6,
+        "averageIlvl": 60.8,
         "gearscore": null,
         "items": [
           {
@@ -1623,11 +1623,11 @@
             "slot": "TRINKET_1",
             "slotName": "Trinket 1",
             "inventoryType": "TRINKET",
-            "id": 11815,
-            "name": "Hand of Justice",
+            "id": 13209,
+            "name": "Seal of the Dawn",
             "quality": "RARE",
-            "ilvl": 58,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133434.jpg",
+            "ilvl": 61,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133612.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
@@ -1636,17 +1636,10 @@
             "itemSubclass": "Miscellaneous",
             "weaponDps": null,
             "weaponSpeed": null,
-            "stats": [
-              {
-                "type": "ATTACK_POWER",
-                "name": "Attack Power",
-                "value": 12,
-                "display": "+12 Attack Power"
-              }
-            ],
+            "stats": [],
             "spells": [
               {
-                "description": "Equip: 1% chance on Melee hit to gain 1 extra attack. Attacks against Dwarves are 3 times as likely to activate this effect."
+                "description": "Equip: +78 Attack Power against Undead.  Allows the acquisition of Scourgestones on behalf of the Argent Dawn."
               }
             ]
           },
@@ -1756,10 +1749,10 @@
           {
             "slot": "OFF_HAND",
             "slotName": "Off Hand",
-            "inventoryType": "WEAPONOFFHAND",
-            "id": 18392,
-            "name": "Distracting Dagger",
-            "quality": "RARE",
+            "inventoryType": "WEAPON",
+            "id": 278670,
+            "name": "Edge of Obsession",
+            "quality": "EPIC",
             "ilvl": null,
             "icon": null,
             "enchant": "Crusader",
@@ -1768,26 +1761,26 @@
             "armor": 0,
             "itemClass": "Weapon",
             "itemSubclass": "Dagger",
-            "weaponDps": 40.76923,
-            "weaponSpeed": 1.3,
+            "weaponDps": 51.666664,
+            "weaponSpeed": 1.8,
             "stats": [
               {
                 "type": "AGILITY",
                 "name": "Agility",
-                "value": 3,
-                "display": "+3 Agility"
+                "value": 14,
+                "display": "+14 Agility"
               },
               {
-                "type": "EXPERTISE_RATING",
-                "name": "Expertise",
-                "value": 5,
-                "display": "+5 Expertise"
+                "type": "STAMINA",
+                "name": "Stamina",
+                "value": 6,
+                "display": "+6 Stamina"
               },
               {
-                "type": "BONUS_STAT_DAGGERS_SKILL,",
-                "name": "Daggers Skill",
-                "value": 1,
-                "display": "+1 Daggers Skill"
+                "type": "BONUS_STAT_ATTACK_POWER_VS_DEMON,",
+                "name": "Attack Power Vs Demons",
+                "value": 33,
+                "display": "+33 Attack Power Vs Demons"
               }
             ],
             "spells": []
@@ -1863,7 +1856,7 @@
       },
       "talents": [
         {
-          "active": false,
+          "active": true,
           "trees": [
             {
               "name": "Assassination",
@@ -1938,7 +1931,7 @@
                 {
                   "id": 145370,
                   "name": "Lightning Reflexes",
-                  "rank": 1,
+                  "rank": 2,
                   "description": null
                 },
                 {
@@ -1966,15 +1959,15 @@
                   "description": null
                 },
                 {
-                  "id": 138268,
-                  "name": "Flawless Execution",
-                  "rank": 1,
+                  "id": 135263,
+                  "name": "Improved Kick",
+                  "rank": 2,
                   "description": null
                 },
                 {
-                  "id": 135256,
-                  "name": "Weapon Expertise",
-                  "rank": 2,
+                  "id": 138268,
+                  "name": "Flawless Execution",
+                  "rank": 1,
                   "description": null
                 },
                 {
@@ -1992,12 +1985,6 @@
                 {
                   "id": 135258,
                   "name": "Blade Flurry",
-                  "rank": 1,
-                  "description": null
-                },
-                {
-                  "id": 135257,
-                  "name": "Hack and Slash",
                   "rank": 1,
                   "description": null
                 },
@@ -2020,7 +2007,7 @@
           "totalPoints": 51
         },
         {
-          "active": true,
+          "active": false,
           "trees": [
             {
               "name": "Assassination",
@@ -2180,7 +2167,7 @@
       ],
       "bossKills": {
         "hyjal": {
-          "clearedCount": 6,
+          "clearedCount": 10,
           "total": 13,
           "bosses": {
             "bandalar": {
@@ -2196,8 +2183,8 @@
               "kills": 1
             },
             "kathris": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "ancient-of-decay": {
               "killed": true,
@@ -2212,16 +2199,16 @@
               "kills": 1
             },
             "anara": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "elder-minderel": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "tracker-stillwind": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "council-of-thorns": {
               "killed": false,
@@ -2238,7 +2225,7 @@
           }
         },
         "barrowDeeps": {
-          "clearedCount": 5,
+          "clearedCount": 7,
           "total": 8
         }
       }
@@ -2256,8 +2243,8 @@
       "server": "pvp",
       "armoryUrl": "https://foreverarmoury.com/armoury?q=lodie-thunderbeard&region=us",
       "apiUrl": "https://forever-armory-api.jack-taylor1809.workers.dev/api/character?q=Lodie%20Thunderbeard&region=us",
-      "armoryFetchedAt": 1797435569645,
-      "lastLogin": 1797429713000,
+      "armoryFetchedAt": 1797947974729,
+      "lastLogin": 1797921919000,
       "armory": {
         "blizzardId": 6368352,
         "name": "Lodie Thunderbeard",
@@ -2272,12 +2259,12 @@
         "guild": "Suppressed",
         "guildSlug": "suppressed",
         "slug": "lodie-thunderbeard",
-        "lastLogin": 1797429713000,
-        "fetchedAt": 1797435569645,
+        "lastLogin": 1797921919000,
+        "fetchedAt": 1797947974729,
         "region": "us",
         "server": "pvp",
         "avatar": "https://render.worldofwarcraft.com/forever-us/character/6800/96/6368352-avatar.jpg",
-        "averageIlvl": 61.2,
+        "averageIlvl": 62.7,
         "gearscore": null,
         "items": [
           {
@@ -2385,8 +2372,8 @@
             "quality": "RARE",
             "ilvl": 61,
             "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/135041.jpg",
-            "enchant": null,
-            "enchantId": null,
+            "enchant": "+5 Nature Resistance",
+            "enchantId": 2486,
             "socketBonus": null,
             "armor": 129,
             "itemClass": "Armor",
@@ -2748,11 +2735,11 @@
             "slot": "FINGER_2",
             "slotName": "Ring 2",
             "inventoryType": "FINGER",
-            "id": 17713,
-            "name": "Blackstone Ring",
+            "id": 275972,
+            "name": "Tracker's Signet of Ferocity",
             "quality": "RARE",
-            "ilvl": 54,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133359.jpg",
+            "ilvl": 68,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133367.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
@@ -2765,8 +2752,8 @@
               {
                 "type": "STAMINA",
                 "name": "Stamina",
-                "value": 6,
-                "display": "+6 Stamina"
+                "value": 11,
+                "display": "+11 Stamina"
               },
               {
                 "type": "HIT_RATING",
@@ -2777,8 +2764,8 @@
               {
                 "type": "ATTACK_POWER",
                 "name": "Attack Power",
-                "value": 20,
-                "display": "+20 Attack Power"
+                "value": 24,
+                "display": "+24 Attack Power"
               }
             ],
             "spells": []
@@ -2818,11 +2805,11 @@
             "slot": "TRINKET_2",
             "slotName": "Trinket 2",
             "inventoryType": "TRINKET",
-            "id": 11122,
-            "name": "Carrot on a Stick",
+            "id": 260205,
+            "name": "Highborne Research Tablet",
             "quality": "UNCOMMON",
-            "ilvl": 50,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/134010.jpg",
+            "ilvl": 55,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/134464.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
@@ -2834,7 +2821,7 @@
             "stats": [],
             "spells": [
               {
-                "description": "Equip: Increases mount speed by 3%."
+                "description": "Equip: Chance on hit to deal 69 to 81 Arcane damage. Deals 2 times as much damage to Naga and Satyrs."
               }
             ]
           },
@@ -2888,7 +2875,7 @@
             "icon": null,
             "enchant": "+65 Spell Power",
             "enchantId": 7662,
-            "socketBonus": "Windfury 4",
+            "socketBonus": null,
             "armor": 0,
             "itemClass": "Weapon",
             "itemSubclass": "Mace",
@@ -3241,7 +3228,7 @@
       ],
       "bossKills": {
         "hyjal": {
-          "clearedCount": 6,
+          "clearedCount": 10,
           "total": 13,
           "bosses": {
             "bandalar": {
@@ -3257,8 +3244,8 @@
               "kills": 1
             },
             "kathris": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "ancient-of-decay": {
               "killed": true,
@@ -3273,16 +3260,16 @@
               "kills": 1
             },
             "anara": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "elder-minderel": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "tracker-stillwind": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "council-of-thorns": {
               "killed": false,
@@ -3299,7 +3286,7 @@
           }
         },
         "barrowDeeps": {
-          "clearedCount": 5,
+          "clearedCount": 2,
           "total": 8
         }
       }
@@ -3317,8 +3304,8 @@
       "server": "pvp",
       "armoryUrl": "https://foreverarmoury.com/armoury?q=cloud-bane&region=us",
       "apiUrl": "https://forever-armory-api.jack-taylor1809.workers.dev/api/character?q=Cloud%20Bane&region=us",
-      "armoryFetchedAt": 1797435570069,
-      "lastLogin": 1797433761000,
+      "armoryFetchedAt": 1797947976284,
+      "lastLogin": 1797917418000,
       "armory": {
         "blizzardId": 6978336,
         "name": "Cloud Bane",
@@ -3333,12 +3320,12 @@
         "guild": "Suppressed",
         "guildSlug": "suppressed",
         "slug": "cloud-bane",
-        "lastLogin": 1797433761000,
-        "fetchedAt": 1797435570069,
+        "lastLogin": 1797917418000,
+        "fetchedAt": 1797947976284,
         "region": "us",
         "server": "pvp",
         "avatar": "https://render.worldofwarcraft.com/forever-us/character/6934/32/6978336-avatar.jpg",
-        "averageIlvl": 61.5,
+        "averageIlvl": 57.1,
         "gearscore": null,
         "items": [
           {
@@ -3429,15 +3416,15 @@
             "slot": "SHOULDER",
             "slotName": "Shoulders",
             "inventoryType": "SHOULDER",
-            "id": 16701,
-            "name": "Dreadmist Mantle",
+            "id": 18681,
+            "name": "Burial Shawl",
             "quality": "RARE",
-            "ilvl": 60,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133732.jpg",
+            "ilvl": 61,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/135036.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
-            "armor": 64,
+            "armor": 65,
             "itemClass": "Armor",
             "itemSubclass": "Cloth",
             "weaponDps": null,
@@ -3446,20 +3433,20 @@
               {
                 "type": "INTELLECT",
                 "name": "Intellect",
-                "value": 15,
-                "display": "+15 Intellect"
+                "value": 16,
+                "display": "+16 Intellect"
               },
               {
                 "type": "STAMINA",
                 "name": "Stamina",
-                "value": 14,
-                "display": "+14 Stamina"
+                "value": 4,
+                "display": "+4 Stamina"
               },
               {
                 "type": "SPELL_POWER",
                 "name": "Spell Power",
-                "value": 11,
-                "display": "+11 Spell Power"
+                "value": 20,
+                "display": "+20 Spell Power"
               }
             ],
             "spells": []
@@ -3488,15 +3475,15 @@
             "slot": "CHEST",
             "slotName": "Chest",
             "inventoryType": "ROBE",
-            "id": 16700,
-            "name": "Dreadmist Robe",
+            "id": 18385,
+            "name": "Robe of Everlasting Night",
             "quality": "RARE",
-            "ilvl": 63,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132690.jpg",
+            "ilvl": 62,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132692.jpg",
             "enchant": "Spell Power +6 and Armor +40",
             "enchantId": 8492,
             "socketBonus": null,
-            "armor": 89,
+            "armor": 88,
             "itemClass": "Armor",
             "itemSubclass": "Cloth",
             "weaponDps": null,
@@ -3505,26 +3492,32 @@
               {
                 "type": "INTELLECT",
                 "name": "Intellect",
-                "value": 21,
-                "display": "+21 Intellect"
+                "value": 13,
+                "display": "+13 Intellect"
               },
               {
                 "type": "STAMINA",
                 "name": "Stamina",
-                "value": 20,
-                "display": "+20 Stamina"
+                "value": 11,
+                "display": "+11 Stamina"
               },
               {
-                "type": "SPELL_PENETRATION",
-                "name": "Spell Piercing",
-                "value": 3,
-                "display": "+3 Spell Piercing"
+                "type": "SPELL_POWER",
+                "name": "Spell Power",
+                "value": 27,
+                "display": "+27 Spell Power"
+              },
+              {
+                "type": "SHADOW_RESISTANCE",
+                "name": "Shadow Resistance",
+                "value": 7,
+                "display": "+7 Shadow Resistance"
               },
               {
                 "type": "SPIRIT",
                 "name": "Spirit",
-                "value": 10,
-                "display": "+10 Spirit"
+                "value": 5,
+                "display": "+5 Spirit"
               }
             ],
             "spells": []
@@ -3578,15 +3571,15 @@
             "slot": "LEGS",
             "slotName": "Legs",
             "inventoryType": "LEGS",
-            "id": 13170,
-            "name": "Skyshroud Leggings",
-            "quality": "RARE",
-            "ilvl": 60,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/134593.jpg",
-            "enchant": "Spell Power +5 and Armor +32",
-            "enchantId": 8489,
+            "id": 278934,
+            "name": "Dreadspun Legwraps",
+            "quality": "EPIC",
+            "ilvl": null,
+            "icon": null,
+            "enchant": "Spell Power +6 and Armor +40",
+            "enchantId": 8492,
             "socketBonus": null,
-            "armor": 75,
+            "armor": 92,
             "itemClass": "Armor",
             "itemSubclass": "Cloth",
             "weaponDps": null,
@@ -3595,20 +3588,38 @@
               {
                 "type": "INTELLECT",
                 "name": "Intellect",
-                "value": 12,
-                "display": "+12 Intellect"
+                "value": 10,
+                "display": "+10 Intellect"
               },
               {
                 "type": "STAMINA",
                 "name": "Stamina",
-                "value": 11,
-                "display": "+11 Stamina"
+                "value": 20,
+                "display": "+20 Stamina"
+              },
+              {
+                "type": "HIT_RATING",
+                "name": "Hit",
+                "value": 15,
+                "display": "+15 Hit"
+              },
+              {
+                "type": "CRIT_RATING",
+                "name": "Critical Strike",
+                "value": 14,
+                "display": "+14 Critical Strike"
               },
               {
                 "type": "SPELL_POWER",
                 "name": "Spell Power",
-                "value": 30,
-                "display": "+30 Spell Power"
+                "value": 21,
+                "display": "+21 Spell Power"
+              },
+              {
+                "type": "SHADOW_RESISTANCE",
+                "name": "Shadow Resistance",
+                "value": 12,
+                "display": "+12 Shadow Resistance"
               }
             ],
             "spells": []
@@ -3701,15 +3712,15 @@
             "slot": "HANDS",
             "slotName": "Hands",
             "inventoryType": "HAND",
-            "id": 16705,
-            "name": "Dreadmist Wraps",
-            "quality": "RARE",
-            "ilvl": 59,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132966.jpg",
-            "enchant": "Haste +1%",
-            "enchantId": 931,
+            "id": 280888,
+            "name": "Demonheart Gloves",
+            "quality": "EPIC",
+            "ilvl": null,
+            "icon": null,
+            "enchant": "Spell Power +6 and Armor +40",
+            "enchantId": 8492,
             "socketBonus": null,
-            "armor": 52,
+            "armor": 67,
             "itemClass": "Armor",
             "itemSubclass": "Cloth",
             "weaponDps": null,
@@ -3718,26 +3729,32 @@
               {
                 "type": "INTELLECT",
                 "name": "Intellect",
-                "value": 9,
-                "display": "+9 Intellect"
+                "value": 16,
+                "display": "+16 Intellect"
               },
               {
                 "type": "STAMINA",
                 "name": "Stamina",
-                "value": 13,
-                "display": "+13 Stamina"
+                "value": 17,
+                "display": "+17 Stamina"
               },
               {
-                "type": "HIT_RATING",
-                "name": "Hit",
-                "value": 10,
-                "display": "+10 Hit"
-              },
-              {
-                "type": "SPIRIT",
-                "name": "Spirit",
+                "type": "CRIT_RATING",
+                "name": "Critical Strike",
                 "value": 14,
-                "display": "+14 Spirit"
+                "display": "+14 Critical Strike"
+              },
+              {
+                "type": "SPELL_POWER",
+                "name": "Spell Power",
+                "value": 16,
+                "display": "+16 Spell Power"
+              },
+              {
+                "type": "NATURE_RESISTANCE",
+                "name": "Nature Resistance",
+                "value": 8,
+                "display": "+8 Nature Resistance"
               }
             ],
             "spells": []
@@ -3855,11 +3872,11 @@
             "slot": "TRINKET_2",
             "slotName": "Trinket 2",
             "inventoryType": "TRINKET",
-            "id": 18467,
-            "name": "Royal Seal of Eldre'Thalas",
+            "id": 274445,
+            "name": "Greater Insignia of the Alliance",
             "quality": "RARE",
-            "ilvl": 62,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133443.jpg",
+            "ilvl": 1,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133452.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
@@ -3868,17 +3885,10 @@
             "itemSubclass": "Miscellaneous",
             "weaponDps": null,
             "weaponSpeed": null,
-            "stats": [
-              {
-                "type": "NATURE_RESISTANCE",
-                "name": "Nature Resistance",
-                "value": 15,
-                "display": "+15 Nature Resistance"
-              }
-            ],
+            "stats": [],
             "spells": [
               {
-                "description": "Equip: Increases spell damage and healing by up to 18. Grants an additional 18 spell damage against Demons."
+                "description": "Use: Removes all movement impairing effects and all effects which cause loss of control of your character. (5 Min Cooldown)"
               }
             ]
           },
@@ -3891,8 +3901,8 @@
             "quality": "RARE",
             "ilvl": 65,
             "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133757.jpg",
-            "enchant": null,
-            "enchantId": null,
+            "enchant": "+5 All Resistances",
+            "enchantId": 1888,
             "socketBonus": null,
             "armor": 46,
             "itemClass": "Armor",
@@ -3924,82 +3934,43 @@
           {
             "slot": "MAIN_HAND",
             "slotName": "Main Hand",
-            "inventoryType": "WEAPONMAINHAND",
-            "id": 13964,
-            "name": "Witchblade",
-            "quality": "RARE",
-            "ilvl": 62,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/135661.jpg",
-            "enchant": "Revelation",
-            "enchantId": 8217,
-            "socketBonus": "Wizard Oil",
-            "armor": 0,
-            "itemClass": "Weapon",
-            "itemSubclass": "Dagger",
-            "weaponDps": 27.1875,
-            "weaponSpeed": 1.6,
-            "stats": [
-              {
-                "type": "INTELLECT",
-                "name": "Intellect",
-                "value": 8,
-                "display": "+8 Intellect"
-              },
-              {
-                "type": "SPELL_PENETRATION",
-                "name": "Spell Piercing",
-                "value": 4,
-                "display": "+4 Spell Piercing"
-              }
-            ],
-            "spells": []
-          },
-          {
-            "slot": "OFF_HAND",
-            "slotName": "Off Hand",
-            "inventoryType": "HOLDABLE",
-            "id": 13353,
-            "name": "Book of the Dead",
+            "inventoryType": "TWOHWEAPON",
+            "id": 278229,
+            "name": "Soulrip Staff",
             "quality": "EPIC",
             "ilvl": null,
             "icon": null,
-            "enchant": "+6 Intellect and +5 Spirit",
-            "enchantId": 7661,
-            "socketBonus": null,
+            "enchant": "+65 Spell Power",
+            "enchantId": 7662,
+            "socketBonus": "Spellstone 3",
             "armor": 0,
-            "itemClass": "Armor",
-            "itemSubclass": "Miscellaneous",
-            "weaponDps": null,
-            "weaponSpeed": null,
+            "itemClass": "Weapon",
+            "itemSubclass": "Staff",
+            "weaponDps": 49.838707,
+            "weaponSpeed": 3.1,
             "stats": [
               {
                 "type": "INTELLECT",
                 "name": "Intellect",
-                "value": 15,
-                "display": "+15 Intellect"
+                "value": 19,
+                "display": "+19 Intellect"
               },
               {
                 "type": "STAMINA",
                 "name": "Stamina",
-                "value": 8,
-                "display": "+8 Stamina"
+                "value": 28,
+                "display": "+28 Stamina"
               },
               {
-                "type": "SPIRIT",
-                "name": "Spirit",
-                "value": 10,
-                "display": "+10 Spirit"
-              },
-              {
-                "type": "BONUS_STAT_SHADOW_DAMAGE_DONE",
-                "name": "Shadow Damage",
-                "value": 16,
-                "display": "+16 Shadow Damage"
+                "type": "CRIT_RATING",
+                "name": "Critical Strike",
+                "value": 28,
+                "display": "+28 Critical Strike"
               }
             ],
             "spells": [
               {
-                "description": "Use: Summons a Skeleton that will protect you for 1 min. (15 Min Cooldown)"
+                "description": "Equip: Chance on harmful spell cast to deal 82 to 114 Shadow damage to the target and drain 98 Mana. Deals 3 times as much damage to Undead.\r\n"
               }
             ]
           },
@@ -4034,6 +4005,26 @@
                 "display": "+11 Spell Power"
               }
             ],
+            "spells": []
+          },
+          {
+            "slot": "TABARD",
+            "slotName": "Tabard",
+            "inventoryType": "TABARD",
+            "id": 5976,
+            "name": "Guild Tabard",
+            "quality": "COMMON",
+            "ilvl": 1,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/135026.jpg",
+            "enchant": null,
+            "enchantId": null,
+            "socketBonus": null,
+            "armor": 0,
+            "itemClass": "Armor",
+            "itemSubclass": "Miscellaneous",
+            "weaponDps": null,
+            "weaponSpeed": null,
+            "stats": [],
             "spells": []
           }
         ]
@@ -4304,7 +4295,7 @@
       ],
       "bossKills": {
         "hyjal": {
-          "clearedCount": 6,
+          "clearedCount": 10,
           "total": 13,
           "bosses": {
             "bandalar": {
@@ -4320,8 +4311,8 @@
               "kills": 1
             },
             "kathris": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "ancient-of-decay": {
               "killed": true,
@@ -4336,16 +4327,16 @@
               "kills": 1
             },
             "anara": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "elder-minderel": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "tracker-stillwind": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "council-of-thorns": {
               "killed": false,
@@ -4362,7 +4353,7 @@
           }
         },
         "barrowDeeps": {
-          "clearedCount": 5,
+          "clearedCount": 2,
           "total": 8
         }
       }
@@ -4380,7 +4371,7 @@
       "server": "pvp",
       "armoryUrl": "https://foreverarmoury.com/armoury?q=gerthy-bahkshawts&region=us",
       "apiUrl": "https://forever-armory-api.jack-taylor1809.workers.dev/api/character?q=Gerthy%20Bahkshawts&region=us",
-      "armoryFetchedAt": 1797435569987,
+      "armoryFetchedAt": 1797947976328,
       "lastLogin": 1797373215000,
       "armory": {
         "blizzardId": 39124658,
@@ -4397,7 +4388,7 @@
         "guildSlug": "suppressed",
         "slug": "gerthy-bahkshawts",
         "lastLogin": 1797373215000,
-        "fetchedAt": 1797435569987,
+        "fetchedAt": 1797947976328,
         "region": "us",
         "server": "pvp",
         "avatar": "https://render.worldofwarcraft.com/forever-us/character/6922/178/39124658-avatar.jpg",
@@ -5319,8 +5310,8 @@
       "server": "pvp",
       "armoryUrl": "https://foreverarmoury.com/armoury?q=zero-focus&region=us",
       "apiUrl": "https://forever-armory-api.jack-taylor1809.workers.dev/api/character?q=Zero%20Focus&region=us",
-      "armoryFetchedAt": 1797435570164,
-      "lastLogin": 1797399895000,
+      "armoryFetchedAt": 1797947976531,
+      "lastLogin": 1797944245000,
       "armory": {
         "blizzardId": 6537171,
         "name": "Zero Focus",
@@ -5332,15 +5323,15 @@
         "classId": 2,
         "faction": "ALLIANCE",
         "gender": "MALE",
-        "guild": "Suppressed",
-        "guildSlug": "suppressed",
+        "guild": "Casa Bonita",
+        "guildSlug": "casa-bonita",
         "slug": "zero-focus",
-        "lastLogin": 1797399895000,
-        "fetchedAt": 1797435570164,
+        "lastLogin": 1797944245000,
+        "fetchedAt": 1797947976531,
         "region": "us",
         "server": "pvp",
         "avatar": "https://render.worldofwarcraft.com/forever-us/character/6932/211/6537171-avatar.jpg",
-        "averageIlvl": 60.3,
+        "averageIlvl": 60.6,
         "gearscore": null,
         "items": [
           {
@@ -5496,43 +5487,49 @@
             "slot": "CHEST",
             "slotName": "Chest",
             "inventoryType": "CHEST",
-            "id": 280073,
-            "name": "Burnished Pridescales",
-            "quality": "RARE",
-            "ilvl": 61,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132742.jpg",
-            "enchant": "All Stats +3",
-            "enchantId": 928,
+            "id": 278500,
+            "name": "Convergence Plate",
+            "quality": "EPIC",
+            "ilvl": null,
+            "icon": null,
+            "enchant": null,
+            "enchantId": null,
             "socketBonus": null,
-            "armor": 637,
+            "armor": 846,
             "itemClass": "Armor",
             "itemSubclass": "Plate",
             "weaponDps": null,
             "weaponSpeed": null,
             "stats": [
               {
+                "type": "INTELLECT",
+                "name": "Intellect",
+                "value": 16,
+                "display": "+16 Intellect"
+              },
+              {
                 "type": "STRENGTH",
                 "name": "Strength",
-                "value": 16,
-                "display": "+16 Strength"
+                "value": 26,
+                "display": "+26 Strength"
               },
               {
                 "type": "STAMINA",
                 "name": "Stamina",
-                "value": 16,
-                "display": "+16 Stamina"
+                "value": 23,
+                "display": "+23 Stamina"
               },
               {
-                "type": "HIT_RATING",
-                "name": "Hit",
-                "value": 10,
-                "display": "+10 Hit"
+                "type": "EXPERTISE_RATING",
+                "name": "Expertise",
+                "value": 12,
+                "display": "+12 Expertise"
               },
               {
-                "type": "SPIRIT",
-                "name": "Spirit",
-                "value": 19,
-                "display": "+19 Spirit"
+                "type": "BONUS_STAT_HOLY_DAMAGE_DONE",
+                "name": "Holy Damage",
+                "value": 24,
+                "display": "+24 Holy Damage"
               }
             ],
             "spells": []
@@ -5838,11 +5835,11 @@
             "slot": "TRINKET_1",
             "slotName": "Trinket 1",
             "inventoryType": "TRINKET",
-            "id": 11815,
-            "name": "Hand of Justice",
+            "id": 13965,
+            "name": "Blackhand's Breadth",
             "quality": "RARE",
-            "ilvl": 58,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133434.jpg",
+            "ilvl": 63,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133604.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
@@ -5851,17 +5848,13 @@
             "itemSubclass": "Miscellaneous",
             "weaponDps": null,
             "weaponSpeed": null,
-            "stats": [
-              {
-                "type": "ATTACK_POWER",
-                "name": "Attack Power",
-                "value": 12,
-                "display": "+12 Attack Power"
-              }
-            ],
+            "stats": [],
             "spells": [
               {
-                "description": "Equip: 1% chance on Melee hit to gain 1 extra attack. Attacks against Dwarves are 3 times as likely to activate this effect."
+                "description": "Equip: Improves your chance to get a Critical Strike with Melee and Ranged attacks by 1.0%."
+              },
+              {
+                "description": "Use: Marks your target, increasing your Critical Strike chance against them by 5% for 20 sec. This effect is doubled against Orcs and Ogres. (5 Min Cooldown)"
               }
             ]
           },
@@ -6302,7 +6295,7 @@
       ],
       "bossKills": {
         "hyjal": {
-          "clearedCount": 6,
+          "clearedCount": 10,
           "total": 13,
           "bosses": {
             "bandalar": {
@@ -6318,8 +6311,8 @@
               "kills": 1
             },
             "kathris": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "ancient-of-decay": {
               "killed": true,
@@ -6334,16 +6327,16 @@
               "kills": 1
             },
             "anara": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "elder-minderel": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "tracker-stillwind": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "council-of-thorns": {
               "killed": false,
@@ -6378,8 +6371,8 @@
       "server": "pvp",
       "armoryUrl": "https://foreverarmoury.com/armoury?q=frendzy-zone&region=us",
       "apiUrl": "https://forever-armory-api.jack-taylor1809.workers.dev/api/character?q=Frendzy%20Zone&region=us",
-      "armoryFetchedAt": 1797435570376,
-      "lastLogin": 1797398859000,
+      "armoryFetchedAt": 1797947977632,
+      "lastLogin": 1797913788000,
       "armory": {
         "blizzardId": 912148,
         "name": "Frendzy Zone",
@@ -6391,30 +6384,30 @@
         "classId": 11,
         "faction": "ALLIANCE",
         "gender": "MALE",
-        "guild": "Suppressed",
-        "guildSlug": "suppressed",
+        "guild": "Casa Bonita",
+        "guildSlug": "casa-bonita",
         "slug": "frendzy-zone",
-        "lastLogin": 1797398859000,
-        "fetchedAt": 1797435570376,
+        "lastLogin": 1797913788000,
+        "fetchedAt": 1797947977632,
         "region": "us",
         "server": "pvp",
         "avatar": "https://render.worldofwarcraft.com/forever-us/character/6800/20/912148-avatar.jpg",
-        "averageIlvl": 59.9,
+        "averageIlvl": 56.1,
         "gearscore": null,
         "items": [
           {
             "slot": "HEAD",
             "slotName": "Head",
             "inventoryType": "HEAD",
-            "id": 16707,
-            "name": "Shadowcraft Cap",
+            "id": 272733,
+            "name": "Premier Beasthide Shroud",
             "quality": "RARE",
-            "ilvl": 62,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133143.jpg",
+            "ilvl": null,
+            "icon": null,
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
-            "armor": 141,
+            "armor": 137,
             "itemClass": "Armor",
             "itemSubclass": "Leather",
             "weaponDps": null,
@@ -6423,26 +6416,26 @@
               {
                 "type": "AGILITY",
                 "name": "Agility",
-                "value": 20,
-                "display": "+20 Agility"
+                "value": 7,
+                "display": "+7 Agility"
               },
               {
                 "type": "STRENGTH",
                 "name": "Strength",
-                "value": 6,
-                "display": "+6 Strength"
+                "value": 14,
+                "display": "+14 Strength"
               },
               {
                 "type": "STAMINA",
                 "name": "Stamina",
-                "value": 20,
-                "display": "+20 Stamina"
+                "value": 26,
+                "display": "+26 Stamina"
               },
               {
-                "type": "SPIRIT",
-                "name": "Spirit",
-                "value": 13,
-                "display": "+13 Spirit"
+                "type": "EXTRA_ARMOR",
+                "name": "Bonus Armor",
+                "value": 30,
+                "display": "+30 Bonus Armor"
               }
             ],
             "spells": []
@@ -6484,37 +6477,43 @@
             "slot": "SHOULDER",
             "slotName": "Shoulders",
             "inventoryType": "SHOULDER",
-            "id": 22241,
-            "name": "Dark Warder's Pauldrons",
+            "id": 272732,
+            "name": "Premier Beasthide Epaulets",
             "quality": "RARE",
-            "ilvl": 57,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/135038.jpg",
+            "ilvl": 60,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/135054.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
-            "armor": 122,
+            "armor": 127,
             "itemClass": "Armor",
             "itemSubclass": "Leather",
             "weaponDps": null,
             "weaponSpeed": null,
             "stats": [
               {
+                "type": "INTELLECT",
+                "name": "Intellect",
+                "value": 4,
+                "display": "+4 Intellect"
+              },
+              {
                 "type": "AGILITY",
                 "name": "Agility",
-                "value": 17,
-                "display": "+17 Agility"
+                "value": 5,
+                "display": "+5 Agility"
               },
               {
                 "type": "STRENGTH",
                 "name": "Strength",
-                "value": 11,
-                "display": "+11 Strength"
+                "value": 10,
+                "display": "+10 Strength"
               },
               {
                 "type": "STAMINA",
                 "name": "Stamina",
-                "value": 7,
-                "display": "+7 Stamina"
+                "value": 20,
+                "display": "+20 Stamina"
               }
             ],
             "spells": []
@@ -6562,15 +6561,15 @@
             "slot": "WAIST",
             "slotName": "Waist",
             "inventoryType": "WAIST",
-            "id": 16713,
-            "name": "Shadowcraft Belt",
+            "id": 19093,
+            "name": "Stormpike Leather Girdle",
             "quality": "RARE",
-            "ilvl": 58,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132492.jpg",
+            "ilvl": null,
+            "icon": null,
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
-            "armor": 93,
+            "armor": 95,
             "itemClass": "Armor",
             "itemSubclass": "Leather",
             "weaponDps": null,
@@ -6579,26 +6578,26 @@
               {
                 "type": "AGILITY",
                 "name": "Agility",
-                "value": 14,
-                "display": "+14 Agility"
+                "value": 10,
+                "display": "+10 Agility"
               },
               {
                 "type": "STRENGTH",
                 "name": "Strength",
-                "value": 9,
-                "display": "+9 Strength"
+                "value": 11,
+                "display": "+11 Strength"
               },
               {
                 "type": "STAMINA",
                 "name": "Stamina",
-                "value": 10,
-                "display": "+10 Stamina"
+                "value": 15,
+                "display": "+15 Stamina"
               },
               {
-                "type": "SPIRIT",
-                "name": "Spirit",
-                "value": 11,
-                "display": "+11 Spirit"
+                "type": "FROST_RESISTANCE",
+                "name": "Frost Resistance",
+                "value": 5,
+                "display": "+5 Frost Resistance"
               }
             ],
             "spells": []
@@ -6646,37 +6645,43 @@
             "slot": "FEET",
             "slotName": "Feet",
             "inventoryType": "FEET",
-            "id": 16711,
-            "name": "Shadowcraft Boots",
+            "id": 272705,
+            "name": "Premier Beasthide Footwraps",
             "quality": "RARE",
-            "ilvl": 59,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132542.jpg",
-            "enchant": "Agility +5",
-            "enchantId": 904,
+            "ilvl": 60,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132541.jpg",
+            "enchant": "Agility +7",
+            "enchantId": 1887,
             "socketBonus": null,
-            "armor": 115,
+            "armor": 116,
             "itemClass": "Armor",
             "itemSubclass": "Leather",
             "weaponDps": null,
             "weaponSpeed": null,
             "stats": [
               {
+                "type": "INTELLECT",
+                "name": "Intellect",
+                "value": 4,
+                "display": "+4 Intellect"
+              },
+              {
                 "type": "AGILITY",
                 "name": "Agility",
-                "value": 21,
-                "display": "+21 Agility"
+                "value": 6,
+                "display": "+6 Agility"
+              },
+              {
+                "type": "STRENGTH",
+                "name": "Strength",
+                "value": 12,
+                "display": "+12 Strength"
               },
               {
                 "type": "STAMINA",
                 "name": "Stamina",
-                "value": 9,
-                "display": "+9 Stamina"
-              },
-              {
-                "type": "HIT_RATING",
-                "name": "Hit",
-                "value": 3,
-                "display": "+3 Hit"
+                "value": 19,
+                "display": "+19 Stamina"
               }
             ],
             "spells": []
@@ -6724,15 +6729,15 @@
             "slot": "HANDS",
             "slotName": "Hands",
             "inventoryType": "HAND",
-            "id": 19049,
-            "name": "Timbermaw Brawlers",
+            "id": 272709,
+            "name": "Premier Beasthide Gloves",
             "quality": "RARE",
-            "ilvl": null,
-            "icon": null,
-            "enchant": "Agility +10",
-            "enchantId": 8206,
+            "ilvl": 60,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132960.jpg",
+            "enchant": "Attack Power +10 and Armor +40",
+            "enchantId": 8491,
             "socketBonus": null,
-            "armor": 107,
+            "armor": 106,
             "itemClass": "Armor",
             "itemSubclass": "Leather",
             "weaponDps": null,
@@ -6741,23 +6746,27 @@
               {
                 "type": "AGILITY",
                 "name": "Agility",
-                "value": 14,
-                "display": "+14 Agility"
+                "value": 6,
+                "display": "+6 Agility"
               },
               {
                 "type": "STRENGTH",
                 "name": "Strength",
-                "value": 21,
-                "display": "+21 Strength"
+                "value": 10,
+                "display": "+10 Strength"
               },
               {
                 "type": "STAMINA",
                 "name": "Stamina",
-                "value": 9,
-                "display": "+9 Stamina"
+                "value": 20,
+                "display": "+20 Stamina"
               }
             ],
-            "spells": []
+            "spells": [
+              {
+                "description": "Equip: Increases your effective stealth detection level by 2."
+              }
+            ]
           },
           {
             "slot": "FINGER_1",
@@ -6847,11 +6856,11 @@
             "slot": "TRINKET_1",
             "slotName": "Trinket 1",
             "inventoryType": "TRINKET",
-            "id": 13213,
-            "name": "Smolderweb's Eye",
-            "quality": "RARE",
-            "ilvl": 60,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/134120.jpg",
+            "id": 11122,
+            "name": "Carrot on a Stick",
+            "quality": "UNCOMMON",
+            "ilvl": 50,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/134010.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
@@ -6860,23 +6869,10 @@
             "itemSubclass": "Miscellaneous",
             "weaponDps": null,
             "weaponSpeed": null,
-            "stats": [
-              {
-                "type": "HIT_RATING",
-                "name": "Hit",
-                "value": 10,
-                "display": "+10 Hit"
-              },
-              {
-                "type": "NATURE_RESISTANCE",
-                "name": "Nature Resistance",
-                "value": 5,
-                "display": "+5 Nature Resistance"
-              }
-            ],
+            "stats": [],
             "spells": [
               {
-                "description": "Use: Remove 1 Disarm effect from target ally. (8 Min Cooldown)"
+                "description": "Equip: Increases mount speed by 3%."
               }
             ]
           },
@@ -7003,11 +6999,11 @@
             "slot": "RANGED",
             "slotName": "Ranged",
             "inventoryType": "RELIC",
-            "id": 272427,
-            "name": "Howling Idol",
-            "quality": "RARE",
-            "ilvl": null,
-            "icon": null,
+            "id": 263411,
+            "name": "Idol of Shifting Tides",
+            "quality": "UNCOMMON",
+            "ilvl": 16,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/134914.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
@@ -7019,7 +7015,7 @@
             "stats": [],
             "spells": [
               {
-                "description": "Equip: Reduces the cooldown of your Shifting Power ability by 0.5 sec."
+                "description": "Equip: Reduces the mana cost of shapeshifting spells by 40."
               }
             ]
           }
@@ -7027,7 +7023,7 @@
       },
       "talents": [
         {
-          "active": true,
+          "active": false,
           "trees": [
             {
               "name": "Balance",
@@ -7161,7 +7157,7 @@
           "totalPoints": 51
         },
         {
-          "active": false,
+          "active": true,
           "trees": [
             {
               "name": "Balance",
@@ -7314,7 +7310,7 @@
       ],
       "bossKills": {
         "hyjal": {
-          "clearedCount": 6,
+          "clearedCount": 10,
           "total": 13,
           "bosses": {
             "bandalar": {
@@ -7330,8 +7326,8 @@
               "kills": 1
             },
             "kathris": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "ancient-of-decay": {
               "killed": true,
@@ -7346,16 +7342,16 @@
               "kills": 1
             },
             "anara": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "elder-minderel": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "tracker-stillwind": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "council-of-thorns": {
               "killed": false,
@@ -7390,8 +7386,8 @@
       "server": "pvp",
       "armoryUrl": "https://foreverarmoury.com/armoury?q=mana-check&region=us",
       "apiUrl": "https://forever-armory-api.jack-taylor1809.workers.dev/api/character?q=Mana%20Check&region=us",
-      "armoryFetchedAt": 1797435570481,
-      "lastLogin": 1797415426000,
+      "armoryFetchedAt": 1797947977623,
+      "lastLogin": 1797914927000,
       "armory": {
         "blizzardId": 2933498,
         "name": "Mana Check",
@@ -7403,15 +7399,15 @@
         "classId": 8,
         "faction": "ALLIANCE",
         "gender": "MALE",
-        "guild": "Suppressed",
-        "guildSlug": "suppressed",
+        "guild": "Casa Bonita",
+        "guildSlug": "casa-bonita",
         "slug": "mana-check",
-        "lastLogin": 1797415426000,
-        "fetchedAt": 1797435570481,
+        "lastLogin": 1797914927000,
+        "fetchedAt": 1797947977623,
         "region": "us",
         "server": "pvp",
         "avatar": "https://render.worldofwarcraft.com/forever-us/character/6934/250/2933498-avatar.jpg",
-        "averageIlvl": 60.8,
+        "averageIlvl": 59.9,
         "gearscore": null,
         "items": [
           {
@@ -7865,11 +7861,11 @@
             "slot": "TRINKET_1",
             "slotName": "Trinket 1",
             "inventoryType": "TRINKET",
-            "id": 13968,
-            "name": "Eye of the Beast",
-            "quality": "RARE",
-            "ilvl": 63,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133441.jpg",
+            "id": 11122,
+            "name": "Carrot on a Stick",
+            "quality": "UNCOMMON",
+            "ilvl": 50,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/134010.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
@@ -7881,10 +7877,7 @@
             "stats": [],
             "spells": [
               {
-                "description": "Equip: Improves your chance to get a Critical Strike with Spells by 1.0%."
-              },
-              {
-                "description": "Use: Increases your Spell Hit chance by 7% for 20 sec. (5 Min Cooldown)"
+                "description": "Equip: Increases mount speed by 3%."
               }
             ]
           },
@@ -7962,31 +7955,31 @@
             "slot": "MAIN_HAND",
             "slotName": "Main Hand",
             "inventoryType": "WEAPONMAINHAND",
-            "id": 13964,
-            "name": "Witchblade",
-            "quality": "RARE",
-            "ilvl": 62,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/135661.jpg",
+            "id": 278221,
+            "name": "Eventide Blade",
+            "quality": "EPIC",
+            "ilvl": null,
+            "icon": null,
             "enchant": "Revelation",
             "enchantId": 8217,
             "socketBonus": null,
             "armor": 0,
             "itemClass": "Weapon",
-            "itemSubclass": "Dagger",
-            "weaponDps": 27.1875,
-            "weaponSpeed": 1.6,
+            "itemSubclass": "Sword",
+            "weaponDps": 34.31818,
+            "weaponSpeed": 2.2,
             "stats": [
               {
-                "type": "INTELLECT",
-                "name": "Intellect",
-                "value": 8,
-                "display": "+8 Intellect"
+                "type": "CRIT_RATING",
+                "name": "Critical Strike",
+                "value": 14,
+                "display": "+14 Critical Strike"
               },
               {
-                "type": "SPELL_PENETRATION",
-                "name": "Spell Piercing",
-                "value": 4,
-                "display": "+4 Spell Piercing"
+                "type": "BONUS_STAT_SPELL_DAMAGE_VS_UNDEAD,",
+                "name": "Spell Damage Vs Undead",
+                "value": 26,
+                "display": "+26 Spell Damage Vs Undead"
               }
             ],
             "spells": []
@@ -8081,7 +8074,7 @@
       },
       "talents": [
         {
-          "active": false,
+          "active": true,
           "trees": [
             {
               "name": "Arcane",
@@ -8220,7 +8213,7 @@
           "totalPoints": 51
         },
         {
-          "active": true,
+          "active": false,
           "trees": [
             {
               "name": "Arcane",
@@ -8362,7 +8355,7 @@
       ],
       "bossKills": {
         "hyjal": {
-          "clearedCount": 6,
+          "clearedCount": 10,
           "total": 13,
           "bosses": {
             "bandalar": {
@@ -8378,8 +8371,8 @@
               "kills": 1
             },
             "kathris": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "ancient-of-decay": {
               "killed": true,
@@ -8394,16 +8387,16 @@
               "kills": 1
             },
             "anara": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "elder-minderel": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "tracker-stillwind": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "council-of-thorns": {
               "killed": false,
@@ -8438,8 +8431,8 @@
       "server": "pvp",
       "armoryUrl": "https://foreverarmoury.com/armoury?q=jug-oathbrew&region=us",
       "apiUrl": "https://forever-armory-api.jack-taylor1809.workers.dev/api/character?q=Jug%20Oathbrew&region=us",
-      "armoryFetchedAt": 1797435570490,
-      "lastLogin": 1797395344000,
+      "armoryFetchedAt": 1797947977793,
+      "lastLogin": 1797634301000,
       "armory": {
         "blizzardId": 7375639,
         "name": "Jug Oathbrew",
@@ -8454,12 +8447,12 @@
         "guild": "Suppressed",
         "guildSlug": "suppressed",
         "slug": "jug-oathbrew",
-        "lastLogin": 1797395344000,
-        "fetchedAt": 1797435570490,
+        "lastLogin": 1797634301000,
+        "fetchedAt": 1797947977793,
         "region": "us",
         "server": "pvp",
         "avatar": "https://render.worldofwarcraft.com/forever-us/character/6800/23/7375639-avatar.jpg",
-        "averageIlvl": 57.7,
+        "averageIlvl": 57.4,
         "gearscore": null,
         "items": [
           {
@@ -8601,37 +8594,43 @@
             "slot": "CHEST",
             "slotName": "Chest",
             "inventoryType": "CHEST",
-            "id": 13944,
-            "name": "Tombstone Breastplate",
-            "quality": "RARE",
-            "ilvl": 62,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132639.jpg",
+            "id": 278275,
+            "name": "Cuirass of the Broken Oath",
+            "quality": "EPIC",
+            "ilvl": null,
+            "icon": null,
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
-            "armor": 174,
+            "armor": 446,
             "itemClass": "Armor",
-            "itemSubclass": "Leather",
+            "itemSubclass": "Mail",
             "weaponDps": null,
             "weaponSpeed": null,
             "stats": [
               {
-                "type": "STRENGTH",
-                "name": "Strength",
-                "value": 12,
-                "display": "+12 Strength"
+                "type": "INTELLECT",
+                "name": "Intellect",
+                "value": 18,
+                "display": "+18 Intellect"
+              },
+              {
+                "type": "AGILITY",
+                "name": "Agility",
+                "value": 27,
+                "display": "+27 Agility"
               },
               {
                 "type": "STAMINA",
                 "name": "Stamina",
-                "value": 12,
-                "display": "+12 Stamina"
+                "value": 21,
+                "display": "+21 Stamina"
               },
               {
                 "type": "CRIT_RATING",
                 "name": "Critical Strike",
-                "value": 28,
-                "display": "+28 Critical Strike"
+                "value": 21,
+                "display": "+21 Critical Strike"
               }
             ],
             "spells": []
@@ -9308,7 +9307,7 @@
       ],
       "bossKills": {
         "hyjal": {
-          "clearedCount": 6,
+          "clearedCount": 10,
           "total": 13,
           "bosses": {
             "bandalar": {
@@ -9324,8 +9323,8 @@
               "kills": 1
             },
             "kathris": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "ancient-of-decay": {
               "killed": true,
@@ -9340,16 +9339,16 @@
               "kills": 1
             },
             "anara": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "elder-minderel": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "tracker-stillwind": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "council-of-thorns": {
               "killed": false,
@@ -9386,8 +9385,8 @@
       "server": "pvp",
       "armoryUrl": "https://foreverarmoury.com/armoury?q=aoe-ceo&region=us",
       "apiUrl": "https://forever-armory-api.jack-taylor1809.workers.dev/api/character?q=Aoe%20Ceo&region=us",
-      "armoryFetchedAt": 1797435570680,
-      "lastLogin": 1797402750000,
+      "armoryFetchedAt": 1797947978953,
+      "lastLogin": 1797912924000,
       "armory": {
         "blizzardId": 6617121,
         "name": "Aoe Ceo",
@@ -9402,12 +9401,12 @@
         "guild": "Suppressed",
         "guildSlug": "suppressed",
         "slug": "aoe-ceo",
-        "lastLogin": 1797402750000,
-        "fetchedAt": 1797435570680,
+        "lastLogin": 1797912924000,
+        "fetchedAt": 1797947978953,
         "region": "us",
         "server": "pvp",
         "avatar": "https://render.worldofwarcraft.com/forever-us/character/6932/33/6617121-avatar.jpg",
-        "averageIlvl": 53.8,
+        "averageIlvl": 53.3,
         "gearscore": null,
         "items": [
           {
@@ -9657,43 +9656,43 @@
             "slot": "LEGS",
             "slotName": "Legs",
             "inventoryType": "LEGS",
-            "id": 18298,
-            "name": "Unbridled Leggings",
+            "id": 13531,
+            "name": "Crypt Stalker Leggings",
             "quality": "RARE",
             "ilvl": null,
             "icon": null,
-            "enchant": "Stamina +5 and Armor +40",
-            "enchantId": 8490,
+            "enchant": null,
+            "enchantId": null,
             "socketBonus": null,
-            "armor": 140,
+            "armor": 150,
             "itemClass": "Armor",
             "itemSubclass": "Leather",
             "weaponDps": null,
             "weaponSpeed": null,
             "stats": [
               {
-                "type": "STRENGTH",
-                "name": "Strength",
-                "value": 11,
-                "display": "+11 Strength"
-              },
-              {
                 "type": "STAMINA",
                 "name": "Stamina",
-                "value": 18,
-                "display": "+18 Stamina"
+                "value": 14,
+                "display": "+14 Stamina"
               },
               {
                 "type": "DEFENSE_SKILL_RATING",
                 "name": "Defense",
-                "value": 9,
-                "display": "+9 Defense"
+                "value": 6,
+                "display": "+6 Defense"
               },
               {
-                "type": "HEALTH_REGEN",
-                "name": "Health Per 5 Sec.",
-                "value": 15,
-                "display": "+15 Health Per 5 Sec."
+                "type": "SHADOW_RESISTANCE",
+                "name": "Shadow Resistance",
+                "value": 18,
+                "display": "+18 Shadow Resistance"
+              },
+              {
+                "type": "NATURE_RESISTANCE",
+                "name": "Nature Resistance",
+                "value": 18,
+                "display": "+18 Nature Resistance"
               }
             ],
             "spells": []
@@ -9934,11 +9933,11 @@
             "slot": "TRINKET_2",
             "slotName": "Trinket 2",
             "inventoryType": "TRINKET",
-            "id": 13966,
-            "name": "Mark of Tyranny",
+            "id": 13213,
+            "name": "Smolderweb's Eye",
             "quality": "RARE",
-            "ilvl": 63,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133442.jpg",
+            "ilvl": 60,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/134120.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
@@ -9949,15 +9948,21 @@
             "weaponSpeed": null,
             "stats": [
               {
-                "type": "DODGE_RATING",
-                "name": "Dodge",
-                "value": 12,
-                "display": "+12 Dodge"
+                "type": "HIT_RATING",
+                "name": "Hit",
+                "value": 10,
+                "display": "+10 Hit"
+              },
+              {
+                "type": "NATURE_RESISTANCE",
+                "name": "Nature Resistance",
+                "value": 5,
+                "display": "+5 Nature Resistance"
               }
             ],
             "spells": [
               {
-                "description": "Use: Increases maximum health by 620 for 15 sec. This effect is doubled in Strongholds and Cities. (5 Min Cooldown)"
+                "description": "Use: Remove 1 Disarm effect from target ally. (8 Min Cooldown)"
               }
             ]
           },
@@ -9965,31 +9970,43 @@
             "slot": "BACK",
             "slotName": "Back",
             "inventoryType": "CLOAK",
-            "id": 12551,
-            "name": "Stoneshield Cloak",
-            "quality": "RARE",
+            "id": 278412,
+            "name": "Cloak of the Unerring",
+            "quality": "EPIC",
             "ilvl": null,
             "icon": null,
-            "enchant": "Armor +60",
-            "enchantId": 884,
+            "enchant": null,
+            "enchantId": null,
             "socketBonus": null,
-            "armor": 40,
+            "armor": 54,
             "itemClass": "Armor",
             "itemSubclass": "Cloth",
             "weaponDps": null,
             "weaponSpeed": null,
             "stats": [
               {
-                "type": "STAMINA",
-                "name": "Stamina",
-                "value": 6,
-                "display": "+6 Stamina"
+                "type": "AGILITY",
+                "name": "Agility",
+                "value": 7,
+                "display": "+7 Agility"
               },
               {
-                "type": "EXTRA_ARMOR",
-                "name": "Bonus Armor",
-                "value": 150,
-                "display": "+150 Bonus Armor"
+                "type": "STRENGTH",
+                "name": "Strength",
+                "value": 16,
+                "display": "+16 Strength"
+              },
+              {
+                "type": "STAMINA",
+                "name": "Stamina",
+                "value": 12,
+                "display": "+12 Stamina"
+              },
+              {
+                "type": "HIT_RATING",
+                "name": "Hit",
+                "value": 10,
+                "display": "+10 Hit"
               }
             ],
             "spells": []
@@ -10005,7 +10022,7 @@
             "icon": null,
             "enchant": "Recovery",
             "enchantId": 8721,
-            "socketBonus": null,
+            "socketBonus": "Sharpened +8",
             "armor": 0,
             "itemClass": "Weapon",
             "itemSubclass": "Polearm",
@@ -10136,12 +10153,6 @@
                   "description": null
                 },
                 {
-                  "id": 134401,
-                  "name": "Feral Instinct",
-                  "rank": 3,
-                  "description": null
-                },
-                {
                   "id": 134403,
                   "name": "Thick Hide",
                   "rank": 3,
@@ -10178,6 +10189,12 @@
                   "description": null
                 },
                 {
+                  "id": 134412,
+                  "name": "Predatory Discipline",
+                  "rank": 1,
+                  "description": null
+                },
+                {
                   "id": 134408,
                   "name": "Blood Frenzy",
                   "rank": 2,
@@ -10198,12 +10215,24 @@
                 {
                   "id": 134414,
                   "name": "Rend and Tear",
-                  "rank": 5,
+                  "rank": 4,
+                  "description": null
+                },
+                {
+                  "id": 134415,
+                  "name": "Natural Reaction",
+                  "rank": 2,
                   "description": null
                 },
                 {
                   "id": 134417,
                   "name": "Primal Bite",
+                  "rank": 1,
+                  "description": null
+                },
+                {
+                  "id": 145859,
+                  "name": "Shifting Power",
                   "rank": 1,
                   "description": null
                 }
@@ -10368,7 +10397,7 @@
       ],
       "bossKills": {
         "hyjal": {
-          "clearedCount": 6,
+          "clearedCount": 10,
           "total": 13,
           "bosses": {
             "bandalar": {
@@ -10384,8 +10413,8 @@
               "kills": 1
             },
             "kathris": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "ancient-of-decay": {
               "killed": true,
@@ -10400,16 +10429,16 @@
               "kills": 1
             },
             "anara": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "elder-minderel": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "tracker-stillwind": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "council-of-thorns": {
               "killed": false,
@@ -10426,7 +10455,7 @@
           }
         },
         "barrowDeeps": {
-          "clearedCount": 5,
+          "clearedCount": 2,
           "total": 8
         }
       }
@@ -10444,8 +10473,8 @@
       "server": "pvp",
       "armoryUrl": "https://foreverarmoury.com/armoury?q=budds-lightyear&region=us",
       "apiUrl": "https://forever-armory-api.jack-taylor1809.workers.dev/api/character?q=Budds%20Lightyear&region=us",
-      "armoryFetchedAt": 1797435570869,
-      "lastLogin": 1797391433000,
+      "armoryFetchedAt": 1797947979129,
+      "lastLogin": 1797898553000,
       "armory": {
         "blizzardId": 7164119,
         "name": "Budds Lightyear",
@@ -10460,12 +10489,12 @@
         "guild": "Suppressed",
         "guildSlug": "suppressed",
         "slug": "budds-lightyear",
-        "lastLogin": 1797391433000,
-        "fetchedAt": 1797435570869,
+        "lastLogin": 1797898553000,
+        "fetchedAt": 1797947979129,
         "region": "us",
         "server": "pvp",
         "avatar": "https://render.worldofwarcraft.com/forever-us/character/6930/215/7164119-avatar.jpg",
-        "averageIlvl": 61.5,
+        "averageIlvl": 57.9,
         "gearscore": null,
         "items": [
           {
@@ -10511,11 +10540,11 @@
             "slot": "NECK",
             "slotName": "Neck",
             "inventoryType": "NECK",
-            "id": 279833,
-            "name": "Courier's Clasp",
+            "id": 22403,
+            "name": "Nacreous Shell Necklace",
             "quality": "RARE",
-            "ilvl": 55,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133302.jpg",
+            "ilvl": 61,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133297.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
@@ -10528,26 +10557,26 @@
               {
                 "type": "INTELLECT",
                 "name": "Intellect",
+                "value": 8,
+                "display": "+8 Intellect"
+              },
+              {
+                "type": "STAMINA",
+                "name": "Stamina",
+                "value": 7,
+                "display": "+7 Stamina"
+              },
+              {
+                "type": "HIT_RATING",
+                "name": "Hit",
                 "value": 10,
-                "display": "+10 Intellect"
+                "display": "+10 Hit"
               },
               {
                 "type": "SPELL_POWER",
                 "name": "Spell Power",
-                "value": 8,
-                "display": "+8 Spell Power"
-              },
-              {
-                "type": "SPIRIT",
-                "name": "Spirit",
-                "value": 7,
-                "display": "+7 Spirit"
-              },
-              {
-                "type": "BONUS_STAT_SPELL_DAMAGE_VS_HUMANOID,",
-                "name": "Spell Damage Vs Humanoids",
-                "value": 10,
-                "display": "+10 Spell Damage Vs Humanoids"
+                "value": 9,
+                "display": "+9 Spell Power"
               }
             ],
             "spells": []
@@ -10556,15 +10585,15 @@
             "slot": "SHOULDER",
             "slotName": "Shoulders",
             "inventoryType": "SHOULDER",
-            "id": 22412,
-            "name": "Thuzadin Mantle",
+            "id": 13374,
+            "name": "Soulstealer Mantle",
             "quality": "RARE",
-            "ilvl": 63,
+            "ilvl": 60,
             "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/135033.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
-            "armor": 67,
+            "armor": 64,
             "itemClass": "Armor",
             "itemSubclass": "Cloth",
             "weaponDps": null,
@@ -10573,20 +10602,14 @@
               {
                 "type": "INTELLECT",
                 "name": "Intellect",
-                "value": 18,
-                "display": "+18 Intellect"
+                "value": 22,
+                "display": "+22 Intellect"
               },
               {
-                "type": "STAMINA",
-                "name": "Stamina",
-                "value": 11,
-                "display": "+11 Stamina"
-              },
-              {
-                "type": "SPELL_POWER",
-                "name": "Spell Power",
-                "value": 15,
-                "display": "+15 Spell Power"
+                "type": "HIT_RATING",
+                "name": "Hit",
+                "value": 10,
+                "display": "+10 Hit"
               }
             ],
             "spells": []
@@ -10624,8 +10647,8 @@
             "quality": "RARE",
             "ilvl": 59,
             "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132666.jpg",
-            "enchant": "Spell Power +5 and Armor +32",
-            "enchantId": 8489,
+            "enchant": "Intellect +10",
+            "enchantId": 1893,
             "socketBonus": null,
             "armor": 84,
             "itemClass": "Armor",
@@ -10742,15 +10765,15 @@
             "slot": "FEET",
             "slotName": "Feet",
             "inventoryType": "FEET",
-            "id": 18102,
-            "name": "Dragonrider Boots",
-            "quality": "RARE",
-            "ilvl": 63,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132539.jpg",
-            "enchant": "Spell Power +5 and Armor +32",
-            "enchantId": 8489,
+            "id": 280452,
+            "name": "Manaflare Boots",
+            "quality": "EPIC",
+            "ilvl": null,
+            "icon": null,
+            "enchant": "Spell Power +6 and Armor +40",
+            "enchantId": 8492,
             "socketBonus": null,
-            "armor": 61,
+            "armor": 74,
             "itemClass": "Armor",
             "itemSubclass": "Cloth",
             "weaponDps": null,
@@ -10759,26 +10782,26 @@
               {
                 "type": "INTELLECT",
                 "name": "Intellect",
-                "value": 16,
-                "display": "+16 Intellect"
+                "value": 13,
+                "display": "+13 Intellect"
               },
               {
                 "type": "STAMINA",
                 "name": "Stamina",
-                "value": 5,
-                "display": "+5 Stamina"
+                "value": 16,
+                "display": "+16 Stamina"
               },
               {
                 "type": "SPELL_POWER",
                 "name": "Spell Power",
-                "value": 18,
-                "display": "+18 Spell Power"
+                "value": 28,
+                "display": "+28 Spell Power"
               },
               {
-                "type": "FIRE_RESISTANCE",
-                "name": "Fire Resistance",
+                "type": "NATURE_RESISTANCE",
+                "name": "Nature Resistance",
                 "value": 8,
-                "display": "+8 Fire Resistance"
+                "display": "+8 Nature Resistance"
               }
             ],
             "spells": []
@@ -10787,15 +10810,15 @@
             "slot": "WRIST",
             "slotName": "Wrist",
             "inventoryType": "WRIST",
-            "id": 22313,
-            "name": "Ironweave Bracers",
+            "id": 226929,
+            "name": "Sorcerer's Bindings",
             "quality": "RARE",
-            "ilvl": 61,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132612.jpg",
-            "enchant": null,
-            "enchantId": null,
+            "ilvl": 65,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133365.jpg",
+            "enchant": "+16 Spell Power",
+            "enchantId": 7665,
             "socketBonus": null,
-            "armor": 38,
+            "armor": 40,
             "itemClass": "Armor",
             "itemSubclass": "Cloth",
             "weaponDps": null,
@@ -10804,26 +10827,26 @@
               {
                 "type": "INTELLECT",
                 "name": "Intellect",
-                "value": 8,
-                "display": "+8 Intellect"
+                "value": 10,
+                "display": "+10 Intellect"
               },
               {
                 "type": "STAMINA",
                 "name": "Stamina",
-                "value": 14,
-                "display": "+14 Stamina"
+                "value": 7,
+                "display": "+7 Stamina"
               },
               {
-                "type": "HIT_RATING",
-                "name": "Hit",
-                "value": 5,
-                "display": "+5 Hit"
+                "type": "SPELL_POWER",
+                "name": "Spell Power",
+                "value": 7,
+                "display": "+7 Spell Power"
               },
               {
-                "type": "EXTRA_ARMOR",
-                "name": "Bonus Armor",
-                "value": 70,
-                "display": "+70 Bonus Armor"
+                "type": "SPELL_PENETRATION",
+                "name": "Spell Piercing",
+                "value": 4,
+                "display": "+4 Spell Piercing"
               }
             ],
             "spells": []
@@ -10982,11 +11005,11 @@
             "slot": "TRINKET_2",
             "slotName": "Trinket 2",
             "inventoryType": "TRINKET",
-            "id": 13213,
-            "name": "Smolderweb's Eye",
-            "quality": "RARE",
-            "ilvl": 60,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/134120.jpg",
+            "id": 12846,
+            "name": "Argent Dawn Commission",
+            "quality": "COMMON",
+            "ilvl": 1,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133440.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
@@ -10995,25 +11018,8 @@
             "itemSubclass": "Miscellaneous",
             "weaponDps": null,
             "weaponSpeed": null,
-            "stats": [
-              {
-                "type": "HIT_RATING",
-                "name": "Hit",
-                "value": 10,
-                "display": "+10 Hit"
-              },
-              {
-                "type": "NATURE_RESISTANCE",
-                "name": "Nature Resistance",
-                "value": 5,
-                "display": "+5 Nature Resistance"
-              }
-            ],
-            "spells": [
-              {
-                "description": "Use: Remove 1 Disarm effect from target ally. (8 Min Cooldown)"
-              }
-            ]
+            "stats": [],
+            "spells": []
           },
           {
             "slot": "BACK",
@@ -11096,8 +11102,8 @@
             "quality": "RARE",
             "ilvl": 63,
             "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133738.jpg",
-            "enchant": null,
-            "enchantId": null,
+            "enchant": "+6 Intellect and +5 Spirit",
+            "enchantId": 7661,
             "socketBonus": null,
             "armor": 0,
             "itemClass": "Armor",
@@ -11274,15 +11280,15 @@
                   "description": null
                 },
                 {
-                  "id": 135324,
-                  "name": "Ignite",
-                  "rank": 5,
+                  "id": 135325,
+                  "name": "Accelerant",
+                  "rank": 2,
                   "description": null
                 },
                 {
-                  "id": 135323,
-                  "name": "Flame Throwing",
-                  "rank": 2,
+                  "id": 135324,
+                  "name": "Ignite",
+                  "rank": 5,
                   "description": null
                 },
                 {
@@ -11464,7 +11470,7 @@
       ],
       "bossKills": {
         "hyjal": {
-          "clearedCount": 2,
+          "clearedCount": 6,
           "total": 13,
           "bosses": {
             "bandalar": {
@@ -11480,8 +11486,8 @@
               "kills": 0
             },
             "kathris": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "ancient-of-decay": {
               "killed": false,
@@ -11496,16 +11502,16 @@
               "kills": 0
             },
             "anara": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "elder-minderel": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "tracker-stillwind": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "council-of-thorns": {
               "killed": false,
@@ -11540,8 +11546,8 @@
       "server": "pvp",
       "armoryUrl": "https://foreverarmoury.com/armoury?q=tiny-smoke&region=us",
       "apiUrl": "https://forever-armory-api.jack-taylor1809.workers.dev/api/character?q=Tiny%20Smoke&region=us",
-      "armoryFetchedAt": 1797435570836,
-      "lastLogin": 1797395899000,
+      "armoryFetchedAt": 1797947979172,
+      "lastLogin": 1797912199000,
       "armory": {
         "blizzardId": 5118952,
         "name": "Tiny Smoke",
@@ -11556,12 +11562,12 @@
         "guild": "Suppressed",
         "guildSlug": "suppressed",
         "slug": "tiny-smoke",
-        "lastLogin": 1797395899000,
-        "fetchedAt": 1797435570836,
+        "lastLogin": 1797912199000,
+        "fetchedAt": 1797947979172,
         "region": "us",
         "server": "pvp",
         "avatar": "https://render.worldofwarcraft.com/forever-us/character/6926/232/5118952-avatar.jpg",
-        "averageIlvl": 60.9,
+        "averageIlvl": 61.4,
         "gearscore": null,
         "items": [
           {
@@ -11652,15 +11658,15 @@
             "slot": "SHOULDER",
             "slotName": "Shoulders",
             "inventoryType": "SHOULDER",
-            "id": 13374,
-            "name": "Soulstealer Mantle",
+            "id": 14538,
+            "name": "Deadwalker Mantle",
             "quality": "RARE",
-            "ilvl": 60,
+            "ilvl": 62,
             "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/135033.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
-            "armor": 64,
+            "armor": 66,
             "itemClass": "Armor",
             "itemSubclass": "Cloth",
             "weaponDps": null,
@@ -11669,14 +11675,20 @@
               {
                 "type": "INTELLECT",
                 "name": "Intellect",
-                "value": 22,
-                "display": "+22 Intellect"
+                "value": 11,
+                "display": "+11 Intellect"
               },
               {
-                "type": "HIT_RATING",
-                "name": "Hit",
-                "value": 10,
-                "display": "+10 Hit"
+                "type": "STAMINA",
+                "name": "Stamina",
+                "value": 19,
+                "display": "+19 Stamina"
+              },
+              {
+                "type": "BONUS_STAT_SHADOW_DAMAGE_DONE",
+                "name": "Shadow Damage",
+                "value": 17,
+                "display": "+17 Shadow Damage"
               }
             ],
             "spells": []
@@ -11744,15 +11756,15 @@
             "slot": "WAIST",
             "slotName": "Waist",
             "inventoryType": "WAIST",
-            "id": 13956,
-            "name": "Clutch of Andros",
-            "quality": "RARE",
-            "ilvl": 61,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132501.jpg",
+            "id": 272393,
+            "name": "Magician's Cord",
+            "quality": "EPIC",
+            "ilvl": 60,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/236919.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
-            "armor": 49,
+            "armor": 52,
             "itemClass": "Armor",
             "itemSubclass": "Cloth",
             "weaponDps": null,
@@ -11761,20 +11773,20 @@
               {
                 "type": "INTELLECT",
                 "name": "Intellect",
-                "value": 19,
-                "display": "+19 Intellect"
+                "value": 24,
+                "display": "+24 Intellect"
               },
               {
                 "type": "STAMINA",
                 "name": "Stamina",
-                "value": 10,
-                "display": "+10 Stamina"
+                "value": 12,
+                "display": "+12 Stamina"
               },
               {
-                "type": "HIT_RATING",
-                "name": "Hit",
-                "value": 10,
-                "display": "+10 Hit"
+                "type": "SPELL_POWER",
+                "name": "Spell Power",
+                "value": 19,
+                "display": "+19 Spell Power"
               }
             ],
             "spells": []
@@ -11822,15 +11834,15 @@
             "slot": "FEET",
             "slotName": "Feet",
             "inventoryType": "FEET",
-            "id": 22311,
-            "name": "Ironweave Boots",
+            "id": 18102,
+            "name": "Dragonrider Boots",
             "quality": "RARE",
-            "ilvl": 61,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132562.jpg",
-            "enchant": null,
-            "enchantId": null,
+            "ilvl": 63,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132539.jpg",
+            "enchant": "Speed Increase",
+            "enchantId": 8737,
             "socketBonus": null,
-            "armor": 60,
+            "armor": 61,
             "itemClass": "Armor",
             "itemSubclass": "Cloth",
             "weaponDps": null,
@@ -11839,26 +11851,26 @@
               {
                 "type": "INTELLECT",
                 "name": "Intellect",
-                "value": 11,
-                "display": "+11 Intellect"
+                "value": 16,
+                "display": "+16 Intellect"
               },
               {
                 "type": "STAMINA",
                 "name": "Stamina",
-                "value": 17,
-                "display": "+17 Stamina"
+                "value": 5,
+                "display": "+5 Stamina"
               },
               {
-                "type": "HIT_RATING",
-                "name": "Hit",
-                "value": 10,
-                "display": "+10 Hit"
+                "type": "SPELL_POWER",
+                "name": "Spell Power",
+                "value": 18,
+                "display": "+18 Spell Power"
               },
               {
-                "type": "EXTRA_ARMOR",
-                "name": "Bonus Armor",
-                "value": 90,
-                "display": "+90 Bonus Armor"
+                "type": "FIRE_RESISTANCE",
+                "name": "Fire Resistance",
+                "value": 8,
+                "display": "+8 Fire Resistance"
               }
             ],
             "spells": []
@@ -11912,26 +11924,20 @@
             "slot": "HANDS",
             "slotName": "Hands",
             "inventoryType": "HAND",
-            "id": 22256,
-            "name": "Mana Shaping Handwraps",
+            "id": 18407,
+            "name": "Felcloth Gloves",
             "quality": "RARE",
-            "ilvl": 57,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132951.jpg",
-            "enchant": null,
-            "enchantId": null,
+            "ilvl": 62,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132953.jpg",
+            "enchant": "Haste +1%",
+            "enchantId": 931,
             "socketBonus": null,
-            "armor": 51,
+            "armor": 55,
             "itemClass": "Armor",
             "itemSubclass": "Cloth",
             "weaponDps": null,
             "weaponSpeed": null,
             "stats": [
-              {
-                "type": "INTELLECT",
-                "name": "Intellect",
-                "value": 11,
-                "display": "+11 Intellect"
-              },
               {
                 "type": "STAMINA",
                 "name": "Stamina",
@@ -11939,16 +11945,10 @@
                 "display": "+9 Stamina"
               },
               {
-                "type": "SPELL_POWER",
-                "name": "Spell Power",
-                "value": 16,
-                "display": "+16 Spell Power"
-              },
-              {
-                "type": "SPIRIT",
-                "name": "Spirit",
-                "value": 7,
-                "display": "+7 Spirit"
+                "type": "BONUS_STAT_SHADOW_DAMAGE_DONE",
+                "name": "Shadow Damage",
+                "value": 33,
+                "display": "+33 Shadow Damage"
               }
             ],
             "spells": []
@@ -11957,11 +11957,11 @@
             "slot": "FINGER_1",
             "slotName": "Ring 1",
             "inventoryType": "FINGER",
-            "id": 17045,
-            "name": "Blood of the Martyr",
+            "id": 12543,
+            "name": "Songstone of Ironforge",
             "quality": "RARE",
-            "ilvl": 61,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133367.jpg",
+            "ilvl": 60,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133347.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
@@ -11974,20 +11974,20 @@
               {
                 "type": "INTELLECT",
                 "name": "Intellect",
-                "value": 10,
-                "display": "+10 Intellect"
-              },
-              {
-                "type": "STAMINA",
-                "name": "Stamina",
-                "value": 10,
-                "display": "+10 Stamina"
+                "value": 7,
+                "display": "+7 Intellect"
               },
               {
                 "type": "SPELL_POWER",
                 "name": "Spell Power",
-                "value": 12,
-                "display": "+12 Spell Power"
+                "value": 18,
+                "display": "+18 Spell Power"
+              },
+              {
+                "type": "SPELL_PENETRATION",
+                "name": "Spell Piercing",
+                "value": 2,
+                "display": "+2 Spell Piercing"
               }
             ],
             "spells": []
@@ -12035,11 +12035,11 @@
             "slot": "TRINKET_1",
             "slotName": "Trinket 1",
             "inventoryType": "TRINKET",
-            "id": 19812,
-            "name": "Rune of the Dawn",
+            "id": 13968,
+            "name": "Eye of the Beast",
             "quality": "RARE",
-            "ilvl": 61,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/134419.jpg",
+            "ilvl": 63,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133441.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
@@ -12051,7 +12051,10 @@
             "stats": [],
             "spells": [
               {
-                "description": "Equip: Increases damage done to Undead by magical spells and effects by up to 46.  Allows the acquisition of Scourgestones on behalf of the Argent Dawn."
+                "description": "Equip: Improves your chance to get a Critical Strike with Spells by 1.0%."
+              },
+              {
+                "description": "Use: Increases your Spell Hit chance by 7% for 20 sec. (5 Min Cooldown)"
               }
             ]
           },
@@ -12059,11 +12062,11 @@
             "slot": "TRINKET_2",
             "slotName": "Trinket 2",
             "inventoryType": "TRINKET",
-            "id": 13213,
-            "name": "Smolderweb's Eye",
+            "id": 272438,
+            "name": "Weakness Analyzer",
             "quality": "RARE",
-            "ilvl": 60,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/134120.jpg",
+            "ilvl": 65,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/321487.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
@@ -12074,21 +12077,15 @@
             "weaponSpeed": null,
             "stats": [
               {
-                "type": "HIT_RATING",
-                "name": "Hit",
-                "value": 10,
-                "display": "+10 Hit"
-              },
-              {
-                "type": "NATURE_RESISTANCE",
-                "name": "Nature Resistance",
-                "value": 5,
-                "display": "+5 Nature Resistance"
+                "type": "SPELL_POWER",
+                "name": "Spell Power",
+                "value": 18,
+                "display": "+18 Spell Power"
               }
             ],
             "spells": [
               {
-                "description": "Use: Remove 1 Disarm effect from target ally. (8 Min Cooldown)"
+                "description": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (6 Min Cooldown)"
               }
             ]
           },
@@ -12168,11 +12165,11 @@
             "slot": "OFF_HAND",
             "slotName": "Off Hand",
             "inventoryType": "HOLDABLE",
-            "id": 13524,
-            "name": "Skull of Burning Shadows",
+            "id": 11904,
+            "name": "Spirit of Aquementas",
             "quality": "RARE",
-            "ilvl": 62,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133730.jpg",
+            "ilvl": 56,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/134564.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
@@ -12183,22 +12180,10 @@
             "weaponSpeed": null,
             "stats": [
               {
-                "type": "HIT_RATING",
-                "name": "Hit",
-                "value": 10,
-                "display": "+10 Hit"
-              },
-              {
-                "type": "FIRE_RESISTANCE",
-                "name": "Fire Resistance",
-                "value": 10,
-                "display": "+10 Fire Resistance"
-              },
-              {
-                "type": "SHADOW_RESISTANCE",
-                "name": "Shadow Resistance",
-                "value": 10,
-                "display": "+10 Shadow Resistance"
+                "type": "SPELL_POWER",
+                "name": "Spell Power",
+                "value": 21,
+                "display": "+21 Spell Power"
               }
             ],
             "spells": []
@@ -12260,139 +12245,6 @@
       },
       "talents": [
         {
-          "active": false,
-          "trees": [
-            {
-              "name": "Discipline",
-              "points": 19,
-              "talents": [
-                {
-                  "id": 135379,
-                  "name": "Twin Disciplines",
-                  "rank": 5,
-                  "description": null
-                },
-                {
-                  "id": 135367,
-                  "name": "Mental Strength",
-                  "rank": 5,
-                  "description": null
-                },
-                {
-                  "id": 135372,
-                  "name": "Mental Agility",
-                  "rank": 1,
-                  "description": null
-                },
-                {
-                  "id": 135374,
-                  "name": "Inner Focus",
-                  "rank": 1,
-                  "description": null
-                },
-                {
-                  "id": 135376,
-                  "name": "Improved Power Word: Shield",
-                  "rank": 3,
-                  "description": null
-                },
-                {
-                  "id": 135373,
-                  "name": "Meditation",
-                  "rank": 3,
-                  "description": null
-                },
-                {
-                  "id": 135369,
-                  "name": "Soul Warding",
-                  "rank": 1,
-                  "description": null
-                }
-              ]
-            },
-            {
-              "name": "Holy",
-              "points": 32,
-              "talents": [
-                {
-                  "id": 135396,
-                  "name": "Improved Renew",
-                  "rank": 3,
-                  "description": null
-                },
-                {
-                  "id": 142601,
-                  "name": "Holy Specialization",
-                  "rank": 5,
-                  "description": null
-                },
-                {
-                  "id": 135393,
-                  "name": "Divine Fury",
-                  "rank": 5,
-                  "description": null
-                },
-                {
-                  "id": 135390,
-                  "name": "Inspiration",
-                  "rank": 3,
-                  "description": null
-                },
-                {
-                  "id": 135388,
-                  "name": "Improved Healing",
-                  "rank": 3,
-                  "description": null
-                },
-                {
-                  "id": 135386,
-                  "name": "Holy Binding",
-                  "rank": 1,
-                  "description": null
-                },
-                {
-                  "id": 135385,
-                  "name": "Litany of Light",
-                  "rank": 2,
-                  "description": null
-                },
-                {
-                  "id": 135384,
-                  "name": "Spirit of Redemption",
-                  "rank": 1,
-                  "description": null
-                },
-                {
-                  "id": 135383,
-                  "name": "Spiritual Guidance",
-                  "rank": 5,
-                  "description": null
-                },
-                {
-                  "id": 135382,
-                  "name": "Spiritual Healing",
-                  "rank": 3,
-                  "description": null
-                },
-                {
-                  "id": 135381,
-                  "name": "Prayer of Mending",
-                  "rank": 1,
-                  "description": null
-                }
-              ]
-            },
-            {
-              "name": "Shadow Magic",
-              "points": 0,
-              "talents": []
-            }
-          ],
-          "primaryTree": "Holy",
-          "split": "19/32/0",
-          "totalPoints": 51
-        },
-        {
           "active": true,
           "trees": [
             {
@@ -12436,8 +12288,8 @@
               "points": 35,
               "talents": [
                 {
-                  "id": 142597,
-                  "name": "Shadow Focus",
+                  "id": 135363,
+                  "name": "Spirit Tap",
                   "rank": 5,
                   "description": null
                 },
@@ -12519,11 +12371,145 @@
           "primaryTree": "Shadow Magic",
           "split": "13/3/35",
           "totalPoints": 51
+        },
+        {
+          "active": false,
+          "trees": [
+            {
+              "name": "Discipline",
+              "points": 14,
+              "talents": [
+                {
+                  "id": 135379,
+                  "name": "Twin Disciplines",
+                  "rank": 5,
+                  "description": null
+                },
+                {
+                  "id": 135367,
+                  "name": "Mental Strength",
+                  "rank": 5,
+                  "description": null
+                },
+                {
+                  "id": 135374,
+                  "name": "Inner Focus",
+                  "rank": 1,
+                  "description": null
+                },
+                {
+                  "id": 135373,
+                  "name": "Meditation",
+                  "rank": 3,
+                  "description": null
+                }
+              ]
+            },
+            {
+              "name": "Holy",
+              "points": 3,
+              "talents": [
+                {
+                  "id": 135397,
+                  "name": "Twilight Focus",
+                  "rank": 3,
+                  "description": null
+                }
+              ]
+            },
+            {
+              "name": "Shadow Magic",
+              "points": 34,
+              "talents": [
+                {
+                  "id": 142597,
+                  "name": "Shadow Focus",
+                  "rank": 5,
+                  "description": null
+                },
+                {
+                  "id": 135361,
+                  "name": "Improved Mind Blast",
+                  "rank": 4,
+                  "description": null
+                },
+                {
+                  "id": 135360,
+                  "name": "Improved Shadow Word: Pain",
+                  "rank": 2,
+                  "description": null
+                },
+                {
+                  "id": 135359,
+                  "name": "Shadow Reach",
+                  "rank": 2,
+                  "description": null
+                },
+                {
+                  "id": 135356,
+                  "name": "Mind Flay",
+                  "rank": 1,
+                  "description": null
+                },
+                {
+                  "id": 135355,
+                  "name": "Improved Mind Flay",
+                  "rank": 2,
+                  "description": null
+                },
+                {
+                  "id": 135353,
+                  "name": "Dark Inspiration",
+                  "rank": 5,
+                  "description": null
+                },
+                {
+                  "id": 135350,
+                  "name": "Vampiric Embrace",
+                  "rank": 1,
+                  "description": null
+                },
+                {
+                  "id": 135351,
+                  "name": "Shadow Weaving",
+                  "rank": 3,
+                  "description": null
+                },
+                {
+                  "id": 135354,
+                  "name": "Silence",
+                  "rank": 1,
+                  "description": null
+                },
+                {
+                  "id": 135349,
+                  "name": "Devouring Contagion",
+                  "rank": 2,
+                  "description": null
+                },
+                {
+                  "id": 135348,
+                  "name": "Darkness",
+                  "rank": 5,
+                  "description": null
+                },
+                {
+                  "id": 135347,
+                  "name": "Shadowform",
+                  "rank": 1,
+                  "description": null
+                }
+              ]
+            }
+          ],
+          "primaryTree": "Shadow Magic",
+          "split": "14/3/34",
+          "totalPoints": 51
         }
       ],
       "bossKills": {
         "hyjal": {
-          "clearedCount": 6,
+          "clearedCount": 10,
           "total": 13,
           "bosses": {
             "bandalar": {
@@ -12539,8 +12525,8 @@
               "kills": 1
             },
             "kathris": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "ancient-of-decay": {
               "killed": true,
@@ -12555,16 +12541,16 @@
               "kills": 1
             },
             "anara": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "elder-minderel": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "tracker-stillwind": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "council-of-thorns": {
               "killed": false,
@@ -12581,7 +12567,7 @@
           }
         },
         "barrowDeeps": {
-          "clearedCount": 0,
+          "clearedCount": 7,
           "total": 8
         }
       }
@@ -12599,8 +12585,8 @@
       "server": "pvp",
       "armoryUrl": "https://foreverarmoury.com/armoury?q=carlos-mendez&region=us",
       "apiUrl": "https://forever-armory-api.jack-taylor1809.workers.dev/api/character?q=Carlos%20Mendez&region=us",
-      "armoryFetchedAt": 1797435571015,
-      "lastLogin": 1797421976000,
+      "armoryFetchedAt": 1797947980237,
+      "lastLogin": 1797924107000,
       "armory": {
         "blizzardId": 6277915,
         "name": "Carlos Mendez",
@@ -12615,8 +12601,8 @@
         "guild": "Suppressed",
         "guildSlug": "suppressed",
         "slug": "carlos-mendez",
-        "lastLogin": 1797421976000,
-        "fetchedAt": 1797435571015,
+        "lastLogin": 1797924107000,
+        "fetchedAt": 1797947980237,
         "region": "us",
         "server": "pvp",
         "avatar": "https://render.worldofwarcraft.com/forever-us/character/6800/27/6277915-avatar.jpg",
@@ -13297,7 +13283,7 @@
       },
       "talents": [
         {
-          "active": true,
+          "active": false,
           "trees": [
             {
               "name": "Beast Mastery",
@@ -13430,22 +13416,22 @@
           "totalPoints": 51
         },
         {
-          "active": false,
+          "active": true,
           "trees": [
             {
               "name": "Beast Mastery",
-              "points": 13,
+              "points": 34,
               "talents": [
                 {
                   "id": 134422,
                   "name": "Deadly Aspects",
-                  "rank": 1,
+                  "rank": 5,
                   "description": null
                 },
                 {
                   "id": 134438,
                   "name": "Endurance Training",
-                  "rank": 5,
+                  "rank": 1,
                   "description": null
                 },
                 {
@@ -13471,19 +13457,61 @@
                   "name": "Bestial Swiftness",
                   "rank": 1,
                   "description": null
+                },
+                {
+                  "id": 134431,
+                  "name": "Unleashed Fury",
+                  "rank": 5,
+                  "description": null
+                },
+                {
+                  "id": 134430,
+                  "name": "Improved Mend Pet",
+                  "rank": 2,
+                  "description": null
+                },
+                {
+                  "id": 134429,
+                  "name": "Ferocity",
+                  "rank": 5,
+                  "description": null
+                },
+                {
+                  "id": 134428,
+                  "name": "Summon Hawk",
+                  "rank": 1,
+                  "description": null
+                },
+                {
+                  "id": 134426,
+                  "name": "Intimidation",
+                  "rank": 1,
+                  "description": null
+                },
+                {
+                  "id": 134425,
+                  "name": "Bestial Discipline",
+                  "rank": 2,
+                  "description": null
+                },
+                {
+                  "id": 134424,
+                  "name": "Frenzy",
+                  "rank": 4,
+                  "description": null
+                },
+                {
+                  "id": 134423,
+                  "name": "Bestial Wrath",
+                  "rank": 1,
+                  "description": null
                 }
               ]
             },
             {
               "name": "Marksmanship",
-              "points": 38,
+              "points": 17,
               "talents": [
-                {
-                  "id": 134478,
-                  "name": "Hawk Eye",
-                  "rank": 3,
-                  "description": null
-                },
                 {
                   "id": 134476,
                   "name": "Lethal Attacks",
@@ -13494,12 +13522,6 @@
                   "id": 142622,
                   "name": "Improved Stings",
                   "rank": 3,
-                  "description": null
-                },
-                {
-                  "id": 134474,
-                  "name": "Efficiency",
-                  "rank": 5,
                   "description": null
                 },
                 {
@@ -13523,30 +13545,6 @@
                 {
                   "id": 134467,
                   "name": "Mortal Shots",
-                  "rank": 5,
-                  "description": null
-                },
-                {
-                  "id": 134464,
-                  "name": "Rapid Recuperation",
-                  "rank": 2,
-                  "description": null
-                },
-                {
-                  "id": 134465,
-                  "name": "Scatter Shot",
-                  "rank": 1,
-                  "description": null
-                },
-                {
-                  "id": 134463,
-                  "name": "Ranged Weapon Specialization",
-                  "rank": 5,
-                  "description": null
-                },
-                {
-                  "id": 134462,
-                  "name": "Sniper Shot",
                   "rank": 1,
                   "description": null
                 }
@@ -13558,14 +13556,14 @@
               "talents": []
             }
           ],
-          "primaryTree": "Marksmanship",
-          "split": "13/38/0",
+          "primaryTree": "Beast Mastery",
+          "split": "34/17/0",
           "totalPoints": 51
         }
       ],
       "bossKills": {
         "hyjal": {
-          "clearedCount": 6,
+          "clearedCount": 10,
           "total": 13,
           "bosses": {
             "bandalar": {
@@ -13581,8 +13579,8 @@
               "kills": 1
             },
             "kathris": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "ancient-of-decay": {
               "killed": true,
@@ -13597,16 +13595,16 @@
               "kills": 1
             },
             "anara": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "elder-minderel": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "tracker-stillwind": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "council-of-thorns": {
               "killed": false,
@@ -13641,8 +13639,8 @@
       "server": "pvp",
       "armoryUrl": "https://foreverarmoury.com/armoury?q=brother-grippy&region=us",
       "apiUrl": "https://forever-armory-api.jack-taylor1809.workers.dev/api/character?q=Brother%20Grippy&region=us",
-      "armoryFetchedAt": 1797435571119,
-      "lastLogin": 1797400654000,
+      "armoryFetchedAt": 1797947980360,
+      "lastLogin": 1797942420000,
       "armory": {
         "blizzardId": 7007793,
         "name": "Brother Grippy",
@@ -13657,27 +13655,27 @@
         "guild": "Suppressed",
         "guildSlug": "suppressed",
         "slug": "brother-grippy",
-        "lastLogin": 1797400654000,
-        "fetchedAt": 1797435571119,
+        "lastLogin": 1797942420000,
+        "fetchedAt": 1797947980360,
         "region": "us",
         "server": "pvp",
         "avatar": "https://render.worldofwarcraft.com/forever-us/character/6932/49/7007793-avatar.jpg",
-        "averageIlvl": 60.4,
+        "averageIlvl": 60.2,
         "gearscore": null,
         "items": [
           {
             "slot": "HEAD",
             "slotName": "Head",
             "inventoryType": "HEAD",
-            "id": 20521,
-            "name": "Fury Visor",
-            "quality": "RARE",
-            "ilvl": 52,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133069.jpg",
-            "enchant": null,
-            "enchantId": null,
+            "id": 280904,
+            "name": "Helm of Glory",
+            "quality": "EPIC",
+            "ilvl": null,
+            "icon": null,
+            "enchant": "Attack Speed +1%",
+            "enchantId": 2543,
             "socketBonus": null,
-            "armor": 445,
+            "armor": 643,
             "itemClass": "Armor",
             "itemSubclass": "Plate",
             "weaponDps": null,
@@ -13686,26 +13684,32 @@
               {
                 "type": "STRENGTH",
                 "name": "Strength",
-                "value": 18,
-                "display": "+18 Strength"
+                "value": 30,
+                "display": "+30 Strength"
               },
               {
-                "type": "HIT_RATING",
-                "name": "Hit",
-                "value": 10,
-                "display": "+10 Hit"
+                "type": "STAMINA",
+                "name": "Stamina",
+                "value": 21,
+                "display": "+21 Stamina"
               },
               {
                 "type": "CRIT_RATING",
                 "name": "Critical Strike",
-                "value": 14,
-                "display": "+14 Critical Strike"
+                "value": 15,
+                "display": "+15 Critical Strike"
               },
               {
-                "type": "SPIRIT",
-                "name": "Spirit",
-                "value": 9,
-                "display": "+9 Spirit"
+                "type": "HASTE_RATING",
+                "name": "Haste",
+                "value": 10,
+                "display": "+10 Haste"
+              },
+              {
+                "type": "NATURE_RESISTANCE",
+                "name": "Nature Resistance",
+                "value": 10,
+                "display": "+10 Nature Resistance"
               }
             ],
             "spells": []
@@ -13714,11 +13718,11 @@
             "slot": "NECK",
             "slotName": "Neck",
             "inventoryType": "NECK",
-            "id": 15411,
-            "name": "Mark of Fordring",
+            "id": 276740,
+            "name": "Sentimental Locket",
             "quality": "RARE",
-            "ilvl": 63,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133440.jpg",
+            "ilvl": 54,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133300.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
@@ -13729,16 +13733,22 @@
             "weaponSpeed": null,
             "stats": [
               {
-                "type": "CRIT_RATING",
-                "name": "Critical Strike",
-                "value": 14,
-                "display": "+14 Critical Strike"
+                "type": "STRENGTH",
+                "name": "Strength",
+                "value": 7,
+                "display": "+7 Strength"
               },
               {
-                "type": "ATTACK_POWER",
-                "name": "Attack Power",
-                "value": 26,
-                "display": "+26 Attack Power"
+                "type": "HIT_RATING",
+                "name": "Hit",
+                "value": 10,
+                "display": "+10 Hit"
+              },
+              {
+                "type": "SHADOW_RESISTANCE",
+                "name": "Shadow Resistance",
+                "value": 9,
+                "display": "+9 Shadow Resistance"
               }
             ],
             "spells": []
@@ -13933,37 +13943,43 @@
             "slot": "FEET",
             "slotName": "Feet",
             "inventoryType": "FEET",
-            "id": 13070,
-            "name": "Sapphiron's Scale Boots",
-            "quality": "RARE",
-            "ilvl": 58,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132586.jpg",
-            "enchant": "Agility +5",
-            "enchantId": 904,
+            "id": 280900,
+            "name": "Greaves of Glory",
+            "quality": "EPIC",
+            "ilvl": null,
+            "icon": null,
+            "enchant": "Agility +7",
+            "enchantId": 1887,
             "socketBonus": null,
-            "armor": 417,
+            "armor": 544,
             "itemClass": "Armor",
             "itemSubclass": "Plate",
             "weaponDps": null,
             "weaponSpeed": null,
             "stats": [
               {
-                "type": "AGILITY",
-                "name": "Agility",
-                "value": 9,
-                "display": "+9 Agility"
-              },
-              {
                 "type": "STRENGTH",
                 "name": "Strength",
-                "value": 14,
-                "display": "+14 Strength"
+                "value": 24,
+                "display": "+24 Strength"
               },
               {
                 "type": "STAMINA",
                 "name": "Stamina",
+                "value": 17,
+                "display": "+17 Stamina"
+              },
+              {
+                "type": "CRIT_RATING",
+                "name": "Critical Strike",
                 "value": 14,
-                "display": "+14 Stamina"
+                "display": "+14 Critical Strike"
+              },
+              {
+                "type": "NATURE_RESISTANCE",
+                "name": "Nature Resistance",
+                "value": 8,
+                "display": "+8 Nature Resistance"
               }
             ],
             "spells": []
@@ -14224,68 +14240,57 @@
           {
             "slot": "MAIN_HAND",
             "slotName": "Main Hand",
-            "inventoryType": "WEAPONMAINHAND",
-            "id": 12940,
-            "name": "Dal'Rend's Sacred Charge",
-            "quality": "RARE",
-            "ilvl": 63,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/135353.jpg",
+            "inventoryType": "WEAPON",
+            "id": 278218,
+            "name": "Rumination",
+            "quality": "EPIC",
+            "ilvl": null,
+            "icon": null,
             "enchant": "Crusader",
             "enchantId": 1900,
             "socketBonus": null,
             "armor": 0,
             "itemClass": "Weapon",
             "itemSubclass": "Sword",
-            "weaponDps": 41.42857,
-            "weaponSpeed": 2.8,
+            "weaponDps": 51.6,
+            "weaponSpeed": 2.5,
             "stats": [
               {
-                "type": "STRENGTH",
-                "name": "Strength",
-                "value": 4,
-                "display": "+4 Strength"
-              },
-              {
-                "type": "CRIT_RATING",
-                "name": "Critical Strike",
-                "value": 14,
-                "display": "+14 Critical Strike"
+                "type": "ATTACK_POWER",
+                "name": "Attack Power",
+                "value": 24,
+                "display": "+24 Attack Power"
               }
             ],
-            "spells": []
+            "spells": [
+              {
+                "description": "Equip: Misses with Rumination have a 50% chance to strike again."
+              }
+            ]
           },
           {
             "slot": "OFF_HAND",
             "slotName": "Off Hand",
-            "inventoryType": "WEAPONOFFHAND",
-            "id": 12939,
-            "name": "Dal'Rend's Tribal Guardian",
-            "quality": "RARE",
-            "ilvl": 63,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/135350.jpg",
+            "inventoryType": "WEAPON",
+            "id": 278665,
+            "name": "Riftbite",
+            "quality": "EPIC",
+            "ilvl": null,
+            "icon": null,
             "enchant": "Crusader",
             "enchantId": 1900,
             "socketBonus": null,
             "armor": 0,
             "itemClass": "Weapon",
-            "itemSubclass": "Sword",
-            "weaponDps": 41.388885,
+            "itemSubclass": "Axe",
+            "weaponDps": 51.666664,
             "weaponSpeed": 1.8,
-            "stats": [
+            "stats": [],
+            "spells": [
               {
-                "type": "DEFENSE_SKILL_RATING",
-                "name": "Defense",
-                "value": 7,
-                "display": "+7 Defense"
-              },
-              {
-                "type": "EXTRA_ARMOR",
-                "name": "Bonus Armor",
-                "value": 100,
-                "display": "+100 Bonus Armor"
+                "description": "Chance on hit: Deal 58 to 82 Arcane damage to the target. Deals 3 times as much damage if the target is casting."
               }
-            ],
-            "spells": []
+            ]
           },
           {
             "slot": "RANGED",
@@ -14639,7 +14644,7 @@
       ],
       "bossKills": {
         "hyjal": {
-          "clearedCount": 6,
+          "clearedCount": 10,
           "total": 13,
           "bosses": {
             "bandalar": {
@@ -14655,8 +14660,8 @@
               "kills": 1
             },
             "kathris": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "ancient-of-decay": {
               "killed": true,
@@ -14671,16 +14676,16 @@
               "kills": 1
             },
             "anara": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "elder-minderel": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "tracker-stillwind": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "council-of-thorns": {
               "killed": false,
@@ -14697,7 +14702,7 @@
           }
         },
         "barrowDeeps": {
-          "clearedCount": 5,
+          "clearedCount": 2,
           "total": 8
         }
       }
@@ -14715,8 +14720,8 @@
       "server": "pvp",
       "armoryUrl": "https://foreverarmoury.com/armoury?q=f%C3%A4ll%C3%ABn-l%C3%AB%C3%A4f&region=us",
       "apiUrl": "https://forever-armory-api.jack-taylor1809.workers.dev/api/character?q=F%C3%A4ll%C3%ABn%20L%C3%AB%C3%A4f&region=us",
-      "armoryFetchedAt": 1797435571151,
-      "lastLogin": 1797410095000,
+      "armoryFetchedAt": 1797947980378,
+      "lastLogin": 1797885033000,
       "armory": {
         "blizzardId": 7158623,
         "name": "Fällën Lëäf",
@@ -14728,15 +14733,15 @@
         "classId": 11,
         "faction": "ALLIANCE",
         "gender": "MALE",
-        "guild": "Suppressed",
-        "guildSlug": "suppressed",
+        "guild": null,
+        "guildSlug": null,
         "slug": "fällën-lëäf",
-        "lastLogin": 1797410095000,
-        "fetchedAt": 1797435571151,
+        "lastLogin": 1797885033000,
+        "fetchedAt": 1797947980378,
         "region": "us",
         "server": "pvp",
         "avatar": "https://render.worldofwarcraft.com/forever-us/character/6924/95/7158623-avatar.jpg",
-        "averageIlvl": 59.4,
+        "averageIlvl": 60.4,
         "gearscore": null,
         "items": [
           {
@@ -15265,11 +15270,11 @@
             "slot": "TRINKET_2",
             "slotName": "Trinket 2",
             "inventoryType": "TRINKET",
-            "id": 11122,
-            "name": "Carrot on a Stick",
-            "quality": "UNCOMMON",
-            "ilvl": 50,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/134010.jpg",
+            "id": 13965,
+            "name": "Blackhand's Breadth",
+            "quality": "RARE",
+            "ilvl": 63,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133604.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
@@ -15281,7 +15286,10 @@
             "stats": [],
             "spells": [
               {
-                "description": "Equip: Increases mount speed by 3%."
+                "description": "Equip: Improves your chance to get a Critical Strike with Melee and Ranged attacks by 1.0%."
+              },
+              {
+                "description": "Use: Marks your target, increasing your Critical Strike chance against them by 5% for 20 sec. This effect is doubled against Orcs and Ogres. (5 Min Cooldown)"
               }
             ]
           },
@@ -15698,7 +15706,7 @@
       ],
       "bossKills": {
         "hyjal": {
-          "clearedCount": 2,
+          "clearedCount": 8,
           "total": 13,
           "bosses": {
             "bandalar": {
@@ -15710,28 +15718,28 @@
               "kills": 1
             },
             "gharalis": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "kathris": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "ancient-of-decay": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "time-lost-battalion": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "sylvestris": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "anara": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "elder-minderel": {
               "killed": false,
@@ -15756,7 +15764,7 @@
           }
         },
         "barrowDeeps": {
-          "clearedCount": 1,
+          "clearedCount": 5,
           "total": 8
         }
       }
@@ -15774,8 +15782,8 @@
       "server": "pvp",
       "armoryUrl": "https://foreverarmoury.com/armoury?q=cytokine-stormz&region=us",
       "apiUrl": "https://forever-armory-api.jack-taylor1809.workers.dev/api/character?q=Cytokine%20Stormz&region=us",
-      "armoryFetchedAt": 1797435571341,
-      "lastLogin": 1797395470000,
+      "armoryFetchedAt": 1797947981712,
+      "lastLogin": 1797911872000,
       "armory": {
         "blizzardId": 5624489,
         "name": "Cytokine Stormz",
@@ -15790,12 +15798,12 @@
         "guild": "Suppressed",
         "guildSlug": "suppressed",
         "slug": "cytokine-stormz",
-        "lastLogin": 1797395470000,
-        "fetchedAt": 1797435571341,
+        "lastLogin": 1797911872000,
+        "fetchedAt": 1797947981712,
         "region": "us",
         "server": "pvp",
         "avatar": "https://render.worldofwarcraft.com/forever-us/character/6922/169/5624489-avatar.jpg",
-        "averageIlvl": 59.5,
+        "averageIlvl": 56.7,
         "gearscore": null,
         "items": [
           {
@@ -15990,15 +15998,15 @@
             "slot": "WAIST",
             "slotName": "Waist",
             "inventoryType": "WAIST",
-            "id": 272403,
-            "name": "Valiant's Waistguard",
-            "quality": "EPIC",
-            "ilvl": null,
-            "icon": null,
+            "id": 16736,
+            "name": "Belt of Valor",
+            "quality": "RARE",
+            "ilvl": 58,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132523.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
-            "armor": 385,
+            "armor": 341,
             "itemClass": "Armor",
             "itemSubclass": "Plate",
             "weaponDps": null,
@@ -16007,8 +16015,8 @@
               {
                 "type": "AGILITY",
                 "name": "Agility",
-                "value": 24,
-                "display": "+24 Agility"
+                "value": 7,
+                "display": "+7 Agility"
               },
               {
                 "type": "STRENGTH",
@@ -16019,8 +16027,20 @@
               {
                 "type": "STAMINA",
                 "name": "Stamina",
-                "value": 11,
-                "display": "+11 Stamina"
+                "value": 12,
+                "display": "+12 Stamina"
+              },
+              {
+                "type": "DEFENSE_SKILL_RATING",
+                "name": "Defense",
+                "value": 6,
+                "display": "+6 Defense"
+              },
+              {
+                "type": "SPIRIT",
+                "name": "Spirit",
+                "value": 4,
+                "display": "+4 Spirit"
               }
             ],
             "spells": []
@@ -16158,49 +16178,43 @@
             "slot": "HANDS",
             "slotName": "Hands",
             "inventoryType": "HAND",
-            "id": 16737,
-            "name": "Gauntlets of Valor",
-            "quality": "RARE",
-            "ilvl": 59,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132960.jpg",
-            "enchant": "Strength +7",
-            "enchantId": 927,
+            "id": 278418,
+            "name": "Suffocating Gauntlets",
+            "quality": "EPIC",
+            "ilvl": null,
+            "icon": null,
+            "enchant": "Agility +10",
+            "enchantId": 8206,
             "socketBonus": null,
-            "armor": 386,
+            "armor": 461,
             "itemClass": "Armor",
             "itemSubclass": "Plate",
             "weaponDps": null,
             "weaponSpeed": null,
             "stats": [
               {
-                "type": "AGILITY",
-                "name": "Agility",
-                "value": 3,
-                "display": "+3 Agility"
-              },
-              {
                 "type": "STRENGTH",
                 "name": "Strength",
-                "value": 17,
-                "display": "+17 Strength"
+                "value": 16,
+                "display": "+16 Strength"
               },
               {
                 "type": "STAMINA",
                 "name": "Stamina",
-                "value": 10,
-                "display": "+10 Stamina"
+                "value": 24,
+                "display": "+24 Stamina"
               },
               {
                 "type": "DEFENSE_SKILL_RATING",
                 "name": "Defense",
-                "value": 4,
-                "display": "+4 Defense"
+                "value": 7,
+                "display": "+7 Defense"
               },
               {
-                "type": "SPIRIT",
-                "name": "Spirit",
-                "value": 8,
-                "display": "+8 Spirit"
+                "type": "BLOCK_RATING",
+                "name": "Block",
+                "value": 10,
+                "display": "+10 Block"
               }
             ],
             "spells": []
@@ -16248,11 +16262,11 @@
             "slot": "FINGER_2",
             "slotName": "Ring 2",
             "inventoryType": "FINGER",
-            "id": 275000,
-            "name": "Zarmok's Plated Signet",
-            "quality": "RARE",
-            "ilvl": 45,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133359.jpg",
+            "id": 19325,
+            "name": "Don Julio's Band",
+            "quality": "EPIC",
+            "ilvl": 60,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133377.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
@@ -16265,20 +16279,26 @@
               {
                 "type": "STAMINA",
                 "name": "Stamina",
-                "value": 9,
-                "display": "+9 Stamina"
+                "value": 10,
+                "display": "+10 Stamina"
               },
               {
                 "type": "HIT_RATING",
                 "name": "Hit",
-                "value": 5,
-                "display": "+5 Hit"
+                "value": 10,
+                "display": "+10 Hit"
               },
               {
-                "type": "BLOCK_VALUE",
-                "name": "Block Value",
-                "value": 11,
-                "display": "+11 Block Value"
+                "type": "CRIT_RATING",
+                "name": "Critical Strike",
+                "value": 14,
+                "display": "+14 Critical Strike"
+              },
+              {
+                "type": "ATTACK_POWER",
+                "name": "Attack Power",
+                "value": 14,
+                "display": "+14 Attack Power"
               }
             ],
             "spells": []
@@ -16287,11 +16307,11 @@
             "slot": "TRINKET_1",
             "slotName": "Trinket 1",
             "inventoryType": "TRINKET",
-            "id": 270275,
-            "name": "Cleansed Vilebranch Medallion",
-            "quality": "UNCOMMON",
-            "ilvl": 51,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133792.jpg",
+            "id": 274445,
+            "name": "Greater Insignia of the Alliance",
+            "quality": "RARE",
+            "ilvl": 1,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133452.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
@@ -16300,17 +16320,10 @@
             "itemSubclass": "Miscellaneous",
             "weaponDps": null,
             "weaponSpeed": null,
-            "stats": [
-              {
-                "type": "HIT_RATING",
-                "name": "Hit",
-                "value": 7,
-                "display": "+7 Hit"
-              }
-            ],
+            "stats": [],
             "spells": [
               {
-                "description": "Equip: +14 Attack Power. This effect is tripled in Forest and Grassland areas."
+                "description": "Use: Removes all movement impairing effects and all effects which cause loss of control of your character. (5 Min Cooldown)"
               }
             ]
           },
@@ -16427,40 +16440,38 @@
             "slot": "OFF_HAND",
             "slotName": "Off Hand",
             "inventoryType": "SHIELD",
-            "id": 12602,
-            "name": "Draconian Deflector",
+            "id": 13375,
+            "name": "Crest of Retribution",
             "quality": "RARE",
-            "ilvl": 63,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/134966.jpg",
-            "enchant": "Stamina +9",
-            "enchantId": 1886,
+            "ilvl": 60,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/134965.jpg",
+            "enchant": "Thorium Spike (20-30)",
+            "enchantId": 1704,
             "socketBonus": null,
-            "armor": 2153,
+            "armor": 2057,
             "itemClass": "Armor",
             "itemSubclass": "Shield",
             "weaponDps": null,
             "weaponSpeed": null,
             "stats": [
               {
-                "type": "STAMINA",
-                "name": "Stamina",
-                "value": 7,
-                "display": "+7 Stamina"
+                "type": "STRENGTH",
+                "name": "Strength",
+                "value": 14,
+                "display": "+14 Strength"
               },
               {
-                "type": "DEFENSE_SKILL_RATING",
-                "name": "Defense",
-                "value": 10,
-                "display": "+10 Defense"
-              },
-              {
-                "type": "FIRE_RESISTANCE",
-                "name": "Fire Resistance",
-                "value": 8,
-                "display": "+8 Fire Resistance"
+                "type": "BLOCK_RATING",
+                "name": "Block",
+                "value": 6,
+                "display": "+6 Block"
               }
             ],
-            "spells": []
+            "spells": [
+              {
+                "description": "Equip: Deals 6 to 43 Physical damage every time you block."
+              }
+            ]
           },
           {
             "slot": "RANGED",
@@ -16879,7 +16890,7 @@
           }
         },
         "barrowDeeps": {
-          "clearedCount": 5,
+          "clearedCount": 7,
           "total": 8
         }
       }
@@ -16897,8 +16908,8 @@
       "server": "pvp",
       "armoryUrl": "https://foreverarmoury.com/armoury?q=whiteboi-dru&region=us",
       "apiUrl": "https://forever-armory-api.jack-taylor1809.workers.dev/api/character?q=Whiteboi%20Dru&region=us",
-      "armoryFetchedAt": 1797435571471,
-      "lastLogin": 1797432436000,
+      "armoryFetchedAt": 1797947981668,
+      "lastLogin": 1797906781000,
       "armory": {
         "blizzardId": 29643924,
         "name": "Whiteboi Dru",
@@ -16913,27 +16924,27 @@
         "guild": "Suppressed",
         "guildSlug": "suppressed",
         "slug": "whiteboi-dru",
-        "lastLogin": 1797432436000,
-        "fetchedAt": 1797435571471,
+        "lastLogin": 1797906781000,
+        "fetchedAt": 1797947981668,
         "region": "us",
         "server": "pvp",
         "avatar": "https://render.worldofwarcraft.com/forever-us/character/6932/148/29643924-avatar.jpg",
-        "averageIlvl": 59.7,
+        "averageIlvl": 61.1,
         "gearscore": null,
         "items": [
           {
             "slot": "HEAD",
             "slotName": "Head",
             "inventoryType": "HEAD",
-            "id": 18490,
-            "name": "Insightful Hood",
-            "quality": "RARE",
+            "id": 278313,
+            "name": "Cowl of Winter's Grace",
+            "quality": "EPIC",
             "ilvl": null,
             "icon": null,
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
-            "armor": 139,
+            "armor": 167,
             "itemClass": "Armor",
             "itemSubclass": "Leather",
             "weaponDps": null,
@@ -16942,14 +16953,14 @@
               {
                 "type": "INTELLECT",
                 "name": "Intellect",
-                "value": 15,
-                "display": "+15 Intellect"
+                "value": 21,
+                "display": "+21 Intellect"
               },
               {
                 "type": "STAMINA",
                 "name": "Stamina",
-                "value": 12,
-                "display": "+12 Stamina"
+                "value": 23,
+                "display": "+23 Stamina"
               },
               {
                 "type": "CRIT_RATING",
@@ -16960,20 +16971,20 @@
               {
                 "type": "SPELL_DAMAGE_DONE",
                 "name": "Spell Damage",
-                "value": 8,
-                "display": "+8 Spell Damage"
+                "value": 12,
+                "display": "+12 Spell Damage"
               },
               {
                 "type": "SPELL_HEALING_DONE",
                 "name": "Spell Healing",
-                "value": 24,
-                "display": "+24 Spell Healing"
+                "value": 35,
+                "display": "+35 Spell Healing"
               },
               {
-                "type": "SPIRIT",
-                "name": "Spirit",
-                "value": 9,
-                "display": "+9 Spirit"
+                "type": "FROST_RESISTANCE",
+                "name": "Frost Resistance",
+                "value": 10,
+                "display": "+10 Frost Resistance"
               }
             ],
             "spells": []
@@ -17027,15 +17038,15 @@
             "slot": "SHOULDER",
             "slotName": "Shoulders",
             "inventoryType": "SHOULDER",
-            "id": 15067,
-            "name": "Ironfeather Shoulders",
-            "quality": "RARE",
-            "ilvl": 54,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/135037.jpg",
+            "id": 280976,
+            "name": "Grovekeeper Pauldrons",
+            "quality": "EPIC",
+            "ilvl": null,
+            "icon": null,
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
-            "armor": 117,
+            "armor": 157,
             "itemClass": "Armor",
             "itemSubclass": "Leather",
             "weaponDps": null,
@@ -17044,20 +17055,44 @@
               {
                 "type": "INTELLECT",
                 "name": "Intellect",
-                "value": 20,
-                "display": "+20 Intellect"
+                "value": 14,
+                "display": "+14 Intellect"
               },
               {
-                "type": "SPELL_POWER",
-                "name": "Spell Power",
-                "value": 15,
-                "display": "+15 Spell Power"
+                "type": "STAMINA",
+                "name": "Stamina",
+                "value": 16,
+                "display": "+16 Stamina"
+              },
+              {
+                "type": "SPELL_DAMAGE_DONE",
+                "name": "Spell Damage",
+                "value": 10,
+                "display": "+10 Spell Damage"
+              },
+              {
+                "type": "SPELL_HEALING_DONE",
+                "name": "Spell Healing",
+                "value": 29,
+                "display": "+29 Spell Healing"
+              },
+              {
+                "type": "MANA_REGENERATION",
+                "name": "Mana Regeneration per 5 sec",
+                "value": 4,
+                "display": "+4 Mana Regeneration per 5 sec"
+              },
+              {
+                "type": "NATURE_RESISTANCE",
+                "name": "Nature Resistance",
+                "value": 8,
+                "display": "+8 Nature Resistance"
               },
               {
                 "type": "SPIRIT",
                 "name": "Spirit",
-                "value": 8,
-                "display": "+8 Spirit"
+                "value": 13,
+                "display": "+13 Spirit"
               }
             ],
             "spells": []
@@ -17303,15 +17338,15 @@
             "slot": "HANDS",
             "slotName": "Hands",
             "inventoryType": "HAND",
-            "id": 18309,
-            "name": "Gloves of Restoration",
-            "quality": "RARE",
-            "ilvl": 59,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132954.jpg",
+            "id": 280965,
+            "name": "Grovekeeper Handguards",
+            "quality": "EPIC",
+            "ilvl": null,
+            "icon": null,
             "enchant": "Spell Power +6 and Armor +40",
             "enchantId": 8492,
             "socketBonus": null,
-            "armor": 105,
+            "armor": 131,
             "itemClass": "Armor",
             "itemSubclass": "Leather",
             "weaponDps": null,
@@ -17320,26 +17355,44 @@
               {
                 "type": "INTELLECT",
                 "name": "Intellect",
-                "value": 12,
-                "display": "+12 Intellect"
+                "value": 16,
+                "display": "+16 Intellect"
               },
               {
                 "type": "STAMINA",
                 "name": "Stamina",
-                "value": 13,
-                "display": "+13 Stamina"
+                "value": 17,
+                "display": "+17 Stamina"
+              },
+              {
+                "type": "CRIT_RATING",
+                "name": "Critical Strike",
+                "value": 14,
+                "display": "+14 Critical Strike"
               },
               {
                 "type": "SPELL_DAMAGE_DONE",
                 "name": "Spell Damage",
-                "value": 10,
-                "display": "+10 Spell Damage"
+                "value": 7,
+                "display": "+7 Spell Damage"
               },
               {
                 "type": "SPELL_HEALING_DONE",
                 "name": "Spell Healing",
-                "value": 31,
-                "display": "+31 Spell Healing"
+                "value": 20,
+                "display": "+20 Spell Healing"
+              },
+              {
+                "type": "NATURE_RESISTANCE",
+                "name": "Nature Resistance",
+                "value": 8,
+                "display": "+8 Nature Resistance"
+              },
+              {
+                "type": "SPIRIT",
+                "name": "Spirit",
+                "value": 8,
+                "display": "+8 Spirit"
               }
             ],
             "spells": []
@@ -17393,11 +17446,11 @@
             "slot": "FINGER_2",
             "slotName": "Ring 2",
             "inventoryType": "FINGER",
-            "id": 17045,
-            "name": "Blood of the Martyr",
+            "id": 275974,
+            "name": "Tracker's Signet of Resolve",
             "quality": "RARE",
-            "ilvl": 61,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133367.jpg",
+            "ilvl": 68,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133353.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
@@ -17408,22 +17461,28 @@
             "weaponSpeed": null,
             "stats": [
               {
-                "type": "INTELLECT",
-                "name": "Intellect",
-                "value": 10,
-                "display": "+10 Intellect"
-              },
-              {
                 "type": "STAMINA",
                 "name": "Stamina",
                 "value": 10,
                 "display": "+10 Stamina"
               },
               {
-                "type": "SPELL_POWER",
-                "name": "Spell Power",
-                "value": 12,
-                "display": "+12 Spell Power"
+                "type": "SPELL_DAMAGE_DONE",
+                "name": "Spell Damage",
+                "value": 9,
+                "display": "+9 Spell Damage"
+              },
+              {
+                "type": "SPELL_HEALING_DONE",
+                "name": "Spell Healing",
+                "value": 26,
+                "display": "+26 Spell Healing"
+              },
+              {
+                "type": "SPIRIT",
+                "name": "Spirit",
+                "value": 11,
+                "display": "+11 Spirit"
               }
             ],
             "spells": []
@@ -17456,11 +17515,11 @@
             "slot": "TRINKET_2",
             "slotName": "Trinket 2",
             "inventoryType": "TRINKET",
-            "id": 11832,
-            "name": "Burst of Knowledge",
+            "id": 272439,
+            "name": "Serenity Field",
             "quality": "RARE",
-            "ilvl": 58,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133282.jpg",
+            "ilvl": 65,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/465877.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
@@ -17471,15 +17530,21 @@
             "weaponSpeed": null,
             "stats": [
               {
-                "type": "MANA_REGENERATION",
-                "name": "Mana Regeneration per 5 sec",
-                "value": 8,
-                "display": "+8 Mana Regeneration per 5 sec"
+                "type": "SPELL_DAMAGE_DONE",
+                "name": "Spell Damage",
+                "value": 7,
+                "display": "+7 Spell Damage"
+              },
+              {
+                "type": "SPELL_HEALING_DONE",
+                "name": "Spell Healing",
+                "value": 21,
+                "display": "+21 Spell Healing"
               }
             ],
             "spells": [
               {
-                "description": "Use: Reduces the Mana cost of all spells by 150 for 10 sec. (6 Min Cooldown)"
+                "description": "Use: Increases Spirit by 72 for 15 sec. (6 Min Cooldown)"
               }
             ]
           },
@@ -17616,11 +17681,11 @@
             "slot": "RANGED",
             "slotName": "Ranged",
             "inventoryType": "RELIC",
-            "id": 272429,
-            "name": "Idol of Synthesis",
-            "quality": "RARE",
+            "id": 279250,
+            "name": "Idol of Swiftness",
+            "quality": "EPIC",
             "ilvl": 65,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132848.jpg",
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/236162.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
@@ -17632,7 +17697,7 @@
             "stats": [],
             "spells": [
               {
-                "description": "Equip: Each of your heal over time effects on the target reduces the remaining cooldown on Swiftmend by 1 sec when you cast it."
+                "description": "Equip: Reduces the cooldown of your Swiftmend spell by 3 sec."
               }
             ]
           },
@@ -17797,7 +17862,7 @@
           "trees": [
             {
               "name": "Balance",
-              "points": 13,
+              "points": 33,
               "talents": [
                 {
                   "id": 134384,
@@ -17812,14 +17877,68 @@
                   "description": null
                 },
                 {
+                  "id": 134386,
+                  "name": "Moonglow",
+                  "rank": 3,
+                  "description": null
+                },
+                {
+                  "id": 134392,
+                  "name": "Moon and Stars",
+                  "rank": 2,
+                  "description": null
+                },
+                {
                   "id": 134388,
                   "name": "Nature's Majesty",
                   "rank": 2,
                   "description": null
                 },
                 {
+                  "id": 134390,
+                  "name": "Nature's Reach",
+                  "rank": 2,
+                  "description": null
+                },
+                {
                   "id": 134389,
                   "name": "Nature's Splendor",
+                  "rank": 1,
+                  "description": null
+                },
+                {
+                  "id": 134391,
+                  "name": "Insect Swarm",
+                  "rank": 1,
+                  "description": null
+                },
+                {
+                  "id": 134393,
+                  "name": "Vengeance",
+                  "rank": 5,
+                  "description": null
+                },
+                {
+                  "id": 134394,
+                  "name": "Improved Starfire",
+                  "rank": 2,
+                  "description": null
+                },
+                {
+                  "id": 134395,
+                  "name": "Nature's Grace",
+                  "rank": 1,
+                  "description": null
+                },
+                {
+                  "id": 134396,
+                  "name": "Eclipse",
+                  "rank": 3,
+                  "description": null
+                },
+                {
+                  "id": 134398,
+                  "name": "Moonkin Form",
                   "rank": 1,
                   "description": null
                 }
@@ -17832,17 +17951,11 @@
             },
             {
               "name": "Restoration",
-              "points": 38,
+              "points": 18,
               "talents": [
                 {
                   "id": 134418,
                   "name": "Nature's Focus",
-                  "rank": 5,
-                  "description": null
-                },
-                {
-                  "id": 134419,
-                  "name": "Heart of the Wild",
                   "rank": 5,
                   "description": null
                 },
@@ -17859,9 +17972,9 @@
                   "description": null
                 },
                 {
-                  "id": 134377,
-                  "name": "Gift of Nature",
-                  "rank": 5,
+                  "id": 134380,
+                  "name": "Natural Shapeshifter",
+                  "rank": 3,
                   "description": null
                 },
                 {
@@ -17871,52 +17984,22 @@
                   "description": null
                 },
                 {
-                  "id": 134375,
-                  "name": "Improved Rejuvenation",
-                  "rank": 3,
-                  "description": null
-                },
-                {
                   "id": 134373,
                   "name": "Swiftmend",
-                  "rank": 1,
-                  "description": null
-                },
-                {
-                  "id": 134382,
-                  "name": "Nature's Swiftness",
-                  "rank": 1,
-                  "description": null
-                },
-                {
-                  "id": 134372,
-                  "name": "Living Spirit",
-                  "rank": 3,
-                  "description": null
-                },
-                {
-                  "id": 134374,
-                  "name": "Improved Regrowth",
-                  "rank": 5,
-                  "description": null
-                },
-                {
-                  "id": 134371,
-                  "name": "Wild Growth",
                   "rank": 1,
                   "description": null
                 }
               ]
             }
           ],
-          "primaryTree": "Restoration",
-          "split": "13/0/38",
+          "primaryTree": "Balance",
+          "split": "33/0/18",
           "totalPoints": 51
         }
       ],
       "bossKills": {
         "hyjal": {
-          "clearedCount": 6,
+          "clearedCount": 10,
           "total": 13,
           "bosses": {
             "bandalar": {
@@ -17932,8 +18015,8 @@
               "kills": 1
             },
             "kathris": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "ancient-of-decay": {
               "killed": true,
@@ -17948,16 +18031,16 @@
               "kills": 1
             },
             "anara": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "elder-minderel": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "tracker-stillwind": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "council-of-thorns": {
               "killed": false,
@@ -17974,7 +18057,7 @@
           }
         },
         "barrowDeeps": {
-          "clearedCount": 5,
+          "clearedCount": 7,
           "total": 8
         }
       }
@@ -17992,8 +18075,8 @@
       "server": "pvp",
       "armoryUrl": "https://foreverarmoury.com/armoury?q=thickee-mouse&region=us",
       "apiUrl": "https://forever-armory-api.jack-taylor1809.workers.dev/api/character?q=Thickee%20Mouse&region=us",
-      "armoryFetchedAt": 1797435571426,
-      "lastLogin": 1797404485000,
+      "armoryFetchedAt": 1797947981921,
+      "lastLogin": 1797747517000,
       "armory": {
         "blizzardId": 3233968,
         "name": "Thickee Mouse",
@@ -18008,12 +18091,12 @@
         "guild": "Suppressed",
         "guildSlug": "suppressed",
         "slug": "thickee-mouse",
-        "lastLogin": 1797404485000,
-        "fetchedAt": 1797435571426,
+        "lastLogin": 1797747517000,
+        "fetchedAt": 1797947981921,
         "region": "us",
         "server": "pvp",
         "avatar": "https://render.worldofwarcraft.com/forever-us/character/6926/176/3233968-avatar.jpg",
-        "averageIlvl": 61.2,
+        "averageIlvl": 61.5,
         "gearscore": null,
         "items": [
           {
@@ -18212,43 +18295,49 @@
             "slot": "WAIST",
             "slotName": "Waist",
             "inventoryType": "WAIST",
-            "id": 272394,
-            "name": "Penitent's Cinch",
+            "id": 279491,
+            "name": "Stagspeaker Sash",
             "quality": "EPIC",
             "ilvl": null,
             "icon": null,
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
-            "armor": 52,
+            "armor": 59,
             "itemClass": "Armor",
             "itemSubclass": "Cloth",
             "weaponDps": null,
             "weaponSpeed": null,
             "stats": [
               {
+                "type": "INTELLECT",
+                "name": "Intellect",
+                "value": 12,
+                "display": "+12 Intellect"
+              },
+              {
                 "type": "STAMINA",
                 "name": "Stamina",
-                "value": 14,
-                "display": "+14 Stamina"
+                "value": 15,
+                "display": "+15 Stamina"
               },
               {
                 "type": "SPELL_DAMAGE_DONE",
                 "name": "Spell Damage",
-                "value": 8,
-                "display": "+8 Spell Damage"
+                "value": 10,
+                "display": "+10 Spell Damage"
               },
               {
                 "type": "SPELL_HEALING_DONE",
                 "name": "Spell Healing",
-                "value": 23,
-                "display": "+23 Spell Healing"
+                "value": 29,
+                "display": "+29 Spell Healing"
               },
               {
                 "type": "SPIRIT",
                 "name": "Spirit",
-                "value": 24,
-                "display": "+24 Spirit"
+                "value": 22,
+                "display": "+22 Spirit"
               }
             ],
             "spells": []
@@ -18631,15 +18720,15 @@
             "slot": "BACK",
             "slotName": "Back",
             "inventoryType": "CLOAK",
-            "id": 276072,
-            "name": "Soulwoven Drape",
+            "id": 272413,
+            "name": "Drape of Recovery",
             "quality": "RARE",
-            "ilvl": null,
-            "icon": null,
+            "ilvl": 65,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133758.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
-            "armor": 43,
+            "armor": 46,
             "itemClass": "Armor",
             "itemSubclass": "Cloth",
             "weaponDps": null,
@@ -18654,20 +18743,20 @@
               {
                 "type": "SPELL_DAMAGE_DONE",
                 "name": "Spell Damage",
-                "value": 7,
-                "display": "+7 Spell Damage"
+                "value": 10,
+                "display": "+10 Spell Damage"
               },
               {
                 "type": "SPELL_HEALING_DONE",
                 "name": "Spell Healing",
-                "value": 20,
-                "display": "+20 Spell Healing"
+                "value": 31,
+                "display": "+31 Spell Healing"
               },
               {
-                "type": "SPIRIT",
-                "name": "Spirit",
-                "value": 12,
-                "display": "+12 Spirit"
+                "type": "MANA_REGENERATION",
+                "name": "Mana Regeneration per 5 sec",
+                "value": 4,
+                "display": "+4 Mana Regeneration per 5 sec"
               }
             ],
             "spells": []
@@ -18675,38 +18764,83 @@
           {
             "slot": "MAIN_HAND",
             "slotName": "Main Hand",
-            "inventoryType": "TWOHWEAPON",
-            "id": 22394,
-            "name": "Staff of Metanoia",
+            "inventoryType": "WEAPONMAINHAND",
+            "id": 13360,
+            "name": "Gift of the Elven Magi",
             "quality": "RARE",
-            "ilvl": null,
-            "icon": null,
+            "ilvl": 63,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/135651.jpg",
             "enchant": "Insight",
             "enchantId": 8216,
             "socketBonus": null,
             "armor": 0,
             "itemClass": "Weapon",
-            "itemSubclass": "Staff",
-            "weaponDps": 39.285713,
-            "weaponSpeed": 2.1,
+            "itemSubclass": "Dagger",
+            "weaponDps": 27.666664,
+            "weaponSpeed": 1.5,
             "stats": [
               {
                 "type": "INTELLECT",
                 "name": "Intellect",
-                "value": 15,
-                "display": "+15 Intellect"
+                "value": 10,
+                "display": "+10 Intellect"
               },
               {
                 "type": "STAMINA",
                 "name": "Stamina",
-                "value": 15,
-                "display": "+15 Stamina"
+                "value": 6,
+                "display": "+6 Stamina"
               },
               {
                 "type": "SPIRIT",
                 "name": "Spirit",
+                "value": 7,
+                "display": "+7 Spirit"
+              }
+            ],
+            "spells": []
+          },
+          {
+            "slot": "OFF_HAND",
+            "slotName": "Off Hand",
+            "inventoryType": "HOLDABLE",
+            "id": 15805,
+            "name": "Penelope's Rose",
+            "quality": "RARE",
+            "ilvl": 61,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133941.jpg",
+            "enchant": null,
+            "enchantId": null,
+            "socketBonus": null,
+            "armor": 0,
+            "itemClass": "Armor",
+            "itemSubclass": "Miscellaneous",
+            "weaponDps": null,
+            "weaponSpeed": null,
+            "stats": [
+              {
+                "type": "INTELLECT",
+                "name": "Intellect",
+                "value": 11,
+                "display": "+11 Intellect"
+              },
+              {
+                "type": "SPELL_DAMAGE_DONE",
+                "name": "Spell Damage",
+                "value": 7,
+                "display": "+7 Spell Damage"
+              },
+              {
+                "type": "SPELL_HEALING_DONE",
+                "name": "Spell Healing",
                 "value": 22,
-                "display": "+22 Spirit"
+                "display": "+22 Spell Healing"
+              },
+              {
+                "type": "SPIRIT",
+                "name": "Spirit",
+                "value": 10,
+                "display": "+10 Spirit"
               }
             ],
             "spells": []
@@ -19004,7 +19138,7 @@
       ],
       "bossKills": {
         "hyjal": {
-          "clearedCount": 6,
+          "clearedCount": 10,
           "total": 13,
           "bosses": {
             "bandalar": {
@@ -19020,8 +19154,8 @@
               "kills": 1
             },
             "kathris": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "ancient-of-decay": {
               "killed": true,
@@ -19036,16 +19170,16 @@
               "kills": 1
             },
             "anara": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "elder-minderel": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "tracker-stillwind": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             },
             "council-of-thorns": {
               "killed": false,
@@ -19080,8 +19214,8 @@
       "server": "pvp",
       "armoryUrl": "https://foreverarmoury.com/armoury?q=cornbob-porkbun&region=us",
       "apiUrl": "https://forever-armory-api.jack-taylor1809.workers.dev/api/character?q=Cornbob%20Porkbun&region=us",
-      "armoryFetchedAt": 1797435571629,
-      "lastLogin": 1797400420000,
+      "armoryFetchedAt": 1797947982943,
+      "lastLogin": 1797911112000,
       "armory": {
         "blizzardId": 6155387,
         "name": "Cornbob Porkbun",
@@ -19096,49 +19230,49 @@
         "guild": "Suppressed",
         "guildSlug": "suppressed",
         "slug": "cornbob-porkbun",
-        "lastLogin": 1797400420000,
-        "fetchedAt": 1797435571629,
+        "lastLogin": 1797911112000,
+        "fetchedAt": 1797947982943,
         "region": "us",
         "server": "pvp",
         "avatar": "https://render.worldofwarcraft.com/forever-us/character/6934/123/6155387-avatar.jpg",
-        "averageIlvl": 56.8,
+        "averageIlvl": 61.4,
         "gearscore": null,
         "items": [
           {
             "slot": "HEAD",
             "slotName": "Head",
             "inventoryType": "HEAD",
-            "id": 16698,
-            "name": "Dreadmist Mask",
+            "id": 22407,
+            "name": "Helm of the New Moon",
             "quality": "RARE",
-            "ilvl": 62,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133131.jpg",
+            "ilvl": 61,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133143.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
-            "armor": 71,
+            "armor": 139,
             "itemClass": "Armor",
-            "itemSubclass": "Cloth",
+            "itemSubclass": "Leather",
             "weaponDps": null,
             "weaponSpeed": null,
             "stats": [
               {
                 "type": "INTELLECT",
                 "name": "Intellect",
-                "value": 23,
-                "display": "+23 Intellect"
+                "value": 14,
+                "display": "+14 Intellect"
               },
               {
                 "type": "STAMINA",
                 "name": "Stamina",
-                "value": 15,
-                "display": "+15 Stamina"
+                "value": 14,
+                "display": "+14 Stamina"
               },
               {
                 "type": "SPELL_POWER",
                 "name": "Spell Power",
-                "value": 14,
-                "display": "+14 Spell Power"
+                "value": 23,
+                "display": "+23 Spell Power"
               },
               {
                 "type": "SPIRIT",
@@ -19158,8 +19292,8 @@
             "quality": "RARE",
             "ilvl": 61,
             "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/134335.jpg",
-            "enchant": null,
-            "enchantId": null,
+            "enchant": "+6 Spell Power",
+            "enchantId": 8218,
             "socketBonus": null,
             "armor": 0,
             "itemClass": "Armor",
@@ -19198,31 +19332,31 @@
             "slot": "SHOULDER",
             "slotName": "Shoulders",
             "inventoryType": "SHOULDER",
-            "id": 22405,
-            "name": "Mantle of the Scarlet Crusade",
+            "id": 16718,
+            "name": "Wildheart Spaulders",
             "quality": "RARE",
-            "ilvl": 61,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/135033.jpg",
+            "ilvl": 60,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/135032.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
-            "armor": 65,
+            "armor": 127,
             "itemClass": "Armor",
-            "itemSubclass": "Cloth",
+            "itemSubclass": "Leather",
             "weaponDps": null,
             "weaponSpeed": null,
             "stats": [
               {
                 "type": "INTELLECT",
                 "name": "Intellect",
-                "value": 12,
-                "display": "+12 Intellect"
+                "value": 18,
+                "display": "+18 Intellect"
               },
               {
                 "type": "STAMINA",
                 "name": "Stamina",
-                "value": 11,
-                "display": "+11 Stamina"
+                "value": 9,
+                "display": "+9 Stamina"
               },
               {
                 "type": "SPELL_DAMAGE_DONE",
@@ -19239,8 +19373,8 @@
               {
                 "type": "SPIRIT",
                 "name": "Spirit",
-                "value": 12,
-                "display": "+12 Spirit"
+                "value": 8,
+                "display": "+8 Spirit"
               }
             ],
             "spells": []
@@ -19365,15 +19499,15 @@
             "slot": "LEGS",
             "slotName": "Legs",
             "inventoryType": "LEGS",
-            "id": 13169,
-            "name": "Tressermane Leggings",
+            "id": 11823,
+            "name": "Luminary Kilt",
             "quality": "RARE",
-            "ilvl": 60,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/134589.jpg",
+            "ilvl": 59,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/134593.jpg",
             "enchant": "Spell Power +5 and Armor +32",
             "enchantId": 8489,
             "socketBonus": null,
-            "armor": 148,
+            "armor": 147,
             "itemClass": "Armor",
             "itemSubclass": "Leather",
             "weaponDps": null,
@@ -19382,26 +19516,26 @@
               {
                 "type": "INTELLECT",
                 "name": "Intellect",
-                "value": 14,
-                "display": "+14 Intellect"
+                "value": 20,
+                "display": "+20 Intellect"
               },
               {
                 "type": "STAMINA",
                 "name": "Stamina",
-                "value": 13,
-                "display": "+13 Stamina"
+                "value": 8,
+                "display": "+8 Stamina"
               },
               {
                 "type": "SPELL_POWER",
                 "name": "Spell Power",
-                "value": 19,
-                "display": "+19 Spell Power"
+                "value": 22,
+                "display": "+22 Spell Power"
               },
               {
                 "type": "SPIRIT",
                 "name": "Spirit",
-                "value": 15,
-                "display": "+15 Spirit"
+                "value": 8,
+                "display": "+8 Spirit"
               }
             ],
             "spells": []
@@ -19635,11 +19769,11 @@
             "slot": "TRINKET_1",
             "slotName": "Trinket 1",
             "inventoryType": "TRINKET",
-            "id": 274445,
-            "name": "Greater Insignia of the Alliance",
+            "id": 13968,
+            "name": "Eye of the Beast",
             "quality": "RARE",
-            "ilvl": 1,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133452.jpg",
+            "ilvl": 63,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133441.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
@@ -19651,7 +19785,10 @@
             "stats": [],
             "spells": [
               {
-                "description": "Use: Removes all movement impairing effects and all effects which cause loss of control of your character. (5 Min Cooldown)"
+                "description": "Equip: Improves your chance to get a Critical Strike with Spells by 1.0%."
+              },
+              {
+                "description": "Use: Increases your Spell Hit chance by 7% for 20 sec. (5 Min Cooldown)"
               }
             ]
           },
@@ -19702,15 +19839,15 @@
             "slot": "BACK",
             "slotName": "Back",
             "inventoryType": "CLOAK",
-            "id": 19086,
-            "name": "Stormpike Sage's Cloak",
+            "id": 272413,
+            "name": "Drape of Recovery",
             "quality": "RARE",
-            "ilvl": 60,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133770.jpg",
-            "enchant": null,
-            "enchantId": null,
+            "ilvl": 65,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133758.jpg",
+            "enchant": "+3 All Resistances",
+            "enchantId": 903,
             "socketBonus": null,
-            "armor": 43,
+            "armor": 46,
             "itemClass": "Armor",
             "itemSubclass": "Cloth",
             "weaponDps": null,
@@ -19719,20 +19856,26 @@
               {
                 "type": "STAMINA",
                 "name": "Stamina",
-                "value": 11,
-                "display": "+11 Stamina"
+                "value": 8,
+                "display": "+8 Stamina"
               },
               {
-                "type": "SPELL_POWER",
-                "name": "Spell Power",
-                "value": 14,
-                "display": "+14 Spell Power"
+                "type": "SPELL_DAMAGE_DONE",
+                "name": "Spell Damage",
+                "value": 10,
+                "display": "+10 Spell Damage"
               },
               {
-                "type": "FROST_RESISTANCE",
-                "name": "Frost Resistance",
-                "value": 5,
-                "display": "+5 Frost Resistance"
+                "type": "SPELL_HEALING_DONE",
+                "name": "Spell Healing",
+                "value": 31,
+                "display": "+31 Spell Healing"
+              },
+              {
+                "type": "MANA_REGENERATION",
+                "name": "Mana Regeneration per 5 sec",
+                "value": 4,
+                "display": "+4 Mana Regeneration per 5 sec"
               }
             ],
             "spells": []
@@ -19741,31 +19884,37 @@
             "slot": "MAIN_HAND",
             "slotName": "Main Hand",
             "inventoryType": "TWOHWEAPON",
-            "id": 19102,
-            "name": "Crackling Staff",
+            "id": 18717,
+            "name": "Hammer of the Grand Crusader",
             "quality": "RARE",
             "ilvl": null,
             "icon": null,
-            "enchant": null,
-            "enchantId": null,
+            "enchant": "Spirit +9",
+            "enchantId": 1903,
             "socketBonus": null,
             "armor": 0,
             "itemClass": "Weapon",
-            "itemSubclass": "Staff",
-            "weaponDps": 41.29032,
-            "weaponSpeed": 3.1,
+            "itemSubclass": "Mace",
+            "weaponDps": 40,
+            "weaponSpeed": 2.7,
             "stats": [
               {
                 "type": "INTELLECT",
                 "name": "Intellect",
-                "value": 25,
-                "display": "+25 Intellect"
+                "value": 26,
+                "display": "+26 Intellect"
               },
               {
                 "type": "STAMINA",
                 "name": "Stamina",
-                "value": 25,
-                "display": "+25 Stamina"
+                "value": 10,
+                "display": "+10 Stamina"
+              },
+              {
+                "type": "SPIRIT",
+                "name": "Spirit",
+                "value": 17,
+                "display": "+17 Spirit"
               }
             ],
             "spells": []
@@ -19798,11 +19947,11 @@
             "slot": "TABARD",
             "slotName": "Tabard",
             "inventoryType": "TABARD",
-            "id": 272694,
-            "name": "Private's Tabard",
+            "id": 5976,
+            "name": "Guild Tabard",
             "quality": "COMMON",
-            "ilvl": 20,
-            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/134472.jpg",
+            "ilvl": 1,
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/135026.jpg",
             "enchant": null,
             "enchantId": null,
             "socketBonus": null,
@@ -19961,14 +20110,8 @@
           "trees": [
             {
               "name": "Balance",
-              "points": 19,
+              "points": 11,
               "talents": [
-                {
-                  "id": 134384,
-                  "name": "Starlight Wrath",
-                  "rank": 4,
-                  "description": null
-                },
                 {
                   "id": 134385,
                   "name": "Genesis",
@@ -19982,20 +20125,8 @@
                   "description": null
                 },
                 {
-                  "id": 134392,
-                  "name": "Moon and Stars",
-                  "rank": 2,
-                  "description": null
-                },
-                {
                   "id": 134388,
                   "name": "Nature's Majesty",
-                  "rank": 2,
-                  "description": null
-                },
-                {
-                  "id": 134390,
-                  "name": "Nature's Reach",
                   "rank": 2,
                   "description": null
                 },
@@ -20014,7 +20145,7 @@
             },
             {
               "name": "Restoration",
-              "points": 32,
+              "points": 40,
               "talents": [
                 {
                   "id": 134418,
@@ -20025,7 +20156,7 @@
                 {
                   "id": 134419,
                   "name": "Heart of the Wild",
-                  "rank": 1,
+                  "rank": 5,
                   "description": null
                 },
                 {
@@ -20041,15 +20172,21 @@
                   "description": null
                 },
                 {
-                  "id": 134380,
-                  "name": "Natural Shapeshifter",
-                  "rank": 3,
+                  "id": 134377,
+                  "name": "Gift of Nature",
+                  "rank": 5,
                   "description": null
                 },
                 {
                   "id": 134379,
                   "name": "Bloom",
                   "rank": 1,
+                  "description": null
+                },
+                {
+                  "id": 134376,
+                  "name": "Tranquil Spirit",
+                  "rank": 2,
                   "description": null
                 },
                 {
@@ -20092,22 +20229,22 @@
             }
           ],
           "primaryTree": "Restoration",
-          "split": "19/0/32",
+          "split": "11/0/40",
           "totalPoints": 51
         }
       ],
       "bossKills": {
         "hyjal": {
-          "clearedCount": 2,
+          "clearedCount": 1,
           "total": 13,
           "bosses": {
             "bandalar": {
-              "killed": true,
-              "kills": 1
+              "killed": false,
+              "kills": 0
             },
             "old-gloomlurker": {
-              "killed": true,
-              "kills": 1
+              "killed": false,
+              "kills": 0
             },
             "gharalis": {
               "killed": false,
@@ -20150,13 +20287,13 @@
               "kills": 0
             },
             "the-wild-king": {
-              "killed": false,
-              "kills": 0
+              "killed": true,
+              "kills": 1
             }
           }
         },
         "barrowDeeps": {
-          "clearedCount": 0,
+          "clearedCount": 5,
           "total": 8
         }
       }
