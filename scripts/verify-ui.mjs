@@ -98,10 +98,10 @@ async function verifyDashboardTabs(page, baseUrl, saveShots) {
   await assertUniversalHeaderAndFooter(page, 'tab-roster', /Suppressed Guild\s*\/\s*Roster/i);
 
   const meta = await page.$eval('#snapshotMeta', (el) => el.innerText);
-  assert.match(meta, /Live Blizzard API Sync \(via foreverarmoury\.com\)/i);
-  assert.match(meta, /19\/19 Live/i);
+  assert.match(meta, /Live Armory Sync \(foreverarmoury\.com\)/i);
+  assert.match(meta, /20\/20 Live/i);
   assert.equal(await page.$$eval('#raidKpiGrid .kpi-card', (els) => els.length), 4);
-  assert.equal(await page.$$eval('#rosterBody tr.player-row', (els) => els.length), 19);
+  assert.equal(await page.$$eval('#rosterBody tr.player-row', (els) => els.length), 20);
   const deskAudit = await auditLightThemeAndBorders(page, 'rgb(248, 250, 252)');
 
   await page.click('#rosterBody tr.player-row[data-player="Cornbob Porkbun"]');
@@ -111,12 +111,12 @@ async function verifyDashboardTabs(page, baseUrl, saveShots) {
   await page.click('#tab-impact');
   await page.waitForSelector('#impactBody tr.impact-player-row');
   await assertUniversalHeaderAndFooter(page, 'tab-impact', /Suppressed Guild\s*\/\s*DPS & Cost/i);
-  assert.equal(await page.$$eval('#impactBody tr.impact-player-row', (els) => els.length), 19);
+  assert.equal(await page.$$eval('#impactBody tr.impact-player-row', (els) => els.length), 20);
   if (saveShots) await page.screenshot({ path: SHOTS.impact, fullPage: true });
 
   await page.click('#tab-matrix');
   await page.waitForSelector('#matrixBody tr');
-  assert.equal(await page.$$eval('#matrixBody tr', (els) => els.length), 19);
+  assert.equal(await page.$$eval('#matrixBody tr', (els) => els.length), 20);
 
   await page.click('#tab-catalog');
   await page.waitForSelector('#affordableCatalogBody tr');
@@ -189,8 +189,8 @@ async function main() {
     );
 
     console.log(
-      `UI VERIFICATION PASS (public + dist): home (${distRes.home.newsItems} news items), 19 roster/impact/matrix, ` +
-        `85 loot drops (filter avg ${distRes.loot.filterBench.avgMs}ms across ${distRes.loot.filterBench.toggles} toggles, ` +
+      `UI VERIFICATION PASS (public + dist): home (${distRes.home.newsItems} news items), 20 roster/impact/matrix, ` +
+        `${distRes.loot.totalDrops} loot drops (filter avg ${distRes.loot.filterBench.avgMs}ms across ${distRes.loot.filterBench.toggles} toggles, ` +
         `${distRes.loot.imgAudit.total} icons 0 broken), raids (${pubRes.raids.bossCards} bosses), hyjal (${distRes.hyjal.boss1Images} imgs, Boss 2 Old Gloomlurker), ` +
         `overflows 0px (desktop ${distRes.hyjal.desktopOverflow.scrollWidth}/${distRes.hyjal.desktopOverflow.innerWidth}px, ` +
         `mobile ${distRes.hyjal.mobileOverflow.scrollWidth}/${distRes.hyjal.mobileOverflow.innerWidth}px), 0 errors, ` +

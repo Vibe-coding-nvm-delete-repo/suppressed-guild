@@ -259,7 +259,7 @@ function assertNamedPlayersPresent(audit, names) {
   for (const name of names) assert.ok(audit.players.some((x) => x.name === name), `Missing ${name}`);
 }
 
-test('audits live Dec 16 roster players with scoring invariants', () => {
+test('audits live roster players with scoring invariants', () => {
   const raw = loadRawRoster();
   const audit = auditRoster(raw);
 
@@ -272,7 +272,7 @@ test('audits live Dec 16 roster players with scoring invariants', () => {
   assertVerifiedPlayerInvariants(verified, isoRe);
   assertUnverifiedInvariants(unverified);
   const namedRoster = ['Gerthy Bahkshawts', 'Tiny Smoke', 'Whiteboi Dru', 'Cornbob Porkbun', 'Carlos Mendez'];
-  const namedRosterExtra = ['Cytokine Stormz', 'Fällën Lëäf', 'Aoe Ceo', 'Zero Focus'];
+  const namedRosterExtra = ['Cytokine Stormz', 'Möjo Sodope', 'Aoe Ceo', 'Sagad Dawnstone'];
   assertNamedPlayersPresent(audit, [...namedRoster, ...namedRosterExtra]);
   assert.equal(audit.summary.totalPlayers, audit.players.length);
   assert.equal(
@@ -373,6 +373,6 @@ test('playerSlug folds accents deterministically and produces unique slugs on li
   for (const s of slugs) {
     assert.match(s, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
   }
-  assert.equal(audit.players.find((p) => p.name === 'Fällën Lëäf').slug, 'fallen-leaf');
-  assert.equal(audit.players.find((p) => p.name === 'Mana Check').slug, 'mana-check');
+  assert.equal(audit.players.find((p) => p.name === 'Möjo Sodope').slug, 'mojo-sodope');
+  assert.equal(audit.players.find((p) => p.name === 'Sagad Dawnstone').slug, 'sagad-dawnstone');
 });

@@ -358,23 +358,6 @@
   box-shadow: var(--shadow-card);
 }
 
-/* Header compaction: 9 nav tabs + bell + Dark + Copy Summary fit at <=1180px (full size >=1200px) */
-@media (max-width: 1180px) {
-  .sg-header-inner { padding: 4px 8px; gap: 3px; }
-  .brand-link { gap: 5px; }
-  .brand-title { font-size: 13px; }
-  .sg-nav-inline { gap: 1px; }
-  .sg-nav-inline .tab-btn { padding: 4px 5px; font-size: 11.5px; gap: 3px; }
-  .tab-btn .sg-icon { width: 13px; height: 13px; }
-  .header-actions { gap: 6px; }
-  .header-actions .btn-sm { padding: 5px 9px; }
-  .sg-notif-btn { width: 28px; height: 28px; }
-}
-@media (max-width: 1120px) {
-  .sg-theme-toggle-label { display: none; }
-  .sg-theme-toggle { padding: 4px 7px; }
-}
-
 @media (max-width: 860px) {
   .imp-grid { grid-template-columns: 1fr; }
 }

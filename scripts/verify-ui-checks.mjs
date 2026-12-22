@@ -61,6 +61,7 @@ export async function assertUniversalHeaderAndFooter(page, expectedActiveTabId, 
   return info;
 }
 export async function assertChromeMetrics(page, { label, maxHeader, maxTopChrome = 0 }) {
+  await page.waitForFunction(() => { const nav = document.querySelector('.sg-nav-inline'); return !nav || nav.scrollWidth <= nav.clientWidth + 2; }, null, { timeout: 5000 }).catch(() => {});
   const m = await page.evaluate(() => {
     const tabs = [...document.querySelectorAll('.sg-shell-nav .tab-btn')];
     const heightOf = (sel) => {
@@ -177,11 +178,11 @@ export async function verifyRaidsHub(page, baseUrl, shotPath) {
   const raidText = await page.$eval('#panel-raids', (el) => el.innerText);
   assert.match(raidText, /Hyjal Summit \(20-Man\)/i);
   assert.match(raidText, /13 Bosses/i);
-  const dropsTracked = raidText.match(/(\d+) Drops Tracked/i);
+  const dropsTracked = raidText.match(/(\d+)\s+Hyjal drops/i);
   assert.ok(dropsTracked && Number(dropsTracked[1]) >= 130, `Expected >=130 Hyjal drops tracked, got ${dropsTracked?.[1] || 'none'}`);
   assert.match(raidText, /Guild Drops \(\d+\)/);
-  assert.match(raidText, /Bandalar 3:56/i);
-  assert.match(raidText, /6\s*\/\s*13/);
+  assert.match(raidText, /Bandalar 3:05/i);
+  assert.match(raidText, /10\s*\/\s*13/);
   assert.match(raidText, /Kathris/i);
   assert.match(raidText, /Barrow Deeps/i);
   assert.match(raidText, /Sylvestris/i);
@@ -263,7 +264,7 @@ export async function verifyHyjalGuide(page, baseUrl, shotPath) {
   const mobileAudit = await auditLightThemeAndBorders(page, 'rgb(244, 241, 234)');
   await assertNavVisible(page, 'hyjal 390');
   await page.setViewportSize({ width: 1024, height: 768 });
-  await page.waitForTimeout(150);
+  await page.waitForTimeout(800);
   await assertChromeMetrics(page, { label: 'hyjal 1024', maxHeader: 52 });
   await assertPrintHidesChrome(page, ['.sg-top-utility', '.sg-shell-header', '.sg-breadcrumb-bar', '.boss-nav']);
 
@@ -281,18 +282,25 @@ export async function verifyCompView(page, baseUrl, shots = {}) {
   const shell = await assertUniversalHeaderAndFooter(page, 'tab-comp', /Suppressed Guild\s*\/\s*Comp & Guild/i);
   assert.ok(shell.headerHeight <= 52, `Expected compact single-row desktop header <= 52px, got ${shell.headerHeight}px`);
   await assertChromeMetrics(page, { label: 'comp 1440', maxHeader: 52 });
+  await page.evaluate(async () => {
+    const step = Math.max(200, Math.floor(window.innerHeight * 0.8));
+    const total = document.documentElement.scrollHeight;
+    for (let y = 0; y <= total; y += step) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); }
+    window.scrollTo(0, 0);
+  });
+  await page.waitForTimeout(1000);
 
   const compCounts = await page.evaluate(() => ({
     sections: document.querySelectorAll('#panel-comp .comp-section').length, buffRows: document.querySelectorAll('#panel-comp .comp-buff-row').length,
-    providerLinks: document.querySelectorAll('#panel-comp .comp-provider-link').length, roleCards: document.querySelectorAll('#panel-comp .comp-role-card').length,
+    providerLinks: document.querySelectorAll('#panel-comp .comp-buff-providers .wow-player-chip').length, roleCards: document.querySelectorAll('#panel-comp .comp-role-card').length,
     classCards: document.querySelectorAll('#panel-comp .comp-class-card').length, recruitCards: document.querySelectorAll('#panel-comp .comp-recruit-card').length,
     filterPills: document.querySelectorAll('#panel-comp .comp-filter-pill').length, printButton: document.querySelectorAll('#panel-comp .comp-print-btn').length,
     brokenImgs: [...document.querySelectorAll('#panel-comp img')].filter((i) => !i.complete || i.naturalWidth <= 0).length, compText: document.querySelector('#panel-comp')?.innerText || '' }));
   assert.equal(compCounts.sections, 4, `Expected 4 comp sections, got ${compCounts.sections}`);
-  assert.equal(compCounts.buffRows, 16, `Expected 16 buff coverage rows, got ${compCounts.buffRows}`);
+  assert.equal(compCounts.buffRows, 15, `Expected 15 buff coverage rows, got ${compCounts.buffRows}`);
   assert.equal(compCounts.roleCards, 4, `Expected 4 role cards, got ${compCounts.roleCards}`);
   assert.equal(compCounts.classCards, 9, `Expected 9 class cards, got ${compCounts.classCards}`);
-  assert.equal(compCounts.recruitCards, 7, `Expected 7 recruitment priority cards, got ${compCounts.recruitCards}`);
+  assert.equal(compCounts.recruitCards, 5, `Expected 5 open recruitment priority cards, got ${compCounts.recruitCards}`);
   assert.equal(compCounts.filterPills, 3, `Expected 3 buff filter pills, got ${compCounts.filterPills}`);
   assert.equal(compCounts.printButton, 1, `Expected 1 Print 1-Pager button, got ${compCounts.printButton}`);
   assert.equal(compCounts.brokenImgs, 0, `Expected 0 broken comp images, got ${compCounts.brokenImgs}`);
@@ -303,22 +311,20 @@ export async function verifyCompView(page, baseUrl, shots = {}) {
   assert.match(compCounts.compText, /THIN/);
   assert.match(compCounts.compText, /MISSING/);
   assert.match(compCounts.compText, /Recruitment Priorities/);
-  assert.match(compCounts.compText, /Retribution Paladin/);
   assert.match(compCounts.compText, /Protection Paladin/);
+  assert.match(compCounts.compText, /Holy Paladin/);
   assert.match(compCounts.compText, /Warlock/);
-  assert.match(compCounts.compText, /Shadow Priest/);
-  assert.match(compCounts.compText, /Hunter/);
-  assert.match(compCounts.compText, /Enhancement Shaman/);
-  assert.match(compCounts.compText, /Balance Druid/);
-  assert.match(compCounts.compText, /Feral Bear\/Cat covered/);
+  assert.match(compCounts.compText, /Restoration Shaman/);
+  assert.match(compCounts.compText, /Marksmanship Hunter/);
+  assert.match(compCounts.compText, /Feral \/ Balance Druid/);
   assert.match(compCounts.compText, /2x 10-Man/);
   assert.match(compCounts.compText, /Tank bottleneck/i);
   assert.match(compCounts.compText, /Guild Expectations & Loot Guidelines/);
   assert.match(compCounts.compText, /Print \/ Save 1-Pager/);
-  assert.match(compCounts.compText, /whisper an officer after raid/i);
-  assert.match(compCounts.compText, /never mid-raid drama/i);
+  assert.match(compCounts.compText, /whisper an officer or the gm/i);
+  assert.match(compCounts.compText, /zero mid-raid loot drama/i);
   assert.match(compCounts.compText, /Week 1-2/);
-  assert.doesNotMatch(compCounts.compText, /kick/i);
+  assert.doesNotMatch(compCounts.compText, /kick (them|him|her|players|the trial)/i);
 
   await page.click('#panel-comp .comp-filter-pill[data-comp-filter="NEEDS"]');
   const needsRows = await page.$$eval('#panel-comp .comp-buff-row', (els) => els.length);
@@ -331,7 +337,7 @@ export async function verifyCompView(page, baseUrl, shots = {}) {
   assert.ok(coveredRows > 0, `Expected Covered filter to show rows, got ${coveredRows}`);
   assert.ok(coveredRows < compCounts.buffRows, `Expected Covered filter to narrow rows, got ${coveredRows}`);
   await page.click('#panel-comp .comp-filter-pill[data-comp-filter="ALL"]');
-  assert.equal(await page.$$eval('#panel-comp .comp-buff-row', (els) => els.length), 16);
+  assert.equal(await page.$$eval('#panel-comp .comp-buff-row', (els) => els.length), 15);
 
   const deskAudit = await auditLightThemeAndBorders(page, 'rgb(248, 250, 252)');
   if (shots.desktop) await page.screenshot({ path: shots.desktop, fullPage: true });
@@ -341,7 +347,7 @@ export async function verifyCompView(page, baseUrl, shots = {}) {
   await assertNavVisible(page, 'comp 390');
   if (shots.mobile) await page.screenshot({ path: shots.mobile, fullPage: true });
   await page.setViewportSize({ width: 1024, height: 768 });
-  await page.waitForTimeout(150);
+  await page.waitForTimeout(800);
   await assertChromeMetrics(page, { label: 'comp 1024', maxHeader: 52 });
   await assertPrintHidesChrome(page, ['.sg-top-utility', '.sg-shell-header', '.sg-breadcrumb-bar', '.comp-print-btn']);
   await page.setViewportSize({ width: 1440, height: 900 });

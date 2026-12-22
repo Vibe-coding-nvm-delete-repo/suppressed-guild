@@ -12,11 +12,11 @@ Interactive raid enchant audit, sim-grounded DPS/HPS & gold cost analyzer, and p
 | `/` | Guild Homepage (Quick-Jump Cards, Top 3 Priorities, Live Wowhead News & Blizzard Blue Posts) |
 | `/roster` | Raid Roster Table (missing score, expandable breakdown, shopping list) |
 | `/impact` (or `/dps-hps`) | DPS / HPS & Gold Cost (Cheap Minimum vs Most Expensive BiS) |
-| `/loot` | Hyjal Summit Loot Council (85 Drops Ranked) |
+| `/loot` | Loot Council: Hyjal Summit + Barrow Deeps drops ranked (177 tracked) |
 | `/matrix` | Raid Enchant Matrix (players &times; 10 audited slots) |
 | `/enchants` (or `/catalog`) | All Enchants Catalog (Affordable, Seen, Excluded) |
 | `/raids` | Raids Category Hub & 13-Boss Quick-Jump |
-| `/<player-name>` | Dedicated Player Profile (e.g. `/mana-check`, `/cytokine-stormz`, `/fallen-leaf`) |
+| `/<player-name>` | Dedicated Player Profile (e.g. `/jug-oathbrew`, `/cytokine-stormz`, `/sagad-dawnstone`) |
 | `/raids/hyjal` | Hyjal Summit 20-Man Raid Guide (Light Mode visual guide with boss nav, role cards, annotated fight screenshots, & print sheet) |
 
 ## Local Development

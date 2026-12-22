@@ -155,25 +155,25 @@ test('renderCoverageDonutSvg renders raid and per-player coverage accurately', a
   assert.match(raidDonut, /#DC2626/);
   assert.match(raidDonut, /#D97706/);
 
-  const manaCheck = audit.players.find((p) => p.slug === 'mana-check');
-  assert.ok(manaCheck, 'mana-check missing from live audit');
-  const manaApplicable = manaCheck.slots.filter((sl) => sl.applicable).length;
+  const samplePlayer = audit.players.find((p) => p.slug === 'jug-oathbrew');
+  assert.ok(samplePlayer, 'jug-oathbrew missing from live audit');
+  const sampleApplicable = samplePlayer.slots.filter((sl) => sl.applicable).length;
   assert.equal(
-    manaApplicable,
-    manaCheck.equippedValidQty + manaCheck.missingQty + manaCheck.upgradeQty,
-    'Mana Check applicable slots must equal covered + missing + upgradeable'
+    sampleApplicable,
+    samplePlayer.equippedValidQty + samplePlayer.missingQty + samplePlayer.upgradeQty,
+    'Jug Oathbrew applicable slots must equal covered + missing + upgradeable'
   );
   const playerDonut = renderCoverageDonutSvg({
-    covered: manaCheck.equippedValidQty,
-    missing: manaCheck.missingQty,
-    upgradeable: manaCheck.upgradeQty,
-    total: manaApplicable,
+    covered: samplePlayer.equippedValidQty,
+    missing: samplePlayer.missingQty,
+    upgradeable: samplePlayer.upgradeQty,
+    total: sampleApplicable,
     size: 112,
   });
   assertValidSvg(playerDonut, 'playerDonut');
-  const manaDenom = donutDenom(manaCheck.equippedValidQty, manaCheck.missingQty, manaCheck.upgradeQty, manaApplicable);
-  assert.match(playerDonut, new RegExp(escapeRegExp(`${fmtInt(manaCheck.equippedValidQty)}/${fmtInt(manaDenom)}`)));
-  assert.match(playerDonut, new RegExp(escapeRegExp(donutPctLabel(manaCheck.equippedValidQty, manaDenom))));
+  const sampleDenom = donutDenom(samplePlayer.equippedValidQty, samplePlayer.missingQty, samplePlayer.upgradeQty, sampleApplicable);
+  assert.match(playerDonut, new RegExp(escapeRegExp(`${fmtInt(samplePlayer.equippedValidQty)}/${fmtInt(sampleDenom)}`)));
+  assert.match(playerDonut, new RegExp(escapeRegExp(donutPctLabel(samplePlayer.equippedValidQty, sampleDenom))));
 
   const emptyDonut = renderCoverageDonutSvg({ covered: 0, missing: 0, upgradeable: 0, total: 0 });
   assertValidSvg(emptyDonut, 'emptyDonut');
@@ -295,7 +295,7 @@ function assertTankComparison(svg, tank) {
 test('renderPlayerComparisonSvg handles DPS, Healer, Tank, zero-slot, and unverified players', async () => {
   const audit = await loadAudit();
 
-  for (const slug of ['mana-check']) {
+  for (const slug of ['jug-oathbrew']) {
     const player = findAuditPlayer(audit, (p) => p.slug === slug, slug);
     assertComparisonSvgFor(renderPlayerComparisonSvg(player), player, `${slug}Comparison`);
   }

@@ -62,7 +62,7 @@ test('normalizeItemStats maps Blizzard aliases, rating->pct divisor (10), and st
 
 test('checkEligibility enforces class, proficiency, non-gear book, and archetype gates', () => {
   const { loot, players } = loadFixtures();
-  const mage = players.find((p) => p.name === 'Mana Check');
+  const mage = players.find((p) => p.name === 'Budds Lightyear');
   const tank = players.find((p) => p.name === 'Cytokine Stormz');
   const healer = players.find((p) => p.name === 'Whiteboi Dru');
   const hunter = players.find((p) => p.name === 'Carlos Mendez');
@@ -139,11 +139,11 @@ test('computeEasyUpgrades flags weak slots (Whiteboi iLvl 40 cloak, Thickee iLvl
 
 test('buildBossPrepChecklist produces role-tailored consumables and all 13 Hyjal bosses', () => {
   const { prep, players } = loadFixtures();
-  const mana = players.find((p) => p.name === 'Mana Check');
+  const caster = players.find((p) => p.name === 'Budds Lightyear');
   const hunter = players.find((p) => p.name === 'Carlos Mendez');
   const tank = players.find((p) => p.name === 'Cytokine Stormz');
 
-  const casterChecklist = buildBossPrepChecklist(mana, prep);
+  const casterChecklist = buildBossPrepChecklist(caster, prep);
   assert.equal(casterChecklist.roleLabel, 'Caster DPS');
   assert.ok(casterChecklist.roleConsumables.some((c) => /Supreme Power/i.test(c.name)));
   assert.equal(casterChecklist.bossChecklists.length, 13);
@@ -156,19 +156,19 @@ test('buildBossPrepChecklist produces role-tailored consumables and all 13 Hyjal
   assert.ok(tankChecklist.bossChecklists.some((b) => b.resists.includes('Nature Resist')));
 });
 
-test('regression: zero cross-role leakage, relic/2H locks, and strict #1 BiS verdict gate across all 85 drops', () => {
+test('regression: zero cross-role leakage, relic/2H locks, and strict #1 BiS verdict gate across all tracked drops', () => {
   const { loot, players } = loadFixtures();
 
   const wildkeeper = loot.items.find((i) => i.name === "Wildkeeper's Cord");
   const wkNames = rankDropForRoster(wildkeeper, players).rankings.map((r) => r.name);
   assert.deepEqual(wkNames.sort(), ['Cornbob Porkbun', 'Whiteboi Dru']);
-  for (const excluded of ['Aoe Ceo', 'Fällën Lëäf', 'Frendzy Zone']) {
+  for (const excluded of ['Aoe Ceo', 'Budds Lightyear', 'Sagad Dawnstone']) {
     assert.equal(wkNames.includes(excluded), false, `Wildkeeper's Cord must exclude ${excluded}`);
   }
 
   const libram = loot.items.find((i) => i.name === 'Libram of the Wild Sky');
   const libNames = rankDropForRoster(libram, players).rankings.map((r) => r.name);
-  assert.deepEqual(libNames, ['Zero Focus']);
+  assert.deepEqual(libNames, ['Sagad Dawnstone']);
 
   for (const twoHandName of ['Halberd of Regret', 'Dreampiercer']) {
     const drop = loot.items.find((i) => i.name === twoHandName);

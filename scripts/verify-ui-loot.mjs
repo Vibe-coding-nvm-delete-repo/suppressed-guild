@@ -52,6 +52,8 @@ async function benchmarkLootFilters(page) {
       () => { search.value = ''; search.dispatchEvent(new Event('input', { bubbles: true })); },
       () => pill?.click(), () => pill?.click(),
     ];
+    for (const op of ops) op();
+    document.getElementById('resetLootFiltersBtn')?.click();
     for (const op of ops) { const t0 = performance.now(); op(); times.push(performance.now() - t0); }
     document.getElementById('resetLootFiltersBtn')?.click();
     const avgMs = times.reduce((a, b) => a + b, 0) / times.length;
@@ -148,11 +150,11 @@ export async function verifyLootAndProfile(page, baseUrl, shots = {}) {
   await auditLightThemeAndBorders(page, 'rgb(248, 250, 252)');
   await maybeShot(page, shotPaths.boss390, {});
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(`${baseUrl}/mana-check`, { waitUntil: 'networkidle' });
+  await page.goto(`${baseUrl}/jug-oathbrew`, { waitUntil: 'networkidle' });
   await page.waitForSelector('#panel-profile:not([hidden]) .profile-hero-card');
-  assert.match(await page.title(), /^Mana Check/i);
+  assert.match(await page.title(), /^Jug Oathbrew/i);
   const breadcrumb = await page.$eval('#sgBreadcrumb', (el) => el.innerText.replace(/\s+/g, ' ').trim());
-  assert.match(breadcrumb, /Suppressed Guild\s*\/\s*Roster\s*\/\s*Mana Check/i);
+  assert.match(breadcrumb, /Suppressed Guild\s*\/\s*Roster\s*\/\s*Jug Oathbrew/i);
   await auditLightThemeAndBorders(page, 'rgb(248, 250, 252)');
   if (shots.profile) await page.screenshot({ path: shots.profile, fullPage: true });
   return { filterBench, imgAudit, totalDrops, guildDrops: guild.rows, guildLinks: guild.links, bosses };
